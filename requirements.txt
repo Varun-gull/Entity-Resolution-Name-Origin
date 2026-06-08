@@ -1,0 +1,6 @@
+rapidfuzz
+jellyfish
+Unidecode
+regex
+nameparser
+pandas

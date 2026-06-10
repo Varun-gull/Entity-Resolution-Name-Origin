@@ -2,11 +2,25 @@
 
 ## Objective
 
-Document naming convention structures that affect entity resolution and name matching performance.
+Document naming convention structures that affect entity resolution and name matching performance. This is the Week 1 taxonomy draft for the name-origin intelligence track.
 
 ## Design Principle
 
-This taxonomy focuses on name structure, ordering, tokenization, transliteration, and matching behavior. It is not designed to infer race, ethnicity, nationality, or identity.
+This taxonomy focuses on name structure, ordering, tokenization, transliteration, script, and matching behavior. It is not designed to infer race, ethnicity, nationality, identity, birthplace, or any protected attribute.
+
+## Matching Signals In Scope
+
+- Token order: whether family/given names appear first or last.
+- Token role: given name, patronymic, surname, particle, initial, suffix, or mononym.
+- Token preservation: whether particles, initials, hyphens, or compound surnames are retained, dropped, merged, or reordered.
+- Script and transliteration: whether names appear in Latin or non-Latin scripts, and whether romanized variants should be compared.
+- Abbreviation and aliases: whether initials, nicknames, or short forms should be treated as possible variants.
+
+## Matching Signals Out Of Scope
+
+- Predicting race, ethnicity, nationality, citizenship, birthplace, religion, or personal identity.
+- Treating a convention family as a demographic label.
+- Assuming that a naming pattern uniquely identifies a person or group.
 
 ---
 
@@ -258,6 +272,12 @@ Formal names may appear as shortened variants.
 ### Examples
 - Robert ↔ Bob
 - William ↔ Bill
+
+---
+
+## Week 1 Notes
+
+The first implementation target is script / Unicode-block detection, because it supports later handling for non-Latin names and transliteration-aware matching. Later weeks can turn these taxonomy families into rule dispatch groups for baseline comparison, convention-aware scoring, and explanations.
 - Elizabeth ↔ Liz
 - José ↔ Pepe
 

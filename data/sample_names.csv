@@ -1,0 +1,13 @@
+convention_family,primary_name,variant_name,match_expected,structural_note
+western_given_surname,John Michael Smith,John M. Smith,true,Middle name may appear as an initial.
+spanish_compound_surnames,Gabriel Garcia Marquez,Gabriel Garcia,true,Maternal surname may be omitted in a shorter record.
+arabic_patronymic_chain,Mohammed bin Salman Al Saud,Mohamed b. Salman,true,Patronymic particle and transliteration may vary.
+east_asian_family_first,Xi Jinping,Jinping Xi,true,Family and given name order may be reversed in storage.
+slavic_patronymic,Ivan Petrovich Sokolov,I. P. Sokolov,true,Given name and patronymic may be abbreviated.
+south_indian_initials,R. Madhavan,Ranganathan Madhavan,true,Initial may represent an expanded family or place element.
+particles,Anna van der Berg,Anna Vanderberg,true,Particles may be spaced, merged, or dropped.
+hyphenated_multiword_surname,Maria Lopez-Garcia,Maria Lopez Garcia,true,Hyphenated surnames may be split or normalized.
+mononym,Sukarno,Sukarno,true,Single-token names should not require a missing surname.
+transliteration_variants,Muhammad,Mohammed,true,Romanized forms can vary across transliteration systems.
+chinese_romanization,Zhang Wei,Chang Wei,true,Romanization systems may produce different Latin spellings.
+nicknames_diminutives,Robert Smith,Bob Smith,true,Nicknames may not be string-similar to formal names.

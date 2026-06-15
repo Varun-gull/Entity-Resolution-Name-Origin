@@ -15,6 +15,16 @@ The first synthetic test batch is committed at `data/week2_name_pairs.csv`.
 
 The dataset is grouped by convention family so the baseline can be evaluated overall and by name-structure category.
 
+Supplemental real-name sample:
+
+- File: `data/wikidata_name_pairs.csv`
+- Rows: 32
+- Source: Wikidata labels and aliases from verified entity IDs
+- Builder: `src/name_origin/build_wikidata_pairs.py`
+- Purpose: real examples of aliases, native-script labels, and cross-script labels
+
+The synthetic set remains the main benchmark because its labels and convention groups are controlled. The Wikidata set is a supplemental sanity check against real labels and aliases.
+
 ## Baseline Method
 
 The baseline matcher is implemented in `src/name_origin/baseline_matcher.py`.
@@ -51,6 +61,21 @@ overall: precision=0.51 recall=0.79 f1=0.62 accuracy=0.50
 tp=98, fp=95, tn=21, fn=26
 ```
 
+Supplemental Wikidata sample command:
+
+```bash
+python3 -m src.name_origin.evaluate_baseline data/wikidata_name_pairs.csv
+```
+
+Supplemental Wikidata summary:
+
+```text
+overall: precision=1.00 recall=0.52 f1=0.68 accuracy=0.56
+tp=15, fp=0, tn=3, fn=14
+```
+
+The real-name sample shows a different failure shape: the baseline is conservative on cross-script labels. It avoids false positives in this small sample, but misses real matches such as Latin-vs-Arabic, Latin-vs-Chinese, and mononym-vs-full-legal-name pairs.
+
 Per-family F1:
 
 ```text
@@ -80,6 +105,7 @@ This is useful: it creates a measurable target for the later convention-aware ma
 - Overmatches names with shared surnames or particles.
 - Undermatches formal names against initials.
 - Undermatches formal names against nicknames.
+- Undermatches cross-script Wikidata labels when ASCII folding is not enough.
 - Does not understand patronymic roles.
 - Does not understand which surname tokens are primary or secondary.
 - Does not apply transliteration tables beyond rough ASCII folding and phonetic scoring.

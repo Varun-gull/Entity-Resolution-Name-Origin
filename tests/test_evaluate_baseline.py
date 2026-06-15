@@ -1,6 +1,7 @@
 import unittest
 
 from src.name_origin.build_week2_pairs import build_rows
+from src.name_origin.build_wikidata_pairs import build_rows as build_wikidata_rows
 from src.name_origin.evaluate_baseline import compute_metrics, evaluate_rows
 
 
@@ -41,6 +42,18 @@ class EvaluateBaselineTest(unittest.TestCase):
         expected_values = {row["match_expected"] for row in rows}
         self.assertGreaterEqual(len(rows), 200)
         self.assertGreaterEqual(len(families), 8)
+        self.assertEqual(expected_values, {"true", "false"})
+
+    def test_wikidata_builder_creates_real_name_sample(self):
+        rows = build_wikidata_rows()
+        qids = {row["wikidata_qid"] for row in rows}
+        languages = {row["variant_language"] for row in rows}
+        expected_values = {row["match_expected"] for row in rows}
+        self.assertGreaterEqual(len(rows), 25)
+        self.assertGreaterEqual(len(qids), 6)
+        self.assertIn("zh", languages)
+        self.assertIn("ru", languages)
+        self.assertIn("hi", languages)
         self.assertEqual(expected_values, {"true", "false"})
 
 

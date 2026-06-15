@@ -1,0 +1,33 @@
+pair_id,source,wikidata_qid,variant_qid,convention_family,primary_name,variant_name,variant_language,match_expected,structural_note
+wd-001,Wikidata labels/aliases,Q937,Q937,transliteration_variants,Albert Einstein,Альберт Эйнштейн,ru,true,Wikidata Russian label for the same entity.
+wd-002,Wikidata labels/aliases,Q937,Q937,transliteration_variants,Albert Einstein,ألبرت أينشتاين,ar,true,Wikidata Arabic label for the same entity.
+wd-003,Wikidata labels/aliases,Q937,Q937,transliteration_variants,Albert Einstein,अल्बर्ट आइंस्टीन,hi,true,Wikidata Hindi label for the same entity.
+wd-004,Wikidata labels/aliases,Q937,Q937,chinese_romanization,Albert Einstein,阿尔伯特·爱因斯坦,zh,true,Wikidata Chinese label for the same entity.
+wd-005,Wikidata labels/aliases,Q937,Q937,particles,Albert Einstein,"Einstein, Albert",es,true,Wikidata alias with surname-first order.
+wd-006,Wikidata labels/aliases,Q15031,Q15031,east_asian_family_first,Xi Jinping,习近平,zh,true,Wikidata Chinese label for the same entity.
+wd-007,Wikidata labels/aliases,Q15031,Q15031,east_asian_family_first,Xi Jinping,習近平,ja,true,Wikidata Japanese label uses Han characters for the same entity.
+wd-008,Wikidata labels/aliases,Q15031,Q15031,transliteration_variants,Xi Jinping,Си Цзиньпин,ru,true,Wikidata Russian label for the same entity.
+wd-009,Wikidata labels/aliases,Q15031,Q15031,transliteration_variants,Xi Jinping,शी जिनपिंग,hi,true,Wikidata Hindi label for the same entity.
+wd-010,Wikidata labels/aliases,Q7747,Q7747,slavic_patronymic,Vladimir Putin,Владимир Владимирович Путин,ru,true,Wikidata Russian label includes patronymic.
+wd-011,Wikidata labels/aliases,Q7747,Q7747,slavic_patronymic,Vladimir Putin,В. В. Путин,ru,true,Wikidata Russian alias uses initials plus surname.
+wd-012,Wikidata labels/aliases,Q7747,Q7747,transliteration_variants,Vladimir Putin,فلاديمير بوتين,ar,true,Wikidata Arabic label for the same entity.
+wd-013,Wikidata labels/aliases,Q7747,Q7747,chinese_romanization,Vladimir Putin,弗拉基米尔·普京,zh,true,Wikidata Chinese label for the same entity.
+wd-014,Wikidata labels/aliases,Q1058,Q1058,transliteration_variants,Narendra Modi,नरेन्द्र मोदी,hi,true,Wikidata Hindi label for the same entity.
+wd-015,Wikidata labels/aliases,Q1058,Q1058,transliteration_variants,Narendra Modi,नरेन्द्र दामोदरदास मोदी,hi,true,Wikidata Hindi alias includes full middle element.
+wd-016,Wikidata labels/aliases,Q1058,Q1058,transliteration_variants,Narendra Modi,नमो,hi,true,Wikidata Hindi alias is a short-form alias.
+wd-017,Wikidata labels/aliases,Q1058,Q1058,transliteration_variants,Narendra Modi,纳伦德拉·莫迪,zh,true,Wikidata Chinese label for the same entity.
+wd-018,Wikidata labels/aliases,Q12897,Q12897,mononym,Pelé,Pele,en,true,Wikidata English alias removes accent.
+wd-019,Wikidata labels/aliases,Q12897,Q12897,mononym,Pelé,Edson Arantes do Nascimento,en,true,Wikidata English alias gives full legal name.
+wd-020,Wikidata labels/aliases,Q12897,Q12897,mononym,Pelé,贝利,zh,true,Wikidata Chinese label for the same entity.
+wd-021,Wikidata labels/aliases,Q2831,Q2831,transliteration_variants,Michael Jackson,Майкл Джексон,ru,true,Wikidata Russian label for the same entity.
+wd-022,Wikidata labels/aliases,Q2831,Q2831,chinese_romanization,Michael Jackson,迈克尔·杰克逊,zh,true,Wikidata Chinese label for the same entity.
+wd-023,Wikidata labels/aliases,Q2831,Q2831,western_given_surname,Michael Jackson,مايكل جوزيف جاكسون,ar,true,Wikidata Arabic alias contains full middle name transliterated.
+wd-024,Wikidata labels/aliases,Q7186,Q7186,hyphenated_multiword_surname,Marie Sklodowska-Curie,Marie Curie,en,true,Wikidata English alias drops one surname component.
+wd-025,Wikidata labels/aliases,Q7186,Q7186,hyphenated_multiword_surname,Marie Sklodowska-Curie,Мария Склодовская-Кюри,ru,true,Wikidata Russian label preserves hyphenated surname.
+wd-026,Wikidata labels/aliases,Q7186,Q7186,hyphenated_multiword_surname,Marie Sklodowska-Curie,"Curie, Maria",ru,true,Wikidata Russian alias uses surname-first order.
+wd-027,Wikidata labels/aliases,Q7245,Q7245,mononym,Mark Twain,Samuel Langhorne Clemens,en,true,Wikidata English alias gives legal name for pen name.
+wd-028,Wikidata labels/aliases,Q7245,Q7245,transliteration_variants,Mark Twain,Марк Твен,ru,true,Wikidata Russian label for the same entity.
+wd-029,Wikidata labels/aliases,Q7245,Q7245,chinese_romanization,Mark Twain,马克·吐温,zh,true,Wikidata Chinese label for the same entity.
+wd-030,Wikidata labels/aliases,Q937,Q7747,negative_cross_entity,Albert Einstein,Vladimir Putin,en,false,Different Wikidata entities.
+wd-031,Wikidata labels/aliases,Q15031,Q1058,negative_cross_entity,Xi Jinping,Narendra Modi,en,false,Different Wikidata entities.
+wd-032,Wikidata labels/aliases,Q12897,Q7245,negative_cross_entity,Pelé,Mark Twain,en,false,Different Wikidata entities.

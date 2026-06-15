@@ -23,6 +23,7 @@ Week 2: baseline and test data.
 - Added an origin-blind baseline matcher using RapidFuzz, Jellyfish, and Unidecode.
 - Added a deterministic synthetic test-data builder.
 - Committed a 240-row convention-grouped test set in `data/week2_name_pairs.csv`.
+- Added a supplemental 32-row Wikidata label/alias sample in `data/wikidata_name_pairs.csv`.
 - Added baseline evaluation by convention family.
 - Added a baseline report in `docs/week2_baseline_report.md`.
 
@@ -38,6 +39,8 @@ python3 -m unittest tests/test_script_detection.py
 ```bash
 python3 -m src.name_origin.baseline_matcher "Mohammed bin Salman" "Mohamed b. Salman"
 python3 -m src.name_origin.build_week2_pairs
+python3 -m src.name_origin.build_wikidata_pairs
 python3 -m src.name_origin.evaluate_baseline
+python3 -m src.name_origin.evaluate_baseline data/wikidata_name_pairs.csv
 python3 -m unittest discover tests
 ```

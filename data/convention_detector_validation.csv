@@ -1,0 +1,31 @@
+name,expected_families,note
+John Smith,western_given_surname_candidate,Plain two-token Latin name with no special structure.
+Sarah Miller,western_given_surname_candidate,Plain two-token Latin name with no special structure.
+Anna van der Berg,particle,Contains a Dutch-style particle.
+Carlos de la Cruz,particle,Contains multi-token particle structure.
+Mohammed bin Salman,patronymic_marker|particle,Contains patronymic marker that is also a particle.
+Omar ibn Khalid,patronymic_marker|particle,Contains patronymic marker.
+Fatima bint Ali,patronymic_marker|particle,Contains patronymic marker.
+R. Madhavan,initial_based,Contains a leading initial.
+M. S. Subbulakshmi,initial_based,Contains multiple initials.
+V. V. Putin,initial_based,Contains multiple initials.
+Maria Lopez-Garcia,hyphenated_or_compound_surname,Contains hyphenated surname token.
+Anne Smith-Jones,hyphenated_or_compound_surname,Contains hyphenated surname token.
+Einstein Albert,western_given_surname_candidate,Plain Latin tokens without comma-order signal.
+Einstein Albert Jr,western_given_surname_candidate,Plain Latin tokens without comma-order signal.
+"Einstein, Albert",surname_first_comma_order,Uses comma-separated surname-first formatting.
+"Curie, Maria",surname_first_comma_order,Uses comma-separated surname-first formatting.
+Pele,mononym,Single-token name.
+Sukarno,mononym,Single-token name.
+Xi Jinping,possible_family_name_first,Family-name-first candidate from known family-name list.
+Zhang Wei,possible_family_name_first,Family-name-first candidate from known family-name list.
+Kim Min Jae,western_given_surname_candidate,Three Latin tokens without a dedicated current detector rule.
+习近平,possible_family_name_first|script_or_transliteration,Han-script name.
+阿尔伯特爱因斯坦,possible_family_name_first|script_or_transliteration,Han-script Wikidata-style label.
+محمد بن سلمان,script_or_transliteration,Arabic-script name.
+Владимир Путин,script_or_transliteration,Cyrillic-script name.
+अल्बर्ट आइंस्टीन,script_or_transliteration,Devanagari-script name.
+Zhang Wei 张伟,possible_family_name_first|script_or_transliteration,Mixed Latin and Han name.
+Marie Sklodowska-Curie,hyphenated_or_compound_surname,Contains hyphenated token.
+Leonardo da Vinci,particle,Contains a particle.
+Al Hassan,particle,Contains al particle.

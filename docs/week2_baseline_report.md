@@ -198,6 +198,51 @@ Ran 24 tests
 OK
 ```
 
+### Detector Accuracy Report
+
+Command:
+
+```bash
+python3 -m src.name_origin.evaluate_convention_detector
+```
+
+Validation set:
+
+- File: `data/convention_detector_validation.csv`
+- Rows: 30
+- Labels: hand-labeled structural families
+- Multi-label examples allowed, such as `patronymic_marker|particle`
+
+Current result:
+
+```text
+overall accuracy: 0.97
+```
+
+Per-family accuracy:
+
+```text
+hyphenated_or_compound_surname: 1.00
+initial_based: 1.00
+mononym: 1.00
+particle: 1.00
+patronymic_marker: 1.00
+possible_family_name_first: 0.80
+script_or_transliteration: 1.00
+surname_first_comma_order: 1.00
+western_given_surname_candidate: 1.00
+```
+
+Known miss:
+
+```text
+Zhang Wei 张伟
+expected: possible_family_name_first, script_or_transliteration
+detected: script_or_transliteration
+```
+
+This miss is useful: the current detector recognizes the mixed script but does not infer family-name-first structure once Latin and Han scripts are combined in one string.
+
 ## Week 4 Convention-Aware Rules
 
 ### Objective

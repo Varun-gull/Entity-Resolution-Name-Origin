@@ -27,7 +27,8 @@ Week 2: baseline, test data, and first convention-aware rules.
 - Added baseline evaluation by convention family.
 - Added a rules-first convention detector in `src/name_origin/convention_detector.py`.
 - Detects structural signals such as initials, particles, patronymic markers, hyphenated tokens, mononyms, comma-order names, family-name-first candidates, and script/transliteration needs.
-- Added tests for detector signals and guardrails against nationality/culture claims.
+- Added a labeled detector validation set and per-family accuracy report.
+- Added tests for detector signals, detector evaluation, and guardrails against nationality/culture claims.
 - Added a convention-aware matcher in `src/name_origin/convention_aware_matcher.py`.
 - Added a baseline-vs-smart comparison evaluator in `src/name_origin/evaluate_convention_aware.py`.
 - Added rules for initials, nicknames, family-name order, particles, patronymic markers, compound surnames, and token-role false-positive guards.
@@ -51,6 +52,7 @@ python3 -m src.name_origin.evaluate_baseline
 python3 -m src.name_origin.evaluate_baseline data/wikidata_name_pairs.csv
 python3 -m src.name_origin.convention_detector
 python3 -m src.name_origin.convention_detector "Anna van der Berg" "Mohammed bin Salman" "R. Madhavan" "习近平"
+python3 -m src.name_origin.evaluate_convention_detector
 python3 -m src.name_origin.convention_aware_matcher "R. Madhavan" "Ranganathan Madhavan"
 python3 -m src.name_origin.convention_aware_matcher "John Smith" "Jane Smith"
 python3 -m src.name_origin.evaluate_convention_aware

@@ -8,7 +8,7 @@ Create a convention-aware name matching pipeline that can compare an origin-blin
 
 ## Current Phase
 
-Week 3: rules-first convention detector.
+Week 4: convention-aware rules.
 
 ## Week 1 Progress
 
@@ -34,6 +34,14 @@ Week 3: rules-first convention detector.
 - Added tests for detector signals and guardrails against nationality/culture claims.
 - Added a Week 3 detector report in `docs/week3_convention_detector.md`.
 
+## Week 4 Progress
+
+- Added a convention-aware matcher in `src/name_origin/convention_aware_matcher.py`.
+- Added a baseline-vs-smart comparison evaluator in `src/name_origin/evaluate_convention_aware.py`.
+- Added rules for initials, nicknames, family-name order, particles, patronymic markers, compound surnames, and token-role false-positive guards.
+- Improved synthetic benchmark F1 from `0.62` to `0.73`.
+- Added a Week 4 report in `docs/week4_convention_aware_rules.md`.
+
 ## Run The Trial Utility
 
 ```bash
@@ -57,5 +65,15 @@ python3 -m unittest discover tests
 ```bash
 python3 -m src.name_origin.convention_detector
 python3 -m src.name_origin.convention_detector "Anna van der Berg" "Mohammed bin Salman" "R. Madhavan" "习近平"
+python3 -m unittest discover tests
+```
+
+## Run The Week 4 Smart Matcher
+
+```bash
+python3 -m src.name_origin.convention_aware_matcher "R. Madhavan" "Ranganathan Madhavan"
+python3 -m src.name_origin.convention_aware_matcher "John Smith" "Jane Smith"
+python3 -m src.name_origin.evaluate_convention_aware
+python3 -m src.name_origin.evaluate_convention_aware data/wikidata_name_pairs.csv
 python3 -m unittest discover tests
 ```

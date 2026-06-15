@@ -8,7 +8,7 @@ Create a convention-aware name matching pipeline that can compare an origin-blin
 
 ## Current Phase
 
-Week 1: kickoff and exploration.
+Week 2: baseline and test data.
 
 ## Week 1 Progress
 
@@ -18,9 +18,26 @@ Week 1: kickoff and exploration.
 - Added a small Unicode script detector for non-Latin names in `src/name_origin/script_detection.py`.
 - Added unit tests for Latin, Arabic, Han, Cyrillic, and mixed-script names.
 
+## Week 2 Progress
+
+- Added an origin-blind baseline matcher using RapidFuzz, Jellyfish, and Unidecode.
+- Added a deterministic synthetic test-data builder.
+- Committed a 240-row convention-grouped test set in `data/week2_name_pairs.csv`.
+- Added baseline evaluation by convention family.
+- Added a baseline report in `docs/week2_baseline_report.md`.
+
 ## Run The Trial Utility
 
 ```bash
 python3 -m src.name_origin.script_detection
 python3 -m unittest tests/test_script_detection.py
+```
+
+## Run The Week 2 Baseline
+
+```bash
+python3 -m src.name_origin.baseline_matcher "Mohammed bin Salman" "Mohamed b. Salman"
+python3 -m src.name_origin.build_week2_pairs
+python3 -m src.name_origin.evaluate_baseline
+python3 -m unittest discover tests
 ```

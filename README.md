@@ -8,7 +8,7 @@ Create a convention-aware name matching pipeline that can compare an origin-blin
 
 ## Current Phase
 
-Week 2: baseline and test data.
+Week 3: rules-first convention detector.
 
 ## Week 1 Progress
 
@@ -27,6 +27,13 @@ Week 2: baseline and test data.
 - Added baseline evaluation by convention family.
 - Added a baseline report in `docs/week2_baseline_report.md`.
 
+## Week 3 Progress
+
+- Added a rules-first convention detector in `src/name_origin/convention_detector.py`.
+- Detects structural signals such as initials, particles, patronymic markers, hyphenated tokens, mononyms, comma-order names, family-name-first candidates, and script/transliteration needs.
+- Added tests for detector signals and guardrails against nationality/culture claims.
+- Added a Week 3 detector report in `docs/week3_convention_detector.md`.
+
 ## Run The Trial Utility
 
 ```bash
@@ -42,5 +49,13 @@ python3 -m src.name_origin.build_week2_pairs
 python3 -m src.name_origin.build_wikidata_pairs
 python3 -m src.name_origin.evaluate_baseline
 python3 -m src.name_origin.evaluate_baseline data/wikidata_name_pairs.csv
+python3 -m unittest discover tests
+```
+
+## Run The Week 3 Detector
+
+```bash
+python3 -m src.name_origin.convention_detector
+python3 -m src.name_origin.convention_detector "Anna van der Berg" "Mohammed bin Salman" "R. Madhavan" "习近平"
 python3 -m unittest discover tests
 ```

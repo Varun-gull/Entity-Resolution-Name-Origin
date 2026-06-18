@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from html import escape
 from pathlib import Path
 
 import streamlit as st
@@ -14,12 +15,36 @@ from src.name_origin.evaluate_convention_aware import evaluate_rows as evaluate_
 
 
 EXAMPLES = {
-    "Shared surname false positive": ("John Smith", "Jane Smith"),
-    "Initial expansion": ("R. Madhavan", "Ranganathan Madhavan"),
-    "Cross-script transliteration": ("Michael Jackson", "Майкл Джексон"),
-    "Particle folding": ("Anna van der Berg", "Anna Vanderberg"),
-    "Family-name order": ("Xi Jinping", "Jinping Xi"),
-    "Nickname normalization": ("Robert Smith", "Bob Smith"),
+    "Same surname, different people": (
+        "John Smith",
+        "Jane Smith",
+        "The baseline over-trusts the shared last name. The smart matcher checks the given-name role.",
+    ),
+    "Initial becomes full name": (
+        "R. Madhavan",
+        "Ranganathan Madhavan",
+        "The smart matcher recognizes that an initial can stand for an expanded given name.",
+    ),
+    "Different script, same person": (
+        "Michael Jackson",
+        "Майкл Джексон",
+        "The smart matcher uses transliteration aliases before deciding the names are different.",
+    ),
+    "Surname particle spacing": (
+        "Anna van der Berg",
+        "Anna Vanderberg",
+        "The smart matcher folds particles like van, der, de, and al before comparing surnames.",
+    ),
+    "Family name first": (
+        "Xi Jinping",
+        "Jinping Xi",
+        "The smart matcher checks whether the same tokens appear in family-name-first order.",
+    ),
+    "Nickname variant": (
+        "Robert Smith",
+        "Bob Smith",
+        "The smart matcher normalizes common nickname variants before scoring the pair.",
+    ),
 }
 DATASETS = {
     "Synthetic benchmark": Path("data/week2_name_pairs.csv"),
@@ -28,29 +53,302 @@ DATASETS = {
 }
 
 
+def apply_theme() -> None:
+    st.markdown(
+        """
+        <style>
+        :root {
+            --ink: #172033;
+            --muted: #667085;
+            --panel: #ffffff;
+            --line: #e6e9ef;
+            --teal: #087f74;
+            --teal-soft: #e8f5f2;
+            --amber: #b76e00;
+            --amber-soft: #fff4df;
+            --red: #b42318;
+            --red-soft: #fff0ed;
+            --indigo: #3858e9;
+            --indigo-soft: #eef2ff;
+            --slate-soft: #f6f8fb;
+        }
+        .stApp {
+            background:
+                radial-gradient(circle at top left, rgba(8, 127, 116, 0.10), transparent 28rem),
+                linear-gradient(180deg, #f7f9fc 0%, #eef3f8 100%);
+            color: var(--ink);
+        }
+        [data-testid="stHeader"] {
+            background: rgba(247, 249, 252, 0.72);
+            backdrop-filter: blur(12px);
+        }
+        .block-container {
+            padding-top: 2.25rem;
+            padding-bottom: 3rem;
+            max-width: 1180px;
+        }
+        h1, h2, h3 {
+            letter-spacing: 0;
+        }
+        .hero {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fbff 58%, #eef8f5 100%);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 28px 30px;
+            box-shadow: 0 18px 48px rgba(23, 32, 51, 0.08);
+        }
+        .eyebrow {
+            color: var(--teal);
+            font-weight: 800;
+            font-size: 0.78rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 0.55rem;
+        }
+        .hero-title {
+            color: var(--ink);
+            font-size: 2.25rem;
+            font-weight: 850;
+            line-height: 1.08;
+            margin-bottom: 0.75rem;
+        }
+        .hero-copy {
+            color: var(--muted);
+            max-width: 760px;
+            font-size: 1.03rem;
+            line-height: 1.55;
+            margin: 0;
+        }
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 18px;
+        }
+        .pill {
+            background: var(--slate-soft);
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            color: #344054;
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 7px 11px;
+        }
+        .section-label {
+            color: var(--ink);
+            font-size: 1.1rem;
+            font-weight: 820;
+            margin: 1.6rem 0 0.6rem;
+        }
+        .soft-panel {
+            background: rgba(255, 255, 255, 0.86);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: 0 10px 30px rgba(23, 32, 51, 0.06);
+        }
+        .decision-card {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 18px;
+            min-height: 222px;
+            box-shadow: 0 12px 34px rgba(23, 32, 51, 0.06);
+        }
+        .decision-card.good {
+            border-top: 5px solid var(--teal);
+        }
+        .decision-card.warn {
+            border-top: 5px solid var(--amber);
+        }
+        .decision-card.bad {
+            border-top: 5px solid var(--red);
+        }
+        .card-kicker {
+            color: var(--muted);
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+        .decision-line {
+            color: var(--ink);
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .decision-word {
+            font-size: 1.65rem;
+            font-weight: 850;
+            line-height: 1.1;
+        }
+        .score {
+            color: var(--muted);
+            font-size: 1.15rem;
+            font-weight: 800;
+        }
+        .explain {
+            color: #475467;
+            font-size: 0.94rem;
+            line-height: 1.5;
+            margin-top: 10px;
+        }
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            background: var(--indigo-soft);
+            border: 1px solid #d8defe;
+            border-radius: 999px;
+            color: #253ea7;
+            font-size: 0.8rem;
+            font-weight: 800;
+            padding: 6px 10px;
+            margin-top: 6px;
+        }
+        .winner {
+            background: var(--teal-soft);
+            border: 1px solid #c8ece5;
+            border-radius: 14px;
+            color: #065f56;
+            font-weight: 760;
+            line-height: 1.45;
+            padding: 14px 16px;
+        }
+        .name-chip {
+            background: #101828;
+            border-radius: 14px;
+            color: #ffffff;
+            font-size: 1.08rem;
+            font-weight: 800;
+            padding: 13px 15px;
+            overflow-wrap: anywhere;
+        }
+        .mini-card {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 14px;
+            min-height: 150px;
+        }
+        .mini-title {
+            color: var(--muted);
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .mini-value {
+            color: var(--ink);
+            font-size: 1rem;
+            font-weight: 780;
+            margin-bottom: 7px;
+        }
+        .muted {
+            color: var(--muted);
+            font-size: 0.92rem;
+            line-height: 1.45;
+        }
+        .metric-strip {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 12px;
+        }
+        .metric-tile {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 14px;
+        }
+        .metric-name {
+            color: var(--muted);
+            font-size: 0.76rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+        .metric-value {
+            color: var(--ink);
+            font-size: 1.45rem;
+            font-weight: 850;
+            margin-top: 2px;
+        }
+        .metric-lift {
+            color: var(--teal);
+            font-size: 0.86rem;
+            font-weight: 800;
+        }
+        div[data-testid="stTextInput"] input,
+        div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
+            border-radius: 12px;
+        }
+        @media (max-width: 760px) {
+            .hero-title {
+                font-size: 1.8rem;
+            }
+            .metric-strip {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def format_score(score: float) -> str:
+    return f"{score:.2f}"
+
+
+def decision_label(decision: bool) -> str:
+    return "Match" if decision else "No match"
+
+
+def decision_class(decision: bool) -> str:
+    return "good" if decision else "bad"
+
+
+def rule_label(rule: str) -> str:
+    labels = {
+        "baseline": "Baseline string similarity",
+        "initial_expansion": "Initial expansion",
+        "token_role_guard": "Given-name / surname guard",
+        "transliteration_alias": "Cross-script transliteration",
+        "nickname_normalization": "Nickname normalization",
+        "family_name_order": "Family-name order",
+        "particle_folding": "Surname particle folding",
+        "patronymic_marker_folding": "Patronymic marker folding",
+        "compound_surname_overlap": "Compound surname overlap",
+    }
+    return labels.get(rule, rule.replace("_", " ").title())
+
+
 def baseline_component_table(result) -> list[dict[str, str]]:
     return [
-        {"component": "ratio", "score": f"{result.ratio_score:.2f}"},
-        {"component": "token sort", "score": f"{result.token_sort_score:.2f}"},
-        {"component": "token set", "score": f"{result.token_set_score:.2f}"},
-        {"component": "Jaro-Winkler", "score": f"{result.jaro_winkler_score:.2f}"},
-        {"component": "Metaphone", "score": f"{result.metaphone_score:.2f}"},
+        {"Signal": "Exact character similarity", "Score": format_score(result.ratio_score)},
+        {"Signal": "Same words, different order", "Score": format_score(result.token_sort_score)},
+        {"Signal": "Shared token overlap", "Score": format_score(result.token_set_score)},
+        {"Signal": "Spelling closeness", "Score": format_score(result.jaro_winkler_score)},
+        {"Signal": "Phonetic similarity", "Score": format_score(result.metaphone_score)},
     ]
 
 
-def metric_row(label: str, rows: list[dict[str, object]]) -> dict[str, str]:
+def metric_row(label: str, rows: list[dict[str, object]]) -> dict[str, object]:
     metrics = compute_metrics(rows)
     return {
-        "dataset": label,
-        "precision": f"{metrics.precision:.2f}",
-        "recall": f"{metrics.recall:.2f}",
-        "F1": f"{metrics.f1:.2f}",
-        "accuracy": f"{metrics.accuracy:.2f}",
+        "Dataset": label,
+        "Precision": metrics.precision,
+        "Recall": metrics.recall,
+        "F1": metrics.f1,
+        "Accuracy": metrics.accuracy,
     }
 
 
 @st.cache_data
-def load_metrics() -> tuple[list[dict[str, str]], list[dict[str, str]]]:
+def load_metrics() -> tuple[list[dict[str, object]], list[dict[str, object]]]:
     baseline_rows = []
     smart_rows = []
     for label, path in DATASETS.items():
@@ -69,76 +367,196 @@ def load_metrics() -> tuple[list[dict[str, str]], list[dict[str, str]]]:
     return baseline_rows, smart_rows
 
 
-def decision_badge(decision: bool) -> str:
-    return "Match" if decision else "No match"
+def overall_metric(rows: list[dict[str, object]], key: str) -> float:
+    return sum(float(row[key]) for row in rows) / len(rows)
+
+
+def render_decision_card(title: str, decision: bool, score: float, body: str, badge: str, variant: str | None = None) -> None:
+    card_class = variant or decision_class(decision)
+    st.markdown(
+        f"""
+        <div class="decision-card {card_class}">
+            <div class="card-kicker">{escape(title)}</div>
+            <div class="decision-line">
+                <div class="decision-word">{escape(decision_label(decision))}</div>
+                <div class="score">{escape(format_score(score))}</div>
+            </div>
+            <span class="tag">{escape(badge)}</span>
+            <div class="explain">{escape(body)}</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
 
 def render_detection(name: str, label: str) -> None:
     detection = detect_convention(name)
-    with st.container(border=True):
-        st.caption(label)
-        st.write(f"**Dominant script:** {detection.dominant_script}")
-        st.write(f"**Families:** {', '.join(detection.detected_families)}")
-        st.write(f"**Needs transliteration:** {'Yes' if detection.needs_transliteration else 'No'}")
-        st.write(detection.explanation)
+    families = ", ".join(rule_label(family) for family in detection.detected_families)
+    transliteration = "Yes" if detection.needs_transliteration else "No"
+    st.markdown(
+        f"""
+        <div class="mini-card">
+            <div class="mini-title">{escape(label)}</div>
+            <div class="name-chip">{escape(name)}</div>
+            <div style="height: 12px;"></div>
+            <div class="mini-value">Script: {escape(detection.dominant_script)}</div>
+            <div class="mini-value">Structure: {escape(families)}</div>
+            <div class="mini-value">Needs transliteration: {escape(transliteration)}</div>
+            <div class="muted">{escape(detection.explanation)}</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def render_hero() -> None:
+    st.markdown(
+        """
+        <div class="hero">
+            <div class="eyebrow">Entity Resolution Prototype</div>
+            <div class="hero-title">Name matching that understands structure</div>
+            <p class="hero-copy">
+                Compare a normal string-matching baseline with a convention-aware matcher.
+                The system looks at name structure such as initials, particles, token order,
+                nicknames, and transliteration. It does not infer race, ethnicity, nationality,
+                birthplace, or personal identity.
+            </p>
+            <div class="pill-row">
+                <span class="pill">Baseline vs smart matcher</span>
+                <span class="pill">Plain-English explanation</span>
+                <span class="pill">Benchmark lift</span>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def render_metric_strip(baseline_rows: list[dict[str, object]], smart_rows: list[dict[str, object]]) -> None:
+    metrics = ["Precision", "Recall", "F1", "Accuracy"]
+    html = ['<div class="metric-strip">']
+    for metric in metrics:
+        baseline_value = overall_metric(baseline_rows, metric)
+        smart_value = overall_metric(smart_rows, metric)
+        lift = smart_value - baseline_value
+        html.append(
+            f"""
+            <div class="metric-tile">
+                <div class="metric-name">{escape(metric)}</div>
+                <div class="metric-value">{smart_value:.2f}</div>
+                <div class="metric-lift">{lift:+.2f} vs baseline</div>
+            </div>
+            """
+        )
+    html.append("</div>")
+    st.markdown("".join(html), unsafe_allow_html=True)
+
+
+def render_metric_tables(baseline_rows: list[dict[str, object]], smart_rows: list[dict[str, object]]) -> None:
+    formatted_baseline = [
+        {key: (format_score(value) if isinstance(value, float) else value) for key, value in row.items()}
+        for row in baseline_rows
+    ]
+    formatted_smart = [
+        {key: (format_score(value) if isinstance(value, float) else value) for key, value in row.items()}
+        for row in smart_rows
+    ]
+    metric_col_a, metric_col_b = st.columns(2)
+    with metric_col_a:
+        st.caption("Origin-blind baseline")
+        st.dataframe(formatted_baseline, hide_index=True, width="stretch")
+    with metric_col_b:
+        st.caption("Convention-aware matcher")
+        st.dataframe(formatted_smart, hide_index=True, width="stretch")
 
 
 def main() -> None:
     st.set_page_config(page_title="Name-Origin ER Demo", layout="wide")
-    st.title("Name-Origin Entity Resolution Demo")
-    st.caption(
-        "Convention-aware name matching based on name structure. "
-        "This demo does not infer nationality, ethnicity, race, identity, or birthplace."
-    )
+    apply_theme()
+    render_hero()
 
-    selected = st.selectbox("Demo example", list(EXAMPLES.keys()))
-    default_a, default_b = EXAMPLES[selected]
-    col_a, col_b = st.columns(2)
-    with col_a:
-        name_a = st.text_input("Name A", value=default_a)
-    with col_b:
-        name_b = st.text_input("Name B", value=default_b)
+    st.markdown('<div class="section-label">Try a name pair</div>', unsafe_allow_html=True)
+    selected = st.selectbox("Example", list(EXAMPLES.keys()), label_visibility="collapsed")
+    default_a, default_b, example_note = EXAMPLES[selected]
+
+    input_col, note_col = st.columns([2.1, 1])
+    with input_col:
+        st.markdown('<div class="soft-panel">', unsafe_allow_html=True)
+        col_a, col_b = st.columns(2)
+        with col_a:
+            name_a = st.text_input("First name record", value=default_a)
+        with col_b:
+            name_b = st.text_input("Second name record", value=default_b)
+        st.markdown("</div>", unsafe_allow_html=True)
+    with note_col:
+        st.markdown(
+            f"""
+            <div class="winner">
+                Demo idea<br>
+                <span style="font-weight: 560;">{escape(example_note)}</span>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
     baseline = score_pair(name_a, name_b)
     smart = score_pair_convention_aware(name_a, name_b)
+    changed = baseline.decision != smart.decision
+    score_delta = smart.score - baseline.score
 
-    st.subheader("Decision")
+    st.markdown('<div class="section-label">Decision comparison</div>', unsafe_allow_html=True)
     result_col_a, result_col_b = st.columns(2)
     with result_col_a:
-        with st.container(border=True):
-            st.caption("Origin-blind baseline")
-            st.metric(decision_badge(baseline.decision), f"{baseline.score:.2f}")
-            st.write(f"Threshold: `{baseline.threshold:.2f}`")
-            st.dataframe(baseline_component_table(baseline), hide_index=True, width="stretch")
+        render_decision_card(
+            "Origin-blind baseline",
+            baseline.decision,
+            baseline.score,
+            "Compares normalized strings, token overlap, spelling similarity, and phonetic similarity.",
+            f"Threshold {baseline.threshold:.2f}",
+            "warn" if changed else None,
+        )
     with result_col_b:
-        with st.container(border=True):
-            st.caption("Convention-aware matcher")
-            st.metric(decision_badge(smart.decision), f"{smart.score:.2f}")
-            st.write(f"Rule: `{smart.rule}`")
-            st.write(smart.explanation)
-            st.write(f"Baseline was: **{decision_badge(smart.baseline_decision)}** at `{smart.baseline_score:.2f}`")
+        render_decision_card(
+            "Convention-aware matcher",
+            smart.decision,
+            smart.score,
+            smart.explanation,
+            rule_label(smart.rule),
+        )
 
-    st.subheader("Detected Name Structure")
+    if changed:
+        summary = (
+            f"The smarter matcher changed the call from {decision_label(baseline.decision).lower()} "
+            f"to {decision_label(smart.decision).lower()}."
+        )
+    elif abs(score_delta) >= 0.01:
+        summary = f"The decision stayed the same, but the convention-aware score moved by {score_delta:+.2f}."
+    else:
+        summary = "Both methods agree on this pair."
+    st.markdown(
+        f"""
+        <div class="winner">
+            Bottom line: {escape(summary)}
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    with st.expander("Show the baseline signal breakdown"):
+        st.dataframe(baseline_component_table(baseline), hide_index=True, width="stretch")
+
+    st.markdown('<div class="section-label">What structure did it notice?</div>', unsafe_allow_html=True)
     det_col_a, det_col_b = st.columns(2)
     with det_col_a:
-        render_detection(name_a, "Name A")
+        render_detection(name_a, "First record")
     with det_col_b:
-        render_detection(name_b, "Name B")
+        render_detection(name_b, "Second record")
 
-    st.subheader("Benchmark Summary")
+    st.markdown('<div class="section-label">Benchmark lift</div>', unsafe_allow_html=True)
     baseline_rows, smart_rows = load_metrics()
-    metric_col_a, metric_col_b = st.columns(2)
-    with metric_col_a:
-        st.caption("Baseline")
-        st.dataframe(baseline_rows, hide_index=True, width="stretch")
-    with metric_col_b:
-        st.caption("Convention-aware")
-        st.dataframe(smart_rows, hide_index=True, width="stretch")
-
-    st.info(
-        "Best demo sequence: shared surname false positive, initial expansion, "
-        "cross-script transliteration, then the benchmark summary."
-    )
+    render_metric_strip(baseline_rows, smart_rows)
+    with st.expander("Show dataset-level results"):
+        render_metric_tables(baseline_rows, smart_rows)
 
 
 if __name__ == "__main__":

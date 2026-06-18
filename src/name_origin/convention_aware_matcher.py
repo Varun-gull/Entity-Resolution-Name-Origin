@@ -13,6 +13,7 @@ from rapidfuzz import fuzz
 
 from src.name_origin.baseline_matcher import DEFAULT_MATCH_THRESHOLD, normalize_name, score_pair
 from src.name_origin.convention_detector import detect_convention
+from src.name_origin.transliteration_aliases import transliteration_score
 
 
 NICKNAMES = {
@@ -170,6 +171,14 @@ def score_pair_convention_aware(name_a: str, name_b: str) -> ConventionAwareMatc
         rule = "token_role_guard"
         explanation = f"Lowered score because the pair has {reason}."
     else:
+        transliterated = None
+        if detection_a.needs_transliteration or detection_b.needs_transliteration:
+            transliterated = transliteration_score(name_a, name_b)
+        if transliterated and transliterated.score > score and transliterated.score >= SMART_MATCH_THRESHOLD:
+            score = transliterated.score
+            rule = "transliteration_alias"
+            explanation = transliterated.explanation
+
         nickname_score = _token_set_score(_canonical_tokens(tokens_a), _canonical_tokens(tokens_b))
         if nickname_score > score and nickname_score >= SMART_MATCH_THRESHOLD:
             score = nickname_score

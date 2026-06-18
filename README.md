@@ -33,6 +33,8 @@ Week 2: baseline, test data, and first convention-aware rules.
 - Added a baseline-vs-smart comparison evaluator in `src/name_origin/evaluate_convention_aware.py`.
 - Added rules for initials, nicknames, family-name order, particles, patronymic markers, compound surnames, and token-role false-positive guards.
 - Improved synthetic benchmark F1 from `0.62` to `0.73`.
+- Added a conservative transliteration alias layer for cross-script Wikidata labels.
+- Improved supplemental Wikidata F1 from `0.68` to `0.93`.
 - Added a combined baseline, detector, and smart-rules report in `docs/week2_baseline_report.md`.
 
 ## Run The Trial Utility
@@ -55,6 +57,7 @@ python3 -m src.name_origin.convention_detector "Anna van der Berg" "Mohammed bin
 python3 -m src.name_origin.evaluate_convention_detector
 python3 -m src.name_origin.convention_aware_matcher "R. Madhavan" "Ranganathan Madhavan"
 python3 -m src.name_origin.convention_aware_matcher "John Smith" "Jane Smith"
+python3 -m src.name_origin.convention_aware_matcher "Michael Jackson" "Майкл Джексон"
 python3 -m src.name_origin.evaluate_convention_aware
 python3 -m src.name_origin.evaluate_convention_aware data/wikidata_name_pairs.csv
 python3 -m unittest discover tests

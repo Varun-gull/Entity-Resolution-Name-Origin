@@ -40,6 +40,12 @@ class ConventionAwareMatcherTest(unittest.TestCase):
         self.assertNotIn("culture", explanation)
         self.assertNotIn("ethnicity", explanation)
 
+    def test_transliteration_alias_improves_cross_script_match(self):
+        result = score_pair_convention_aware("Michael Jackson", "Майкл Джексон")
+        self.assertTrue(result.decision)
+        self.assertEqual(result.rule, "transliteration_alias")
+        self.assertGreater(result.score, result.baseline_score)
+
 
 if __name__ == "__main__":
     unittest.main()

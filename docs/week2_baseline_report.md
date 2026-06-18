@@ -274,6 +274,7 @@ Current rules:
 - `patronymic_marker_folding`: raises score after folding markers such as `bin`, `ibn`, or `bint`
 - `compound_surname_overlap`: raises score when given name and compound surname tokens overlap
 - `token_role_guard`: lowers obvious false positives with shared surname/different given name or shared given name/different surname
+- `transliteration_alias`: raises score for conservative known romanized aliases in cross-script pairs
 
 The token-role guard is disabled for non-Latin/cross-script cases where transliteration is needed, because Latin token logic is not reliable there.
 
@@ -310,11 +311,11 @@ python3 -m src.name_origin.evaluate_convention_aware data/wikidata_name_pairs.cs
 
 ```text
 baseline: precision=1.00 recall=0.52 f1=0.68 accuracy=0.56
-smart:    precision=1.00 recall=0.52 f1=0.68 accuracy=0.56
-f1 lift:  +0.00
+smart:    precision=1.00 recall=0.86 f1=0.93 accuracy=0.88
+f1 lift:  +0.24
 ```
 
-The smart rules do not yet improve cross-script Wikidata labels, because true transliteration tables/models are not implemented. That is a useful next target.
+The transliteration alias layer improves cross-script Wikidata labels while keeping precision at 1.00 on this supplemental sample.
 
 ### Example
 
@@ -338,6 +339,16 @@ baseline: Match 1.00
 explanation: Lowered score because the pair has shared surname but different given-name signal.
 ```
 
+```bash
+python3 -m src.name_origin.convention_aware_matcher "Michael Jackson" "Майкл Джексон"
+```
+
+```text
+Match: 1.00 (transliteration_alias)
+baseline: No match 0.77
+explanation: Compared conservative romanized aliases for cross-script names.
+```
+
 ## Next Step
 
-The next improvement should focus on cross-script and romanization handling. The Wikidata sample shows that names like Latin-vs-Chinese, Latin-vs-Arabic, and Latin-vs-Cyrillic often remain false negatives without a transliteration-aware layer.
+The next improvement should expand transliteration coverage beyond the current conservative alias table and evaluate whether a broader library or learned transliteration model is needed.

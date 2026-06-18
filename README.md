@@ -65,3 +65,11 @@ python3 -m src.name_origin.evaluate_convention_aware data/wikidata_name_pairs.cs
 python3 -m src.name_origin.evaluate_convention_aware data/cross_script_name_pairs.csv
 python3 -m unittest discover tests
 ```
+
+## Run The Demo App
+
+```bash
+streamlit run app.py
+```
+
+Open the local URL Streamlit prints, usually `http://localhost:8501`.

@@ -4,3 +4,4 @@ Unidecode
 regex
 nameparser
 pandas
+streamlit

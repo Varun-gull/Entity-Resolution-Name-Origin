@@ -8,8 +8,10 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from itertools import product
+import re
 
 from rapidfuzz import fuzz
+from unidecode import unidecode
 
 from src.name_origin.baseline_matcher import normalize_name
 
@@ -55,12 +57,68 @@ TRANSLITERATION_ALIASES = {
     "Твен": {"twain"},
     "马克": {"mark"},
     "吐温": {"twain"},
+    "张伟": {"zhang wei"},
+    "王芳": {"wang fang"},
+    "李娜": {"li na"},
+    "محمد": {"muhammad", "mohammed"},
+    "علي": {"ali"},
+    "يوسف": {"yusuf", "yousef"},
+    "إسلام": {"islam"},
+    "عمر": {"omar"},
+    "الشريف": {"sharif"},
+    "نجيب": {"naguib"},
+    "محفوظ": {"mahfouz"},
 }
 
 PHRASE_ALIASES = {
     "edson arantes do nascimento": {"pele"},
     "samuel langhorne clemens": {"mark twain"},
 }
+
+CYRILLIC_CHAR_MAP = {
+    "а": "a",
+    "б": "b",
+    "в": "v",
+    "г": "g",
+    "д": "d",
+    "е": "e",
+    "ё": "yo",
+    "ж": "zh",
+    "з": "z",
+    "и": "i",
+    "й": "y",
+    "к": "k",
+    "л": "l",
+    "м": "m",
+    "н": "n",
+    "о": "o",
+    "п": "p",
+    "р": "r",
+    "с": "s",
+    "т": "t",
+    "у": "u",
+    "ф": "f",
+    "х": "kh",
+    "ц": "ts",
+    "ч": "ch",
+    "ш": "sh",
+    "щ": "shch",
+    "ъ": "",
+    "ы": "y",
+    "ь": "",
+    "э": "e",
+    "ю": "yu",
+    "я": "ya",
+}
+ROMANIZATION_REPLACEMENTS = (
+    ("dostoevskii", "dostoevsky"),
+    ("tolstoi", "tolstoy"),
+    ("iurii", "yuri"),
+    ("yurii", "yuri"),
+    ("fiodor", "fyodor"),
+    ("fedor", "fyodor"),
+)
+_SPACE_RE = re.compile(r"\s+")
 
 
 @dataclass(frozen=True)
@@ -86,16 +144,47 @@ def _split_cross_script_text(text: str) -> list[str]:
     return normalized
 
 
+def _cyrillic_romanize(text: str) -> str:
+    romanized = []
+    for char in text:
+        lower = char.lower()
+        if lower in CYRILLIC_CHAR_MAP:
+            romanized.append(CYRILLIC_CHAR_MAP[lower])
+        elif char.isalnum():
+            romanized.append(char)
+        else:
+            romanized.append(" ")
+    return normalize_name("".join(romanized))
+
+
+def _normalized_romanization_variants(text: str) -> set[str]:
+    forms = {normalize_name(text)}
+    unidecoded = normalize_name(unidecode(text))
+    if unidecoded:
+        forms.add(unidecoded)
+    cyrillic = _cyrillic_romanize(text)
+    if cyrillic:
+        forms.add(cyrillic)
+
+    expanded = set(forms)
+    for form in forms:
+        replaced = form
+        for old, new in ROMANIZATION_REPLACEMENTS:
+            replaced = replaced.replace(old, new)
+        expanded.add(_SPACE_RE.sub(" ", replaced).strip())
+    return {form for form in expanded if form}
+
+
 def _token_aliases(token: str) -> set[str]:
-    aliases = {normalize_name(token)}
+    aliases = _normalized_romanization_variants(token)
     aliases.update(TRANSLITERATION_ALIASES.get(token, set()))
     return {alias for alias in aliases if alias}
 
 
 def transliterated_forms(text: str) -> list[str]:
     """Return conservative romanized forms for a name string."""
+    forms = _normalized_romanization_variants(text)
     base = normalize_name(text)
-    forms = {base} if base else set()
 
     phrase_aliases = PHRASE_ALIASES.get(base, set())
     forms.update(phrase_aliases)

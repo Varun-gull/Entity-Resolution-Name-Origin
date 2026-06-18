@@ -35,6 +35,8 @@ Week 2: baseline, test data, and first convention-aware rules.
 - Improved synthetic benchmark F1 from `0.62` to `0.73`.
 - Added a conservative transliteration alias layer for cross-script Wikidata labels.
 - Improved supplemental Wikidata F1 from `0.68` to `0.93`.
+- Added a broader 20-row cross-script evaluation set in `data/cross_script_name_pairs.csv`.
+- Added generic Cyrillic romanization and reusable normalization variants for cross-script matching.
 - Added a combined baseline, detector, and smart-rules report in `docs/week2_baseline_report.md`.
 
 ## Run The Trial Utility
@@ -60,5 +62,6 @@ python3 -m src.name_origin.convention_aware_matcher "John Smith" "Jane Smith"
 python3 -m src.name_origin.convention_aware_matcher "Michael Jackson" "Майкл Джексон"
 python3 -m src.name_origin.evaluate_convention_aware
 python3 -m src.name_origin.evaluate_convention_aware data/wikidata_name_pairs.csv
+python3 -m src.name_origin.evaluate_convention_aware data/cross_script_name_pairs.csv
 python3 -m unittest discover tests
 ```

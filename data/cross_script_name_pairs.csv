@@ -1,0 +1,21 @@
+pair_id,convention_family,primary_name,variant_name,match_expected,structural_note
+cs-001,transliteration_variants,Leo Tolstoy,Лев Толстой,true,Cyrillic label should romanize close to Latin spelling.
+cs-002,transliteration_variants,Fyodor Dostoevsky,Фёдор Достоевский,true,Cyrillic label should romanize close to Latin spelling.
+cs-003,transliteration_variants,Anton Chekhov,Антон Чехов,true,Cyrillic label should romanize close to Latin spelling.
+cs-004,transliteration_variants,Maria Sharapova,Мария Шарапова,true,Cyrillic label should romanize close to Latin spelling.
+cs-005,transliteration_variants,Alexander Pushkin,Александр Пушкин,true,Cyrillic label should romanize close to Latin spelling.
+cs-006,transliteration_variants,Ivan Pavlov,Иван Павлов,true,Cyrillic label should romanize close to Latin spelling.
+cs-007,transliteration_variants,Yuri Gagarin,Юрий Гагарин,true,Cyrillic label should romanize close to Latin spelling.
+cs-008,negative_cross_entity,Leo Tolstoy,Иван Павлов,false,Different entities across Latin and Cyrillic.
+cs-009,negative_cross_entity,Anton Chekhov,Юрий Гагарин,false,Different entities across Latin and Cyrillic.
+cs-010,transliteration_variants,Muhammad Ali,محمد علي,true,Arabic label uses common romanized token aliases.
+cs-011,transliteration_variants,Yusuf Islam,يوسف إسلام,true,Arabic label uses common romanized token aliases.
+cs-012,transliteration_variants,Omar Sharif,عمر الشريف,true,Arabic label uses common romanized token aliases.
+cs-013,transliteration_variants,Naguib Mahfouz,نجيب محفوظ,true,Arabic label uses common romanized token aliases.
+cs-014,negative_cross_entity,Muhammad Ali,عمر الشريف,false,Different entities across Latin and Arabic.
+cs-015,negative_cross_entity,Yusuf Islam,محمد علي,false,Different entities across Latin and Arabic.
+cs-016,chinese_romanization,Zhang Wei,张伟,true,Han label should romanize close to Latin spelling.
+cs-017,chinese_romanization,Wang Fang,王芳,true,Han label should romanize close to Latin spelling.
+cs-018,chinese_romanization,Li Na,李娜,true,Han label should romanize close to Latin spelling.
+cs-019,negative_cross_entity,Zhang Wei,王芳,false,Different entities across Latin and Han.
+cs-020,negative_cross_entity,Wang Fang,李娜,false,Different entities across Latin and Han.

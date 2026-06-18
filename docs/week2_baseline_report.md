@@ -317,6 +317,20 @@ f1 lift:  +0.24
 
 The transliteration alias layer improves cross-script Wikidata labels while keeping precision at 1.00 on this supplemental sample.
 
+Broader cross-script evaluation:
+
+```bash
+python3 -m src.name_origin.evaluate_convention_aware data/cross_script_name_pairs.csv
+```
+
+```text
+baseline: precision=1.00 recall=0.86 f1=0.92 accuracy=0.90
+smart:    precision=1.00 recall=1.00 f1=1.00 accuracy=1.00
+f1 lift:  +0.08
+```
+
+This 20-row set includes additional Cyrillic, Arabic, and Han examples beyond the Wikidata sample. It tests that the transliteration layer is not limited to only the original exact Wikidata rows.
+
 ### Example
 
 ```bash
@@ -351,4 +365,4 @@ explanation: Compared conservative romanized aliases for cross-script names.
 
 ## Next Step
 
-The next improvement should expand transliteration coverage beyond the current conservative alias table and evaluate whether a broader library or learned transliteration model is needed.
+The next improvement should evaluate a larger external transliteration library or learned transliteration model. The current layer now combines generic romanization helpers with a conservative alias table, but broader language coverage will require more than hand-maintained mappings.

@@ -58,31 +58,31 @@ def apply_theme() -> None:
         """
         <style>
         :root {
-            --ink: #182230;
-            --muted: #667085;
-            --panel: #ffffff;
-            --line: #d9e2ef;
-            --primary: #2563eb;
-            --primary-soft: #eaf1ff;
-            --gold: #c47a00;
-            --gold-soft: #fff5df;
-            --green: #0f8a5f;
-            --green-soft: #e8f7ef;
-            --red: #c33a2b;
-            --red-soft: #fff0ed;
-            --violet: #6d4aff;
-            --violet-soft: #f1edff;
-            --surface-soft: #f8fafc;
+            --ink: #f8fafc;
+            --muted: #a7b0c0;
+            --panel: #111827;
+            --line: #263244;
+            --primary: #60a5fa;
+            --primary-soft: #122847;
+            --gold: #f6c453;
+            --gold-soft: #2f2411;
+            --green: #34d399;
+            --green-soft: #102b22;
+            --red: #fb7185;
+            --red-soft: #35151c;
+            --violet: #a78bfa;
+            --violet-soft: #251a44;
+            --surface-soft: #172033;
         }
         .stApp {
             background:
-                radial-gradient(circle at top left, rgba(37, 99, 235, 0.12), transparent 28rem),
-                radial-gradient(circle at top right, rgba(196, 122, 0, 0.12), transparent 24rem),
-                linear-gradient(180deg, #fbfcff 0%, #edf4ff 100%);
+                radial-gradient(circle at top left, rgba(96, 165, 250, 0.16), transparent 30rem),
+                radial-gradient(circle at top right, rgba(246, 196, 83, 0.12), transparent 26rem),
+                linear-gradient(180deg, #070b12 0%, #0b1220 48%, #101827 100%);
             color: var(--ink);
         }
         [data-testid="stHeader"] {
-            background: rgba(251, 252, 255, 0.76);
+            background: rgba(7, 11, 18, 0.76);
             backdrop-filter: blur(12px);
         }
         .block-container {
@@ -94,11 +94,11 @@ def apply_theme() -> None:
             letter-spacing: 0;
         }
         .hero {
-            background: linear-gradient(135deg, #ffffff 0%, #f7faff 54%, #fff8ea 100%);
+            background: linear-gradient(135deg, rgba(17, 24, 39, 0.98) 0%, rgba(18, 40, 71, 0.96) 58%, rgba(47, 36, 17, 0.96) 100%);
             border: 1px solid var(--line);
             border-radius: 18px;
             padding: 28px 30px;
-            box-shadow: 0 18px 48px rgba(24, 34, 48, 0.08);
+            box-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
         }
         .eyebrow {
             color: var(--primary);
@@ -132,7 +132,7 @@ def apply_theme() -> None:
             background: var(--surface-soft);
             border: 1px solid var(--line);
             border-radius: 999px;
-            color: #344054;
+            color: #dbeafe;
             font-size: 0.82rem;
             font-weight: 700;
             padding: 7px 11px;
@@ -144,11 +144,11 @@ def apply_theme() -> None:
             margin: 1.6rem 0 0.6rem;
         }
         .soft-panel {
-            background: rgba(255, 255, 255, 0.86);
+            background: rgba(17, 24, 39, 0.88);
             border: 1px solid var(--line);
             border-radius: 16px;
             padding: 18px;
-            box-shadow: 0 10px 30px rgba(24, 34, 48, 0.06);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
         }
         .decision-card {
             background: var(--panel);
@@ -156,7 +156,7 @@ def apply_theme() -> None:
             border-radius: 16px;
             padding: 18px;
             min-height: 222px;
-            box-shadow: 0 12px 34px rgba(24, 34, 48, 0.06);
+            box-shadow: 0 12px 34px rgba(0, 0, 0, 0.30);
         }
         .decision-card.good {
             border-top: 5px solid var(--green);
@@ -194,7 +194,7 @@ def apply_theme() -> None:
             font-weight: 800;
         }
         .explain {
-            color: #475467;
+            color: #cbd5e1;
             font-size: 0.94rem;
             line-height: 1.5;
             margin-top: 10px;
@@ -203,9 +203,9 @@ def apply_theme() -> None:
             display: inline-flex;
             align-items: center;
             background: var(--primary-soft);
-            border: 1px solid #cbdafe;
+            border: 1px solid #244b7d;
             border-radius: 999px;
-            color: #1d4ed8;
+            color: #bfdbfe;
             font-size: 0.8rem;
             font-weight: 800;
             padding: 6px 10px;
@@ -213,15 +213,16 @@ def apply_theme() -> None:
         }
         .winner {
             background: var(--gold-soft);
-            border: 1px solid #f5d28b;
+            border: 1px solid #7c5a18;
             border-radius: 14px;
-            color: #7a4a00;
+            color: #f8dfa3;
             font-weight: 760;
             line-height: 1.45;
             padding: 14px 16px;
         }
         .name-chip {
-            background: #1d4ed8;
+            background: #0f172a;
+            border: 1px solid #2c3a50;
             border-radius: 14px;
             color: #ffffff;
             font-size: 1.08rem;
@@ -287,6 +288,9 @@ def apply_theme() -> None:
         div[data-testid="stTextInput"] input,
         div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
             border-radius: 12px;
+            background-color: #0f172a;
+            border-color: #2c3a50;
+            color: #f8fafc;
         }
         @media (max-width: 760px) {
             .hero-title {
@@ -417,7 +421,7 @@ def render_hero() -> None:
         """
         <div class="hero">
             <div class="eyebrow">Entity Resolution Prototype</div>
-            <div class="hero-title">NameMatch Intelligence</div>
+            <div class="hero-title">Name Origin Intelligence</div>
             <p class="hero-copy">
                 A clearer way to inspect whether two name records refer to the same person.
                 Compare a normal string-matching baseline with a convention-aware matcher.
@@ -475,7 +479,7 @@ def render_metric_tables(baseline_rows: list[dict[str, object]], smart_rows: lis
 
 
 def main() -> None:
-    st.set_page_config(page_title="NameMatch Intelligence", layout="wide")
+    st.set_page_config(page_title="Name Origin Intelligence", layout="wide")
     apply_theme()
     render_hero()
 

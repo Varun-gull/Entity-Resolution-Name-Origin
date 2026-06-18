@@ -58,28 +58,31 @@ def apply_theme() -> None:
         """
         <style>
         :root {
-            --ink: #172033;
+            --ink: #182230;
             --muted: #667085;
             --panel: #ffffff;
-            --line: #e6e9ef;
-            --teal: #087f74;
-            --teal-soft: #e8f5f2;
-            --amber: #b76e00;
-            --amber-soft: #fff4df;
-            --red: #b42318;
+            --line: #d9e2ef;
+            --primary: #2563eb;
+            --primary-soft: #eaf1ff;
+            --gold: #c47a00;
+            --gold-soft: #fff5df;
+            --green: #0f8a5f;
+            --green-soft: #e8f7ef;
+            --red: #c33a2b;
             --red-soft: #fff0ed;
-            --indigo: #3858e9;
-            --indigo-soft: #eef2ff;
-            --slate-soft: #f6f8fb;
+            --violet: #6d4aff;
+            --violet-soft: #f1edff;
+            --surface-soft: #f8fafc;
         }
         .stApp {
             background:
-                radial-gradient(circle at top left, rgba(8, 127, 116, 0.10), transparent 28rem),
-                linear-gradient(180deg, #f7f9fc 0%, #eef3f8 100%);
+                radial-gradient(circle at top left, rgba(37, 99, 235, 0.12), transparent 28rem),
+                radial-gradient(circle at top right, rgba(196, 122, 0, 0.12), transparent 24rem),
+                linear-gradient(180deg, #fbfcff 0%, #edf4ff 100%);
             color: var(--ink);
         }
         [data-testid="stHeader"] {
-            background: rgba(247, 249, 252, 0.72);
+            background: rgba(251, 252, 255, 0.76);
             backdrop-filter: blur(12px);
         }
         .block-container {
@@ -91,14 +94,14 @@ def apply_theme() -> None:
             letter-spacing: 0;
         }
         .hero {
-            background: linear-gradient(135deg, #ffffff 0%, #f8fbff 58%, #eef8f5 100%);
+            background: linear-gradient(135deg, #ffffff 0%, #f7faff 54%, #fff8ea 100%);
             border: 1px solid var(--line);
             border-radius: 18px;
             padding: 28px 30px;
-            box-shadow: 0 18px 48px rgba(23, 32, 51, 0.08);
+            box-shadow: 0 18px 48px rgba(24, 34, 48, 0.08);
         }
         .eyebrow {
-            color: var(--teal);
+            color: var(--primary);
             font-weight: 800;
             font-size: 0.78rem;
             letter-spacing: 0.08em;
@@ -126,7 +129,7 @@ def apply_theme() -> None:
             margin-top: 18px;
         }
         .pill {
-            background: var(--slate-soft);
+            background: var(--surface-soft);
             border: 1px solid var(--line);
             border-radius: 999px;
             color: #344054;
@@ -145,7 +148,7 @@ def apply_theme() -> None:
             border: 1px solid var(--line);
             border-radius: 16px;
             padding: 18px;
-            box-shadow: 0 10px 30px rgba(23, 32, 51, 0.06);
+            box-shadow: 0 10px 30px rgba(24, 34, 48, 0.06);
         }
         .decision-card {
             background: var(--panel);
@@ -153,13 +156,13 @@ def apply_theme() -> None:
             border-radius: 16px;
             padding: 18px;
             min-height: 222px;
-            box-shadow: 0 12px 34px rgba(23, 32, 51, 0.06);
+            box-shadow: 0 12px 34px rgba(24, 34, 48, 0.06);
         }
         .decision-card.good {
-            border-top: 5px solid var(--teal);
+            border-top: 5px solid var(--green);
         }
         .decision-card.warn {
-            border-top: 5px solid var(--amber);
+            border-top: 5px solid var(--gold);
         }
         .decision-card.bad {
             border-top: 5px solid var(--red);
@@ -199,26 +202,26 @@ def apply_theme() -> None:
         .tag {
             display: inline-flex;
             align-items: center;
-            background: var(--indigo-soft);
-            border: 1px solid #d8defe;
+            background: var(--primary-soft);
+            border: 1px solid #cbdafe;
             border-radius: 999px;
-            color: #253ea7;
+            color: #1d4ed8;
             font-size: 0.8rem;
             font-weight: 800;
             padding: 6px 10px;
             margin-top: 6px;
         }
         .winner {
-            background: var(--teal-soft);
-            border: 1px solid #c8ece5;
+            background: var(--gold-soft);
+            border: 1px solid #f5d28b;
             border-radius: 14px;
-            color: #065f56;
+            color: #7a4a00;
             font-weight: 760;
             line-height: 1.45;
             padding: 14px 16px;
         }
         .name-chip {
-            background: #101828;
+            background: #1d4ed8;
             border-radius: 14px;
             color: #ffffff;
             font-size: 1.08rem;
@@ -277,7 +280,7 @@ def apply_theme() -> None:
             margin-top: 2px;
         }
         .metric-lift {
-            color: var(--teal);
+            color: var(--green);
             font-size: 0.86rem;
             font-weight: 800;
         }
@@ -414,8 +417,9 @@ def render_hero() -> None:
         """
         <div class="hero">
             <div class="eyebrow">Entity Resolution Prototype</div>
-            <div class="hero-title">Name matching that understands structure</div>
+            <div class="hero-title">NameMatch Intelligence</div>
             <p class="hero-copy">
+                A clearer way to inspect whether two name records refer to the same person.
                 Compare a normal string-matching baseline with a convention-aware matcher.
                 The system looks at name structure such as initials, particles, token order,
                 nicknames, and transliteration. It does not infer race, ethnicity, nationality,
@@ -471,7 +475,7 @@ def render_metric_tables(baseline_rows: list[dict[str, object]], smart_rows: lis
 
 
 def main() -> None:
-    st.set_page_config(page_title="Name-Origin ER Demo", layout="wide")
+    st.set_page_config(page_title="NameMatch Intelligence", layout="wide")
     apply_theme()
     render_hero()
 

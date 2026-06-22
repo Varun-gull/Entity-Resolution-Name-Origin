@@ -8,7 +8,7 @@ Create a convention-aware name matching pipeline that can compare an origin-blin
 
 ## Current Phase
 
-Week 2: baseline, test data, and first convention-aware rules.
+Week 6: scaled evaluation of baseline vs convention-aware matching.
 
 ## Week 1 Progress
 
@@ -39,6 +39,14 @@ Week 2: baseline, test data, and first convention-aware rules.
 - Added generic Cyrillic romanization and reusable normalization variants for cross-script matching.
 - Added a combined baseline, detector, and smart-rules report in `docs/week2_baseline_report.md`.
 
+## Week 6 Progress
+
+- Added `data/week6_name_pairs.csv`, a 6,000-row scaled synthetic evaluation set with 500 rows per convention family.
+- Added `src/name_origin/build_week6_pairs.py` to regenerate the scaled benchmark deterministically.
+- Added `src/name_origin/evaluate_week6.py` to report overall lift, per-family lift, error-rate range, and error-rate standard deviation.
+- Added `docs/week6_evaluation_report.md` with separate sections for the scaled synthetic benchmark and human-checkable Wikidata/cross-script slice.
+- Updated the Streamlit app to show the Week 6 scaled synthetic benchmark in the dataset-level results.
+
 ## Run The Trial Utility
 
 ```bash
@@ -64,6 +72,14 @@ python3 -m src.name_origin.evaluate_convention_aware
 python3 -m src.name_origin.evaluate_convention_aware data/wikidata_name_pairs.csv
 python3 -m src.name_origin.evaluate_convention_aware data/cross_script_name_pairs.csv
 python3 -m unittest discover tests
+```
+
+## Run The Week 6 Evaluation
+
+```bash
+python3 -m src.name_origin.build_week6_pairs
+python3 -m src.name_origin.evaluate_week6
+python3 -m unittest tests/test_week6_evaluation.py
 ```
 
 ## Run The Demo App

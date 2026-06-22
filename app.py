@@ -47,7 +47,7 @@ EXAMPLES = {
     ),
 }
 DATASETS = {
-    "Synthetic benchmark": Path("data/week2_name_pairs.csv"),
+    "Week 6 scaled synthetic benchmark": Path("data/week6_name_pairs.csv"),
     "Wikidata labels/aliases": Path("data/wikidata_name_pairs.csv"),
     "Cross-script evaluation": Path("data/cross_script_name_pairs.csv"),
 }

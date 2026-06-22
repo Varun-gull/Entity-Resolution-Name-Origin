@@ -437,15 +437,13 @@ def render_method_steps(steps: list[tuple[str, str]]) -> None:
     html = ['<div class="method-steps">']
     for index, (title, body) in enumerate(steps, start=1):
         html.append(
-            f"""
-            <div class="method-step">
-                <div class="method-dot">{index}</div>
-                <div>
-                    <div class="method-step-title">{escape(title)}</div>
-                    <div class="method-step-body">{escape(body)}</div>
-                </div>
-            </div>
-            """
+            '<div class="method-step">'
+            f'<div class="method-dot">{index}</div>'
+            "<div>"
+            f'<div class="method-step-title">{escape(title)}</div>'
+            f'<div class="method-step-body">{escape(body)}</div>'
+            "</div>"
+            "</div>"
         )
     html.append("</div>")
     st.markdown("".join(html), unsafe_allow_html=True)

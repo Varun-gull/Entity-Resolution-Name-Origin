@@ -8,7 +8,7 @@ Create a convention-aware name matching pipeline that can compare an origin-blin
 
 ## Current Phase
 
-Week 6: scaled evaluation of baseline vs convention-aware matching.
+Week 7: gray-zone LLM tiebreaker pipeline.
 
 ## Week 1 Progress
 
@@ -61,6 +61,15 @@ Week 6: scaled evaluation of baseline vs convention-aware matching.
 - Added `docs/week6_evaluation_report.md` with separate sections for the scaled synthetic benchmark and human-checkable Wikidata/cross-script slice.
 - Updated the Streamlit app to show the Week 6 scaled synthetic benchmark in the dataset-level results.
 
+## Week 7 Progress
+
+- Added `src/name_origin/llm_tiebreaker.py`, a local deterministic gray-zone tiebreaker scaffold.
+- Defined the initial gray-zone band as scores from `0.74` to `0.88`.
+- Added escalation logging to JSONL with pair, scores, rule, explanation, latency, and estimated cost fields.
+- Added `src/name_origin/evaluate_week7.py` to generate a Week 7 tiebreaker report.
+- Added `docs/week7_llm_tiebreaker_report.md` with sample explanations for escalated decisions.
+- Added tests for gray-zone detection, escalation logging, and report generation.
+
 ## Run The Trial Utility
 
 ```bash
@@ -94,6 +103,14 @@ python3 -m unittest discover tests
 python3 -m src.name_origin.build_week6_pairs
 python3 -m src.name_origin.evaluate_week6
 python3 -m unittest tests/test_week6_evaluation.py
+```
+
+## Run The Week 7 Tiebreaker
+
+```bash
+python3 -m src.name_origin.llm_tiebreaker "Rebecca Hall" "Rachel Hall"
+python3 -m src.name_origin.evaluate_week7
+python3 -m unittest tests/test_llm_tiebreaker.py
 ```
 
 ## Run The Demo App

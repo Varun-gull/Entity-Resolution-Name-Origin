@@ -1,7 +1,7 @@
 # Week 7 LLM Tiebreaker Report
 
 This report defines the gray-zone escalation band and shows sample tiebreaker explanations.
-The current implementation is a local deterministic LLM stand-in so the pipeline, logging, and explanation template can be tested without external API cost.
+The live app can use a local Ollama model for gray-zone cases, with a deterministic fallback so the pipeline, logging, and explanation template remain testable without API cost.
 
 ## Gray-Zone Band
 

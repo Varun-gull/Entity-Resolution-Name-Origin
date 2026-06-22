@@ -63,12 +63,13 @@ Week 7: gray-zone LLM tiebreaker pipeline.
 
 ## Week 7 Progress
 
-- Added `src/name_origin/llm_tiebreaker.py`, a local deterministic gray-zone tiebreaker scaffold.
+- Added `src/name_origin/llm_tiebreaker.py`, a gray-zone tiebreaker that can use a local Ollama model for ambiguous pairs.
+- Kept a deterministic fallback so the app, reports, and tests still run even when Ollama is not available.
 - Defined the initial gray-zone band as scores from `0.74` to `0.88`.
 - Added escalation logging to JSONL with pair, scores, rule, explanation, latency, and estimated cost fields.
 - Added `src/name_origin/evaluate_week7.py` to generate a Week 7 tiebreaker report.
 - Added `docs/week7_llm_tiebreaker_report.md` with sample explanations for escalated decisions.
-- Added tests for gray-zone detection, escalation logging, and report generation.
+- Added tests for gray-zone detection, local-LLM routing, fallback behavior, escalation logging, and report generation.
 
 ## Run The Trial Utility
 
@@ -108,10 +109,15 @@ python3 -m unittest tests/test_week6_evaluation.py
 ## Run The Week 7 Tiebreaker
 
 ```bash
+# Optional for live local LLM review:
+# ollama pull qwen2.5-coder:7b
 python3 -m src.name_origin.llm_tiebreaker "Rebecca Hall" "Rachel Hall"
 python3 -m src.name_origin.evaluate_week7
 python3 -m unittest tests/test_llm_tiebreaker.py
 ```
+
+The live tiebreaker uses `OLLAMA_TIEBREAKER_MODEL` when set, otherwise `qwen2.5-coder:7b`.
+If Ollama is offline or returns an invalid response, the code automatically falls back to the deterministic local review.
 
 ## Run The Demo App
 

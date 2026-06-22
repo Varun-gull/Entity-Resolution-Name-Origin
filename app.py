@@ -435,7 +435,7 @@ def apply_theme() -> None:
         }
         .tiebreaker-metrics {
             display: grid;
-            grid-template-columns: repeat(5, minmax(0, 1fr));
+            grid-template-columns: repeat(7, minmax(0, 1fr));
             gap: 10px;
             margin: 12px 0 14px;
         }
@@ -858,6 +858,7 @@ def render_metric_tables(baseline_rows: list[dict[str, object]], smart_rows: lis
 def render_tiebreaker_panel(decision) -> None:
     badge = "Escalated" if decision.escalated else "Not escalated"
     final_label = "Match" if decision.decision else "No match"
+    reviewer = "Local Ollama" if decision.reviewer == "ollama" else "Deterministic rules"
     evidence_items = "".join(f"<li>{escape(item)}</li>" for item in decision.evidence)
     st.markdown(
         f"""
@@ -872,6 +873,14 @@ def render_tiebreaker_panel(decision) -> None:
                 <div class="tiebreaker-badge">{escape(badge)}</div>
             </div>
             <div class="tiebreaker-metrics">
+                <div class="tiebreaker-metric">
+                    <div class="tiebreaker-metric-label">Reviewer</div>
+                    <div class="tiebreaker-metric-value">{escape(reviewer)}</div>
+                </div>
+                <div class="tiebreaker-metric">
+                    <div class="tiebreaker-metric-label">Model</div>
+                    <div class="tiebreaker-metric-value">{escape(decision.model)}</div>
+                </div>
                 <div class="tiebreaker-metric">
                     <div class="tiebreaker-metric-label">Gray-zone band</div>
                     <div class="tiebreaker-metric-value">{LOWER_GRAY_ZONE:.2f}-{UPPER_GRAY_ZONE:.2f}</div>

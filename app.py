@@ -285,21 +285,28 @@ def apply_theme() -> None:
             font-size: 0.86rem;
             font-weight: 800;
         }
-        .step-grid {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 12px;
-            margin: 12px 0 16px;
-        }
-        .step-card {
-            background: rgba(17, 24, 39, 0.92);
+        .method-steps {
+            background: rgba(15, 23, 42, 0.76);
             border: 1px solid var(--line);
             border-radius: 14px;
-            padding: 15px;
-            min-height: 178px;
-            position: relative;
+            margin-top: 12px;
+            padding: 14px;
         }
-        .step-number {
+        .method-step {
+            display: grid;
+            grid-template-columns: 28px 1fr;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(38, 50, 68, 0.78);
+        }
+        .method-step:last-child {
+            border-bottom: 0;
+            padding-bottom: 0;
+        }
+        .method-step:first-child {
+            padding-top: 0;
+        }
+        .method-dot {
             background: var(--primary-soft);
             border: 1px solid #244b7d;
             border-radius: 999px;
@@ -307,62 +314,22 @@ def apply_theme() -> None:
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.82rem;
-            font-weight: 850;
-            height: 28px;
-            width: 28px;
-            margin-bottom: 10px;
-        }
-        .step-title {
-            color: var(--ink);
-            font-size: 0.98rem;
-            font-weight: 820;
-            margin-bottom: 8px;
-        }
-        .step-body {
-            color: #cbd5e1;
-            font-size: 0.9rem;
-            line-height: 1.45;
-        }
-        .comparison-band {
-            background: rgba(18, 40, 71, 0.72);
-            border: 1px solid #244b7d;
-            border-radius: 14px;
-            color: #dbeafe;
-            display: grid;
-            grid-template-columns: 1fr auto 1fr;
-            gap: 14px;
-            align-items: center;
-            padding: 15px;
-            margin-top: 10px;
-        }
-        .comparison-side {
-            min-width: 0;
-        }
-        .comparison-label {
-            color: var(--muted);
             font-size: 0.76rem;
             font-weight: 850;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            margin-bottom: 5px;
+            height: 26px;
+            width: 26px;
         }
-        .comparison-main {
+        .method-step-title {
             color: var(--ink);
-            font-size: 1.08rem;
-            font-weight: 850;
-            overflow-wrap: anywhere;
+            font-size: 0.9rem;
+            font-weight: 820;
+            line-height: 1.3;
         }
-        .comparison-sub {
+        .method-step-body {
             color: #cbd5e1;
-            font-size: 0.88rem;
-            line-height: 1.4;
-            margin-top: 5px;
-        }
-        .arrow {
-            color: var(--gold);
-            font-size: 1.4rem;
-            font-weight: 900;
+            font-size: 0.84rem;
+            line-height: 1.42;
+            margin-top: 3px;
         }
         div[data-testid="stTextInput"] input,
         div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
@@ -377,13 +344,6 @@ def apply_theme() -> None:
             }
             .metric-strip {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-            .step-grid,
-            .comparison-band {
-                grid-template-columns: 1fr;
-            }
-            .arrow {
-                display: none;
             }
         }
         </style>
@@ -419,18 +379,6 @@ def rule_label(rule: str) -> str:
     return labels.get(rule, rule.replace("_", " ").title())
 
 
-def explain_baseline_limits(baseline, smart) -> str:
-    if baseline.decision != smart.decision:
-        if baseline.decision:
-            return "The baseline said match from surface similarity, but it did not understand which tokens were given names versus surnames."
-        return "The baseline said no match because the raw strings looked too different, even though the name structure gives useful context."
-    if smart.score > baseline.score:
-        return "The baseline was directionally right, but the convention-aware matcher found extra structural evidence and raised confidence."
-    if smart.score < baseline.score:
-        return "The baseline was directionally right, but the convention-aware matcher reduced confidence after checking token roles."
-    return "The baseline and smart matcher agree here; this is a useful sanity check rather than a dramatic correction."
-
-
 def explain_structure_step(smart) -> str:
     families = sorted(set(smart.families_a + smart.families_b))
     if not families:
@@ -445,63 +393,60 @@ def explain_rule_step(smart) -> str:
     return f"The matcher applied {rule_label(smart.rule).lower()}: {smart.explanation}"
 
 
-def final_step_text(baseline, smart) -> str:
-    score_delta = smart.score - baseline.score
-    if baseline.decision != smart.decision:
-        return (
-            f"Final call changed from {decision_label(baseline.decision).lower()} "
-            f"to {decision_label(smart.decision).lower()}."
-        )
-    if abs(score_delta) >= 0.01:
-        return (
-            f"Final call stayed {decision_label(smart.decision).lower()}, "
-            f"but confidence moved by {score_delta:+.2f}."
-        )
-    return f"Final call stayed {decision_label(smart.decision).lower()} with similar confidence."
-
-
-def render_matcher_walkthrough(baseline, smart) -> None:
-    steps = [
-        (
-            "Baseline sees strings",
-            f"It scores the pair at {format_score(baseline.score)} using spelling, token overlap, ordering, and phonetics.",
-        ),
-        ("Baseline limitation", explain_baseline_limits(baseline, smart)),
-        ("Smart matcher checks structure", explain_structure_step(smart)),
-        ("Rule-adjusted decision", final_step_text(baseline, smart)),
-    ]
-    html = ['<div class="step-grid">']
+def render_method_steps(steps: list[tuple[str, str]]) -> None:
+    html = ['<div class="method-steps">']
     for index, (title, body) in enumerate(steps, start=1):
         html.append(
             f"""
-            <div class="step-card">
-                <div class="step-number">{index}</div>
-                <div class="step-title">{escape(title)}</div>
-                <div class="step-body">{escape(body)}</div>
+            <div class="method-step">
+                <div class="method-dot">{index}</div>
+                <div>
+                    <div class="method-step-title">{escape(title)}</div>
+                    <div class="method-step-body">{escape(body)}</div>
+                </div>
             </div>
             """
         )
     html.append("</div>")
     st.markdown("".join(html), unsafe_allow_html=True)
 
-    st.markdown(
-        f"""
-        <div class="comparison-band">
-            <div class="comparison-side">
-                <div class="comparison-label">Baseline</div>
-                <div class="comparison-main">{escape(decision_label(baseline.decision))} at {escape(format_score(baseline.score))}</div>
-                <div class="comparison-sub">Uses general string and phonetic similarity only.</div>
-            </div>
-            <div class="arrow">-></div>
-            <div class="comparison-side">
-                <div class="comparison-label">Convention-aware</div>
-                <div class="comparison-main">{escape(decision_label(smart.decision))} at {escape(format_score(smart.score))}</div>
-                <div class="comparison-sub">{escape(explain_rule_step(smart))}</div>
-            </div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
+
+def baseline_steps(baseline) -> list[tuple[str, str]]:
+    return [
+        (
+            "Normalize both names",
+            f"Turns them into comparable text: {baseline.normalized_a!r} vs {baseline.normalized_b!r}.",
+        ),
+        (
+            "Score surface similarity",
+            "Checks character similarity, token overlap, token order, spelling closeness, and phonetic similarity.",
+        ),
+        (
+            "Apply one fixed threshold",
+            f"Uses the highest signal score, {format_score(baseline.score)}, and compares it with {format_score(baseline.threshold)}.",
+        ),
+    ]
+
+
+def convention_aware_steps(smart) -> list[tuple[str, str]]:
+    return [
+        (
+            "Start with the baseline",
+            f"Uses the same origin-blind baseline first, which scored this pair at {format_score(smart.baseline_score)}.",
+        ),
+        (
+            "Detect name structure",
+            explain_structure_step(smart),
+        ),
+        (
+            "Apply the best matching rule",
+            explain_rule_step(smart),
+        ),
+        (
+            "Make the final call",
+            f"Returns {decision_label(smart.decision).lower()} at {format_score(smart.score)} using threshold {format_score(smart.threshold)}.",
+        ),
+    ]
 
 
 def baseline_component_table(result) -> list[dict[str, str]]:
@@ -694,6 +639,7 @@ def main() -> None:
             f"Threshold {baseline.threshold:.2f}",
             "warn" if changed else None,
         )
+        render_method_steps(baseline_steps(baseline))
     with result_col_b:
         render_decision_card(
             "Convention-aware matcher",
@@ -702,6 +648,7 @@ def main() -> None:
             smart.explanation,
             rule_label(smart.rule),
         )
+        render_method_steps(convention_aware_steps(smart))
 
     if changed:
         summary = (
@@ -720,9 +667,6 @@ def main() -> None:
         """,
         unsafe_allow_html=True,
     )
-
-    st.markdown('<div class="section-label">Why the convention-aware matcher is better</div>', unsafe_allow_html=True)
-    render_matcher_walkthrough(baseline, smart)
 
     with st.expander("Show the baseline signal breakdown"):
         st.dataframe(baseline_component_table(baseline), hide_index=True, width="stretch")

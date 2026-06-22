@@ -25,10 +25,17 @@ Week 6: scaled evaluation of baseline vs convention-aware matching.
 - Committed a 240-row convention-grouped test set in `data/week2_name_pairs.csv`.
 - Added a supplemental 32-row Wikidata label/alias sample in `data/wikidata_name_pairs.csv`.
 - Added baseline evaluation by convention family.
+- Added a combined baseline report in `docs/week2_baseline_report.md`.
+
+## Week 3 Progress
+
 - Added a rules-first convention detector in `src/name_origin/convention_detector.py`.
 - Detects structural signals such as initials, particles, patronymic markers, hyphenated tokens, mononyms, comma-order names, family-name-first candidates, and script/transliteration needs.
 - Added a labeled detector validation set and per-family accuracy report.
 - Added tests for detector signals, detector evaluation, and guardrails against nationality/culture claims.
+
+## Week 4 Progress
+
 - Added a convention-aware matcher in `src/name_origin/convention_aware_matcher.py`.
 - Added a baseline-vs-smart comparison evaluator in `src/name_origin/evaluate_convention_aware.py`.
 - Added rules for initials, nicknames, family-name order, particles, patronymic markers, compound surnames, and token-role false-positive guards.
@@ -37,7 +44,14 @@ Week 6: scaled evaluation of baseline vs convention-aware matching.
 - Improved supplemental Wikidata F1 from `0.68` to `0.93`.
 - Added a broader 20-row cross-script evaluation set in `data/cross_script_name_pairs.csv`.
 - Added generic Cyrillic romanization and reusable normalization variants for cross-script matching.
-- Added a combined baseline, detector, and smart-rules report in `docs/week2_baseline_report.md`.
+
+## Week 5 Progress
+
+- Added an end-to-end Streamlit demo in `app.py`.
+- Added preset examples plus a custom name testing mode for trying arbitrary name pairs.
+- Wired the page through the full flow: two names in, structure detection, baseline score, convention-aware score, final decision, and plain-English explanation.
+- Added example-specific explanations for initials, surname particles, family-name order, nicknames, transliteration, and false-positive surname/given-name overlap.
+- Polished the demo into a dark, dashboard-style interface called Name Origin Intelligence.
 
 ## Week 6 Progress
 

@@ -580,16 +580,6 @@ def convention_aware_steps(smart) -> list[tuple[str, str]]:
     ]
 
 
-def baseline_component_table(result) -> list[dict[str, str]]:
-    return [
-        {"Signal": "Exact character similarity", "Score": format_score(result.ratio_score)},
-        {"Signal": "Same words, different order", "Score": format_score(result.token_sort_score)},
-        {"Signal": "Shared token overlap", "Score": format_score(result.token_set_score)},
-        {"Signal": "Spelling closeness", "Score": format_score(result.jaro_winkler_score)},
-        {"Signal": "Phonetic similarity", "Score": format_score(result.metaphone_score)},
-    ]
-
-
 def metric_row(label: str, rows: list[dict[str, object]]) -> dict[str, object]:
     metrics = compute_metrics(rows)
     return {
@@ -619,10 +609,6 @@ def load_metrics() -> tuple[list[dict[str, object]], list[dict[str, object]]]:
         baseline_rows.append(metric_row(label, baseline_view))
         smart_rows.append(metric_row(label, evaluated))
     return baseline_rows, smart_rows
-
-
-def overall_metric(rows: list[dict[str, object]], key: str) -> float:
-    return sum(float(row[key]) for row in rows) / len(rows)
 
 
 def render_decision_card(title: str, decision: bool, score: float, body: str, badge: str, variant: str | None = None) -> None:
@@ -679,32 +665,12 @@ def render_hero() -> None:
             <div class="pill-row">
                 <span class="pill">Baseline vs smart matcher</span>
                 <span class="pill">Plain-English explanation</span>
-                <span class="pill">Benchmark lift</span>
+                <span class="pill">Dataset results</span>
             </div>
         </div>
         """,
         unsafe_allow_html=True,
     )
-
-
-def render_metric_strip(baseline_rows: list[dict[str, object]], smart_rows: list[dict[str, object]]) -> None:
-    metrics = ["Precision", "Recall", "F1", "Accuracy"]
-    html = ['<div class="metric-strip">']
-    for metric in metrics:
-        baseline_value = overall_metric(baseline_rows, metric)
-        smart_value = overall_metric(smart_rows, metric)
-        lift = smart_value - baseline_value
-        html.append(
-            f"""
-            <div class="metric-tile">
-                <div class="metric-name">{escape(metric)}</div>
-                <div class="metric-value">{smart_value:.2f}</div>
-                <div class="metric-lift">{lift:+.2f} vs baseline</div>
-            </div>
-            """
-        )
-    html.append("</div>")
-    st.markdown("".join(html), unsafe_allow_html=True)
 
 
 def render_metric_tables(baseline_rows: list[dict[str, object]], smart_rows: list[dict[str, object]]) -> None:
@@ -797,9 +763,6 @@ def main() -> None:
         unsafe_allow_html=True,
     )
 
-    with st.expander("Show the baseline signal breakdown"):
-        st.dataframe(baseline_component_table(baseline), hide_index=True, width="stretch")
-
     st.markdown('<div class="section-label">What structure did it notice?</div>', unsafe_allow_html=True)
     det_col_a, det_col_b = st.columns(2)
     with det_col_a:
@@ -807,11 +770,9 @@ def main() -> None:
     with det_col_b:
         render_detection(name_b, "Second record")
 
-    st.markdown('<div class="section-label">Benchmark lift</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-label">Dataset-level results</div>', unsafe_allow_html=True)
     baseline_rows, smart_rows = load_metrics()
-    render_metric_strip(baseline_rows, smart_rows)
-    with st.expander("Show dataset-level results"):
-        render_metric_tables(baseline_rows, smart_rows)
+    render_metric_tables(baseline_rows, smart_rows)
 
 
 if __name__ == "__main__":

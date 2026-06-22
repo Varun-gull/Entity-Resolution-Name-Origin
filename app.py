@@ -12,6 +12,7 @@ from src.name_origin.convention_aware_matcher import score_pair_convention_aware
 from src.name_origin.convention_detector import detect_convention
 from src.name_origin.evaluate_baseline import compute_metrics, read_name_pairs
 from src.name_origin.evaluate_convention_aware import evaluate_rows as evaluate_smart_rows
+from src.name_origin.llm_tiebreaker import LOWER_GRAY_ZONE, UPPER_GRAY_ZONE, review_pair
 
 
 EXAMPLES = {
@@ -397,6 +398,74 @@ def apply_theme() -> None:
             line-height: 1.42;
             margin-top: 3px;
         }
+        .tiebreaker-card {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.94), rgba(18, 40, 71, 0.72));
+            border: 1px solid rgba(96, 165, 250, 0.28);
+            border-radius: 10px;
+            padding: 18px;
+            margin-top: 12px;
+        }
+        .tiebreaker-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+        .tiebreaker-title {
+            color: var(--ink);
+            font-size: 1.05rem;
+            font-weight: 850;
+            margin-bottom: 5px;
+        }
+        .tiebreaker-subtitle {
+            color: var(--muted);
+            font-size: 0.88rem;
+            line-height: 1.45;
+        }
+        .tiebreaker-badge {
+            background: var(--violet-soft);
+            border: 1px solid rgba(167, 139, 250, 0.35);
+            border-radius: 999px;
+            color: #ddd6fe;
+            font-size: 0.78rem;
+            font-weight: 850;
+            padding: 7px 10px;
+            white-space: nowrap;
+        }
+        .tiebreaker-metrics {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 10px;
+            margin: 12px 0 14px;
+        }
+        .tiebreaker-metric {
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 10px;
+        }
+        .tiebreaker-metric-label {
+            color: var(--muted);
+            font-size: 0.7rem;
+            font-weight: 850;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+        .tiebreaker-metric-value {
+            color: var(--ink);
+            font-size: 1.02rem;
+            font-weight: 850;
+            margin-top: 3px;
+            overflow-wrap: anywhere;
+        }
+        .evidence-list {
+            margin: 8px 0 0;
+            padding-left: 18px;
+            color: #cbd5e1;
+            font-size: 0.88rem;
+            line-height: 1.5;
+        }
         div[data-testid="stTextInput"] input,
         div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
             border-radius: 8px;
@@ -421,6 +490,16 @@ def apply_theme() -> None:
                 margin-top: 16px;
             }
             .metric-strip {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .tiebreaker-header {
+                display: block;
+            }
+            .tiebreaker-badge {
+                display: inline-flex;
+                margin-top: 10px;
+            }
+            .tiebreaker-metrics {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
         }
@@ -740,6 +819,7 @@ def render_hero() -> None:
                     <div class="pill-row">
                         <span class="pill">Baseline comparison</span>
                         <span class="pill">Specific name-pattern reasoning</span>
+                        <span class="pill">Gray-zone escalation</span>
                         <span class="pill">Dataset-level evaluation</span>
                     </div>
                 </div>
@@ -773,6 +853,53 @@ def render_metric_tables(baseline_rows: list[dict[str, object]], smart_rows: lis
     with metric_col_b:
         st.caption("Convention-aware matcher")
         st.dataframe(formatted_smart, hide_index=True, width="stretch")
+
+
+def render_tiebreaker_panel(decision) -> None:
+    badge = "Escalated" if decision.escalated else "Not escalated"
+    final_label = "Match" if decision.decision else "No match"
+    evidence_items = "".join(f"<li>{escape(item)}</li>" for item in decision.evidence)
+    st.markdown(
+        f"""
+        <div class="tiebreaker-card">
+            <div class="tiebreaker-header">
+                <div>
+                    <div class="tiebreaker-title">Gray-Zone Tiebreaker</div>
+                    <div class="tiebreaker-subtitle">
+                        Escalates ambiguous scores for an additional review step before presenting the final recommendation.
+                    </div>
+                </div>
+                <div class="tiebreaker-badge">{escape(badge)}</div>
+            </div>
+            <div class="tiebreaker-metrics">
+                <div class="tiebreaker-metric">
+                    <div class="tiebreaker-metric-label">Gray-zone band</div>
+                    <div class="tiebreaker-metric-value">{LOWER_GRAY_ZONE:.2f}-{UPPER_GRAY_ZONE:.2f}</div>
+                </div>
+                <div class="tiebreaker-metric">
+                    <div class="tiebreaker-metric-label">Recommendation</div>
+                    <div class="tiebreaker-metric-value">{escape(final_label)}</div>
+                </div>
+                <div class="tiebreaker-metric">
+                    <div class="tiebreaker-metric-label">Final score</div>
+                    <div class="tiebreaker-metric-value">{decision.score:.2f}</div>
+                </div>
+                <div class="tiebreaker-metric">
+                    <div class="tiebreaker-metric-label">Latency</div>
+                    <div class="tiebreaker-metric-value">{decision.latency_ms:.3f} ms</div>
+                </div>
+                <div class="tiebreaker-metric">
+                    <div class="tiebreaker-metric-label">Est. cost</div>
+                    <div class="tiebreaker-metric-value">${decision.estimated_cost_usd:.2f}</div>
+                </div>
+            </div>
+            <div class="explain">{escape(decision.explanation)}</div>
+            <div class="mini-title" style="margin-top: 14px;">Evidence reviewed</div>
+            <ul class="evidence-list">{evidence_items}</ul>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
 
 def main() -> None:
@@ -817,6 +944,7 @@ def main() -> None:
 
     baseline = score_pair(name_a, name_b)
     smart = score_pair_convention_aware(name_a, name_b)
+    tiebreaker = review_pair(name_a, name_b, log_path=None)
     changed = baseline.decision != smart.decision
     score_delta = smart.score - baseline.score
 
@@ -838,7 +966,7 @@ def main() -> None:
     st.markdown(
         f"""
         <div class="winner">
-            Recommendation: {escape(decision_label(smart.decision))} · {escape(summary)}
+            Recommendation: {escape(decision_label(tiebreaker.decision))} · {escape(summary)}
         </div>
         """,
         unsafe_allow_html=True,
@@ -864,6 +992,13 @@ def main() -> None:
             rule_label(smart.rule),
         )
         render_method_steps(convention_aware_steps(smart))
+
+    st.markdown('<div class="section-label">Gray-Zone Escalation</div>', unsafe_allow_html=True)
+    st.markdown(
+        '<div class="section-subtitle">Customer-facing audit view of whether the pair needed a tiebreaker and what evidence was reviewed.</div>',
+        unsafe_allow_html=True,
+    )
+    render_tiebreaker_panel(tiebreaker)
 
     st.markdown('<div class="section-label">Detected Name Structure</div>', unsafe_allow_html=True)
     st.markdown(

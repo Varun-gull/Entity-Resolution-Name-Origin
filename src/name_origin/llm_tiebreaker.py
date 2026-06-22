@@ -109,6 +109,7 @@ def _deterministic_tiebreak(result: ConventionAwareMatchResult) -> tuple[bool, f
 
 def _prompt_for_result(result: ConventionAwareMatchResult) -> str:
     evidence = "\n".join(f"- {item}" for item in _evidence_for_result(result))
+    forbidden_terms = ", ".join(sorted(FORBIDDEN_EXPLANATION_TERMS))
     return f"""
 You are reviewing an ambiguous entity-resolution name match.
 
@@ -118,6 +119,7 @@ Decide whether Name A and Name B likely refer to the same person based only on n
 Important guardrails:
 - Do not infer race, ethnicity, nationality, culture, birthplace, identity, or personal background.
 - Discuss only name strings, detected structure, scores, and matching rules.
+- Do not use these terms in your explanation or evidence: {forbidden_terms}.
 - Return JSON only.
 
 Name A: {result.name_a}

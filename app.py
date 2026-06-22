@@ -75,6 +75,7 @@ def apply_theme() -> None:
             --ink: #f8fafc;
             --muted: #a7b0c0;
             --panel: #111827;
+            --panel-strong: #0f172a;
             --line: #263244;
             --primary: #60a5fa;
             --primary-soft: #122847;
@@ -90,9 +91,9 @@ def apply_theme() -> None:
         }
         .stApp {
             background:
-                radial-gradient(circle at top left, rgba(96, 165, 250, 0.16), transparent 30rem),
-                radial-gradient(circle at top right, rgba(246, 196, 83, 0.12), transparent 26rem),
-                linear-gradient(180deg, #070b12 0%, #0b1220 48%, #101827 100%);
+                radial-gradient(circle at top left, rgba(96, 165, 250, 0.13), transparent 28rem),
+                radial-gradient(circle at top right, rgba(167, 139, 250, 0.12), transparent 24rem),
+                linear-gradient(180deg, #070b12 0%, #0b1220 46%, #0a101d 100%);
             color: var(--ink);
         }
         [data-testid="stHeader"] {
@@ -100,19 +101,46 @@ def apply_theme() -> None:
             backdrop-filter: blur(12px);
         }
         .block-container {
-            padding-top: 2.25rem;
+            padding-top: 1.6rem;
             padding-bottom: 3rem;
-            max-width: 1180px;
+            max-width: 1240px;
         }
         h1, h2, h3 {
             letter-spacing: 0;
         }
         .hero {
-            background: linear-gradient(135deg, rgba(17, 24, 39, 0.98) 0%, rgba(18, 40, 71, 0.96) 58%, rgba(47, 36, 17, 0.96) 100%);
+            background:
+                linear-gradient(135deg, rgba(17, 24, 39, 0.98) 0%, rgba(18, 40, 71, 0.95) 62%, rgba(22, 17, 40, 0.96) 100%);
             border: 1px solid var(--line);
-            border-radius: 18px;
-            padding: 28px 30px;
+            border-radius: 10px;
+            padding: 24px 26px;
             box-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+        }
+        .hero-topline {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+        .brand-mark {
+            background: var(--primary-soft);
+            border: 1px solid #244b7d;
+            border-radius: 8px;
+            color: #dbeafe;
+            font-size: 0.85rem;
+            font-weight: 900;
+            padding: 8px 10px;
+        }
+        .status-chip {
+            background: rgba(52, 211, 153, 0.12);
+            border: 1px solid rgba(52, 211, 153, 0.28);
+            border-radius: 999px;
+            color: #bbf7d0;
+            font-size: 0.78rem;
+            font-weight: 800;
+            padding: 7px 11px;
+            white-space: nowrap;
         }
         .eyebrow {
             color: var(--primary);
@@ -124,17 +152,42 @@ def apply_theme() -> None:
         }
         .hero-title {
             color: var(--ink);
-            font-size: 2.25rem;
+            font-size: 2.45rem;
             font-weight: 850;
             line-height: 1.08;
             margin-bottom: 0.75rem;
         }
         .hero-copy {
             color: var(--muted);
-            max-width: 760px;
+            max-width: 820px;
             font-size: 1.03rem;
             line-height: 1.55;
             margin: 0;
+        }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.8fr) minmax(260px, 0.8fr);
+            gap: 18px;
+            align-items: end;
+        }
+        .guardrail-card {
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid rgba(96, 165, 250, 0.18);
+            border-radius: 10px;
+            padding: 15px;
+        }
+        .guardrail-title {
+            color: #dbeafe;
+            font-size: 0.82rem;
+            font-weight: 850;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .guardrail-copy {
+            color: #cbd5e1;
+            font-size: 0.9rem;
+            line-height: 1.45;
         }
         .pill-row {
             display: flex;
@@ -145,7 +198,7 @@ def apply_theme() -> None:
         .pill {
             background: var(--surface-soft);
             border: 1px solid var(--line);
-            border-radius: 999px;
+            border-radius: 8px;
             color: #dbeafe;
             font-size: 0.82rem;
             font-weight: 700;
@@ -153,16 +206,22 @@ def apply_theme() -> None:
         }
         .section-label {
             color: var(--ink);
-            font-size: 1.1rem;
+            font-size: 1rem;
             font-weight: 820;
-            margin: 1.6rem 0 0.6rem;
+            letter-spacing: 0.01em;
+            margin: 1.35rem 0 0.65rem;
+        }
+        .section-subtitle {
+            color: var(--muted);
+            font-size: 0.92rem;
+            margin: -0.3rem 0 0.8rem;
         }
         .decision-card {
             background: var(--panel);
             border: 1px solid var(--line);
-            border-radius: 16px;
+            border-radius: 10px;
             padding: 18px;
-            min-height: 222px;
+            min-height: 198px;
             box-shadow: 0 12px 34px rgba(0, 0, 0, 0.30);
         }
         .decision-card.good {
@@ -219,10 +278,10 @@ def apply_theme() -> None:
             margin-top: 6px;
         }
         .winner {
-            background: var(--gold-soft);
-            border: 1px solid #7c5a18;
-            border-radius: 14px;
-            color: #f8dfa3;
+            background: rgba(96, 165, 250, 0.10);
+            border: 1px solid rgba(96, 165, 250, 0.25);
+            border-radius: 10px;
+            color: #dbeafe;
             font-weight: 760;
             line-height: 1.45;
             padding: 14px 16px;
@@ -240,7 +299,7 @@ def apply_theme() -> None:
         .mini-card {
             background: var(--panel);
             border: 1px solid var(--line);
-            border-radius: 14px;
+            border-radius: 10px;
             padding: 14px;
             min-height: 150px;
         }
@@ -295,7 +354,7 @@ def apply_theme() -> None:
         .method-steps {
             background: rgba(15, 23, 42, 0.76);
             border: 1px solid var(--line);
-            border-radius: 14px;
+            border-radius: 10px;
             margin-top: 12px;
             padding: 14px;
         }
@@ -340,14 +399,26 @@ def apply_theme() -> None:
         }
         div[data-testid="stTextInput"] input,
         div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
-            border-radius: 12px;
+            border-radius: 8px;
             background-color: #0f172a;
             border-color: #2c3a50;
             color: #f8fafc;
         }
+        div[data-testid="stVerticalBlockBorderWrapper"] {
+            border-color: var(--line);
+            border-radius: 10px;
+            background: rgba(17, 24, 39, 0.54);
+        }
         @media (max-width: 760px) {
             .hero-title {
                 font-size: 1.8rem;
+            }
+            .hero-topline,
+            .hero-grid {
+                display: block;
+            }
+            .guardrail-card {
+                margin-top: 16px;
             }
             .metric-strip {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -653,19 +724,32 @@ def render_hero() -> None:
     st.markdown(
         """
         <div class="hero">
-            <div class="eyebrow">Entity Resolution Prototype</div>
-            <div class="hero-title">Name Origin Intelligence</div>
-            <p class="hero-copy">
-                A clearer way to inspect whether two name records refer to the same person.
-                Compare a normal string-matching baseline with a convention-aware matcher.
-                The system looks at name structure such as initials, particles, token order,
-                nicknames, and transliteration. It does not infer race, ethnicity, nationality,
-                birthplace, or personal identity.
-            </p>
-            <div class="pill-row">
-                <span class="pill">Baseline vs smart matcher</span>
-                <span class="pill">Plain-English explanation</span>
-                <span class="pill">Dataset results</span>
+            <div class="hero-topline">
+                <div class="brand-mark">NOI</div>
+                <div class="status-chip">Interactive prototype</div>
+            </div>
+            <div class="hero-grid">
+                <div>
+                    <div class="eyebrow">Entity Resolution Demo</div>
+                    <div class="hero-title">Name Origin Intelligence</div>
+                    <p class="hero-copy">
+                        Compare a standard name-matching baseline with a convention-aware matcher
+                        that explains how initials, particles, token order, nicknames, and
+                        transliteration affect the final match decision.
+                    </p>
+                    <div class="pill-row">
+                        <span class="pill">Baseline comparison</span>
+                        <span class="pill">Specific name-pattern reasoning</span>
+                        <span class="pill">Dataset-level evaluation</span>
+                    </div>
+                </div>
+                <div class="guardrail-card">
+                    <div class="guardrail-title">Scope</div>
+                    <div class="guardrail-copy">
+                        This describes name structure only. It does not infer race, ethnicity,
+                        nationality, birthplace, identity, or personal background.
+                    </div>
+                </div>
             </div>
         </div>
         """,
@@ -696,34 +780,52 @@ def main() -> None:
     apply_theme()
     render_hero()
 
-    st.markdown('<div class="section-label">Try a name pair</div>', unsafe_allow_html=True)
-    selected = st.selectbox("Example", list(EXAMPLES.keys()), label_visibility="collapsed")
-    default_a, default_b, example_note = EXAMPLES[selected]
+    st.markdown('<div class="section-label">Name Pair Workspace</div>', unsafe_allow_html=True)
+    st.markdown(
+        '<div class="section-subtitle">Choose a prepared scenario or enter your own pair to compare the two matchers.</div>',
+        unsafe_allow_html=True,
+    )
+    with st.container(border=True):
+        selected = st.selectbox("Scenario", list(EXAMPLES.keys()))
+        default_a, default_b, example_note = EXAMPLES[selected]
 
-    input_col, note_col = st.columns([2.1, 1])
-    with input_col:
         col_a, col_b = st.columns(2)
         with col_a:
             name_a = st.text_input("First name record", value=default_a)
         with col_b:
             name_b = st.text_input("Second name record", value=default_b)
-    with note_col:
-        st.markdown(
-            f"""
-            <div class="winner">
-                Demo idea<br>
-                <span style="font-weight: 560;">{escape(example_note)}</span>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
+
+        st.caption(example_note)
 
     baseline = score_pair(name_a, name_b)
     smart = score_pair_convention_aware(name_a, name_b)
     changed = baseline.decision != smart.decision
     score_delta = smart.score - baseline.score
 
-    st.markdown('<div class="section-label">Decision comparison</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-label">Decision Review</div>', unsafe_allow_html=True)
+    st.markdown(
+        '<div class="section-subtitle">The baseline shows what a general string matcher would do. The convention-aware matcher shows how name structure changes the result.</div>',
+        unsafe_allow_html=True,
+    )
+
+    if changed:
+        summary = (
+            f"The convention-aware matcher changed the call from {decision_label(baseline.decision).lower()} "
+            f"to {decision_label(smart.decision).lower()}."
+        )
+    elif abs(score_delta) >= 0.01:
+        summary = f"The decision stayed the same, but the convention-aware score moved by {score_delta:+.2f}."
+    else:
+        summary = "Both methods agree on this pair."
+    st.markdown(
+        f"""
+        <div class="winner">
+            Recommendation: {escape(decision_label(smart.decision))} · {escape(summary)}
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
     result_col_a, result_col_b = st.columns(2)
     with result_col_a:
         render_decision_card(
@@ -745,32 +847,22 @@ def main() -> None:
         )
         render_method_steps(convention_aware_steps(smart))
 
-    if changed:
-        summary = (
-            f"The smarter matcher changed the call from {decision_label(baseline.decision).lower()} "
-            f"to {decision_label(smart.decision).lower()}."
-        )
-    elif abs(score_delta) >= 0.01:
-        summary = f"The decision stayed the same, but the convention-aware score moved by {score_delta:+.2f}."
-    else:
-        summary = "Both methods agree on this pair."
+    st.markdown('<div class="section-label">Detected Name Structure</div>', unsafe_allow_html=True)
     st.markdown(
-        f"""
-        <div class="winner">
-            Bottom line: {escape(summary)}
-        </div>
-        """,
+        '<div class="section-subtitle">These are structural signals in the strings, not demographic labels.</div>',
         unsafe_allow_html=True,
     )
-
-    st.markdown('<div class="section-label">What structure did it notice?</div>', unsafe_allow_html=True)
     det_col_a, det_col_b = st.columns(2)
     with det_col_a:
         render_detection(name_a, "First record")
     with det_col_b:
         render_detection(name_b, "Second record")
 
-    st.markdown('<div class="section-label">Dataset-level results</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-label">Dataset-Level Results</div>', unsafe_allow_html=True)
+    st.markdown(
+        '<div class="section-subtitle">Side-by-side evaluation across the current synthetic, Wikidata, and cross-script datasets.</div>',
+        unsafe_allow_html=True,
+    )
     baseline_rows, smart_rows = load_metrics()
     render_metric_tables(baseline_rows, smart_rows)
 

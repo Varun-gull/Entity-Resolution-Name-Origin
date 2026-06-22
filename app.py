@@ -782,20 +782,38 @@ def main() -> None:
 
     st.markdown('<div class="section-label">Name Pair Workspace</div>', unsafe_allow_html=True)
     st.markdown(
-        '<div class="section-subtitle">Choose a prepared scenario or enter your own pair to compare the two matchers.</div>',
+        '<div class="section-subtitle">Use a prepared scenario or switch to custom testing and type any two names.</div>',
         unsafe_allow_html=True,
     )
     with st.container(border=True):
-        selected = st.selectbox("Scenario", list(EXAMPLES.keys()))
-        default_a, default_b, example_note = EXAMPLES[selected]
+        input_mode = st.radio(
+            "Input mode",
+            ["Example scenario", "Custom name test"],
+            horizontal=True,
+        )
 
-        col_a, col_b = st.columns(2)
-        with col_a:
-            name_a = st.text_input("First name record", value=default_a)
-        with col_b:
-            name_b = st.text_input("Second name record", value=default_b)
+        if input_mode == "Example scenario":
+            selected = st.selectbox("Scenario", list(EXAMPLES.keys()))
+            default_a, default_b, example_note = EXAMPLES[selected]
 
-        st.caption(example_note)
+            col_a, col_b = st.columns(2)
+            with col_a:
+                name_a = st.text_input("First name record", value=default_a, key=f"example_a_{selected}")
+            with col_b:
+                name_b = st.text_input("Second name record", value=default_b, key=f"example_b_{selected}")
+
+            st.caption(example_note)
+        else:
+            st.caption("Type any two name records below. The results update automatically.")
+            col_a, col_b = st.columns(2)
+            with col_a:
+                name_a = st.text_input("Custom name A", placeholder="Example: Anna van der Berg")
+            with col_b:
+                name_b = st.text_input("Custom name B", placeholder="Example: Anna Vanderberg")
+
+            if not name_a.strip() or not name_b.strip():
+                st.info("Enter both names to run the comparison.")
+                st.stop()
 
     baseline = score_pair(name_a, name_b)
     smart = score_pair_convention_aware(name_a, name_b)

@@ -53,6 +53,18 @@ DATASETS = {
 }
 SURNAME_PARTICLES = {"al", "da", "de", "del", "della", "der", "di", "du", "la", "le", "van", "von"}
 PATRONYMIC_MARKERS = {"bin", "ibn", "bint", "bt"}
+NICKNAME_PAIRS = {
+    "bob": "robert",
+    "bill": "william",
+    "becca": "rebecca",
+    "dan": "daniel",
+    "dick": "richard",
+    "ed": "edward",
+    "kate": "katherine",
+    "liz": "elizabeth",
+    "maggie": "margaret",
+    "tom": "thomas",
+}
 
 
 def apply_theme() -> None:
@@ -388,6 +400,40 @@ def tokens_from_result_name(name: str) -> list[str]:
     ]
 
 
+def display_tokens(name: str) -> list[str]:
+    return [token.strip(".,'\"()[]{}") for token in name.replace("-", " ").split() if token.strip(".,'\"()[]{}")]
+
+
+def pair_tokens(smart) -> tuple[list[str], list[str]]:
+    return tokens_from_result_name(smart.name_a), tokens_from_result_name(smart.name_b)
+
+
+def shared_token_text(tokens_a: list[str], tokens_b: list[str]) -> str:
+    shared = sorted(set(tokens_a) & set(tokens_b))
+    if not shared:
+        return "The two names do not share an obvious word."
+    return f"The two names share {', '.join(shared)}."
+
+
+def first_last(tokens: list[str]) -> tuple[str, str] | None:
+    if len(tokens) < 2:
+        return None
+    return tokens[0], tokens[-1]
+
+
+def baseline_specific_text(baseline) -> str:
+    tokens_a = tokens_from_result_name(baseline.name_a)
+    tokens_b = tokens_from_result_name(baseline.name_b)
+    shared_text = shared_token_text(tokens_a, tokens_b)
+    names_a = first_last(tokens_a)
+    names_b = first_last(tokens_b)
+    if names_a and names_b and names_a[1] == names_b[1] and names_a[0] != names_b[0]:
+        return f"{shared_text} Because the shared word is the last name, the baseline can over-score the pair."
+    if tokens_a == list(reversed(tokens_b)):
+        return f"The same words appear in reverse order: {' '.join(display_tokens(baseline.name_a))} versus {' '.join(display_tokens(baseline.name_b))}."
+    return f"{shared_text} The baseline treats that overlap as general similarity."
+
+
 def detected_particle_text(smart) -> str | None:
     tokens = tokens_from_result_name(smart.name_a) + tokens_from_result_name(smart.name_b)
     particles = sorted({token for token in tokens if token in SURNAME_PARTICLES})
@@ -426,6 +472,60 @@ def pattern_text_for_rule(smart) -> str:
     return "; ".join(details)
 
 
+def specific_pattern_text(smart) -> str:
+    tokens_a, tokens_b = pair_tokens(smart)
+
+    if smart.rule == "token_role_guard":
+        names_a = first_last(tokens_a)
+        names_b = first_last(tokens_b)
+        if names_a and names_b:
+            return (
+                f"Both records share the surname {names_a[1]}, but the given names are "
+                f"{names_a[0]} and {names_b[0]}. That makes this look like two different people."
+            )
+
+    if smart.rule == "initial_expansion":
+        for short_token in tokens_a + tokens_b:
+            if len(short_token) == 1:
+                expanded = [token for token in tokens_a + tokens_b if len(token) > 1 and token.startswith(short_token)]
+                if expanded:
+                    return f"The initial {short_token.upper()}. lines up with the fuller name {expanded[0].title()}."
+        return "An initial in one record lines up with a fuller name in the other record."
+
+    if smart.rule == "transliteration_alias":
+        return (
+            f"{smart.name_a} and {smart.name_b} are written in different scripts, so the matcher checks "
+            "known transliteration/romanization variants before deciding."
+        )
+
+    if smart.rule == "particle_folding":
+        particle_text = detected_particle_text(smart)
+        if particle_text:
+            return f"The matcher noticed {particle_text}. It treats those particles as part of surname structure instead of ordinary extra words."
+        return "The matcher noticed surname particles and compares the names after accounting for them."
+
+    if smart.rule == "family_name_order":
+        return (
+            f"The same name parts appear in a different order: {smart.name_a} versus {smart.name_b}. "
+            "The matcher checks whether this is family-name-first ordering."
+        )
+
+    if smart.rule == "nickname_normalization":
+        for token in tokens_a + tokens_b:
+            canonical = NICKNAME_PAIRS.get(token)
+            if canonical and canonical in tokens_a + tokens_b:
+                return f"The matcher recognizes {token.title()} as a common nickname for {canonical.title()}."
+        return "The matcher recognizes a common nickname/full-name pair."
+
+    if smart.rule == "patronymic_marker_folding":
+        patronymic_text = detected_patronymic_text(smart)
+        if patronymic_text:
+            return f"The matcher noticed {patronymic_text}. It handles those as relationship markers inside the name."
+        return "The matcher noticed patronymic markers and handles them as name-structure words."
+
+    return f"The selected pattern is {pattern_text_for_rule(smart)}."
+
+
 def render_method_steps(steps: list[tuple[str, str]]) -> None:
     html = ['<div class="method-steps">']
     for index, (title, body) in enumerate(steps, start=1):
@@ -446,7 +546,7 @@ def baseline_steps(baseline) -> list[tuple[str, str]]:
     return [
         (
             "Looks at the names as text",
-            "It mainly asks whether the two records look or sound similar on the surface.",
+            baseline_specific_text(baseline),
         ),
         (
             "Combines basic similarity clues",
@@ -467,7 +567,7 @@ def convention_aware_steps(smart) -> list[tuple[str, str]]:
         ),
         (
             "Looks for actual name patterns",
-            f"It checks for patterns that can affect matching: {pattern_text_for_rule(smart)}.",
+            specific_pattern_text(smart),
         ),
         (
             "Adjusts the score for that pattern",

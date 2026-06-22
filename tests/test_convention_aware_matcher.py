@@ -10,6 +10,11 @@ class ConventionAwareMatcherTest(unittest.TestCase):
         self.assertEqual(result.rule, "initial_expansion")
         self.assertGreater(result.score, result.baseline_score)
 
+    def test_surname_initial_expansion_match(self):
+        result = score_pair_convention_aware("Varun Gullanki", "Varun G.")
+        self.assertTrue(result.decision)
+        self.assertEqual(result.rule, "initial_expansion")
+
     def test_nickname_normalization_improves_match(self):
         result = score_pair_convention_aware("Robert Smith", "Bob Smith")
         self.assertTrue(result.decision)

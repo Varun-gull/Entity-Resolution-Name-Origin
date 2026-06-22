@@ -85,6 +85,16 @@ def _same_initial(initial_token: str, expanded_token: str) -> bool:
 
 
 def _initial_expansion_score(tokens_a: list[str], tokens_b: list[str]) -> float | None:
+    if len(tokens_a) == len(tokens_b) and tokens_a:
+        aligned = all(
+            token_a == token_b
+            or (len(token_a) == 1 and _same_initial(token_a, token_b))
+            or (len(token_b) == 1 and _same_initial(token_b, token_a))
+            for token_a, token_b in zip(tokens_a, tokens_b)
+        )
+        if aligned:
+            return 0.93
+
     short, long = (tokens_a, tokens_b) if len(tokens_a) <= len(tokens_b) else (tokens_b, tokens_a)
     if not short or not long:
         return None

@@ -145,13 +145,6 @@ def apply_theme() -> None:
             font-weight: 820;
             margin: 1.6rem 0 0.6rem;
         }
-        .soft-panel {
-            background: rgba(17, 24, 39, 0.88);
-            border: 1px solid var(--line);
-            border-radius: 16px;
-            padding: 18px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
-        }
         .decision-card {
             background: var(--panel);
             border: 1px solid var(--line);
@@ -643,13 +636,11 @@ def main() -> None:
 
     input_col, note_col = st.columns([2.1, 1])
     with input_col:
-        st.markdown('<div class="soft-panel">', unsafe_allow_html=True)
         col_a, col_b = st.columns(2)
         with col_a:
             name_a = st.text_input("First name record", value=default_a)
         with col_b:
             name_b = st.text_input("Second name record", value=default_b)
-        st.markdown("</div>", unsafe_allow_html=True)
     with note_col:
         st.markdown(
             f"""

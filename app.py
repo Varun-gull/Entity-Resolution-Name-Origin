@@ -51,6 +51,8 @@ DATASETS = {
     "Wikidata labels/aliases": Path("data/wikidata_name_pairs.csv"),
     "Cross-script evaluation": Path("data/cross_script_name_pairs.csv"),
 }
+SURNAME_PARTICLES = {"al", "da", "de", "del", "della", "der", "di", "du", "la", "le", "van", "von"}
+PATRONYMIC_MARKERS = {"bin", "ibn", "bint", "bt"}
 
 
 def apply_theme() -> None:
@@ -379,18 +381,56 @@ def rule_label(rule: str) -> str:
     return labels.get(rule, rule.replace("_", " ").title())
 
 
-def explain_structure_step(smart) -> str:
-    families = sorted(set(smart.families_a + smart.families_b))
-    if not families:
-        return "No special structure was detected, so the system mostly stays with normal similarity scoring."
-    readable = ", ".join(rule_label(family).lower() for family in families)
-    return f"The detector found structural signals: {readable}. These are name-format clues, not demographic labels."
-
-
 def explain_rule_step(smart) -> str:
     if smart.rule == "baseline":
-        return "No convention-specific rule improved the result, so the matcher kept the baseline score."
-    return f"The matcher applied {rule_label(smart.rule).lower()}: {smart.explanation}"
+        return "No name-pattern rule changed the score, so the smarter matcher kept the basic comparison."
+    return f"It used the {rule_label(smart.rule).lower()} pattern. {smart.explanation}"
+
+
+def tokens_from_result_name(name: str) -> list[str]:
+    return [
+        token.strip(".,'\"()[]{}").lower()
+        for token in name.replace("-", " ").split()
+        if token.strip(".,'\"()[]{}")
+    ]
+
+
+def detected_particle_text(smart) -> str | None:
+    tokens = tokens_from_result_name(smart.name_a) + tokens_from_result_name(smart.name_b)
+    particles = sorted({token for token in tokens if token in SURNAME_PARTICLES})
+    if particles:
+        return f"surname particle(s): {', '.join(particles)}"
+    return None
+
+
+def detected_patronymic_text(smart) -> str | None:
+    tokens = tokens_from_result_name(smart.name_a) + tokens_from_result_name(smart.name_b)
+    markers = sorted({token for token in tokens if token in PATRONYMIC_MARKERS})
+    if markers:
+        return f"patronymic marker(s): {', '.join(markers)}"
+    return None
+
+
+def pattern_text_for_rule(smart) -> str:
+    rule_patterns = {
+        "initial_expansion": "initials that may stand for full names",
+        "token_role_guard": "shared surnames with different given names",
+        "transliteration_alias": "the same name written across different scripts",
+        "nickname_normalization": "common nickname variants",
+        "family_name_order": "family-name-first versus given-name-first order",
+        "particle_folding": "surname particles such as van, der, de, del, al, or von",
+        "patronymic_marker_folding": "patronymic markers such as bin, ibn, bint, or bt",
+        "compound_surname_overlap": "multi-part or compound surnames",
+        "baseline": "ordinary spelling and word similarity",
+    }
+    details = [rule_patterns.get(smart.rule, rule_label(smart.rule).lower())]
+    particle_text = detected_particle_text(smart)
+    patronymic_text = detected_patronymic_text(smart)
+    if particle_text:
+        details.append(particle_text)
+    if patronymic_text:
+        details.append(patronymic_text)
+    return "; ".join(details)
 
 
 def render_method_steps(steps: list[tuple[str, str]]) -> None:
@@ -414,16 +454,16 @@ def render_method_steps(steps: list[tuple[str, str]]) -> None:
 def baseline_steps(baseline) -> list[tuple[str, str]]:
     return [
         (
-            "Normalize both names",
-            f"Turns them into comparable text: {baseline.normalized_a!r} vs {baseline.normalized_b!r}.",
+            "Looks at the names as text",
+            "It mainly asks whether the two records look or sound similar on the surface.",
         ),
         (
-            "Score surface similarity",
-            "Checks character similarity, token overlap, token order, spelling closeness, and phonetic similarity.",
+            "Combines basic similarity clues",
+            "It checks spelling, shared words, word order, and pronunciation-like similarity.",
         ),
         (
-            "Apply one fixed threshold",
-            f"Uses the highest signal score, {format_score(baseline.score)}, and compares it with {format_score(baseline.threshold)}.",
+            "Makes a general decision",
+            f"It gives this pair a {format_score(baseline.score)} score and calls it {decision_label(baseline.decision).lower()}.",
         ),
     ]
 
@@ -431,20 +471,20 @@ def baseline_steps(baseline) -> list[tuple[str, str]]:
 def convention_aware_steps(smart) -> list[tuple[str, str]]:
     return [
         (
-            "Start with the baseline",
-            f"Uses the same origin-blind baseline first, which scored this pair at {format_score(smart.baseline_score)}.",
+            "Starts with the same basic comparison",
+            f"It first gets the baseline score, which is {format_score(smart.baseline_score)} for this pair.",
         ),
         (
-            "Detect name structure",
-            explain_structure_step(smart),
+            "Looks for actual name patterns",
+            f"It checks for patterns that can affect matching: {pattern_text_for_rule(smart)}.",
         ),
         (
-            "Apply the best matching rule",
+            "Adjusts the score for that pattern",
             explain_rule_step(smart),
         ),
         (
-            "Make the final call",
-            f"Returns {decision_label(smart.decision).lower()} at {format_score(smart.score)} using threshold {format_score(smart.threshold)}.",
+            "Gives the final decision",
+            f"After considering the name pattern, it scores this pair {format_score(smart.score)} and calls it {decision_label(smart.decision).lower()}.",
         ),
     ]
 

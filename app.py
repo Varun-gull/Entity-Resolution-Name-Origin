@@ -716,6 +716,30 @@ def apply_theme() -> None:
             border-radius: 10px;
             background: rgba(17, 24, 39, 0.54);
         }
+        div[data-testid="stTabs"] [data-baseweb="tab-list"] {
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            gap: 4px;
+            padding: 6px;
+            margin-top: 16px;
+        }
+        div[data-testid="stTabs"] [data-baseweb="tab"] {
+            border-radius: 8px;
+            color: #cbd5e1;
+            font-weight: 800;
+            padding: 10px 14px;
+        }
+        div[data-testid="stTabs"] [aria-selected="true"] {
+            background: var(--primary-soft);
+            color: #f8fafc;
+        }
+        div[data-testid="stTabs"] [data-baseweb="tab-highlight"] {
+            background: transparent;
+        }
+        div[data-testid="stTabs"] [data-baseweb="tab-panel"] {
+            padding-top: 12px;
+        }
         @media (max-width: 760px) {
             .hero-title {
                 font-size: 1.8rem;
@@ -1457,15 +1481,7 @@ def render_tiebreaker_panel(decision) -> None:
     )
 
 
-def main() -> None:
-    st.set_page_config(page_title="Name Origin Intelligence", layout="wide")
-    apply_theme()
-    render_hero()
-    baseline_rows, smart_rows, impact_rows, family_rows = load_metrics()
-    render_impact_visuals(impact_rows, family_rows)
-    render_demo_flow()
-    render_convention_guide()
-
+def render_name_pair_workspace() -> tuple[str, str]:
     st.markdown('<div class="section-label">Name Pair Workspace</div>', unsafe_allow_html=True)
     st.markdown(
         '<div class="section-subtitle">Use a prepared scenario or switch to custom testing and type any two names.</div>',
@@ -1501,9 +1517,10 @@ def main() -> None:
                 st.info("Enter both names to run the comparison.")
                 st.stop()
 
-    baseline = score_pair(name_a, name_b)
-    smart = score_pair_convention_aware(name_a, name_b)
-    tiebreaker = review_pair(name_a, name_b, log_path=None)
+    return name_a, name_b
+
+
+def render_decision_review(baseline, smart, tiebreaker) -> None:
     changed = baseline.decision != smart.decision
     score_delta = smart.score - baseline.score
 
@@ -1552,6 +1569,8 @@ def main() -> None:
         )
         render_method_steps(convention_aware_steps(smart))
 
+
+def render_gray_zone_review(tiebreaker) -> None:
     st.markdown('<div class="section-label">Gray-Zone Escalation</div>', unsafe_allow_html=True)
     st.markdown(
         '<div class="section-subtitle">Customer-facing audit view of whether the pair needed a tiebreaker and what evidence was reviewed.</div>',
@@ -1559,6 +1578,8 @@ def main() -> None:
     )
     render_tiebreaker_panel(tiebreaker)
 
+
+def render_detected_structure(name_a: str, name_b: str) -> None:
     st.markdown('<div class="section-label">Detected Name Structure</div>', unsafe_allow_html=True)
     st.markdown(
         '<div class="section-subtitle">These are structural signals in the strings, not demographic labels.</div>',
@@ -1570,12 +1591,49 @@ def main() -> None:
     with det_col_b:
         render_detection(name_b, "Second record")
 
+
+def render_live_matcher_tab() -> None:
+    name_a, name_b = render_name_pair_workspace()
+    baseline = score_pair(name_a, name_b)
+    smart = score_pair_convention_aware(name_a, name_b)
+    tiebreaker = review_pair(name_a, name_b, log_path=None)
+    render_decision_review(baseline, smart, tiebreaker)
+    structure_tab, review_tab = st.tabs(["Detected Structure", "Gray-Zone Review"])
+    with structure_tab:
+        render_detected_structure(name_a, name_b)
+    with review_tab:
+        render_gray_zone_review(tiebreaker)
+
+
+def render_evaluation_tab(
+    baseline_rows: list[dict[str, object]],
+    smart_rows: list[dict[str, object]],
+) -> None:
     st.markdown('<div class="section-label">Dataset-Level Results</div>', unsafe_allow_html=True)
     st.markdown(
         '<div class="section-subtitle">Side-by-side evaluation across the current synthetic, Wikidata, and cross-script datasets.</div>',
         unsafe_allow_html=True,
     )
     render_metric_tables(baseline_rows, smart_rows)
+
+
+def main() -> None:
+    st.set_page_config(page_title="Name Origin Intelligence", layout="wide")
+    apply_theme()
+    render_hero()
+    baseline_rows, smart_rows, impact_rows, family_rows = load_metrics()
+    overview_tab, matcher_tab, logic_tab, evaluation_tab = st.tabs(
+        ["Overview", "Live Matcher", "Convention Logic", "Evaluation"]
+    )
+    with overview_tab:
+        render_impact_visuals(impact_rows, family_rows)
+        render_demo_flow()
+    with matcher_tab:
+        render_live_matcher_tab()
+    with logic_tab:
+        render_convention_guide()
+    with evaluation_tab:
+        render_evaluation_tab(baseline_rows, smart_rows)
 
 
 if __name__ == "__main__":

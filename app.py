@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections import defaultdict
 from html import escape
 from pathlib import Path
 
@@ -88,6 +89,8 @@ def apply_theme() -> None:
             --red-soft: #35151c;
             --violet: #a78bfa;
             --violet-soft: #251a44;
+            --cyan: #22d3ee;
+            --cyan-soft: #0e2a35;
             --surface-soft: #172033;
         }
         .stApp {
@@ -111,10 +114,10 @@ def apply_theme() -> None:
         }
         .hero {
             background:
-                linear-gradient(135deg, rgba(17, 24, 39, 0.98) 0%, rgba(18, 40, 71, 0.95) 62%, rgba(22, 17, 40, 0.96) 100%);
+                linear-gradient(135deg, rgba(17, 24, 39, 0.98) 0%, rgba(18, 40, 71, 0.95) 58%, rgba(15, 23, 42, 0.96) 100%);
             border: 1px solid var(--line);
             border-radius: 10px;
-            padding: 24px 26px;
+            padding: 26px 28px;
             box-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
         }
         .hero-topline {
@@ -153,7 +156,7 @@ def apply_theme() -> None:
         }
         .hero-title {
             color: var(--ink);
-            font-size: 2.45rem;
+            font-size: 2.65rem;
             font-weight: 850;
             line-height: 1.08;
             margin-bottom: 0.75rem;
@@ -167,7 +170,7 @@ def apply_theme() -> None:
         }
         .hero-grid {
             display: grid;
-            grid-template-columns: minmax(0, 1.8fr) minmax(260px, 0.8fr);
+            grid-template-columns: minmax(0, 1.7fr) minmax(280px, 0.86fr);
             gap: 18px;
             align-items: end;
         }
@@ -204,6 +207,44 @@ def apply_theme() -> None:
             font-size: 0.82rem;
             font-weight: 700;
             padding: 7px 11px;
+        }
+        .demo-flow {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 14px;
+        }
+        .flow-card {
+            background: rgba(15, 23, 42, 0.78);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 14px;
+            min-height: 136px;
+        }
+        .flow-index {
+            background: var(--cyan-soft);
+            border: 1px solid rgba(34, 211, 238, 0.28);
+            border-radius: 999px;
+            color: #a5f3fc;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.74rem;
+            font-weight: 900;
+            height: 25px;
+            width: 25px;
+            margin-bottom: 10px;
+        }
+        .flow-title {
+            color: var(--ink);
+            font-size: 0.94rem;
+            font-weight: 850;
+            margin-bottom: 5px;
+        }
+        .flow-copy {
+            color: #cbd5e1;
+            font-size: 0.84rem;
+            line-height: 1.42;
         }
         .section-label {
             color: var(--ink);
@@ -352,6 +393,203 @@ def apply_theme() -> None:
             font-size: 0.86rem;
             font-weight: 800;
         }
+        .impact-shell {
+            background: rgba(15, 23, 42, 0.58);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 16px;
+            margin-top: 12px;
+        }
+        .impact-kpis {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+        .impact-kpi {
+            background: rgba(17, 24, 39, 0.92);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 14px;
+        }
+        .impact-kpi-label {
+            color: var(--muted);
+            font-size: 0.72rem;
+            font-weight: 850;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+        .impact-kpi-value {
+            color: var(--ink);
+            font-size: 1.52rem;
+            font-weight: 900;
+            line-height: 1.1;
+        }
+        .impact-kpi-note {
+            color: var(--green);
+            font-size: 0.82rem;
+            font-weight: 800;
+            margin-top: 5px;
+        }
+        .impact-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+            gap: 14px;
+            align-items: start;
+        }
+        .visual-panel {
+            background: rgba(17, 24, 39, 0.86);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 15px;
+        }
+        .visual-title {
+            color: var(--ink);
+            font-size: 0.98rem;
+            font-weight: 850;
+            margin-bottom: 4px;
+        }
+        .visual-subtitle {
+            color: var(--muted);
+            font-size: 0.84rem;
+            line-height: 1.4;
+            margin-bottom: 14px;
+        }
+        .metric-bar-row {
+            margin-bottom: 13px;
+        }
+        .metric-bar-label {
+            color: #dbeafe;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+        .bar-track {
+            background: #0b1220;
+            border: 1px solid rgba(38, 50, 68, 0.88);
+            border-radius: 999px;
+            height: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+        .bar-fill {
+            border-radius: 999px;
+            height: 100%;
+        }
+        .bar-fill.baseline {
+            background: linear-gradient(90deg, #64748b, #94a3b8);
+        }
+        .bar-fill.smart {
+            background: linear-gradient(90deg, #22d3ee, #34d399);
+        }
+        .bar-pair {
+            display: grid;
+            gap: 5px;
+        }
+        .lift-row {
+            display: grid;
+            grid-template-columns: minmax(110px, 0.62fr) minmax(0, 1fr) 52px;
+            gap: 9px;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .lift-name {
+            color: #dbeafe;
+            font-size: 0.8rem;
+            font-weight: 780;
+            overflow-wrap: anywhere;
+        }
+        .lift-value {
+            color: var(--green);
+            font-size: 0.82rem;
+            font-weight: 900;
+            text-align: right;
+        }
+        .chart-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 8px;
+        }
+        .legend-item {
+            color: var(--muted);
+            font-size: 0.78rem;
+            font-weight: 750;
+        }
+        .legend-swatch {
+            border-radius: 999px;
+            display: inline-block;
+            height: 9px;
+            margin-right: 5px;
+            width: 18px;
+        }
+        .convention-band {
+            display: grid;
+            grid-template-columns: minmax(280px, 0.82fr) minmax(0, 1.18fr);
+            gap: 14px;
+            align-items: stretch;
+            margin-top: 14px;
+        }
+        .comparison-panel {
+            background: rgba(15, 23, 42, 0.80);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 16px;
+        }
+        .comparison-row {
+            border-bottom: 1px solid rgba(38, 50, 68, 0.78);
+            padding: 0 0 13px;
+            margin-bottom: 13px;
+        }
+        .comparison-row:last-child {
+            border-bottom: 0;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        .comparison-name {
+            color: var(--ink);
+            font-size: 0.95rem;
+            font-weight: 850;
+            margin-bottom: 5px;
+        }
+        .comparison-copy {
+            color: #cbd5e1;
+            font-size: 0.88rem;
+            line-height: 1.45;
+        }
+        .convention-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+        .convention-card {
+            background: rgba(17, 24, 39, 0.86);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 14px;
+            min-height: 142px;
+        }
+        .convention-title {
+            color: var(--ink);
+            font-size: 0.94rem;
+            font-weight: 850;
+            margin-bottom: 6px;
+        }
+        .convention-example {
+            color: #bfdbfe;
+            font-size: 0.82rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            overflow-wrap: anywhere;
+        }
+        .convention-action {
+            color: #cbd5e1;
+            font-size: 0.86rem;
+            line-height: 1.43;
+        }
         .method-steps {
             background: rgba(15, 23, 42, 0.76);
             border: 1px solid var(--line);
@@ -491,6 +729,15 @@ def apply_theme() -> None:
             }
             .metric-strip {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .demo-flow,
+            .impact-kpis,
+            .impact-grid {
+                grid-template-columns: 1fr;
+            }
+            .convention-band,
+            .convention-grid {
+                grid-template-columns: 1fr;
             }
             .tiebreaker-header {
                 display: block;
@@ -730,35 +977,193 @@ def convention_aware_steps(smart) -> list[tuple[str, str]]:
     ]
 
 
-def metric_row(label: str, rows: list[dict[str, object]]) -> dict[str, object]:
-    metrics = compute_metrics(rows)
-    return {
-        "Dataset": label,
-        "Precision": metrics.precision,
-        "Recall": metrics.recall,
-        "F1": metrics.f1,
-        "Accuracy": metrics.accuracy,
-    }
+@st.cache_data
+def load_evaluations() -> dict[str, list[dict[str, object]]]:
+    evaluations = {}
+    for label, path in DATASETS.items():
+        rows = read_name_pairs(path)
+        evaluations[label] = evaluate_smart_rows(rows)
+    return evaluations
+
+
+def baseline_view(rows: list[dict[str, object]]) -> list[dict[str, object]]:
+    return [
+        {
+            **row,
+            "predicted": row["baseline_predicted"],
+            "score": row["baseline_score"],
+        }
+        for row in rows
+    ]
 
 
 @st.cache_data
-def load_metrics() -> tuple[list[dict[str, object]], list[dict[str, object]]]:
+def load_metrics() -> tuple[list[dict[str, object]], list[dict[str, object]], list[dict[str, object]], list[dict[str, object]]]:
+    evaluations = load_evaluations()
     baseline_rows = []
     smart_rows = []
-    for label, path in DATASETS.items():
-        rows = read_name_pairs(path)
-        evaluated = evaluate_smart_rows(rows)
-        baseline_view = [
+    impact_rows = []
+    family_rows = []
+    for label, evaluated in evaluations.items():
+        baseline_eval = baseline_view(evaluated)
+        baseline_metrics = compute_metrics(baseline_eval)
+        smart_metrics = compute_metrics(evaluated)
+        baseline_rows.append(metric_row_from_metrics(label, baseline_metrics))
+        smart_rows.append(metric_row_from_metrics(label, smart_metrics))
+        impact_rows.append(
             {
-                **row,
-                "predicted": row["baseline_predicted"],
-                "score": row["baseline_score"],
+                "Dataset": label,
+                "Rows": len(evaluated),
+                "Baseline": baseline_metrics,
+                "Convention": smart_metrics,
+                "F1 Lift": smart_metrics.f1 - baseline_metrics.f1,
+                "Accuracy Lift": smart_metrics.accuracy - baseline_metrics.accuracy,
+                "Errors Reduced": (baseline_metrics.fp + baseline_metrics.fn) - (smart_metrics.fp + smart_metrics.fn),
             }
-            for row in evaluated
+        )
+
+        grouped: dict[str, list[dict[str, object]]] = defaultdict(list)
+        for row in evaluated:
+            grouped[str(row["convention_family"])].append(row)
+        for family, rows in grouped.items():
+            family_baseline = compute_metrics(baseline_view(rows))
+            family_smart = compute_metrics(rows)
+            family_rows.append(
+                {
+                    "Dataset": label,
+                    "Family": family,
+                    "Baseline F1": family_baseline.f1,
+                    "Convention F1": family_smart.f1,
+                    "Lift": family_smart.f1 - family_baseline.f1,
+                    "Rows": len(rows),
+                }
+            )
+    return baseline_rows, smart_rows, impact_rows, family_rows
+
+
+def percent_text(value: float) -> str:
+    return f"{value * 100:.0f}%"
+
+
+def point_text(value: float) -> str:
+    sign = "+" if value >= 0 else ""
+    return f"{sign}{value * 100:.0f} pts"
+
+
+def signed_int_text(value: int) -> str:
+    sign = "+" if value >= 0 else ""
+    return f"{sign}{value}"
+
+
+def metric_bar_html(label: str, baseline_value: float, smart_value: float) -> str:
+    baseline_width = max(0, min(100, baseline_value * 100))
+    smart_width = max(0, min(100, smart_value * 100))
+    return (
+        '<div class="metric-bar-row">'
+        f'<div class="metric-bar-label"><span>{escape(label)}</span><span>{percent_text(baseline_value)} -> {percent_text(smart_value)}</span></div>'
+        '<div class="bar-pair">'
+        '<div class="bar-track">'
+        f'<div class="bar-fill baseline" style="width: {baseline_width:.1f}%;"></div>'
+        "</div>"
+        '<div class="bar-track">'
+        f'<div class="bar-fill smart" style="width: {smart_width:.1f}%;"></div>'
+        "</div>"
+        "</div>"
+        "</div>"
+    )
+
+
+def lift_bar_html(row: dict[str, object], max_lift: float) -> str:
+    lift = float(row["Lift"])
+    width = 0.0 if max_lift <= 0 else max(3.0, min(100.0, lift / max_lift * 100))
+    return (
+        '<div class="lift-row">'
+        f'<div class="lift-name">{escape(family_display_name(str(row["Family"])))}</div>'
+        '<div class="bar-track">'
+        f'<div class="bar-fill smart" style="width: {width:.1f}%;"></div>'
+        "</div>"
+        f'<div class="lift-value">{point_text(lift)}</div>'
+        "</div>"
+    )
+
+
+def render_impact_visuals(impact_rows: list[dict[str, object]], family_rows: list[dict[str, object]]) -> None:
+    if not impact_rows:
+        return
+    primary = next((row for row in impact_rows if row["Dataset"] == "Week 6 scaled synthetic benchmark"), impact_rows[0])
+    baseline = primary["Baseline"]
+    smart = primary["Convention"]
+    rows = int(primary["Rows"])
+    errors_reduced = int(primary["Errors Reduced"])
+    primary_label = display_dataset_label(str(primary["Dataset"]))
+
+    metric_bars = "".join(
+        [
+            metric_bar_html("Precision", baseline.precision, smart.precision),
+            metric_bar_html("Recall", baseline.recall, smart.recall),
+            metric_bar_html("F1 score", baseline.f1, smart.f1),
+            metric_bar_html("Accuracy", baseline.accuracy, smart.accuracy),
         ]
-        baseline_rows.append(metric_row(label, baseline_view))
-        smart_rows.append(metric_row(label, evaluated))
-    return baseline_rows, smart_rows
+    )
+
+    primary_family_rows = [
+        row
+        for row in family_rows
+        if row["Dataset"] == primary["Dataset"] and float(row["Lift"]) > 0
+    ]
+    primary_family_rows = sorted(primary_family_rows, key=lambda row: float(row["Lift"]), reverse=True)[:8]
+    max_lift = max((float(row["Lift"]) for row in primary_family_rows), default=0.0)
+    family_bars = "".join(lift_bar_html(row, max_lift) for row in primary_family_rows)
+
+    st.markdown(
+        f"""
+        <div class="section-label">Dataset Impact</div>
+        <div class="section-subtitle">
+            Visual lift from the origin-blind baseline to the convention-aware matcher on the full {escape(primary_label)}.
+        </div>
+        <div class="impact-shell">
+            <div class="impact-kpis">
+                <div class="impact-kpi">
+                    <div class="impact-kpi-label">Rows evaluated</div>
+                    <div class="impact-kpi-value">{rows:,}</div>
+                    <div class="impact-kpi-note">full benchmark</div>
+                </div>
+                <div class="impact-kpi">
+                    <div class="impact-kpi-label">F1 lift</div>
+                    <div class="impact-kpi-value">{point_text(float(primary["F1 Lift"]))}</div>
+                    <div class="impact-kpi-note">{percent_text(baseline.f1)} -> {percent_text(smart.f1)}</div>
+                </div>
+                <div class="impact-kpi">
+                    <div class="impact-kpi-label">Accuracy lift</div>
+                    <div class="impact-kpi-value">{point_text(float(primary["Accuracy Lift"]))}</div>
+                    <div class="impact-kpi-note">{percent_text(baseline.accuracy)} -> {percent_text(smart.accuracy)}</div>
+                </div>
+                <div class="impact-kpi">
+                    <div class="impact-kpi-label">Errors reduced</div>
+                    <div class="impact-kpi-value">{signed_int_text(errors_reduced)}</div>
+                    <div class="impact-kpi-note">fewer wrong calls</div>
+                </div>
+            </div>
+            <div class="impact-grid">
+                <div class="visual-panel">
+                    <div class="visual-title">Overall Metric Movement</div>
+                    <div class="visual-subtitle">Each metric compares baseline first, then convention-aware below it.</div>
+                    {metric_bars}
+                    <div class="chart-legend">
+                        <span class="legend-item"><span class="legend-swatch" style="background:#94a3b8;"></span>Baseline</span>
+                        <span class="legend-item"><span class="legend-swatch" style="background:#34d399;"></span>Convention-aware</span>
+                    </div>
+                </div>
+                <div class="visual-panel">
+                    <div class="visual-title">Largest F1 Gains By Name Pattern</div>
+                    <div class="visual-subtitle">Where the convention-aware rules helped most on the full benchmark.</div>
+                    {family_bars}
+                </div>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
 
 def render_decision_card(title: str, decision: bool, score: float, body: str, badge: str, variant: str | None = None) -> None:
@@ -835,6 +1240,147 @@ def render_hero() -> None:
         """,
         unsafe_allow_html=True,
     )
+
+
+def render_demo_flow() -> None:
+    flow_steps = [
+        (
+            "Names enter",
+            "The user supplies two records or picks a prepared scenario.",
+        ),
+        (
+            "Baseline scores",
+            "A general matcher compares spelling, shared tokens, order, and sound-like similarity.",
+        ),
+        (
+            "Structure adjusts",
+            "The convention-aware layer detects initials, particles, order, transliteration, and surname-only traps.",
+        ),
+        (
+            "Evidence explains",
+            "The app shows the final decision, score movement, reviewer, and evidence used for the call.",
+        ),
+    ]
+    cards = []
+    for index, (title, body) in enumerate(flow_steps, start=1):
+        cards.append(
+            '<div class="flow-card">'
+            f'<div class="flow-index">{index}</div>'
+            f'<div class="flow-title">{escape(title)}</div>'
+            f'<div class="flow-copy">{escape(body)}</div>'
+            "</div>"
+        )
+    st.markdown(
+        f"""
+        <div class="section-label">Demo Flow</div>
+        <div class="section-subtitle">
+            A customer can follow the full decision path from raw names to auditable recommendation.
+        </div>
+        <div class="demo-flow">{''.join(cards)}</div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def render_convention_guide() -> None:
+    convention_cards = [
+        (
+            "Initials",
+            "R. Madhavan vs Ranganathan Madhavan",
+            "Treats a single-letter token as possible evidence for a fuller given name instead of penalizing the missing letters.",
+        ),
+        (
+            "Surname particles",
+            "Anna van der Berg vs Anna Vanderberg",
+            "Handles particles like van, der, de, al, and von as surname structure, so spacing differences do not dominate the score.",
+        ),
+        (
+            "Family-name order",
+            "Xi Jinping vs Jinping Xi",
+            "Checks whether the same name parts appear in family-name-first order before treating the reversed tokens as a mismatch.",
+        ),
+        (
+            "Patronymic markers",
+            "Mohammed bin Salman vs Mohamed b. Salman",
+            "Recognizes markers like bin, ibn, bint, and bt as structural words around the name rather than unrelated extra tokens.",
+        ),
+        (
+            "Transliteration",
+            "Michael Jackson vs Майкл Джексон",
+            "Detects script differences and compares romanized variants before deciding the names are unrelated.",
+        ),
+        (
+            "Shared-surname guard",
+            "John Smith vs Jane Smith",
+            "Reduces false positives when the only strong overlap is a shared surname but the given names point to different records.",
+        ),
+    ]
+    cards_html = []
+    for title, example, action in convention_cards:
+        cards_html.append(
+            '<div class="convention-card">'
+            f'<div class="convention-title">{escape(title)}</div>'
+            f'<div class="convention-example">{escape(example)}</div>'
+            f'<div class="convention-action">{escape(action)}</div>'
+            "</div>"
+        )
+
+    st.markdown(
+        f"""
+        <div class="section-label">How Name Conventions Change The Score</div>
+        <div class="section-subtitle">
+            The system does not label a person's background. It detects structural patterns in the two name strings and changes the comparison rule only when that pattern matters.
+        </div>
+        <div class="convention-band">
+            <div class="comparison-panel">
+                <div class="comparison-row">
+                    <div class="comparison-name">Origin-blind baseline</div>
+                    <div class="comparison-copy">
+                        Compares every pair mostly the same way: spelling, shared words, word order, and pronunciation-like similarity.
+                    </div>
+                </div>
+                <div class="comparison-row">
+                    <div class="comparison-name">Convention-aware matcher</div>
+                    <div class="comparison-copy">
+                        First detects the name pattern, then chooses the matching rule that fits the pattern. That can raise a true variant or lower a misleading same-surname match.
+                    </div>
+                </div>
+                <div class="comparison-row">
+                    <div class="comparison-name">Gray-zone reviewer</div>
+                    <div class="comparison-copy">
+                        If the score is uncertain, the tiebreaker reviews the detected structure and explains why the final decision should be match or no match.
+                    </div>
+                </div>
+            </div>
+            <div class="convention-grid">
+                {''.join(cards_html)}
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def display_dataset_label(label: str) -> str:
+    return label.replace("Week 6 scaled synthetic benchmark", "Scaled synthetic benchmark")
+
+
+def family_display_name(family: str) -> str:
+    return family.replace("_", " ").title()
+
+
+def metric_row_from_metrics(label: str, metrics) -> dict[str, object]:
+    return {
+        "Dataset": label,
+        "Precision": metrics.precision,
+        "Recall": metrics.recall,
+        "F1": metrics.f1,
+        "Accuracy": metrics.accuracy,
+        "TP": metrics.tp,
+        "FP": metrics.fp,
+        "TN": metrics.tn,
+        "FN": metrics.fn,
+    }
 
 
 def render_metric_tables(baseline_rows: list[dict[str, object]], smart_rows: list[dict[str, object]]) -> None:
@@ -915,6 +1461,10 @@ def main() -> None:
     st.set_page_config(page_title="Name Origin Intelligence", layout="wide")
     apply_theme()
     render_hero()
+    baseline_rows, smart_rows, impact_rows, family_rows = load_metrics()
+    render_impact_visuals(impact_rows, family_rows)
+    render_demo_flow()
+    render_convention_guide()
 
     st.markdown('<div class="section-label">Name Pair Workspace</div>', unsafe_allow_html=True)
     st.markdown(
@@ -1025,7 +1575,6 @@ def main() -> None:
         '<div class="section-subtitle">Side-by-side evaluation across the current synthetic, Wikidata, and cross-script datasets.</div>',
         unsafe_allow_html=True,
     )
-    baseline_rows, smart_rows = load_metrics()
     render_metric_tables(baseline_rows, smart_rows)
 
 

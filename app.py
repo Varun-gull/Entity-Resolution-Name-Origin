@@ -74,34 +74,34 @@ def apply_theme() -> None:
         """
         <style>
         :root {
-            --ink: #f8fafc;
-            --muted: #a7b0c0;
-            --panel: #111827;
-            --panel-strong: #0f172a;
-            --line: #263244;
-            --primary: #60a5fa;
-            --primary-soft: #122847;
-            --gold: #f6c453;
-            --gold-soft: #2f2411;
-            --green: #34d399;
-            --green-soft: #102b22;
-            --red: #fb7185;
-            --red-soft: #35151c;
-            --violet: #a78bfa;
-            --violet-soft: #251a44;
-            --cyan: #22d3ee;
-            --cyan-soft: #0e2a35;
-            --surface-soft: #172033;
+            --ink: #0f172a;
+            --muted: #64748b;
+            --panel: #ffffff;
+            --panel-strong: #f8fafc;
+            --line: #d8e1ec;
+            --primary: #2563eb;
+            --primary-soft: #eaf1ff;
+            --gold: #b7791f;
+            --gold-soft: #fff7e6;
+            --green: #059669;
+            --green-soft: #ecfdf5;
+            --red: #dc2626;
+            --red-soft: #fef2f2;
+            --violet: #6d5bd0;
+            --violet-soft: #f0edff;
+            --cyan: #0891b2;
+            --cyan-soft: #e7f8fc;
+            --surface-soft: #f8fafc;
         }
         .stApp {
             background:
-                radial-gradient(circle at top left, rgba(96, 165, 250, 0.13), transparent 28rem),
-                radial-gradient(circle at top right, rgba(167, 139, 250, 0.12), transparent 24rem),
-                linear-gradient(180deg, #070b12 0%, #0b1220 46%, #0a101d 100%);
+                radial-gradient(circle at top left, rgba(37, 99, 235, 0.10), transparent 30rem),
+                radial-gradient(circle at top right, rgba(8, 145, 178, 0.08), transparent 26rem),
+                linear-gradient(180deg, #f6f8fb 0%, #eef3f8 48%, #f8fafc 100%);
             color: var(--ink);
         }
         [data-testid="stHeader"] {
-            background: rgba(7, 11, 18, 0.76);
+            background: rgba(246, 248, 251, 0.86);
             backdrop-filter: blur(12px);
         }
         .block-container {
@@ -114,11 +114,11 @@ def apply_theme() -> None:
         }
         .hero {
             background:
-                linear-gradient(135deg, rgba(17, 24, 39, 0.98) 0%, rgba(18, 40, 71, 0.95) 58%, rgba(15, 23, 42, 0.96) 100%);
-            border: 1px solid var(--line);
+                linear-gradient(135deg, #0f2746 0%, #173b66 54%, #10263f 100%);
+            border: 1px solid rgba(15, 39, 70, 0.25);
             border-radius: 10px;
             padding: 26px 28px;
-            box-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+            box-shadow: 0 18px 48px rgba(15, 23, 42, 0.14);
         }
         .hero-topline {
             display: flex;
@@ -128,26 +128,26 @@ def apply_theme() -> None:
             margin-bottom: 18px;
         }
         .brand-mark {
-            background: var(--primary-soft);
-            border: 1px solid #244b7d;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.28);
             border-radius: 8px;
-            color: #dbeafe;
+            color: #ffffff;
             font-size: 0.85rem;
             font-weight: 900;
             padding: 8px 10px;
         }
         .status-chip {
-            background: rgba(52, 211, 153, 0.12);
-            border: 1px solid rgba(52, 211, 153, 0.28);
+            background: rgba(236, 253, 245, 0.14);
+            border: 1px solid rgba(187, 247, 208, 0.30);
             border-radius: 999px;
-            color: #bbf7d0;
+            color: #d1fae5;
             font-size: 0.78rem;
             font-weight: 800;
             padding: 7px 11px;
             white-space: nowrap;
         }
         .eyebrow {
-            color: var(--primary);
+            color: #93c5fd;
             font-weight: 800;
             font-size: 0.78rem;
             letter-spacing: 0.08em;
@@ -155,14 +155,14 @@ def apply_theme() -> None:
             margin-bottom: 0.55rem;
         }
         .hero-title {
-            color: var(--ink);
+            color: #ffffff;
             font-size: 2.65rem;
             font-weight: 850;
             line-height: 1.08;
             margin-bottom: 0.75rem;
         }
         .hero-copy {
-            color: var(--muted);
+            color: #d6e2f1;
             max-width: 820px;
             font-size: 1.03rem;
             line-height: 1.55;
@@ -175,8 +175,8 @@ def apply_theme() -> None:
             align-items: end;
         }
         .guardrail-card {
-            background: rgba(15, 23, 42, 0.72);
-            border: 1px solid rgba(96, 165, 250, 0.18);
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.18);
             border-radius: 10px;
             padding: 15px;
         }
@@ -189,7 +189,7 @@ def apply_theme() -> None:
             margin-bottom: 8px;
         }
         .guardrail-copy {
-            color: #cbd5e1;
+            color: #e2e8f0;
             font-size: 0.9rem;
             line-height: 1.45;
         }
@@ -200,10 +200,10 @@ def apply_theme() -> None:
             margin-top: 18px;
         }
         .pill {
-            background: var(--surface-soft);
-            border: 1px solid var(--line);
+            background: rgba(255, 255, 255, 0.10);
+            border: 1px solid rgba(255, 255, 255, 0.18);
             border-radius: 8px;
-            color: #dbeafe;
+            color: #eff6ff;
             font-size: 0.82rem;
             font-weight: 700;
             padding: 7px 11px;
@@ -215,7 +215,7 @@ def apply_theme() -> None:
             margin-top: 14px;
         }
         .flow-card {
-            background: rgba(15, 23, 42, 0.78);
+            background: var(--panel);
             border: 1px solid var(--line);
             border-radius: 10px;
             padding: 14px;
@@ -223,9 +223,9 @@ def apply_theme() -> None:
         }
         .flow-index {
             background: var(--cyan-soft);
-            border: 1px solid rgba(34, 211, 238, 0.28);
+            border: 1px solid rgba(8, 145, 178, 0.20);
             border-radius: 999px;
-            color: #a5f3fc;
+            color: #0e7490;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -242,7 +242,7 @@ def apply_theme() -> None:
             margin-bottom: 5px;
         }
         .flow-copy {
-            color: #cbd5e1;
+            color: #475569;
             font-size: 0.84rem;
             line-height: 1.42;
         }
@@ -264,7 +264,7 @@ def apply_theme() -> None:
             border-radius: 10px;
             padding: 18px;
             min-height: 198px;
-            box-shadow: 0 12px 34px rgba(0, 0, 0, 0.30);
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
         }
         .decision-card.good {
             border-top: 5px solid var(--green);
@@ -302,7 +302,7 @@ def apply_theme() -> None:
             font-weight: 800;
         }
         .explain {
-            color: #cbd5e1;
+            color: #475569;
             font-size: 0.94rem;
             line-height: 1.5;
             margin-top: 10px;
@@ -311,28 +311,28 @@ def apply_theme() -> None:
             display: inline-flex;
             align-items: center;
             background: var(--primary-soft);
-            border: 1px solid #244b7d;
+            border: 1px solid #c7d7fe;
             border-radius: 999px;
-            color: #bfdbfe;
+            color: #1d4ed8;
             font-size: 0.8rem;
             font-weight: 800;
             padding: 6px 10px;
             margin-top: 6px;
         }
         .winner {
-            background: rgba(96, 165, 250, 0.10);
-            border: 1px solid rgba(96, 165, 250, 0.25);
+            background: #eef6ff;
+            border: 1px solid #cfe2ff;
             border-radius: 10px;
-            color: #dbeafe;
+            color: #173b66;
             font-weight: 760;
             line-height: 1.45;
             padding: 14px 16px;
         }
         .name-chip {
-            background: #0f172a;
-            border: 1px solid #2c3a50;
+            background: #f8fafc;
+            border: 1px solid #d8e1ec;
             border-radius: 14px;
-            color: #ffffff;
+            color: var(--ink);
             font-size: 1.08rem;
             font-weight: 800;
             padding: 13px 15px;
@@ -394,7 +394,7 @@ def apply_theme() -> None:
             font-weight: 800;
         }
         .impact-shell {
-            background: rgba(15, 23, 42, 0.58);
+            background: rgba(255, 255, 255, 0.78);
             border: 1px solid var(--line);
             border-radius: 10px;
             padding: 16px;
@@ -407,7 +407,7 @@ def apply_theme() -> None:
             margin-bottom: 14px;
         }
         .impact-kpi {
-            background: rgba(17, 24, 39, 0.92);
+            background: var(--panel);
             border: 1px solid var(--line);
             border-radius: 10px;
             padding: 14px;
@@ -439,7 +439,7 @@ def apply_theme() -> None:
             align-items: start;
         }
         .visual-panel {
-            background: rgba(17, 24, 39, 0.86);
+            background: var(--panel);
             border: 1px solid var(--line);
             border-radius: 10px;
             padding: 15px;
@@ -460,7 +460,7 @@ def apply_theme() -> None:
             margin-bottom: 13px;
         }
         .metric-bar-label {
-            color: #dbeafe;
+            color: #334155;
             display: flex;
             justify-content: space-between;
             font-size: 0.82rem;
@@ -468,8 +468,8 @@ def apply_theme() -> None:
             margin-bottom: 6px;
         }
         .bar-track {
-            background: #0b1220;
-            border: 1px solid rgba(38, 50, 68, 0.88);
+            background: #edf2f7;
+            border: 1px solid #d8e1ec;
             border-radius: 999px;
             height: 12px;
             overflow: hidden;
@@ -480,10 +480,10 @@ def apply_theme() -> None:
             height: 100%;
         }
         .bar-fill.baseline {
-            background: linear-gradient(90deg, #64748b, #94a3b8);
+            background: linear-gradient(90deg, #94a3b8, #cbd5e1);
         }
         .bar-fill.smart {
-            background: linear-gradient(90deg, #22d3ee, #34d399);
+            background: linear-gradient(90deg, #2563eb, #059669);
         }
         .bar-pair {
             display: grid;
@@ -497,7 +497,7 @@ def apply_theme() -> None:
             margin-bottom: 10px;
         }
         .lift-name {
-            color: #dbeafe;
+            color: #334155;
             font-size: 0.8rem;
             font-weight: 780;
             overflow-wrap: anywhere;
@@ -534,13 +534,13 @@ def apply_theme() -> None:
             margin-top: 14px;
         }
         .comparison-panel {
-            background: rgba(15, 23, 42, 0.80);
+            background: var(--panel);
             border: 1px solid var(--line);
             border-radius: 10px;
             padding: 16px;
         }
         .comparison-row {
-            border-bottom: 1px solid rgba(38, 50, 68, 0.78);
+            border-bottom: 1px solid #e2e8f0;
             padding: 0 0 13px;
             margin-bottom: 13px;
         }
@@ -556,7 +556,7 @@ def apply_theme() -> None:
             margin-bottom: 5px;
         }
         .comparison-copy {
-            color: #cbd5e1;
+            color: #475569;
             font-size: 0.88rem;
             line-height: 1.45;
         }
@@ -566,7 +566,7 @@ def apply_theme() -> None:
             gap: 12px;
         }
         .convention-card {
-            background: rgba(17, 24, 39, 0.86);
+            background: var(--panel);
             border: 1px solid var(--line);
             border-radius: 10px;
             padding: 14px;
@@ -579,19 +579,19 @@ def apply_theme() -> None:
             margin-bottom: 6px;
         }
         .convention-example {
-            color: #bfdbfe;
+            color: #1d4ed8;
             font-size: 0.82rem;
             font-weight: 800;
             margin-bottom: 8px;
             overflow-wrap: anywhere;
         }
         .convention-action {
-            color: #cbd5e1;
+            color: #475569;
             font-size: 0.86rem;
             line-height: 1.43;
         }
         .method-steps {
-            background: rgba(15, 23, 42, 0.76);
+            background: #f8fafc;
             border: 1px solid var(--line);
             border-radius: 10px;
             margin-top: 12px;
@@ -602,7 +602,7 @@ def apply_theme() -> None:
             grid-template-columns: 28px 1fr;
             gap: 10px;
             padding: 10px 0;
-            border-bottom: 1px solid rgba(38, 50, 68, 0.78);
+            border-bottom: 1px solid #e2e8f0;
         }
         .method-step:last-child {
             border-bottom: 0;
@@ -613,9 +613,9 @@ def apply_theme() -> None:
         }
         .method-dot {
             background: var(--primary-soft);
-            border: 1px solid #244b7d;
+            border: 1px solid #c7d7fe;
             border-radius: 999px;
-            color: #bfdbfe;
+            color: #1d4ed8;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -631,14 +631,14 @@ def apply_theme() -> None:
             line-height: 1.3;
         }
         .method-step-body {
-            color: #cbd5e1;
+            color: #475569;
             font-size: 0.84rem;
             line-height: 1.42;
             margin-top: 3px;
         }
         .tiebreaker-card {
-            background: linear-gradient(135deg, rgba(15, 23, 42, 0.94), rgba(18, 40, 71, 0.72));
-            border: 1px solid rgba(96, 165, 250, 0.28);
+            background: linear-gradient(135deg, #ffffff, #f4f8ff);
+            border: 1px solid #cfe2ff;
             border-radius: 10px;
             padding: 18px;
             margin-top: 12px;
@@ -663,9 +663,9 @@ def apply_theme() -> None:
         }
         .tiebreaker-badge {
             background: var(--violet-soft);
-            border: 1px solid rgba(167, 139, 250, 0.35);
+            border: 1px solid #d8d0ff;
             border-radius: 999px;
-            color: #ddd6fe;
+            color: #4c1d95;
             font-size: 0.78rem;
             font-weight: 850;
             padding: 7px 10px;
@@ -678,7 +678,7 @@ def apply_theme() -> None:
             margin: 12px 0 14px;
         }
         .tiebreaker-metric {
-            background: rgba(15, 23, 42, 0.72);
+            background: #ffffff;
             border: 1px solid var(--line);
             border-radius: 8px;
             padding: 10px;
@@ -700,24 +700,24 @@ def apply_theme() -> None:
         .evidence-list {
             margin: 8px 0 0;
             padding-left: 18px;
-            color: #cbd5e1;
+            color: #475569;
             font-size: 0.88rem;
             line-height: 1.5;
         }
         div[data-testid="stTextInput"] input,
         div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
             border-radius: 8px;
-            background-color: #0f172a;
-            border-color: #2c3a50;
-            color: #f8fafc;
+            background-color: #ffffff;
+            border-color: #cbd5e1;
+            color: #0f172a;
         }
         div[data-testid="stVerticalBlockBorderWrapper"] {
             border-color: var(--line);
             border-radius: 10px;
-            background: rgba(17, 24, 39, 0.54);
+            background: rgba(255, 255, 255, 0.78);
         }
         div[data-testid="stTabs"] [data-baseweb="tab-list"] {
-            background: rgba(15, 23, 42, 0.72);
+            background: rgba(255, 255, 255, 0.80);
             border: 1px solid var(--line);
             border-radius: 10px;
             gap: 4px;
@@ -726,13 +726,13 @@ def apply_theme() -> None:
         }
         div[data-testid="stTabs"] [data-baseweb="tab"] {
             border-radius: 8px;
-            color: #cbd5e1;
+            color: #475569;
             font-weight: 800;
             padding: 10px 14px;
         }
         div[data-testid="stTabs"] [aria-selected="true"] {
             background: var(--primary-soft);
-            color: #f8fafc;
+            color: #1d4ed8;
         }
         div[data-testid="stTabs"] [data-baseweb="tab-highlight"] {
             background: transparent;

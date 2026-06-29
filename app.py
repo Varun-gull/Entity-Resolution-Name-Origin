@@ -79,8 +79,9 @@ def apply_theme() -> None:
             --panel: #ffffff;
             --panel-strong: #f8fafc;
             --line: #d8e1ec;
-            --primary: #2563eb;
-            --primary-soft: #eaf1ff;
+            --primary: #55c7f7;
+            --primary-strong: #0ea5e9;
+            --primary-soft: #e9f8ff;
             --gold: #b7791f;
             --gold-soft: #fff7e6;
             --green: #059669;
@@ -95,59 +96,125 @@ def apply_theme() -> None:
         }
         .stApp {
             background:
-                radial-gradient(circle at top left, rgba(37, 99, 235, 0.10), transparent 30rem),
-                radial-gradient(circle at top right, rgba(8, 145, 178, 0.08), transparent 26rem),
-                linear-gradient(180deg, #f6f8fb 0%, #eef3f8 48%, #f8fafc 100%);
+                radial-gradient(circle at top left, rgba(85, 199, 247, 0.14), transparent 30rem),
+                radial-gradient(circle at top right, rgba(15, 23, 42, 0.08), transparent 28rem),
+                linear-gradient(180deg, #edf2f7 0%, #e5ebf1 48%, #f7fafc 100%);
             color: var(--ink);
         }
         [data-testid="stHeader"] {
-            background: rgba(246, 248, 251, 0.86);
-            backdrop-filter: blur(12px);
+            display: none;
         }
         .block-container {
-            padding-top: 1.15rem;
+            padding-top: 0;
             padding-bottom: 2.4rem;
             max-width: 1500px;
         }
         h1, h2, h3 {
             letter-spacing: 0;
         }
+        .top-nav {
+            align-items: center;
+            background: #151922;
+            border-radius: 0;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18);
+            color: #f8fafc;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 18px;
+            margin: 0 -0.4rem 28px;
+            padding: 10px 18px;
+        }
+        .nav-brand {
+            align-items: center;
+            display: inline-flex;
+            gap: 10px;
+            min-width: 210px;
+        }
+        .nav-logo {
+            align-items: center;
+            background: linear-gradient(135deg, #334155, #55c7f7);
+            border-radius: 12px;
+            display: inline-flex;
+            font-size: 1rem;
+            font-weight: 900;
+            height: 36px;
+            justify-content: center;
+            width: 36px;
+        }
+        .nav-title {
+            font-size: 1.05rem;
+            font-weight: 900;
+        }
+        .nav-links {
+            display: flex;
+            gap: 18px;
+            justify-content: center;
+        }
+        .nav-link {
+            border-radius: 999px;
+            color: #cbd5e1;
+            font-size: 0.88rem;
+            font-weight: 850;
+            padding: 9px 14px;
+        }
+        .nav-link.active {
+            background: #75d7ff;
+            color: #07111f;
+        }
+        .nav-actions {
+            align-items: center;
+            display: flex;
+            gap: 8px;
+            justify-content: flex-end;
+        }
+        .nav-pill {
+            align-items: center;
+            background: #ffffff;
+            border-radius: 999px;
+            color: #0f172a;
+            display: inline-flex;
+            font-size: 0.82rem;
+            font-weight: 900;
+            min-height: 34px;
+            padding: 7px 12px;
+        }
         .hero {
-            background:
-                linear-gradient(135deg, #0f2746 0%, #173b66 54%, #10263f 100%);
-            border: 1px solid rgba(15, 39, 70, 0.25);
-            border-radius: 10px;
-            padding: 18px 22px;
-            box-shadow: 0 18px 48px rgba(15, 23, 42, 0.14);
+            background: #ffffff;
+            border: 1px solid #e5ebf1;
+            border-radius: 28px;
+            box-shadow: 0 20px 54px rgba(15, 23, 42, 0.13);
+            overflow: hidden;
+            padding: 0;
         }
         .hero-topline {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 16px;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
+            padding: 28px 30px 0;
         }
         .brand-mark {
-            background: rgba(255, 255, 255, 0.12);
-            border: 1px solid rgba(255, 255, 255, 0.28);
-            border-radius: 8px;
-            color: #ffffff;
+            background: var(--primary-soft);
+            border: 1px solid #c8efff;
+            border-radius: 12px;
+            color: #0369a1;
             font-size: 0.85rem;
             font-weight: 900;
             padding: 8px 10px;
         }
         .status-chip {
-            background: rgba(236, 253, 245, 0.14);
-            border: 1px solid rgba(187, 247, 208, 0.30);
+            background: var(--primary-soft);
+            border: 1px solid #c8efff;
             border-radius: 999px;
-            color: #d1fae5;
+            color: #0369a1;
             font-size: 0.78rem;
             font-weight: 800;
             padding: 7px 11px;
             white-space: nowrap;
         }
         .eyebrow {
-            color: #93c5fd;
+            color: #55c7f7;
             font-weight: 800;
             font-size: 0.78rem;
             letter-spacing: 0.08em;
@@ -155,33 +222,35 @@ def apply_theme() -> None:
             margin-bottom: 0.55rem;
         }
         .hero-title {
-            color: #ffffff;
-            font-size: 2.18rem;
-            font-weight: 850;
+            color: #111827;
+            font-size: 3.05rem;
+            font-weight: 950;
             line-height: 1.08;
-            margin-bottom: 0.52rem;
+            margin-bottom: 0.7rem;
         }
         .hero-copy {
-            color: #d6e2f1;
+            color: #475569;
             max-width: 820px;
-            font-size: 0.98rem;
-            line-height: 1.48;
+            font-size: 1rem;
+            font-weight: 650;
+            line-height: 1.55;
             margin: 0;
         }
         .hero-grid {
             display: grid;
-            grid-template-columns: minmax(0, 1.9fr) minmax(280px, 0.75fr);
+            grid-template-columns: minmax(0, 1.6fr) minmax(320px, 0.78fr);
             gap: 18px;
             align-items: center;
+            padding: 0 30px 30px;
         }
         .guardrail-card {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            border-radius: 10px;
-            padding: 15px;
+            background: #f7fafc;
+            border: 1px solid #d8e1ec;
+            border-radius: 18px;
+            padding: 18px;
         }
         .guardrail-title {
-            color: #dbeafe;
+            color: #334155;
             font-size: 0.82rem;
             font-weight: 850;
             letter-spacing: 0.06em;
@@ -189,7 +258,7 @@ def apply_theme() -> None:
             margin-bottom: 8px;
         }
         .guardrail-copy {
-            color: #e2e8f0;
+            color: #334155;
             font-size: 0.9rem;
             line-height: 1.45;
         }
@@ -200,13 +269,60 @@ def apply_theme() -> None:
             margin-top: 12px;
         }
         .pill {
-            background: rgba(255, 255, 255, 0.10);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            border-radius: 8px;
-            color: #eff6ff;
+            background: #f8fafc;
+            border: 1px solid #d8e1ec;
+            border-radius: 10px;
+            color: #334155;
             font-size: 0.82rem;
             font-weight: 700;
             padding: 7px 11px;
+        }
+        .hero-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 22px;
+        }
+        .hero-button {
+            border-radius: 14px;
+            display: inline-flex;
+            font-size: 0.92rem;
+            font-weight: 900;
+            line-height: 1.2;
+            padding: 12px 18px;
+            white-space: nowrap;
+        }
+        .hero-button.secondary {
+            background: #ffffff;
+            border: 1px solid #d8e1ec;
+            color: #0f172a;
+        }
+        .hero-button.primary {
+            background: #55c7f7;
+            border: 1px solid #55c7f7;
+            box-shadow: 0 12px 26px rgba(85, 199, 247, 0.28);
+            color: #07111f;
+        }
+        .hero-footer {
+            align-items: center;
+            background: #f8fafc;
+            border-top: 1px solid #e5ebf1;
+            color: #475569;
+            display: flex;
+            font-size: 0.86rem;
+            font-weight: 850;
+            gap: 8px;
+            padding: 15px 30px;
+        }
+        .hero-spark {
+            align-items: center;
+            background: var(--primary-soft);
+            border-radius: 999px;
+            color: #0ea5e9;
+            display: inline-flex;
+            height: 28px;
+            justify-content: center;
+            width: 28px;
         }
         .demo-flow {
             display: grid;
@@ -753,12 +869,40 @@ def apply_theme() -> None:
             padding-top: 12px;
         }
         @media (max-width: 760px) {
+            .top-nav {
+                grid-template-columns: 1fr;
+                gap: 10px;
+                margin-left: -1rem;
+                margin-right: -1rem;
+            }
+            .nav-brand {
+                justify-content: flex-start;
+                min-width: 0;
+            }
+            .nav-actions {
+                justify-content: flex-start;
+            }
+            .nav-links {
+                justify-content: flex-start;
+                flex-wrap: wrap;
+                overflow-x: visible;
+                padding-bottom: 2px;
+            }
             .hero-title {
                 font-size: 1.8rem;
             }
-            .hero-topline,
+            .hero-topline {
+                display: flex;
+                flex-wrap: wrap;
+                padding: 28px 16px 0;
+            }
             .hero-grid {
                 display: block;
+                padding: 0 16px 24px;
+            }
+            .hero-actions {
+                flex-wrap: wrap;
+                justify-content: flex-start;
             }
             .guardrail-card {
                 margin-top: 16px;
@@ -1240,6 +1384,30 @@ def render_detection(name: str, label: str) -> None:
     )
 
 
+def render_top_nav() -> None:
+    st.markdown(
+        """
+        <div class="top-nav">
+            <div class="nav-brand">
+                <div class="nav-logo">NO</div>
+                <div class="nav-title">Name Origin</div>
+            </div>
+            <div class="nav-links">
+                <span class="nav-link active">Dashboard</span>
+                <span class="nav-link">Matcher</span>
+                <span class="nav-link">Conventions</span>
+                <span class="nav-link">Evaluation</span>
+            </div>
+            <div class="nav-actions">
+                <span class="nav-pill">Local LLM</span>
+                <span class="nav-pill">Demo</span>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
 def render_hero() -> None:
     st.markdown(
         """
@@ -1250,7 +1418,7 @@ def render_hero() -> None:
             </div>
             <div class="hero-grid">
                 <div>
-                    <div class="eyebrow">Entity Resolution Demo</div>
+                    <div class="eyebrow">Command Center</div>
                     <div class="hero-title">Name Origin Intelligence</div>
                     <p class="hero-copy">
                         Compare a standard name-matching baseline with a convention-aware matcher
@@ -1270,7 +1438,15 @@ def render_hero() -> None:
                         This describes name structure only. It does not infer race, ethnicity,
                         nationality, birthplace, identity, or personal background.
                     </div>
+                    <div class="hero-actions">
+                        <span class="hero-button secondary">View metrics</span>
+                        <span class="hero-button primary">Test names -></span>
+                    </div>
                 </div>
+            </div>
+            <div class="hero-footer">
+                <span class="hero-spark">*</span>
+                <span>6,000 benchmark rows · local gray-zone LLM review · explainable convention-aware decisions</span>
             </div>
         </div>
         """,
@@ -1638,6 +1814,7 @@ def render_evaluation_tab(
 def main() -> None:
     st.set_page_config(page_title="Name Origin Intelligence", layout="wide")
     apply_theme()
+    render_top_nav()
     render_hero()
     baseline_rows, smart_rows, impact_rows, family_rows = load_metrics()
     overview_tab, matcher_tab, logic_tab, evaluation_tab = st.tabs(

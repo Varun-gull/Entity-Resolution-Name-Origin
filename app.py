@@ -105,9 +105,9 @@ def apply_theme() -> None:
             backdrop-filter: blur(12px);
         }
         .block-container {
-            padding-top: 1.6rem;
-            padding-bottom: 3rem;
-            max-width: 1240px;
+            padding-top: 1.15rem;
+            padding-bottom: 2.4rem;
+            max-width: 1500px;
         }
         h1, h2, h3 {
             letter-spacing: 0;
@@ -117,7 +117,7 @@ def apply_theme() -> None:
                 linear-gradient(135deg, #0f2746 0%, #173b66 54%, #10263f 100%);
             border: 1px solid rgba(15, 39, 70, 0.25);
             border-radius: 10px;
-            padding: 26px 28px;
+            padding: 18px 22px;
             box-shadow: 0 18px 48px rgba(15, 23, 42, 0.14);
         }
         .hero-topline {
@@ -125,7 +125,7 @@ def apply_theme() -> None:
             align-items: center;
             justify-content: space-between;
             gap: 16px;
-            margin-bottom: 18px;
+            margin-bottom: 10px;
         }
         .brand-mark {
             background: rgba(255, 255, 255, 0.12);
@@ -156,23 +156,23 @@ def apply_theme() -> None:
         }
         .hero-title {
             color: #ffffff;
-            font-size: 2.65rem;
+            font-size: 2.18rem;
             font-weight: 850;
             line-height: 1.08;
-            margin-bottom: 0.75rem;
+            margin-bottom: 0.52rem;
         }
         .hero-copy {
             color: #d6e2f1;
             max-width: 820px;
-            font-size: 1.03rem;
-            line-height: 1.55;
+            font-size: 0.98rem;
+            line-height: 1.48;
             margin: 0;
         }
         .hero-grid {
             display: grid;
-            grid-template-columns: minmax(0, 1.7fr) minmax(280px, 0.86fr);
+            grid-template-columns: minmax(0, 1.9fr) minmax(280px, 0.75fr);
             gap: 18px;
-            align-items: end;
+            align-items: center;
         }
         .guardrail-card {
             background: rgba(255, 255, 255, 0.08);
@@ -197,7 +197,7 @@ def apply_theme() -> None:
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
-            margin-top: 18px;
+            margin-top: 12px;
         }
         .pill {
             background: rgba(255, 255, 255, 0.10);
@@ -220,6 +220,18 @@ def apply_theme() -> None:
             border-radius: 10px;
             padding: 14px;
             min-height: 136px;
+        }
+        .dashboard-panel {
+            background: rgba(255, 255, 255, 0.78);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 14px;
+        }
+        .dashboard-panel.tight {
+            padding: 12px;
+        }
+        .dashboard-panel .section-label:first-child {
+            margin-top: 0;
         }
         .flow-index {
             background: var(--cyan-soft);
@@ -251,7 +263,7 @@ def apply_theme() -> None:
             font-size: 1rem;
             font-weight: 820;
             letter-spacing: 0.01em;
-            margin: 1.35rem 0 0.65rem;
+            margin: 1rem 0 0.55rem;
         }
         .section-subtitle {
             color: var(--muted);
@@ -263,7 +275,7 @@ def apply_theme() -> None:
             border: 1px solid var(--line);
             border-radius: 10px;
             padding: 18px;
-            min-height: 198px;
+            min-height: 168px;
             box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
         }
         .decision-card.good {
@@ -601,7 +613,7 @@ def apply_theme() -> None:
             display: grid;
             grid-template-columns: 28px 1fr;
             gap: 10px;
-            padding: 10px 0;
+            padding: 8px 0;
             border-bottom: 1px solid #e2e8f0;
         }
         .method-step:last-child {
@@ -722,7 +734,7 @@ def apply_theme() -> None:
             border-radius: 10px;
             gap: 4px;
             padding: 6px;
-            margin-top: 16px;
+            margin-top: 12px;
         }
         div[data-testid="stTabs"] [data-baseweb="tab"] {
             border-radius: 8px;
@@ -1579,12 +1591,18 @@ def render_gray_zone_review(tiebreaker) -> None:
     render_tiebreaker_panel(tiebreaker)
 
 
-def render_detected_structure(name_a: str, name_b: str) -> None:
+def render_detected_structure(name_a: str, name_b: str, compact: bool = False) -> None:
     st.markdown('<div class="section-label">Detected Name Structure</div>', unsafe_allow_html=True)
     st.markdown(
         '<div class="section-subtitle">These are structural signals in the strings, not demographic labels.</div>',
         unsafe_allow_html=True,
     )
+    if compact:
+        render_detection(name_a, "First record")
+        st.markdown('<div style="height: 10px;"></div>', unsafe_allow_html=True)
+        render_detection(name_b, "Second record")
+        return
+
     det_col_a, det_col_b = st.columns(2)
     with det_col_a:
         render_detection(name_a, "First record")
@@ -1593,15 +1611,15 @@ def render_detected_structure(name_a: str, name_b: str) -> None:
 
 
 def render_live_matcher_tab() -> None:
-    name_a, name_b = render_name_pair_workspace()
-    baseline = score_pair(name_a, name_b)
-    smart = score_pair_convention_aware(name_a, name_b)
-    tiebreaker = review_pair(name_a, name_b, log_path=None)
-    render_decision_review(baseline, smart, tiebreaker)
-    structure_tab, review_tab = st.tabs(["Detected Structure", "Gray-Zone Review"])
-    with structure_tab:
-        render_detected_structure(name_a, name_b)
-    with review_tab:
+    control_col, result_col = st.columns([0.34, 0.66], gap="large")
+    with control_col:
+        name_a, name_b = render_name_pair_workspace()
+        baseline = score_pair(name_a, name_b)
+        smart = score_pair_convention_aware(name_a, name_b)
+        tiebreaker = review_pair(name_a, name_b, log_path=None)
+        render_detected_structure(name_a, name_b, compact=True)
+    with result_col:
+        render_decision_review(baseline, smart, tiebreaker)
         render_gray_zone_review(tiebreaker)
 
 

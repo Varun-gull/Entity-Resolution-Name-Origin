@@ -107,7 +107,9 @@ def apply_theme() -> None:
         .block-container {
             padding-top: 0;
             padding-bottom: 2.4rem;
-            max-width: 1500px;
+            max-width: none;
+            padding-left: 2.1rem;
+            padding-right: 2.1rem;
         }
         h1, h2, h3 {
             letter-spacing: 0;
@@ -119,7 +121,7 @@ def apply_theme() -> None:
             box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18);
             color: #f8fafc;
             display: grid;
-            grid-template-columns: auto 1fr auto;
+            grid-template-columns: auto 1fr;
             gap: 18px;
             margin: 0 -0.4rem 28px;
             padding: 10px 18px;
@@ -152,14 +154,19 @@ def apply_theme() -> None:
         }
         .nav-link {
             border-radius: 999px;
-            color: #cbd5e1;
+            color: #cbd5e1 !important;
             font-size: 0.88rem;
             font-weight: 850;
             padding: 9px 14px;
+            text-decoration: none !important;
+        }
+        .nav-link:hover {
+            color: #ffffff !important;
+            text-decoration: none !important;
         }
         .nav-link.active {
             background: #75d7ff;
-            color: #07111f;
+            color: #07111f !important;
         }
         .nav-actions {
             align-items: center;
@@ -272,10 +279,16 @@ def apply_theme() -> None:
             background: #f8fafc;
             border: 1px solid #d8e1ec;
             border-radius: 10px;
-            color: #334155;
+            color: #334155 !important;
             font-size: 0.82rem;
             font-weight: 700;
             padding: 7px 11px;
+            text-decoration: none !important;
+        }
+        .pill:hover {
+            border-color: #55c7f7;
+            color: #0369a1 !important;
+            text-decoration: none !important;
         }
         .hero-actions {
             display: flex;
@@ -290,18 +303,22 @@ def apply_theme() -> None:
             font-weight: 900;
             line-height: 1.2;
             padding: 12px 18px;
+            text-decoration: none !important;
             white-space: nowrap;
+        }
+        .hero-button:hover {
+            text-decoration: none !important;
         }
         .hero-button.secondary {
             background: #ffffff;
             border: 1px solid #d8e1ec;
-            color: #0f172a;
+            color: #0f172a !important;
         }
         .hero-button.primary {
             background: #55c7f7;
             border: 1px solid #55c7f7;
             box-shadow: 0 12px 26px rgba(85, 199, 247, 0.28);
-            color: #07111f;
+            color: #07111f !important;
         }
         .hero-footer {
             align-items: center;
@@ -1384,23 +1401,40 @@ def render_detection(name: str, label: str) -> None:
     )
 
 
-def render_top_nav() -> None:
+NAV_ITEMS = {
+    "overview": "Overview",
+    "matcher": "Matcher",
+    "conventions": "Conventions",
+    "evaluation": "Evaluation",
+}
+
+
+def query_value(name: str, default: str) -> str:
+    value = st.query_params.get(name, default)
+    if isinstance(value, list):
+        return value[0] if value else default
+    return value
+
+
+def selected_view() -> str:
+    view = query_value("view", "overview").lower()
+    return view if view in NAV_ITEMS else "overview"
+
+
+def render_top_nav(active_view: str) -> None:
+    nav_links = "".join(
+        f'<a class="nav-link {"active" if key == active_view else ""}" href="/?view={key}" target="_self">{escape(label)}</a>'
+        for key, label in NAV_ITEMS.items()
+    )
     st.markdown(
-        """
+        f"""
         <div class="top-nav">
             <div class="nav-brand">
                 <div class="nav-logo">NO</div>
                 <div class="nav-title">Name Origin</div>
             </div>
             <div class="nav-links">
-                <span class="nav-link active">Dashboard</span>
-                <span class="nav-link">Matcher</span>
-                <span class="nav-link">Conventions</span>
-                <span class="nav-link">Evaluation</span>
-            </div>
-            <div class="nav-actions">
-                <span class="nav-pill">Local LLM</span>
-                <span class="nav-pill">Demo</span>
+                {nav_links}
             </div>
         </div>
         """,
@@ -1426,10 +1460,10 @@ def render_hero() -> None:
                         transliteration affect the final match decision.
                     </p>
                     <div class="pill-row">
-                        <span class="pill">Baseline comparison</span>
-                        <span class="pill">Specific name-pattern reasoning</span>
-                        <span class="pill">Gray-zone escalation</span>
-                        <span class="pill">Dataset-level evaluation</span>
+                        <a class="pill" href="/?view=matcher" target="_self">Baseline comparison</a>
+                        <a class="pill" href="/?view=matcher" target="_self">Specific name-pattern reasoning</a>
+                        <a class="pill" href="/?view=matcher" target="_self">Gray-zone escalation</a>
+                        <a class="pill" href="/?view=evaluation" target="_self">Dataset-level evaluation</a>
                     </div>
                 </div>
                 <div class="guardrail-card">
@@ -1439,8 +1473,8 @@ def render_hero() -> None:
                         nationality, birthplace, identity, or personal background.
                     </div>
                     <div class="hero-actions">
-                        <span class="hero-button secondary">View metrics</span>
-                        <span class="hero-button primary">Test names -></span>
+                        <a class="hero-button secondary" href="/?view=evaluation" target="_self">View metrics</a>
+                        <a class="hero-button primary" href="/?view=matcher" target="_self">Test names -></a>
                     </div>
                 </div>
             </div>
@@ -1787,15 +1821,16 @@ def render_detected_structure(name_a: str, name_b: str, compact: bool = False) -
 
 
 def render_live_matcher_tab() -> None:
-    control_col, result_col = st.columns([0.34, 0.66], gap="large")
-    with control_col:
-        name_a, name_b = render_name_pair_workspace()
-        baseline = score_pair(name_a, name_b)
-        smart = score_pair_convention_aware(name_a, name_b)
-        tiebreaker = review_pair(name_a, name_b, log_path=None)
-        render_detected_structure(name_a, name_b, compact=True)
+    name_a, name_b = render_name_pair_workspace()
+    baseline = score_pair(name_a, name_b)
+    smart = score_pair_convention_aware(name_a, name_b)
+    tiebreaker = review_pair(name_a, name_b, log_path=None)
+
+    result_col, audit_col = st.columns([0.66, 0.34], gap="large")
     with result_col:
         render_decision_review(baseline, smart, tiebreaker)
+    with audit_col:
+        render_detected_structure(name_a, name_b, compact=True)
         render_gray_zone_review(tiebreaker)
 
 
@@ -1814,20 +1849,19 @@ def render_evaluation_tab(
 def main() -> None:
     st.set_page_config(page_title="Name Origin Intelligence", layout="wide")
     apply_theme()
-    render_top_nav()
-    render_hero()
+    active_view = selected_view()
+    render_top_nav(active_view)
     baseline_rows, smart_rows, impact_rows, family_rows = load_metrics()
-    overview_tab, matcher_tab, logic_tab, evaluation_tab = st.tabs(
-        ["Overview", "Live Matcher", "Convention Logic", "Evaluation"]
-    )
-    with overview_tab:
+
+    if active_view == "overview":
+        render_hero()
         render_impact_visuals(impact_rows, family_rows)
         render_demo_flow()
-    with matcher_tab:
+    elif active_view == "matcher":
         render_live_matcher_tab()
-    with logic_tab:
+    elif active_view == "conventions":
         render_convention_guide()
-    with evaluation_tab:
+    elif active_view == "evaluation":
         render_evaluation_tab(baseline_rows, smart_rows)
 
 

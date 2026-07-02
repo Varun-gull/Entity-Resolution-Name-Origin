@@ -26,10 +26,20 @@ NICKNAMES = {
     "kate": "katherine",
     "liz": "elizabeth",
     "maggie": "margaret",
+    "joey": "joseph",
+    "ted": "theodore",
     "tom": "thomas",
 }
 PARTICLES = {"al", "da", "de", "del", "della", "der", "di", "du", "la", "le", "van", "von"}
 PATRONYMIC_MARKERS = {"bin", "ibn", "bint", "bt"}
+ROMANIZATION_ALIASES = {
+    "chang": "zhang",
+    "hasan": "hassan",
+    "chou": "zhou",
+    "chow": "zhou",
+    "hsiao": "xiao",
+    "rongfa": "runfa",
+}
 SMART_MATCH_THRESHOLD = 0.84
 
 
@@ -68,6 +78,14 @@ def _canonical_nickname(token: str) -> str:
 
 def _canonical_tokens(tokens: list[str]) -> list[str]:
     return [_canonical_nickname(token) for token in tokens]
+
+
+def _canonical_romanized_token(token: str) -> str:
+    return ROMANIZATION_ALIASES.get(token, token)
+
+
+def _canonical_romanized_tokens(tokens: list[str]) -> list[str]:
+    return [_canonical_romanized_token(token) for token in tokens]
 
 
 def _token_set_score(tokens_a: list[str], tokens_b: list[str]) -> float:
@@ -127,7 +145,7 @@ def _compound_surname_score(tokens_a: list[str], tokens_b: list[str]) -> float |
     if not tokens_a or not tokens_b:
         return None
     shared = set(tokens_a) & set(tokens_b)
-    if tokens_a[0] == tokens_b[0] and len(shared) >= 2:
+    if tokens_a[0] == tokens_b[0] and len(shared) >= 3:
         return 0.90
     return None
 
@@ -173,6 +191,56 @@ def score_pair_convention_aware(name_a: str, name_b: str) -> ConventionAwareMatc
         rule = "initial_expansion"
         explanation = "Raised score because initials align with expanded tokens."
 
+    transliterated = None
+    if detection_a.needs_transliteration or detection_b.needs_transliteration:
+        transliterated = transliteration_score(name_a, name_b)
+    if transliterated and transliterated.score > score and transliterated.score >= SMART_MATCH_THRESHOLD:
+        score = transliterated.score
+        rule = "transliteration_alias"
+        explanation = transliterated.explanation
+
+    nickname_score = _token_set_score(_canonical_tokens(tokens_a), _canonical_tokens(tokens_b))
+    if nickname_score > score and nickname_score >= SMART_MATCH_THRESHOLD:
+        score = nickname_score
+        rule = "nickname_normalization"
+        explanation = "Raised score after normalizing common nickname variants."
+
+    romanized_tokens_a = _canonical_romanized_tokens(tokens_a)
+    romanized_tokens_b = _canonical_romanized_tokens(tokens_b)
+    romanized_score = _token_set_score(romanized_tokens_a, romanized_tokens_b)
+    romanization_changed = romanized_tokens_a != tokens_a or romanized_tokens_b != tokens_b
+    if romanization_changed and romanized_score >= SMART_MATCH_THRESHOLD and (romanized_score > score or rule == "baseline"):
+        score = max(score, romanized_score)
+        rule = "romanization_variant"
+        explanation = "Raised score after normalizing known romanization variants."
+
+    family_order_score = _family_name_first_score(tokens_a, tokens_b)
+    if family_order_score and family_order_score > score:
+        score = family_order_score
+        rule = "family_name_order"
+        explanation = "Raised score because tokens match after family/given order reversal."
+
+    particle_score = _token_set_score(_without_particles(tokens_a), _without_particles(tokens_b))
+    if particle_score > score and particle_score >= SMART_MATCH_THRESHOLD:
+        score = particle_score
+        rule = "particle_folding"
+        explanation = "Raised score after folding name particles."
+
+    patronymic_tokens_a = _without_patronymic_markers(romanized_tokens_a)
+    patronymic_tokens_b = _without_patronymic_markers(romanized_tokens_b)
+    patronymic_score = _token_set_score(patronymic_tokens_a, patronymic_tokens_b)
+    has_patronymic_signal = detection_a.has_patronymic_marker or detection_b.has_patronymic_marker
+    if has_patronymic_signal and patronymic_score >= SMART_MATCH_THRESHOLD and (patronymic_score > score or rule == "baseline"):
+        score = max(score, patronymic_score)
+        rule = "patronymic_marker_folding"
+        explanation = "Raised score after folding patronymic markers."
+
+    compound_score = _compound_surname_score(tokens_a, tokens_b)
+    if compound_score and compound_score > score:
+        score = compound_score
+        rule = "compound_surname_overlap"
+        explanation = "Raised score because given name and compound surname tokens overlap."
+
     guard = None
     if not detection_a.needs_transliteration and not detection_b.needs_transliteration:
         guard = _negative_token_overlap_guard(tokens_a, tokens_b)
@@ -180,47 +248,6 @@ def score_pair_convention_aware(name_a: str, name_b: str) -> ConventionAwareMatc
         score, reason = guard
         rule = "token_role_guard"
         explanation = f"Lowered score because the pair has {reason}."
-    else:
-        transliterated = None
-        if detection_a.needs_transliteration or detection_b.needs_transliteration:
-            transliterated = transliteration_score(name_a, name_b)
-        if transliterated and transliterated.score > score and transliterated.score >= SMART_MATCH_THRESHOLD:
-            score = transliterated.score
-            rule = "transliteration_alias"
-            explanation = transliterated.explanation
-
-        nickname_score = _token_set_score(_canonical_tokens(tokens_a), _canonical_tokens(tokens_b))
-        if nickname_score > score and nickname_score >= SMART_MATCH_THRESHOLD:
-            score = nickname_score
-            rule = "nickname_normalization"
-            explanation = "Raised score after normalizing common nickname variants."
-
-        family_order_score = _family_name_first_score(tokens_a, tokens_b)
-        if family_order_score and family_order_score > score:
-            score = family_order_score
-            rule = "family_name_order"
-            explanation = "Raised score because tokens match after family/given order reversal."
-
-        particle_score = _token_set_score(_without_particles(tokens_a), _without_particles(tokens_b))
-        if particle_score > score and particle_score >= SMART_MATCH_THRESHOLD:
-            score = particle_score
-            rule = "particle_folding"
-            explanation = "Raised score after folding name particles."
-
-        patronymic_score = _token_set_score(
-            _without_patronymic_markers(tokens_a),
-            _without_patronymic_markers(tokens_b),
-        )
-        if patronymic_score > score and patronymic_score >= SMART_MATCH_THRESHOLD:
-            score = patronymic_score
-            rule = "patronymic_marker_folding"
-            explanation = "Raised score after folding patronymic markers."
-
-        compound_score = _compound_surname_score(tokens_a, tokens_b)
-        if compound_score and compound_score > score:
-            score = compound_score
-            rule = "compound_surname_overlap"
-            explanation = "Raised score because given name and compound surname tokens overlap."
 
     rounded_score = round(score, 4)
     return ConventionAwareMatchResult(

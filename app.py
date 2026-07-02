@@ -9,7 +9,7 @@ from pathlib import Path
 
 import streamlit as st
 
-from src.name_origin.baseline_matcher import score_pair
+from src.name_origin.baseline_matcher import normalize_name, score_pair
 from src.name_origin.convention_aware_matcher import score_pair_convention_aware
 from src.name_origin.convention_detector import detect_convention
 from src.name_origin.evaluate_baseline import compute_metrics, read_name_pairs
@@ -54,6 +54,7 @@ DATASETS = {
     "Wikidata labels/aliases": Path("data/wikidata_name_pairs.csv"),
     "Cross-script evaluation": Path("data/cross_script_name_pairs.csv"),
 }
+EVALUATION_CACHE_VERSION = "matcher-safety-2026-07-02"
 SURNAME_PARTICLES = {"al", "da", "de", "del", "della", "der", "di", "du", "la", "le", "van", "von"}
 PATRONYMIC_MARKERS = {"bin", "ibn", "bint", "bt"}
 NICKNAME_PAIRS = {
@@ -567,7 +568,7 @@ def apply_theme() -> None:
         }
         .impact-kpis {
             display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
             gap: 12px;
             margin-bottom: 14px;
         }
@@ -597,11 +598,41 @@ def apply_theme() -> None:
             font-weight: 800;
             margin-top: 5px;
         }
+        .impact-kpi-note.neutral {
+            color: var(--muted);
+        }
+        .impact-kpi-note.warning {
+            color: var(--red);
+        }
         .impact-grid {
             display: grid;
             grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
             gap: 14px;
             align-items: start;
+        }
+        .caught-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .caught-card {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 12px;
+        }
+        .caught-title {
+            color: var(--ink);
+            font-size: 0.9rem;
+            font-weight: 900;
+            line-height: 1.35;
+        }
+        .caught-note {
+            color: var(--muted);
+            font-size: 0.8rem;
+            line-height: 1.4;
+            margin-top: 6px;
         }
         .visual-panel {
             background: var(--panel);
@@ -1229,7 +1260,8 @@ def convention_aware_steps(smart) -> list[tuple[str, str]]:
 
 
 @st.cache_data
-def load_evaluations() -> dict[str, list[dict[str, object]]]:
+def load_evaluations(cache_version: str = EVALUATION_CACHE_VERSION) -> dict[str, list[dict[str, object]]]:
+    _ = cache_version
     evaluations = {}
     for label, path in DATASETS.items():
         rows = read_name_pairs(path)
@@ -1270,6 +1302,26 @@ def load_metrics() -> tuple[list[dict[str, object]], list[dict[str, object]], li
                 "F1 Lift": smart_metrics.f1 - baseline_metrics.f1,
                 "Accuracy Lift": smart_metrics.accuracy - baseline_metrics.accuracy,
                 "Errors Reduced": (baseline_metrics.fp + baseline_metrics.fn) - (smart_metrics.fp + smart_metrics.fn),
+                "Recovered Positives": sum(
+                    1
+                    for row in evaluated
+                    if row["expected"] is True and row["baseline_predicted"] is False and row["predicted"] is True
+                ),
+                "Corrected False Matches": sum(
+                    1
+                    for row in evaluated
+                    if row["expected"] is False and row["baseline_predicted"] is True and row["predicted"] is False
+                ),
+                "Added False Negatives": sum(
+                    1
+                    for row in evaluated
+                    if row["expected"] is True and row["baseline_predicted"] is True and row["predicted"] is False
+                ),
+                "Added False Positives": sum(
+                    1
+                    for row in evaluated
+                    if row["expected"] is False and row["baseline_predicted"] is False and row["predicted"] is True
+                ),
             }
         )
 
@@ -1346,7 +1398,32 @@ def render_impact_visuals(impact_rows: list[dict[str, object]], family_rows: lis
     smart = primary["Convention"]
     rows = int(primary["Rows"])
     errors_reduced = int(primary["Errors Reduced"])
+    recovered_positives = int(primary["Recovered Positives"])
+    corrected_false_matches = int(primary["Corrected False Matches"])
+    added_false_negatives = int(primary["Added False Negatives"])
+    added_false_positives = int(primary["Added False Positives"])
     primary_label = display_dataset_label(str(primary["Dataset"]))
+    added_negative_note_class = "neutral" if added_false_negatives == 0 else "warning"
+    added_positive_note_class = "neutral" if added_false_positives == 0 else "warning"
+    corrected_examples = []
+    seen_examples = set()
+    for row in load_evaluations()[str(primary["Dataset"])]:
+        if not (row["expected"] is False and row["baseline_predicted"] is True and row["predicted"] is False):
+            continue
+        example_key = (normalize_name(str(row["primary_name"])), normalize_name(str(row["variant_name"])))
+        if example_key in seen_examples:
+            continue
+        seen_examples.add(example_key)
+        corrected_examples.append(row)
+        if len(corrected_examples) == 4:
+            break
+    corrected_cards = "".join(
+        '<div class="caught-card">'
+        f'<div class="caught-title">{escape(str(row["primary_name"]))} vs {escape(str(row["variant_name"]))}</div>'
+        f'<div class="caught-note">Baseline called match at {format_score(float(row["baseline_score"]))}; convention-aware caught it as no match using {escape(rule_label(str(row["rule"])))}.</div>'
+        "</div>"
+        for row in corrected_examples
+    )
 
     metric_bars = "".join(
         [
@@ -1390,11 +1467,34 @@ def render_impact_visuals(impact_rows: list[dict[str, object]], family_rows: lis
                     <div class="impact-kpi-note">{percent_text(baseline.accuracy)} -> {percent_text(smart.accuracy)}</div>
                 </div>
                 <div class="impact-kpi">
+                    <div class="impact-kpi-label">Baseline misses recovered</div>
+                    <div class="impact-kpi-value">{recovered_positives:,}</div>
+                    <div class="impact-kpi-note">true matches baseline missed</div>
+                </div>
+                <div class="impact-kpi">
+                    <div class="impact-kpi-label">False matches caught</div>
+                    <div class="impact-kpi-value">{corrected_false_matches:,}</div>
+                    <div class="impact-kpi-note">baseline match calls corrected</div>
+                </div>
+                <div class="impact-kpi">
                     <div class="impact-kpi-label">Errors reduced</div>
                     <div class="impact-kpi-value">{signed_int_text(errors_reduced)}</div>
                     <div class="impact-kpi-note">fewer wrong calls</div>
                 </div>
+                <div class="impact-kpi">
+                    <div class="impact-kpi-label">New false negatives</div>
+                    <div class="impact-kpi-value">{added_false_negatives:,}</div>
+                    <div class="impact-kpi-note {added_negative_note_class}">matches lost vs baseline</div>
+                </div>
+                <div class="impact-kpi">
+                    <div class="impact-kpi-label">New false positives</div>
+                    <div class="impact-kpi-value">{added_false_positives:,}</div>
+                    <div class="impact-kpi-note {added_positive_note_class}">non-matches added vs baseline</div>
+                </div>
             </div>
+            <div class="visual-title">Specific Baseline False Matches Caught</div>
+            <div class="visual-subtitle">These are negative pairs where the baseline said match, but the convention-aware matcher corrected the call.</div>
+            <div class="caught-grid">{corrected_cards}</div>
             <div class="impact-grid">
                 <div class="visual-panel">
                     <div class="visual-title">Overall Metric Movement</div>

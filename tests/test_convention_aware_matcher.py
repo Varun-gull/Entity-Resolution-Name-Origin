@@ -1,5 +1,8 @@
 import unittest
+from pathlib import Path
 
+from src.name_origin.evaluate_baseline import read_name_pairs
+from src.name_origin.evaluate_convention_aware import evaluate_rows
 from src.name_origin.convention_aware_matcher import score_pair_convention_aware
 
 
@@ -50,6 +53,45 @@ class ConventionAwareMatcherTest(unittest.TestCase):
         self.assertTrue(result.decision)
         self.assertEqual(result.rule, "transliteration_alias")
         self.assertGreater(result.score, result.baseline_score)
+
+    def test_patronymic_variant_does_not_become_new_false_negative(self):
+        result = score_pair_convention_aware("Hassan ibn Ali", "Hasan bin Ali")
+        self.assertTrue(result.decision)
+        self.assertEqual(result.rule, "patronymic_marker_folding")
+
+    def test_romanization_variant_does_not_become_new_false_negative(self):
+        result = score_pair_convention_aware("Chou Yun Fat", "Chow Yun Fat")
+        self.assertTrue(result.decision)
+        self.assertEqual(result.rule, "romanization_variant")
+
+    def test_benchmark_adds_no_new_errors_against_baseline(self):
+        rows = read_name_pairs(Path("data/week2_name_pairs.csv"))
+        evaluated = evaluate_rows(rows)
+        added_false_negatives = [
+            row
+            for row in evaluated
+            if row["expected"] is True and row["baseline_predicted"] is True and row["predicted"] is False
+        ]
+        added_false_positives = [
+            row
+            for row in evaluated
+            if row["expected"] is False and row["baseline_predicted"] is False and row["predicted"] is True
+        ]
+        recovered_positives = [
+            row
+            for row in evaluated
+            if row["expected"] is True and row["baseline_predicted"] is False and row["predicted"] is True
+        ]
+        corrected_false_matches = [
+            row
+            for row in evaluated
+            if row["expected"] is False and row["baseline_predicted"] is True and row["predicted"] is False
+        ]
+
+        self.assertEqual(added_false_negatives, [])
+        self.assertEqual(added_false_positives, [])
+        self.assertGreater(len(recovered_positives), 0)
+        self.assertGreater(len(corrected_false_matches), 0)
 
 
 if __name__ == "__main__":

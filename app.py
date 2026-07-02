@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 from collections import defaultdict
 from html import escape
 from pathlib import Path
@@ -104,6 +105,9 @@ def apply_theme() -> None:
         [data-testid="stHeader"] {
             display: none;
         }
+        div[data-testid="stMainBlockContainer"] div[data-testid="stVerticalBlock"] > div[data-testid="stElementContainer"]:first-child {
+            margin-bottom: -16px;
+        }
         .block-container {
             padding-top: 0;
             padding-bottom: 2.4rem;
@@ -123,27 +127,43 @@ def apply_theme() -> None:
             display: grid;
             grid-template-columns: auto 1fr;
             gap: 18px;
-            margin: 0 -0.4rem 28px;
-            padding: 10px 18px;
+            width: 100vw;
+            position: relative;
+            left: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+            margin-top: 0;
+            margin-bottom: 28px;
+            padding: 16px clamp(18px, 4vw, 64px) 8px;
         }
         .nav-brand {
             align-items: center;
             display: inline-flex;
             gap: 10px;
             min-width: 210px;
+            text-decoration: none !important;
+            cursor: pointer;
+        }
+        .nav-brand:hover .nav-title {
+            color: #75d7ff;
         }
         .nav-logo {
             align-items: center;
-            background: linear-gradient(135deg, #334155, #55c7f7);
-            border-radius: 12px;
+            background: transparent;
             display: inline-flex;
-            font-size: 1rem;
-            font-weight: 900;
-            height: 36px;
+            flex-shrink: 0;
+            height: 52px;
             justify-content: center;
-            width: 36px;
+            width: 52px;
+        }
+        .nav-logo img {
+            display: block;
+            height: 100%;
+            object-fit: contain;
+            width: 100%;
         }
         .nav-title {
+            color: #f8fafc;
             font-size: 1.05rem;
             font-weight: 900;
         }
@@ -155,9 +175,9 @@ def apply_theme() -> None:
         .nav-link {
             border-radius: 999px;
             color: #cbd5e1 !important;
-            font-size: 0.88rem;
+            font-size: 1.08rem;
             font-weight: 850;
-            padding: 9px 14px;
+            padding: 11px 26px;
             text-decoration: none !important;
         }
         .nav-link:hover {
@@ -198,8 +218,8 @@ def apply_theme() -> None:
             align-items: center;
             justify-content: space-between;
             gap: 16px;
-            margin-bottom: 12px;
-            padding: 28px 30px 0;
+            margin-bottom: 2px;
+            padding: 16px 30px 0;
         }
         .brand-mark {
             background: var(--primary-soft);
@@ -818,7 +838,7 @@ def apply_theme() -> None:
         }
         .tiebreaker-metrics {
             display: grid;
-            grid-template-columns: repeat(7, minmax(0, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
             gap: 10px;
             margin: 12px 0 14px;
         }
@@ -840,7 +860,8 @@ def apply_theme() -> None:
             font-size: 1.02rem;
             font-weight: 850;
             margin-top: 3px;
-            overflow-wrap: anywhere;
+            overflow-wrap: break-word;
+            white-space: normal;
         }
         .evidence-list {
             margin: 8px 0 0;
@@ -855,6 +876,41 @@ def apply_theme() -> None:
             background-color: #ffffff;
             border-color: #cbd5e1;
             color: #0f172a;
+        }
+        div[data-testid="stWidgetLabel"] p,
+        div[data-testid="stWidgetLabel"] label,
+        div[data-testid="stRadio"] label p,
+        div[data-testid="stCaptionContainer"] {
+            color: #334155 !important;
+        }
+        .st-key-name_pair_workspace {
+            background: var(--panel) !important;
+            border: 1px solid var(--line) !important;
+            border-top: 3px solid var(--primary) !important;
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08) !important;
+            border-radius: 10px !important;
+        }
+        .st-key-name_pair_workspace div[data-testid="stWidgetLabel"] p,
+        .st-key-name_pair_workspace div[data-testid="stWidgetLabel"] label,
+        .st-key-name_pair_workspace div[data-testid="stRadio"] label p,
+        .st-key-name_pair_workspace div[data-testid="stCaptionContainer"],
+        .st-key-name_pair_workspace label,
+        .st-key-name_pair_workspace span {
+            color: #334155 !important;
+            font-weight: 750;
+            font-size: 0.92rem;
+        }
+        .st-key-name_pair_workspace div[data-testid="stTextInput"] input,
+        .st-key-name_pair_workspace div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
+            background-color: #ffffff !important;
+            border: 1px solid #cbd5e1 !important;
+            color: #0f172a !important;
+            font-weight: 650;
+            font-size: 0.98rem;
+        }
+        .st-key-name_pair_workspace div[data-testid="stTextInput"] input:focus {
+            border-color: var(--primary-strong) !important;
+            box-shadow: 0 0 0 1px rgba(14, 165, 233, 0.25) !important;
         }
         div[data-testid="stVerticalBlockBorderWrapper"] {
             border-color: var(--line);
@@ -889,8 +945,6 @@ def apply_theme() -> None:
             .top-nav {
                 grid-template-columns: 1fr;
                 gap: 10px;
-                margin-left: -1rem;
-                margin-right: -1rem;
             }
             .nav-brand {
                 justify-content: flex-start;
@@ -1421,18 +1475,30 @@ def selected_view() -> str:
     return view if view in NAV_ITEMS else "overview"
 
 
+LOGO_PATH = Path("assets/logo.png")
+
+
+@st.cache_data
+def load_logo_data_uri() -> str:
+    encoded = base64.b64encode(LOGO_PATH.read_bytes()).decode("ascii")
+    return f"data:image/png;base64,{encoded}"
+
+
 def render_top_nav(active_view: str) -> None:
     nav_links = "".join(
         f'<a class="nav-link {"active" if key == active_view else ""}" href="/?view={key}" target="_self">{escape(label)}</a>'
         for key, label in NAV_ITEMS.items()
     )
+    logo_uri = load_logo_data_uri()
     st.markdown(
         f"""
         <div class="top-nav">
-            <div class="nav-brand">
-                <div class="nav-logo">NO</div>
-                <div class="nav-title">Name Origin</div>
-            </div>
+            <a class="nav-brand" href="/?view=overview" target="_self">
+                <div class="nav-logo">
+                    <img src="{logo_uri}" alt="Logo" />
+                </div>
+                <div class="nav-title">Name-Origin ER</div>
+            </a>
             <div class="nav-links">
                 {nav_links}
             </div>
@@ -1446,13 +1512,11 @@ def render_hero() -> None:
     st.markdown(
         """
         <div class="hero">
-            <div class="hero-topline">
-                <div class="brand-mark">NOI</div>
+            <div class="hero-topline" style="justify-content: flex-end;">
                 <div class="status-chip">Interactive prototype</div>
             </div>
-            <div class="hero-grid">
+            <div class="hero-grid" style="grid-template-columns: 1fr;">
                 <div>
-                    <div class="eyebrow">Command Center</div>
                     <div class="hero-title">Name Origin Intelligence</div>
                     <p class="hero-copy">
                         Compare a standard name-matching baseline with a convention-aware matcher
@@ -1465,22 +1529,11 @@ def render_hero() -> None:
                         <a class="pill" href="/?view=matcher" target="_self">Gray-zone escalation</a>
                         <a class="pill" href="/?view=evaluation" target="_self">Dataset-level evaluation</a>
                     </div>
-                </div>
-                <div class="guardrail-card">
-                    <div class="guardrail-title">Scope</div>
-                    <div class="guardrail-copy">
-                        This describes name structure only. It does not infer race, ethnicity,
-                        nationality, birthplace, identity, or personal background.
-                    </div>
                     <div class="hero-actions">
                         <a class="hero-button secondary" href="/?view=evaluation" target="_self">View metrics</a>
                         <a class="hero-button primary" href="/?view=matcher" target="_self">Test names -></a>
                     </div>
                 </div>
-            </div>
-            <div class="hero-footer">
-                <span class="hero-spark">*</span>
-                <span>6,000 benchmark rows · local gray-zone LLM review · explainable convention-aware decisions</span>
             </div>
         </div>
         """,
@@ -1559,6 +1612,36 @@ def render_convention_guide() -> None:
             "Shared-surname guard",
             "John Smith vs Jane Smith",
             "Reduces false positives when the only strong overlap is a shared surname but the given names point to different records.",
+        ),
+        (
+            "Spanish compound surnames",
+            "Gabriel García Márquez vs Gabriel García",
+            "Treats paternal and maternal surnames as separable tokens, so a dropped maternal surname does not read as a mismatch.",
+        ),
+        (
+            "Hyphenated and multi-word surnames",
+            "Maria Lopez-Garcia vs Maria Lopez Garcia",
+            "Normalizes hyphen and spacing variants of a compound surname before comparing tokens.",
+        ),
+        (
+            "Mononyms",
+            "Sukarno vs Sukarno",
+            "Recognizes single-token names instead of assuming a missing given or family name.",
+        ),
+        (
+            "Chinese romanization variants",
+            "Zhang Wei vs Chang Wei",
+            "Accounts for differing romanization systems (Pinyin vs Wade-Giles) for the same underlying name.",
+        ),
+        (
+            "Slavic patronymics",
+            "Ivan Petrovich Sokolov vs Ivan Sokolov",
+            "Treats a patronymic as an optional middle element rather than a missing or mismatched surname.",
+        ),
+        (
+            "Nicknames and diminutives",
+            "Robert Smith vs Bob Smith",
+            "Matches informal given-name variants against formal records using a nickname mapping rather than string similarity alone.",
         ),
     ]
     cards_html = []
@@ -1704,12 +1787,15 @@ def render_tiebreaker_panel(decision) -> None:
 
 
 def render_name_pair_workspace() -> tuple[str, str]:
-    st.markdown('<div class="section-label">Name Pair Workspace</div>', unsafe_allow_html=True)
+    st.markdown(
+        '<div class="section-label">Name Pair Workspace</div>',
+        unsafe_allow_html=True,
+    )
     st.markdown(
         '<div class="section-subtitle">Use a prepared scenario or switch to custom testing and type any two names.</div>',
         unsafe_allow_html=True,
     )
-    with st.container(border=True):
+    with st.container(border=True, key="name_pair_workspace"):
         input_mode = st.radio(
             "Input mode",
             ["Example scenario", "Custom name test"],
@@ -1820,18 +1906,24 @@ def render_detected_structure(name_a: str, name_b: str, compact: bool = False) -
         render_detection(name_b, "Second record")
 
 
+@st.cache_data(show_spinner="Reviewing gray-zone pair...")
+def cached_review_pair(name_a: str, name_b: str):
+    return review_pair(name_a, name_b, log_path=None)
+
+
 def render_live_matcher_tab() -> None:
     name_a, name_b = render_name_pair_workspace()
     baseline = score_pair(name_a, name_b)
     smart = score_pair_convention_aware(name_a, name_b)
-    tiebreaker = review_pair(name_a, name_b, log_path=None)
+    tiebreaker = cached_review_pair(name_a, name_b)
 
     result_col, audit_col = st.columns([0.66, 0.34], gap="large")
     with result_col:
         render_decision_review(baseline, smart, tiebreaker)
     with audit_col:
         render_detected_structure(name_a, name_b, compact=True)
-        render_gray_zone_review(tiebreaker)
+
+    render_gray_zone_review(tiebreaker)
 
 
 def render_evaluation_tab(
@@ -1847,7 +1939,7 @@ def render_evaluation_tab(
 
 
 def main() -> None:
-    st.set_page_config(page_title="Name Origin Intelligence", layout="wide")
+    st.set_page_config(page_title="Name-Origin ER", layout="wide")
     apply_theme()
     active_view = selected_view()
     render_top_nav(active_view)

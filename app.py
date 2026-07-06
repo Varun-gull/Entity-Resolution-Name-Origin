@@ -38,11 +38,6 @@ EXAMPLES = {
         "Hasan bin Ali",
         "Baseline already sees similarity, but the convention-aware matcher confirms the patronymic marker and spelling variant instead of treating it as a different name.",
     ),
-    "Cultural awareness examples": (
-        "Aisha bint Khalid",
-        "Aisha bt Khaled",
-        "Shows a collection of name-structure examples where the convention-aware matcher handles particles, patronymic markers, order, transliteration, initials, and misleading shared tokens differently from the baseline.",
-    ),
     "Baseline false match: shared surname": (
         "John Smith",
         "Jane Smith",
@@ -52,6 +47,11 @@ EXAMPLES = {
         "Michael Brown",
         "Michael Green",
         "Baseline over-trusts the shared given name Michael. The convention-aware matcher sees the surname changed and catches the false match.",
+    ),
+    "Cultural awareness examples": (
+        "Aisha bint Khalid",
+        "Aisha bt Khaled",
+        "Shows a collection of name-structure examples where the convention-aware matcher handles particles, patronymic markers, order, transliteration, initials, and misleading shared tokens differently from the baseline.",
     ),
 }
 DATASETS = {

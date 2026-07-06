@@ -18,35 +18,35 @@ from src.name_origin.llm_tiebreaker import LOWER_GRAY_ZONE, UPPER_GRAY_ZONE, rev
 
 
 EXAMPLES = {
-    "Same surname, different people": (
-        "John Smith",
-        "Jane Smith",
-        "The baseline over-trusts the shared last name. The smart matcher checks the given-name role.",
-    ),
-    "Initial becomes full name": (
-        "R. Madhavan",
-        "Ranganathan Madhavan",
-        "The smart matcher recognizes that an initial can stand for an expanded given name.",
-    ),
-    "Different script, same person": (
-        "Michael Jackson",
-        "Майкл Джексон",
-        "The smart matcher uses transliteration aliases before deciding the names are different.",
-    ),
-    "Surname particle spacing": (
-        "Anna van der Berg",
-        "Anna Vanderberg",
-        "The smart matcher folds particles like van, der, de, and al before comparing surnames.",
-    ),
-    "Family name first": (
-        "Xi Jinping",
-        "Jinping Xi",
-        "The smart matcher checks whether the same tokens appear in family-name-first order.",
-    ),
-    "Nickname variant": (
+    "Baseline miss: nickname variant": (
         "Robert Smith",
         "Bob Smith",
-        "The smart matcher normalizes common nickname variants before scoring the pair.",
+        "Baseline under-scores because Robert and Bob look different. The convention-aware matcher recognizes the nickname relationship and recovers the match.",
+    ),
+    "Baseline miss: initials expanded": (
+        "S. Raman",
+        "Sundar Raman",
+        "Baseline is just below the match threshold because S. is short. The convention-aware matcher expands the initial pattern and recovers the match.",
+    ),
+    "Baseline miss: cross-script transliteration": (
+        "Michael Jackson",
+        "Майкл Джексон",
+        "Baseline misses the match because the scripts differ. The convention-aware matcher checks transliteration aliases and recovers the match.",
+    ),
+    "Baseline miss: patronymic spelling": (
+        "Hassan ibn Ali",
+        "Hasan bin Ali",
+        "Baseline already sees similarity, but the convention-aware matcher confirms the patronymic marker and spelling variant instead of treating it as a different name.",
+    ),
+    "Baseline false match: shared surname": (
+        "John Smith",
+        "Jane Smith",
+        "Baseline over-trusts the shared surname Smith. The convention-aware matcher checks the given-name role and catches the false match.",
+    ),
+    "Baseline false match: shared given name": (
+        "Michael Brown",
+        "Michael Green",
+        "Baseline over-trusts the shared given name Michael. The convention-aware matcher sees the surname changed and catches the false match.",
     ),
 }
 DATASETS = {
@@ -67,6 +67,8 @@ NICKNAME_PAIRS = {
     "kate": "katherine",
     "liz": "elizabeth",
     "maggie": "margaret",
+    "joey": "joseph",
+    "ted": "theodore",
     "tom": "thomas",
 }
 
@@ -832,6 +834,56 @@ def apply_theme() -> None:
             line-height: 1.42;
             margin-top: 3px;
         }
+        .score-story {
+            background: rgba(255, 255, 255, 0.78);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            display: grid;
+            gap: 12px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            margin: 12px 0;
+            padding: 14px;
+        }
+        .score-story-card {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 13px;
+        }
+        .score-story-label {
+            color: var(--muted);
+            font-size: 0.72rem;
+            font-weight: 850;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+        .score-story-value {
+            color: var(--ink);
+            font-size: 1.32rem;
+            font-weight: 900;
+            line-height: 1.15;
+        }
+        .score-story-note {
+            color: #475569;
+            font-size: 0.82rem;
+            font-weight: 700;
+            line-height: 1.4;
+            margin-top: 6px;
+        }
+        .model-narrative {
+            background: #f8fafc;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            color: #334155;
+            font-size: 0.9rem;
+            line-height: 1.52;
+            margin: 12px 0;
+            padding: 14px 16px;
+        }
+        .model-narrative strong {
+            color: var(--ink);
+        }
         .tiebreaker-card {
             background: linear-gradient(135deg, #ffffff, #f4f8ff);
             border: 1px solid #cfe2ff;
@@ -1014,7 +1066,8 @@ def apply_theme() -> None:
             }
             .demo-flow,
             .impact-kpis,
-            .impact-grid {
+            .impact-grid,
+            .score-story {
                 grid-template-columns: 1fr;
             }
             .convention-band,
@@ -1221,6 +1274,90 @@ def render_method_steps(steps: list[tuple[str, str]]) -> None:
     st.markdown("".join(html), unsafe_allow_html=True)
 
 
+def score_delta_text(delta: float) -> str:
+    if abs(delta) < 0.005:
+        return "unchanged"
+    direction = "raised" if delta > 0 else "lowered"
+    return f"{direction} by {abs(delta):.2f}"
+
+
+def baseline_component_text(baseline) -> str:
+    components = [
+        ("direct spelling", baseline.ratio_score),
+        ("word-order", baseline.token_sort_score),
+        ("shared-token", baseline.token_set_score),
+        ("Jaro-Winkler", baseline.jaro_winkler_score),
+        ("phonetic", baseline.metaphone_score),
+    ]
+    best_label, best_score = max(components, key=lambda item: item[1])
+    return (
+        f"Best baseline signal: {best_label} at {format_score(best_score)}. "
+        f"Components: spelling {format_score(baseline.ratio_score)}, token-sort {format_score(baseline.token_sort_score)}, "
+        f"token-set {format_score(baseline.token_set_score)}, Jaro-Winkler {format_score(baseline.jaro_winkler_score)}, "
+        f"phonetic {format_score(baseline.metaphone_score)}."
+    )
+
+
+def render_score_story(baseline, smart) -> None:
+    delta = smart.score - baseline.score
+    decision_change = (
+        f"{decision_label(baseline.decision)} -> {decision_label(smart.decision)}"
+        if baseline.decision != smart.decision
+        else f"stays {decision_label(smart.decision)}"
+    )
+    st.markdown(
+        f"""
+        <div class="score-story">
+            <div class="score-story-card">
+                <div class="score-story-label">1. Baseline score</div>
+                <div class="score-story-value">{format_score(baseline.score)}</div>
+                <div class="score-story-note">General text/phonetic score. Match threshold is {format_score(baseline.threshold)}.</div>
+            </div>
+            <div class="score-story-card">
+                <div class="score-story-label">2. Convention adjustment</div>
+                <div class="score-story-value">{score_delta_text(delta)}</div>
+                <div class="score-story-note">Rule used: {escape(rule_label(smart.rule))}. {escape(smart.explanation)}</div>
+            </div>
+            <div class="score-story-card">
+                <div class="score-story-label">3. Final call</div>
+                <div class="score-story-value">{format_score(smart.score)}</div>
+                <div class="score-story-note">Decision: {escape(decision_change)} after checking the name structure.</div>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def render_model_narrative(baseline, smart) -> None:
+    if smart.rule == "token_role_guard":
+        smart_summary = (
+            "The convention-aware matcher does not reward shared words blindly. It asks what role the shared token plays, "
+            "then lowers the score when the overlap looks like a shared surname or given name across two different records."
+        )
+    elif smart.score > baseline.score:
+        smart_summary = (
+            "The convention-aware matcher starts from the same baseline score, then looks for a name pattern the baseline cannot understand well. "
+            "When that pattern explains the difference, it raises the score and recovers a match the baseline was likely to miss."
+        )
+    else:
+        smart_summary = (
+            "The convention-aware matcher checks the same name-pattern rules, but keeps the baseline score when no rule should change the decision."
+        )
+    st.markdown(
+        f"""
+        <div class="model-narrative">
+            <strong>Baseline process:</strong> normalize the two strings, compare spelling, word overlap, word order, and sound-like similarity, then use the single strongest score.
+            {escape(baseline_component_text(baseline))}
+            <br><br>
+            <strong>Convention-aware process:</strong> start with that same baseline score, detect the name pattern, apply the matching rule for that pattern, and explain why the score moved.
+            {escape(smart_summary)}
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
 def baseline_steps(baseline) -> list[tuple[str, str]]:
     return [
         (
@@ -1228,8 +1365,8 @@ def baseline_steps(baseline) -> list[tuple[str, str]]:
             baseline_specific_text(baseline),
         ),
         (
-            "Combines basic similarity clues",
-            "It checks spelling, shared words, word order, and pronunciation-like similarity.",
+            "Combines basic similarity metrics",
+            baseline_component_text(baseline),
         ),
         (
             "Makes a general decision",
@@ -1242,7 +1379,7 @@ def convention_aware_steps(smart) -> list[tuple[str, str]]:
     return [
         (
             "Starts with the same basic comparison",
-            f"It first gets the baseline score, which is {format_score(smart.baseline_score)} for this pair.",
+            f"It first gets the baseline score, which is {format_score(smart.baseline_score)} for this pair, then checks whether name structure should change that score.",
         ),
         (
             "Looks for actual name patterns",
@@ -1250,7 +1387,7 @@ def convention_aware_steps(smart) -> list[tuple[str, str]]:
         ),
         (
             "Adjusts the score for that pattern",
-            explain_rule_step(smart),
+            f"{explain_rule_step(smart)} Score movement: {score_delta_text(smart.score - smart.baseline_score)}.",
         ),
         (
             "Gives the final decision",
@@ -1941,6 +2078,8 @@ def render_decision_review(baseline, smart, tiebreaker) -> None:
         """,
         unsafe_allow_html=True,
     )
+    render_score_story(baseline, smart)
+    render_model_narrative(baseline, smart)
 
     result_col_a, result_col_b = st.columns(2)
     with result_col_a:

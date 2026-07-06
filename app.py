@@ -1400,11 +1400,7 @@ def render_impact_visuals(impact_rows: list[dict[str, object]], family_rows: lis
     errors_reduced = int(primary["Errors Reduced"])
     recovered_positives = int(primary["Recovered Positives"])
     corrected_false_matches = int(primary["Corrected False Matches"])
-    added_false_negatives = int(primary["Added False Negatives"])
-    added_false_positives = int(primary["Added False Positives"])
     primary_label = display_dataset_label(str(primary["Dataset"]))
-    added_negative_note_class = "neutral" if added_false_negatives == 0 else "warning"
-    added_positive_note_class = "neutral" if added_false_positives == 0 else "warning"
     corrected_examples = []
     seen_examples = set()
     for row in load_evaluations()[str(primary["Dataset"])]:
@@ -1480,16 +1476,6 @@ def render_impact_visuals(impact_rows: list[dict[str, object]], family_rows: lis
                     <div class="impact-kpi-label">Errors reduced</div>
                     <div class="impact-kpi-value">{signed_int_text(errors_reduced)}</div>
                     <div class="impact-kpi-note">fewer wrong calls</div>
-                </div>
-                <div class="impact-kpi">
-                    <div class="impact-kpi-label">New false negatives</div>
-                    <div class="impact-kpi-value">{added_false_negatives:,}</div>
-                    <div class="impact-kpi-note {added_negative_note_class}">matches lost vs baseline</div>
-                </div>
-                <div class="impact-kpi">
-                    <div class="impact-kpi-label">New false positives</div>
-                    <div class="impact-kpi-value">{added_false_positives:,}</div>
-                    <div class="impact-kpi-note {added_positive_note_class}">non-matches added vs baseline</div>
                 </div>
             </div>
             <div class="visual-title">Specific Baseline False Matches Caught</div>

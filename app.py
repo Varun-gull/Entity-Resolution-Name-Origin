@@ -38,25 +38,10 @@ EXAMPLES = {
         "Hasan bin Ali",
         "Baseline already sees similarity, but the convention-aware matcher confirms the patronymic marker and spelling variant instead of treating it as a different name.",
     ),
-    "Middle Eastern: bint abbreviation": (
+    "Cultural awareness examples": (
         "Aisha bint Khalid",
         "Aisha bt Khaled",
-        "Tests a daughter-of marker abbreviation. The convention-aware matcher recognizes bint/bt as the same structural marker and handles the Khalid/Khaled spelling variant.",
-    ),
-    "Middle Eastern: bin abbreviation": (
-        "Mohammed bin Salman",
-        "Mohamed b. Salman",
-        "Tests a son-of marker abbreviation. The convention-aware matcher recognizes bin shortened to b. and handles the Mohammed/Mohamed spelling variant.",
-    ),
-    "Middle Eastern: shared chain, different given name": (
-        "Mohammed bin Salman",
-        "Omar bin Salman",
-        "Tests a false-positive risk. The names share the same patronymic chain, but the given names differ, so the convention-aware matcher should not trust the shared structure alone.",
-    ),
-    "Middle Eastern: same marker, different final component": (
-        "Fatima bint Ali",
-        "Fatima bint Hassan",
-        "Tests another false-positive risk. The names share the same given name and bint marker, but the final name component differs, so the convention-aware matcher lowers confidence.",
+        "Shows a collection of name-structure examples where the convention-aware matcher handles particles, patronymic markers, order, transliteration, initials, and misleading shared tokens differently from the baseline.",
     ),
     "Baseline false match: shared surname": (
         "John Smith",
@@ -91,6 +76,51 @@ NICKNAME_PAIRS = {
     "ted": "theodore",
     "tom": "thomas",
 }
+CULTURAL_AWARENESS_EXAMPLES = [
+    (
+        "Patronymic marker variant",
+        "Hassan ibn Ali",
+        "Hasan bin Ali",
+        "Recognizes ibn/bin as structural markers and handles Hassan/Hasan spelling variation.",
+    ),
+    (
+        "Bint abbreviation",
+        "Aisha bint Khalid",
+        "Aisha bt Khaled",
+        "Recognizes bint/bt as the same structural marker and handles Khalid/Khaled spelling variation.",
+    ),
+    (
+        "Bin abbreviation",
+        "Mohammed bin Salman",
+        "Mohamed b. Salman",
+        "Recognizes bin shortened to b. and handles Mohammed/Mohamed spelling variation.",
+    ),
+    (
+        "Surname particle spacing",
+        "Anna van der Berg",
+        "Anna Vanderberg",
+        "Treats van der as surname structure instead of unrelated extra tokens.",
+    ),
+    (
+        "Family-name-first order",
+        "Xi Jinping",
+        "Jinping Xi",
+        "Checks whether the same parts are in family-name-first order before penalizing the reversal.",
+    ),
+    (
+        "Initial expansion",
+        "S. Raman",
+        "Sundar Raman",
+        "Treats a single-letter token as possible evidence for a fuller given name.",
+    ),
+    (
+        "Shared chain, different given name",
+        "Mohammed bin Salman",
+        "Omar bin Salman",
+        "Lowers confidence because shared patronymic structure is not enough when the given names differ.",
+    ),
+]
+CULTURAL_AWARENESS_SCENARIO = "Cultural awareness examples"
 
 
 def apply_theme() -> None:
@@ -903,6 +933,62 @@ def apply_theme() -> None:
         }
         .model-narrative strong {
             color: var(--ink);
+        }
+        .culture-example-list {
+            display: grid;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .culture-example-card {
+            background: #ffffff;
+            border: 1px solid #d8e1ec;
+            border-radius: 10px;
+            padding: 12px;
+        }
+        .culture-example-title {
+            color: #0f172a;
+            font-size: 0.86rem;
+            font-weight: 900;
+            line-height: 1.3;
+        }
+        .culture-example-names {
+            color: #1d4ed8;
+            font-size: 0.78rem;
+            font-weight: 850;
+            line-height: 1.35;
+            margin-top: 5px;
+            overflow-wrap: anywhere;
+        }
+        .culture-example-scores {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 6px;
+            margin-top: 9px;
+        }
+        .culture-example-score {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 7px;
+        }
+        .culture-example-label {
+            color: #64748b;
+            font-size: 0.62rem;
+            font-weight: 850;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+        .culture-example-value {
+            color: #0f172a;
+            font-size: 0.92rem;
+            font-weight: 900;
+            margin-top: 2px;
+        }
+        .culture-example-note {
+            color: #475569;
+            font-size: 0.76rem;
+            line-height: 1.38;
+            margin-top: 8px;
         }
         .tiebreaker-card {
             background: linear-gradient(135deg, #ffffff, #f4f8ff);
@@ -2029,7 +2115,7 @@ def render_tiebreaker_panel(decision) -> None:
     )
 
 
-def render_name_pair_workspace() -> tuple[str, str]:
+def render_name_pair_workspace() -> tuple[str, str, str | None]:
     st.markdown(
         '<div class="section-label">Name Pair Workspace</div>',
         unsafe_allow_html=True,
@@ -2057,6 +2143,7 @@ def render_name_pair_workspace() -> tuple[str, str]:
 
             st.caption(example_note)
         else:
+            selected = None
             st.caption("Type any two name records below. The results update automatically.")
             col_a, col_b = st.columns(2)
             with col_a:
@@ -2068,7 +2155,7 @@ def render_name_pair_workspace() -> tuple[str, str]:
                 st.info("Enter both names to run the comparison.")
                 st.stop()
 
-    return name_a, name_b
+    return name_a, name_b, selected
 
 
 def render_decision_review(baseline, smart, tiebreaker) -> None:
@@ -2151,13 +2238,48 @@ def render_detected_structure(name_a: str, name_b: str, compact: bool = False) -
         render_detection(name_b, "Second record")
 
 
+def render_cultural_awareness_examples() -> None:
+    st.markdown('<div class="section-label">Cultural Awareness Examples</div>', unsafe_allow_html=True)
+    st.markdown(
+        '<div class="section-subtitle">Name-structure examples only: particles, patronymic markers, order, transliteration, initials, and shared-token traps.</div>',
+        unsafe_allow_html=True,
+    )
+    cards = []
+    for title, name_a, name_b, note in CULTURAL_AWARENESS_EXAMPLES:
+        baseline = score_pair(name_a, name_b)
+        smart = score_pair_convention_aware(name_a, name_b)
+        delta = smart.score - baseline.score
+        cards.append(
+            '<div class="culture-example-card">'
+            f'<div class="culture-example-title">{escape(title)}</div>'
+            f'<div class="culture-example-names">{escape(name_a)} vs {escape(name_b)}</div>'
+            '<div class="culture-example-scores">'
+            '<div class="culture-example-score">'
+            '<div class="culture-example-label">Baseline</div>'
+            f'<div class="culture-example-value">{format_score(baseline.score)}</div>'
+            "</div>"
+            '<div class="culture-example-score">'
+            '<div class="culture-example-label">Aware</div>'
+            f'<div class="culture-example-value">{format_score(smart.score)}</div>'
+            "</div>"
+            '<div class="culture-example-score">'
+            '<div class="culture-example-label">Delta</div>'
+            f'<div class="culture-example-value">{score_delta_text(delta)}</div>'
+            "</div>"
+            "</div>"
+            f'<div class="culture-example-note">Rule: {escape(rule_label(smart.rule))}. {escape(note)}</div>'
+            "</div>"
+        )
+    st.markdown(f'<div class="culture-example-list">{"".join(cards)}</div>', unsafe_allow_html=True)
+
+
 @st.cache_data(show_spinner="Reviewing gray-zone pair...")
 def cached_review_pair(name_a: str, name_b: str):
     return review_pair(name_a, name_b, log_path=None)
 
 
 def render_live_matcher_tab() -> None:
-    name_a, name_b = render_name_pair_workspace()
+    name_a, name_b, selected_scenario = render_name_pair_workspace()
     baseline = score_pair(name_a, name_b)
     smart = score_pair_convention_aware(name_a, name_b)
     tiebreaker = cached_review_pair(name_a, name_b)
@@ -2167,6 +2289,8 @@ def render_live_matcher_tab() -> None:
         render_decision_review(baseline, smart, tiebreaker)
     with audit_col:
         render_detected_structure(name_a, name_b, compact=True)
+        if selected_scenario == CULTURAL_AWARENESS_SCENARIO:
+            render_cultural_awareness_examples()
 
     render_gray_zone_review(tiebreaker)
 

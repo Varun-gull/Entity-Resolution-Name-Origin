@@ -2352,6 +2352,7 @@ def render_live_matcher_tab() -> None:
 
     if selected_scenario == CULTURAL_AWARENESS_SCENARIO:
         render_cultural_awareness_examples()
+        return
 
     result_col, audit_col = st.columns([0.66, 0.34], gap="large")
     with result_col:

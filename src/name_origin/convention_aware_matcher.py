@@ -68,6 +68,10 @@ def _without_particles(tokens: list[str]) -> list[str]:
     return [token for token in tokens if token not in PARTICLES]
 
 
+def _has_particle(tokens: list[str]) -> bool:
+    return any(token in PARTICLES for token in tokens)
+
+
 def _without_patronymic_markers(tokens: list[str]) -> list[str]:
     return [token for token in tokens if token not in PATRONYMIC_MARKERS]
 
@@ -150,7 +154,9 @@ def _compound_surname_score(tokens_a: list[str], tokens_b: list[str]) -> float |
     return None
 
 
-def _negative_token_overlap_guard(tokens_a: list[str], tokens_b: list[str]) -> tuple[float, str] | None:
+def _negative_token_overlap_guard(
+    tokens_a: list[str], tokens_b: list[str], baseline_score: float
+) -> tuple[float, str] | None:
     name_a = _first_and_last(tokens_a)
     name_b = _first_and_last(tokens_b)
     if not name_a or not name_b:
@@ -169,6 +175,19 @@ def _negative_token_overlap_guard(tokens_a: list[str], tokens_b: list[str]) -> t
 
     if first_a == first_b and last_a != last_b and len(tokens_a) == 2 and len(tokens_b) == 2:
         return 0.40, "shared given name but different final surname token"
+
+    if last_a in last_b or last_b in last_a:
+        return None
+
+    particle_folded_score = _token_set_score(_without_particles(tokens_a), _without_particles(tokens_b))
+    if (
+        first_a == first_b
+        and last_a != last_b
+        and (_has_particle(tokens_a) or _has_particle(tokens_b))
+        and baseline_score < 0.93
+        and particle_folded_score < DEFAULT_MATCH_THRESHOLD
+    ):
+        return 0.40, "shared given name and particle structure but different surname token"
 
     return None
 
@@ -243,7 +262,7 @@ def score_pair_convention_aware(name_a: str, name_b: str) -> ConventionAwareMatc
 
     guard = None
     if not detection_a.needs_transliteration and not detection_b.needs_transliteration:
-        guard = _negative_token_overlap_guard(tokens_a, tokens_b)
+        guard = _negative_token_overlap_guard(tokens_a, tokens_b, baseline.score)
     if guard and baseline.decision and rule == "baseline":
         score, reason = guard
         rule = "token_role_guard"

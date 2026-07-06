@@ -41,6 +41,11 @@ class ConventionAwareMatcherTest(unittest.TestCase):
         self.assertFalse(result.decision)
         self.assertEqual(result.rule, "token_role_guard")
 
+    def test_particle_false_positive_guard(self):
+        result = score_pair_convention_aware("Carlos de la Cruz", "Carlos de Leon")
+        self.assertFalse(result.decision)
+        self.assertEqual(result.rule, "token_role_guard")
+
     def test_explanation_does_not_claim_nationality_or_culture(self):
         result = score_pair_convention_aware("Xi Jinping", "Jinping Xi")
         explanation = result.explanation.lower()

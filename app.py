@@ -78,53 +78,60 @@ NICKNAME_PAIRS = {
 }
 CULTURAL_AWARENESS_EXAMPLES = [
     (
-        "Nickname variant recovered",
-        "Robert Smith",
-        "Bob Smith",
+        "Middle Eastern: patronymic marker variant",
+        "Hassan ibn Ali",
+        "Hasan bin Ali",
         True,
-        "Baseline sees different spelling. The convention-aware matcher normalizes Bob as a known variant of Robert.",
+        "The matcher recognizes ibn/bin as structural markers and handles Hassan/Hasan spelling variation.",
     ),
     (
-        "Initial expanded into full name",
-        "S. Raman",
-        "Sundar Raman",
-        True,
-        "Baseline is cautious with the short initial. The convention-aware matcher treats S. as evidence for Sundar.",
-    ),
-    (
-        "Cross-script transliteration recovered",
-        "Michael Jackson",
-        "Майкл Джексон",
-        True,
-        "Baseline compares raw scripts. The convention-aware matcher checks a conservative romanized alias.",
-    ),
-    (
-        "Shared surname false match caught",
-        "John Smith",
-        "Jane Smith",
-        False,
-        "Baseline over-trusts the shared surname. The convention-aware matcher checks the given-name role.",
-    ),
-    (
-        "Shared given name false match caught",
-        "Michael Brown",
-        "Michael Green",
-        False,
-        "Baseline over-trusts the shared given name. The convention-aware matcher sees the final surname changed.",
-    ),
-    (
-        "Similar given names separated",
-        "William Brown",
-        "Willow Brown",
-        False,
-        "Baseline treats the names as very similar. The convention-aware matcher keeps the shared surname from hiding the changed given name.",
-    ),
-    (
-        "Shared patronymic chain separated",
+        "Middle Eastern: shared chain, different given name",
         "Hassan ibn Ali",
         "Hussein ibn Ali",
         False,
-        "Baseline over-trusts the shared chain. The convention-aware matcher lowers confidence because the given-name signal changed.",
+        "Baseline over-trusts the shared patronymic chain. The convention-aware matcher lowers confidence because the given-name signal changed.",
+    ),
+    (
+        "Spanish: compound surname initial",
+        "Lucia Moreno Castro",
+        "Lucia M. Castro",
+        True,
+        "The matcher treats M. as an abbreviation inside a compound surname pattern instead of dropping the middle surname signal.",
+    ),
+    (
+        "Spanish: particle false match caught",
+        "Carlos de la Cruz",
+        "Carlos de Leon",
+        False,
+        "Baseline over-trusts the shared given name and de particle. The convention-aware matcher sees the final surname token changed.",
+    ),
+    (
+        "Asian: romanization variant recovered",
+        "Hsiao Ming",
+        "Xiao Ming",
+        True,
+        "The matcher normalizes known romanization variants so Hsiao/Xiao is treated as a plausible same-name spelling.",
+    ),
+    (
+        "Asian: family-name false match caught",
+        "Zhang Wei",
+        "Wang Wei",
+        False,
+        "Baseline over-trusts the shared given name Wei. The convention-aware matcher catches that the family-name token changed.",
+    ),
+    (
+        "Asian: similar given-name syllable separated",
+        "Wang Fang",
+        "Wang Fei",
+        False,
+        "Baseline sees very similar short tokens. The convention-aware matcher lowers confidence because the given-name syllable differs.",
+    ),
+    (
+        "Asian: cross-script alias recovered",
+        "Xi Jinping",
+        "习近平",
+        True,
+        "The matcher uses transliteration/alias handling so the Han-script label can be compared to the Latin-script record.",
     ),
 ]
 CULTURAL_AWARENESS_SCENARIO = "Cultural awareness examples"
@@ -2277,10 +2284,13 @@ def render_cultural_awareness_examples() -> None:
     )
     cards = []
     fixed_count = 0
+    moved_count = 0
     for title, name_a, name_b, expected, note in CULTURAL_AWARENESS_EXAMPLES:
         baseline = score_pair(name_a, name_b)
         smart = score_pair_convention_aware(name_a, name_b)
         delta = smart.score - baseline.score
+        if abs(delta) >= 0.005:
+            moved_count += 1
         baseline_correct = baseline.decision == expected
         smart_correct = smart.decision == expected
         if smart_correct and not baseline_correct:
@@ -2321,7 +2331,7 @@ def render_cultural_awareness_examples() -> None:
     st.markdown(
         f"""
         <div class="winner">
-            Cultural Awareness summary: convention-aware fixes {fixed_count} of {len(CULTURAL_AWARENESS_EXAMPLES)} showcased baseline mistakes and gives a structural reason for every score movement.
+            Cultural Awareness summary: {moved_count} of {len(CULTURAL_AWARENESS_EXAMPLES)} examples show score movement, and {fixed_count} also flip an incorrect baseline decision.
         </div>
         <div class="culture-example-list">{''.join(cards)}</div>
         """,

@@ -71,6 +71,43 @@ NICKNAME_PAIRS = {
     "ted": "theodore",
     "tom": "thomas",
 }
+MIDDLE_EASTERN_EXAMPLES = [
+    (
+        "Patronymic marker variant",
+        "Hassan ibn Ali",
+        "Hasan bin Ali",
+        "Match",
+        "ibn/bin marker plus Hassan/Hasan spelling variation.",
+    ),
+    (
+        "Abbreviated bint marker",
+        "Aisha bint Khalid",
+        "Aisha bt Khaled",
+        "Match",
+        "bint/bt abbreviation plus Khalid/Khaled spelling variation.",
+    ),
+    (
+        "Bin abbreviation",
+        "Mohammed bin Salman",
+        "Mohamed b. Salman",
+        "Match",
+        "bin shortened to b. and Mohammed/Mohamed spelling variation.",
+    ),
+    (
+        "Shared chain, different given name",
+        "Mohammed bin Salman",
+        "Omar bin Salman",
+        "No match",
+        "Shared patronymic/surname structure is not enough when the given name changes.",
+    ),
+    (
+        "Same marker, different final component",
+        "Fatima bint Ali",
+        "Fatima bint Hassan",
+        "No match",
+        "Same given name and marker, but the final name component differs.",
+    ),
+]
 
 
 def apply_theme() -> None:
@@ -883,6 +920,62 @@ def apply_theme() -> None:
         }
         .model-narrative strong {
             color: var(--ink);
+        }
+        .example-score-list {
+            display: grid;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .example-score-card {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 12px;
+        }
+        .example-score-title {
+            color: var(--ink);
+            font-size: 0.88rem;
+            font-weight: 900;
+            line-height: 1.35;
+        }
+        .example-score-names {
+            color: #1d4ed8;
+            font-size: 0.8rem;
+            font-weight: 850;
+            line-height: 1.35;
+            margin-top: 5px;
+            overflow-wrap: anywhere;
+        }
+        .example-score-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 6px;
+            margin-top: 9px;
+        }
+        .example-score-metric {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 7px;
+        }
+        .example-score-label {
+            color: var(--muted);
+            font-size: 0.64rem;
+            font-weight: 850;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+        .example-score-value {
+            color: var(--ink);
+            font-size: 0.98rem;
+            font-weight: 900;
+            margin-top: 2px;
+        }
+        .example-score-note {
+            color: #475569;
+            font-size: 0.78rem;
+            line-height: 1.38;
+            margin-top: 8px;
         }
         .tiebreaker-card {
             background: linear-gradient(135deg, #ffffff, #f4f8ff);
@@ -2131,6 +2224,44 @@ def render_detected_structure(name_a: str, name_b: str, compact: bool = False) -
         render_detection(name_b, "Second record")
 
 
+def render_middle_eastern_examples() -> None:
+    st.markdown(
+        '<div class="section-label">Middle Eastern Name-Structure Examples</div>',
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        '<div class="section-subtitle">These examples show patronymic markers, particles, transliteration spellings, and when shared structure is not enough for a match.</div>',
+        unsafe_allow_html=True,
+    )
+    cards = []
+    for title, name_a, name_b, expected, note in MIDDLE_EASTERN_EXAMPLES:
+        baseline = score_pair(name_a, name_b)
+        smart = score_pair_convention_aware(name_a, name_b)
+        delta = smart.score - baseline.score
+        cards.append(
+            '<div class="example-score-card">'
+            f'<div class="example-score-title">{escape(title)}</div>'
+            f'<div class="example-score-names">{escape(name_a)} vs {escape(name_b)}</div>'
+            '<div class="example-score-grid">'
+            '<div class="example-score-metric">'
+            '<div class="example-score-label">Baseline</div>'
+            f'<div class="example-score-value">{format_score(baseline.score)}</div>'
+            "</div>"
+            '<div class="example-score-metric">'
+            '<div class="example-score-label">Aware</div>'
+            f'<div class="example-score-value">{format_score(smart.score)}</div>'
+            "</div>"
+            '<div class="example-score-metric">'
+            '<div class="example-score-label">Delta</div>'
+            f'<div class="example-score-value">{score_delta_text(delta)}</div>'
+            "</div>"
+            "</div>"
+            f'<div class="example-score-note">Expected: {escape(expected)}. Rule: {escape(rule_label(smart.rule))}. {escape(note)}</div>'
+            "</div>"
+        )
+    st.markdown(f'<div class="example-score-list">{"".join(cards)}</div>', unsafe_allow_html=True)
+
+
 @st.cache_data(show_spinner="Reviewing gray-zone pair...")
 def cached_review_pair(name_a: str, name_b: str):
     return review_pair(name_a, name_b, log_path=None)
@@ -2147,6 +2278,7 @@ def render_live_matcher_tab() -> None:
         render_decision_review(baseline, smart, tiebreaker)
     with audit_col:
         render_detected_structure(name_a, name_b, compact=True)
+        render_middle_eastern_examples()
 
     render_gray_zone_review(tiebreaker)
 

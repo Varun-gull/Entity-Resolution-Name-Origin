@@ -73,8 +73,9 @@ Week 7: gray-zone LLM tiebreaker pipeline.
 
 ## Holdout Evaluation Dataset
 
-- Added `data/holdout_name_pairs.csv`, a separate 96-row holdout dataset with the same schema as the main name-pair evaluation files.
-- Balanced the holdout set across 12 convention families with 8 rows per family and a 48/48 match-vs-non-match split.
+- Added `data/holdout_name_pairs.csv`, a separate 1,200-row holdout dataset with the same schema as the main name-pair evaluation files.
+- Balanced the holdout set across 12 convention families with 100 rows per family and a 600/600 match-vs-non-match split.
+- Added `src/name_origin/build_holdout_pairs.py` to regenerate the independent holdout set deterministically.
 - Added `src/name_origin/evaluate_holdout.py` to evaluate the current baseline and convention-aware matcher on this independent test set.
 - Added `docs/holdout_evaluation_report.md`, including overall metrics, per-family lift, and current misses to investigate for future rule improvements.
 
@@ -116,6 +117,7 @@ python3 -m unittest tests/test_week6_evaluation.py
 ## Run The Holdout Evaluation
 
 ```bash
+python3 -m src.name_origin.build_holdout_pairs
 python3 -m src.name_origin.evaluate_holdout
 python3 -m src.name_origin.evaluate_convention_aware data/holdout_name_pairs.csv
 python3 -m unittest tests/test_holdout_dataset.py

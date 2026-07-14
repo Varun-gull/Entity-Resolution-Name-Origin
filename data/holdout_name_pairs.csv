@@ -1,0 +1,97 @@
+pair_id,convention_family,primary_name,variant_name,match_expected,structural_note
+ho-western-001,western_given_surname,Jonathan Miller,Jon Miller,true,Given-name nickname variant with same surname.
+ho-western-002,western_given_surname,Rebecca Turner,Becca Turner,true,Given-name nickname variant with same surname.
+ho-western-003,western_given_surname,Edward James Wilson,Edward J. Wilson,true,Middle name may appear as an initial.
+ho-western-004,western_given_surname,Katherine Marie Evans,Kate M. Evans,true,Nickname plus middle initial variant.
+ho-western-005,western_given_surname,Daniel Carter,Danielle Carter,false,Similar given-name string but different given name.
+ho-western-006,western_given_surname,Thomas Wright,Tommy Wright,false,Similar diminutive-looking token not in the approved nickname map.
+ho-western-007,western_given_surname,Sarah Collins,Sandra Collins,false,Shared surname with different given name.
+ho-western-008,western_given_surname,Mark Peterson,Mark Patterson,false,Same given name with similar but different surname.
+ho-spanish-001,spanish_compound_surnames,Isabel Romero Vargas,Isabel Romero,true,Maternal surname may be omitted from a shorter record.
+ho-spanish-002,spanish_compound_surnames,Javier Torres Molina,Javier Torres,true,Compound surname may be partially recorded.
+ho-spanish-003,spanish_compound_surnames,Ana Maria Suarez Rojas,Ana Suarez,true,Middle given name and maternal surname may be omitted.
+ho-spanish-004,spanish_compound_surnames,Rafael Ortega Cano,Rafael O. Cano,true,Paternal surname may appear as an initial.
+ho-spanish-005,spanish_compound_surnames,Isabel Romero Vargas,Isabel Romero Vega,false,Shared paternal surname but different maternal surname.
+ho-spanish-006,spanish_compound_surnames,Javier Torres Molina,Javier Torres Moreno,false,Shared paternal surname with different maternal surname.
+ho-spanish-007,spanish_compound_surnames,Ana Suarez Rojas,Ana Sanchez Rojas,false,Shared maternal surname but different paternal surname.
+ho-spanish-008,spanish_compound_surnames,Rafael Ortega Cano,Raul Ortega Cano,false,Same compound surname with different given name.
+ho-arabic-001,arabic_patronymic_chain,Yusuf ibn Hassan,Yousef bin Hasan,true,Patronymic marker and spelling may vary.
+ho-arabic-002,arabic_patronymic_chain,Mariam bint Yusuf,Maryam bt Youssef,true,Patronymic marker abbreviation plus transliteration variation.
+ho-arabic-003,arabic_patronymic_chain,Khalid al Mansour,Khaled Almansour,true,Particle spacing and spelling may vary.
+ho-arabic-004,arabic_patronymic_chain,Abdul Rahman bin Faisal,Abdulrahman b. Faisal,true,Compound given name and patronymic abbreviation may vary.
+ho-arabic-005,arabic_patronymic_chain,Yusuf ibn Hassan,Tariq ibn Hassan,false,Shared patronymic chain but different given name.
+ho-arabic-006,arabic_patronymic_chain,Mariam bint Yusuf,Mariam bint Idris,false,Same given name and marker but different patronymic component.
+ho-arabic-007,arabic_patronymic_chain,Khalid al Mansour,Khalid al Nasser,false,Same given name and particle but different final name.
+ho-arabic-008,arabic_patronymic_chain,Abdul Rahman bin Faisal,Omar bin Faisal,false,Shared patronymic tail but different given-name phrase.
+ho-eastasian-001,east_asian_family_first,Chen Ming,Ming Chen,true,Family-name-first order may be reversed in another record.
+ho-eastasian-002,east_asian_family_first,Park Seo Joon,Seo Joon Park,true,Family name may move from first token to last token.
+ho-eastasian-003,east_asian_family_first,Tanaka Yuki,Yuki Tanaka,true,Japanese family-name-first order may be reversed.
+ho-eastasian-004,east_asian_family_first,Nguyen Van An,Van An Nguyen,true,Multi-token given name may follow the family name.
+ho-eastasian-005,east_asian_family_first,Chen Ming,Chen Min,false,Shared family name with similar but different given name.
+ho-eastasian-006,east_asian_family_first,Park Seo Joon,Park Seo Yeon,false,Shared family and first given syllable but different final syllable.
+ho-eastasian-007,east_asian_family_first,Tanaka Yuki,Tanaka Haruki,false,Shared family name with different given name.
+ho-eastasian-008,east_asian_family_first,Nguyen Van An,Nguyen Van Binh,false,Shared family and middle token but different given-name tail.
+ho-slavic-001,slavic_patronymic,Alexei Sergeevich Ivanov,A. S. Ivanov,true,Given name and patronymic may be abbreviated.
+ho-slavic-002,slavic_patronymic,Elena Petrovna Sokolova,Elena Sokolova,true,Patronymic may be omitted in a shorter record.
+ho-slavic-003,slavic_patronymic,Nikolai Ivanovich Morozov,N. I. Morozov,true,Initials may stand for given name and patronymic.
+ho-slavic-004,slavic_patronymic,Irina Alexeevna Volkova,Irina A. Volkova,true,Patronymic may appear as an initial.
+ho-slavic-005,slavic_patronymic,Alexei Sergeevich Ivanov,Alexei Petrovich Ivanov,false,Same given and surname but different patronymic.
+ho-slavic-006,slavic_patronymic,Elena Petrovna Sokolova,Elena Petrova Sokolova,false,Similar patronymic-looking token but different structure.
+ho-slavic-007,slavic_patronymic,Nikolai Ivanovich Morozov,Nikolai Ivanovich Orlov,false,Same given and patronymic but different surname.
+ho-slavic-008,slavic_patronymic,Irina Alexeevna Volkova,Inna Alexeevna Volkova,false,Same patronymic and surname but different given name.
+ho-southindian-001,south_indian_initials,K. Subramanian,Krishnan Subramanian,true,Initial may represent an expanded family or place element.
+ho-southindian-002,south_indian_initials,S. P. Balasubrahmanyam,Sripathi Panditaradhyula Balasubrahmanyam,true,Multiple initials may expand into multiple name components.
+ho-southindian-003,south_indian_initials,M. S. Swaminathan,Mankombu Sambasivan Swaminathan,true,Multiple initials may expand into full components.
+ho-southindian-004,south_indian_initials,P. Chidambaram,Palaniappan Chidambaram,true,Initial may expand into a family/place element.
+ho-southindian-005,south_indian_initials,K. Subramanian,R. Subramanian,false,Same final name but different initial.
+ho-southindian-006,south_indian_initials,S. P. Balasubrahmanyam,S. R. Balasubrahmanyam,false,One of multiple initials differs.
+ho-southindian-007,south_indian_initials,M. S. Swaminathan,M. K. Swaminathan,false,One middle initial differs.
+ho-southindian-008,south_indian_initials,P. Chidambaram,P. Krishnan,false,Same initial but different final name.
+ho-particles-001,particles,Luca di Montezemolo,Luca Montezemolo,true,Particle may be omitted in a shorter record.
+ho-particles-002,particles,Helena von Stein,Helena Vonstein,true,Particle may be merged into the surname.
+ho-particles-003,particles,Marie de la Roche,Marie Delaroche,true,Multi-token particle may be merged.
+ho-particles-004,particles,Omar al Hakim,Omar Alhakim,true,Particle spacing and capitalization may vary.
+ho-particles-005,particles,Luca di Montezemolo,Luca di Marino,false,Shared given name and particle but different surname.
+ho-particles-006,particles,Helena von Stein,Helena van Dyke,false,Shared given name with different particle/surname structure.
+ho-particles-007,particles,Marie de la Roche,Marie de la Cruz,false,Same given name and particle phrase with different surname.
+ho-particles-008,particles,Omar al Hakim,Omar al Farouq,false,Same given name and al particle but different final name.
+ho-mononym-001,mononym,Plato,Plato,true,Exact single-token name.
+ho-mononym-002,mononym,Sukarno,Sukarno,true,Exact mononym record.
+ho-mononym-003,mononym,Voltaire,Voltaire,true,Exact mononym record.
+ho-mononym-004,mononym,Rihanna,Rihanna,true,Exact single-token stage-name style record.
+ho-mononym-005,mononym,Plato,Platon,false,Similar single-token names should not always match.
+ho-mononym-006,mononym,Sukarno,Suharto,false,Similar-looking mononyms for different people.
+ho-mononym-007,mononym,Voltaire,Voltairine,false,Longer related-looking token but different name.
+ho-mononym-008,mononym,Rihanna,Rhiannon,false,Similar spelling but different single-token names.
+ho-hyphen-001,hyphenated_or_compound_surname,Ana Lopez-Garcia,Ana Lopez Garcia,true,Hyphen and space may vary in compound surname.
+ho-hyphen-002,hyphenated_or_compound_surname,Jean Paul Sartre,Jean-Paul Sartre,true,Hyphen may join multi-token given name.
+ho-hyphen-003,hyphenated_or_compound_surname,Marie Claire Dubois,Marie-Claire Dubois,true,Hyphen may join compound given name.
+ho-hyphen-004,hyphenated_or_compound_surname,Smith-Jones Taylor,Smith Jones Taylor,true,Hyphenated surname may appear as separate tokens.
+ho-hyphen-005,hyphenated_or_compound_surname,Ana Lopez-Garcia,Ana Lopez-Martin,false,Shared first surname component but different second component.
+ho-hyphen-006,hyphenated_or_compound_surname,Jean Paul Sartre,Jean Pierre Sartre,false,Same surname with different compound given-name component.
+ho-hyphen-007,hyphenated_or_compound_surname,Marie Claire Dubois,Marie Claude Dubois,false,Same surname with different compound given-name component.
+ho-hyphen-008,hyphenated_or_compound_surname,Smith-Jones Taylor,Smith-Brown Taylor,false,Shared surname component but different compound surname.
+ho-translit-001,transliteration_variants,Sergei Rachmaninoff,Сергей Рахманинов,true,Cyrillic label should romanize close to Latin spelling.
+ho-translit-002,transliteration_variants,Nikolai Gogol,Николай Гоголь,true,Cyrillic label should romanize close to Latin spelling.
+ho-translit-003,transliteration_variants,Albert Einstein,ألبرت أينشتاين,true,Arabic-script label for same name should be handled as transliteration.
+ho-translit-004,transliteration_variants,Rabindranath Tagore,रबीन्द्रनाथ टैगोर,true,Indic-script label for same name should be handled as transliteration.
+ho-translit-005,transliteration_variants,Sergei Rachmaninoff,Сергей Прокофьев,false,Cyrillic labels for different people should not match.
+ho-translit-006,transliteration_variants,Nikolai Gogol,Николай Римский,false,Shared given name in Cyrillic but different surname; intentionally challenging for transliteration rules.
+ho-translit-007,transliteration_variants,Albert Einstein,إسحاق نيوتن,false,Arabic-script label for a different person.
+ho-translit-008,transliteration_variants,Rabindranath Tagore,महात्मा गांधी,false,Indic-script label for a different person.
+ho-chinese-001,chinese_romanization,Zhang Wei,Chang Wei,true,Zhang/Chang romanization variant with same given name.
+ho-chinese-002,chinese_romanization,Zhou Rongfa,Chow Yun Fat,true,Known romanization/name-order style variant for the same name.
+ho-chinese-003,chinese_romanization,Hsiao Ming,Xiao Ming,true,Hsiao/Xiao romanization variant.
+ho-chinese-004,chinese_romanization,Sun Yat Sen,Sun Zhongshan,true,Known alternate romanized name for the same person; intentionally challenging alias case.
+ho-chinese-005,chinese_romanization,Zhang Wei,Wang Wei,false,Same given name but different family name.
+ho-chinese-006,chinese_romanization,Zhou Rongfa,Zhou Rongguang,false,Similar family and first given token but different given name.
+ho-chinese-007,chinese_romanization,Hsiao Ming,Hsiao Meng,false,Same romanized family name with different given token.
+ho-chinese-008,chinese_romanization,Sun Li,Sun Na,false,Same family name with different short given name.
+ho-nicknames-001,nicknames_diminutives,Margaret Hill,Maggie Hill,true,Common diminutive variant with same surname.
+ho-nicknames-002,nicknames_diminutives,Joseph Rivera,Joey Rivera,true,Common nickname variant with same surname.
+ho-nicknames-003,nicknames_diminutives,Theodore Brooks,Ted Brooks,true,Common nickname variant with same surname.
+ho-nicknames-004,nicknames_diminutives,Elizabeth Martin,Liz Martin,true,Common nickname variant with same surname.
+ho-nicknames-005,nicknames_diminutives,Margaret Hill,Morgan Hill,false,Shared surname with different similar given name.
+ho-nicknames-006,nicknames_diminutives,Joseph Rivera,Joshua Rivera,false,Shared surname with different similar given name.
+ho-nicknames-007,nicknames_diminutives,Theodore Brooks,Thea Brooks,false,Shared surname with different given name.
+ho-nicknames-008,nicknames_diminutives,Elizabeth Martin,Eliza Morton,false,Similar given and surname strings but different person.

@@ -71,6 +71,13 @@ Week 7: gray-zone LLM tiebreaker pipeline.
 - Added `docs/week7_llm_tiebreaker_report.md` with sample explanations for escalated decisions.
 - Added tests for gray-zone detection, local-LLM routing, fallback behavior, escalation logging, and report generation.
 
+## Holdout Evaluation Dataset
+
+- Added `data/holdout_name_pairs.csv`, a separate 96-row holdout dataset with the same schema as the main name-pair evaluation files.
+- Balanced the holdout set across 12 convention families with 8 rows per family and a 48/48 match-vs-non-match split.
+- Added `src/name_origin/evaluate_holdout.py` to evaluate the current baseline and convention-aware matcher on this independent test set.
+- Added `docs/holdout_evaluation_report.md`, including overall metrics, per-family lift, and current misses to investigate for future rule improvements.
+
 ## Run The Trial Utility
 
 ```bash
@@ -104,6 +111,14 @@ python3 -m unittest discover tests
 python3 -m src.name_origin.build_week6_pairs
 python3 -m src.name_origin.evaluate_week6
 python3 -m unittest tests/test_week6_evaluation.py
+```
+
+## Run The Holdout Evaluation
+
+```bash
+python3 -m src.name_origin.evaluate_holdout
+python3 -m src.name_origin.evaluate_convention_aware data/holdout_name_pairs.csv
+python3 -m unittest tests/test_holdout_dataset.py
 ```
 
 ## Run The Week 7 Tiebreaker

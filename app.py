@@ -15,6 +15,7 @@ from src.name_origin.convention_detector import detect_convention
 from src.name_origin.evaluate_baseline import compute_metrics, read_name_pairs
 from src.name_origin.evaluate_convention_aware import evaluate_rows as evaluate_smart_rows
 from src.name_origin.llm_tiebreaker import LOWER_GRAY_ZONE, UPPER_GRAY_ZONE, review_pair
+from src.name_origin.name_frequency_priors import describe_prior
 
 
 EXAMPLES = {
@@ -1342,9 +1343,25 @@ def specific_pattern_text(smart) -> str:
         names_a = first_last(tokens_a)
         names_b = first_last(tokens_b)
         if names_a and names_b:
+            first_a, last_a = names_a
+            first_b, last_b = names_b
+            if last_a == last_b and first_a != first_b:
+                surname_prior = describe_prior(last_a, "surname")
+                if surname_prior:
+                    return (
+                        f"Both records share the surname {last_a}, but {surname_prior}. "
+                        f"The given names are {first_a} and {first_b}, so the shared surname is weak evidence by itself."
+                    )
+            if first_a == first_b and last_a != last_b:
+                given_prior = describe_prior(first_a, "given")
+                if given_prior:
+                    return (
+                        f"Both records share the given name {first_a}, and {given_prior}. "
+                        f"The surnames are {last_a} and {last_b}, so the shared given name is weak evidence by itself."
+                    )
             return (
-                f"Both records share the surname {names_a[1]}, but the given names are "
-                f"{names_a[0]} and {names_b[0]}. That makes this look like two different people."
+                f"The records share one name part, but the other role-bearing token differs: "
+                f"{first_a} {last_a} versus {first_b} {last_b}. That makes this look like two different records."
             )
 
     if smart.rule == "initial_expansion":
@@ -1464,7 +1481,7 @@ def render_model_narrative(baseline, smart) -> None:
     if smart.rule == "token_role_guard":
         smart_summary = (
             "The convention-aware matcher does not reward shared words blindly. It asks what role the shared token plays, "
-            "then lowers the score when the overlap looks like a shared surname or given name across two different records."
+            "checks public frequency priors when available, then lowers the score when a common surname or common given name is weak evidence by itself."
         )
     elif smart.score > baseline.score:
         smart_summary = (
@@ -1518,7 +1535,7 @@ def convention_aware_steps(smart) -> list[tuple[str, str]]:
         ),
         (
             "Adjusts the score for that pattern",
-            f"{explain_rule_step(smart)} Score movement: {score_delta_text(smart.score - smart.baseline_score)}.",
+            f"{smart.explanation} Score movement: {score_delta_text(smart.score - smart.baseline_score)}.",
         ),
         (
             "Gives the final decision",

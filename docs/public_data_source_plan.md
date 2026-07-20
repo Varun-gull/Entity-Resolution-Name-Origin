@@ -40,6 +40,7 @@ Use public, auditable name data to replace or supplement synthetic examples wher
 - `data/cross_script_name_pairs.csv` tests transliteration and script handling.
 - `data/holdout_name_pairs.csv` is synthetic, balanced, and independent; it remains useful for repeatable stress testing while public datasets are expanded.
 - `data/public_nicknames.csv` contains a focused Apache-2.0 nickname/diminutive subset from `carltonnorthern/nicknames`, loaded by `src/name_origin/nickname_aliases.py`.
+- `data/public_name_frequencies.csv` contains a focused public frequency-prior seed from US Census surnames and SSA given-name rankings, loaded by `src/name_origin/name_frequency_priors.py`.
 
 ## Example Commands
 
@@ -48,6 +49,7 @@ python3 -m src.name_origin.build_wikidata_pairs
 python3 -m src.name_origin.evaluate_convention_aware data/wikidata_name_pairs.csv
 python3 -m src.name_origin.evaluate_convention_aware data/cross_script_name_pairs.csv
 python3 -m src.name_origin.convention_aware_matcher "Margaret Hill" "Peggy Hill"
+python3 -m src.name_origin.convention_aware_matcher "Olivia Smith" "Olivia Johnson"
 ```
 
 ## Manager Summary

@@ -13,6 +13,7 @@ from rapidfuzz import fuzz
 
 from src.name_origin.baseline_matcher import DEFAULT_MATCH_THRESHOLD, normalize_name, score_pair
 from src.name_origin.convention_detector import detect_convention
+from src.name_origin.name_frequency_priors import describe_prior, is_common_given_name, is_common_surname
 from src.name_origin.nickname_aliases import canonical_nickname, load_nickname_aliases
 from src.name_origin.transliteration_aliases import transliteration_score
 
@@ -159,9 +160,19 @@ def _negative_token_overlap_guard(
         return None
 
     if last_a == last_b and _canonical_nickname(first_a) != _canonical_nickname(first_b):
+        surname_prior = describe_prior(last_a, "surname")
+        if surname_prior:
+            return 0.40, f"shared common surname ({surname_prior}) but different given-name signal"
         return 0.40, "shared surname but different given-name signal"
 
     if first_a == first_b and last_a != last_b and len(tokens_a) == 2 and len(tokens_b) == 2:
+        given_prior = describe_prior(first_a, "given")
+        surname_a_prior = is_common_surname(last_a)
+        surname_b_prior = is_common_surname(last_b)
+        if given_prior and (surname_a_prior or surname_b_prior):
+            return 0.40, f"shared common given name ({given_prior}) but different public-surname tokens"
+        if is_common_given_name(first_a):
+            return 0.40, "shared common given name but different final surname token"
         return 0.40, "shared given name but different final surname token"
 
     if last_a in last_b or last_b in last_a:

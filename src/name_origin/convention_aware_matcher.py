@@ -145,7 +145,7 @@ def _compound_surname_score(tokens_a: list[str], tokens_b: list[str]) -> float |
 
 def _negative_token_overlap_guard(
     tokens_a: list[str], tokens_b: list[str], baseline_score: float
-) -> tuple[float, str] | None:
+) -> str | None:
     name_a = _first_and_last(tokens_a)
     name_b = _first_and_last(tokens_b)
     if not name_a or not name_b:
@@ -162,18 +162,18 @@ def _negative_token_overlap_guard(
     if last_a == last_b and _canonical_nickname(first_a) != _canonical_nickname(first_b):
         surname_prior = describe_prior(last_a, "surname")
         if surname_prior:
-            return 0.40, f"shared common surname ({surname_prior}) but different given-name signal"
-        return 0.40, "shared surname but different given-name signal"
+            return f"shared common surname ({surname_prior}) but different given-name signal"
+        return "shared surname but different given-name signal"
 
     if first_a == first_b and last_a != last_b and len(tokens_a) == 2 and len(tokens_b) == 2:
         given_prior = describe_prior(first_a, "given")
         surname_a_prior = is_common_surname(last_a)
         surname_b_prior = is_common_surname(last_b)
         if given_prior and (surname_a_prior or surname_b_prior):
-            return 0.40, f"shared common given name ({given_prior}) but different public-surname tokens"
+            return f"shared common given name ({given_prior}) but different public-surname tokens"
         if is_common_given_name(first_a):
-            return 0.40, "shared common given name but different final surname token"
-        return 0.40, "shared given name but different final surname token"
+            return "shared common given name but different final surname token"
+        return "shared given name but different final surname token"
 
     if last_a in last_b or last_b in last_a:
         return None
@@ -186,7 +186,7 @@ def _negative_token_overlap_guard(
         and baseline_score < 0.93
         and particle_folded_score < DEFAULT_MATCH_THRESHOLD
     ):
-        return 0.40, "shared given name and particle structure but different surname token"
+        return "shared given name and particle structure but different surname token"
 
     return None
 
@@ -202,6 +202,7 @@ def score_pair_convention_aware(name_a: str, name_b: str) -> ConventionAwareMatc
     score = baseline.score
     rule = "baseline"
     explanation = "Used origin-blind baseline score."
+    decision_override: bool | None = None
 
     initial_score = _initial_expansion_score(tokens_a, tokens_b)
     if initial_score and initial_score > score:
@@ -263,18 +264,20 @@ def score_pair_convention_aware(name_a: str, name_b: str) -> ConventionAwareMatc
     if not detection_a.needs_transliteration and not detection_b.needs_transliteration:
         guard = _negative_token_overlap_guard(tokens_a, tokens_b, baseline.score)
     if guard and baseline.decision and rule == "baseline":
-        score, reason = guard
+        reason = guard
+        decision_override = False
         rule = "token_role_guard"
-        explanation = f"Lowered score because the pair has {reason}."
+        explanation = f"Kept the baseline score, but changed the decision to no match because the pair has {reason}."
 
     rounded_score = round(score, 4)
+    decision = decision_override if decision_override is not None else rounded_score >= SMART_MATCH_THRESHOLD
     return ConventionAwareMatchResult(
         name_a=name_a,
         name_b=name_b,
         baseline_score=baseline.score,
         baseline_decision=baseline.decision,
         score=rounded_score,
-        decision=rounded_score >= SMART_MATCH_THRESHOLD,
+        decision=decision,
         threshold=SMART_MATCH_THRESHOLD,
         rule=rule,
         explanation=explanation,

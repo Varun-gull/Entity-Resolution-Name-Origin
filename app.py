@@ -1453,6 +1453,8 @@ def render_score_story(baseline, smart) -> None:
         if baseline.decision != smart.decision
         else f"stays {decision_label(smart.decision)}"
     )
+    adjustment_label = "Decision guard" if smart.rule == "token_role_guard" else "Convention adjustment"
+    adjustment_value = "score kept" if smart.rule == "token_role_guard" else score_delta_text(delta)
     st.markdown(
         f"""
         <div class="score-story">
@@ -1462,8 +1464,8 @@ def render_score_story(baseline, smart) -> None:
                 <div class="score-story-note">General text/phonetic score. Match threshold is {format_score(baseline.threshold)}.</div>
             </div>
             <div class="score-story-card">
-                <div class="score-story-label">2. Convention adjustment</div>
-                <div class="score-story-value">{score_delta_text(delta)}</div>
+                <div class="score-story-label">2. {escape(adjustment_label)}</div>
+                <div class="score-story-value">{escape(adjustment_value)}</div>
                 <div class="score-story-note">Rule used: {escape(rule_label(smart.rule))}. {escape(smart.explanation)}</div>
             </div>
             <div class="score-story-card">
@@ -1481,7 +1483,7 @@ def render_model_narrative(baseline, smart) -> None:
     if smart.rule == "token_role_guard":
         smart_summary = (
             "The convention-aware matcher does not reward shared words blindly. It asks what role the shared token plays, "
-            "checks public frequency priors when available, then lowers the score when a common surname or common given name is weak evidence by itself."
+            "checks public frequency priors when available, keeps the baseline score, and changes only the final decision when a common surname or common given name is weak evidence by itself."
         )
     elif smart.score > baseline.score:
         smart_summary = (
@@ -1524,6 +1526,7 @@ def baseline_steps(baseline) -> list[tuple[str, str]]:
 
 
 def convention_aware_steps(smart) -> list[tuple[str, str]]:
+    adjustment_title = "Applies a decision guard" if smart.rule == "token_role_guard" else "Adjusts the score for that pattern"
     return [
         (
             "Starts with the same basic comparison",
@@ -1534,7 +1537,7 @@ def convention_aware_steps(smart) -> list[tuple[str, str]]:
             specific_pattern_text(smart),
         ),
         (
-            "Adjusts the score for that pattern",
+            adjustment_title,
             f"{smart.explanation} Score movement: {score_delta_text(smart.score - smart.baseline_score)}.",
         ),
         (

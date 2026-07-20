@@ -79,6 +79,12 @@ Week 7: gray-zone LLM tiebreaker pipeline.
 - Added `src/name_origin/evaluate_holdout.py` to evaluate the current baseline and convention-aware matcher on this independent test set.
 - Added `docs/holdout_evaluation_report.md`, including overall metrics, per-family lift, and current misses to investigate for future rule improvements.
 
+## Public Data Source Plan
+
+- Added `docs/public_data_source_plan.md` to map public sources to the name-convention signals they can support.
+- Planned public-source expansion around Wikidata labels/aliases, Unicode CLDR person-name rules, US Census surname frequency, SSA given-name frequency, and W3C naming references.
+- Kept the data policy explicit: public data should support name-structure matching, not demographic or identity inference.
+
 ## Run The Trial Utility
 
 ```bash

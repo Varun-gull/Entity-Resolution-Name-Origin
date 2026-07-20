@@ -13,23 +13,11 @@ from rapidfuzz import fuzz
 
 from src.name_origin.baseline_matcher import DEFAULT_MATCH_THRESHOLD, normalize_name, score_pair
 from src.name_origin.convention_detector import detect_convention
+from src.name_origin.nickname_aliases import canonical_nickname, load_nickname_aliases
 from src.name_origin.transliteration_aliases import transliteration_score
 
 
-NICKNAMES = {
-    "bill": "william",
-    "bob": "robert",
-    "becca": "rebecca",
-    "dan": "daniel",
-    "dick": "richard",
-    "ed": "edward",
-    "kate": "katherine",
-    "liz": "elizabeth",
-    "maggie": "margaret",
-    "joey": "joseph",
-    "ted": "theodore",
-    "tom": "thomas",
-}
+NICKNAMES = load_nickname_aliases()
 PARTICLES = {"al", "da", "de", "del", "della", "der", "di", "du", "la", "le", "van", "von"}
 PATRONYMIC_MARKERS = {"bin", "ibn", "bint", "bt"}
 ROMANIZATION_ALIASES = {
@@ -77,7 +65,7 @@ def _without_patronymic_markers(tokens: list[str]) -> list[str]:
 
 
 def _canonical_nickname(token: str) -> str:
-    return NICKNAMES.get(token, token)
+    return canonical_nickname(token)
 
 
 def _canonical_tokens(tokens: list[str]) -> list[str]:

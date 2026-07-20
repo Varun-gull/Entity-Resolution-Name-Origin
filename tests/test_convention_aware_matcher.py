@@ -23,6 +23,12 @@ class ConventionAwareMatcherTest(unittest.TestCase):
         self.assertTrue(result.decision)
         self.assertEqual(result.rule, "nickname_normalization")
 
+    def test_public_nickname_data_improves_match(self):
+        result = score_pair_convention_aware("Margaret Hill", "Peggy Hill")
+        self.assertTrue(result.decision)
+        self.assertEqual(result.rule, "nickname_normalization")
+        self.assertGreater(result.score, result.baseline_score)
+
     def test_family_name_order_match(self):
         result = score_pair_convention_aware("Xi Jinping", "Jinping Xi")
         self.assertTrue(result.decision)

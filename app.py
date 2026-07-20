@@ -10,7 +10,7 @@ from pathlib import Path
 import streamlit as st
 
 from src.name_origin.baseline_matcher import normalize_name, score_pair
-from src.name_origin.convention_aware_matcher import score_pair_convention_aware
+from src.name_origin.convention_aware_matcher import NICKNAMES, score_pair_convention_aware
 from src.name_origin.convention_detector import detect_convention
 from src.name_origin.evaluate_baseline import compute_metrics, read_name_pairs
 from src.name_origin.evaluate_convention_aware import evaluate_rows as evaluate_smart_rows
@@ -62,20 +62,7 @@ DATASETS = {
 EVALUATION_CACHE_VERSION = "matcher-safety-2026-07-02"
 SURNAME_PARTICLES = {"al", "da", "de", "del", "della", "der", "di", "du", "la", "le", "van", "von"}
 PATRONYMIC_MARKERS = {"bin", "ibn", "bint", "bt"}
-NICKNAME_PAIRS = {
-    "bob": "robert",
-    "bill": "william",
-    "becca": "rebecca",
-    "dan": "daniel",
-    "dick": "richard",
-    "ed": "edward",
-    "kate": "katherine",
-    "liz": "elizabeth",
-    "maggie": "margaret",
-    "joey": "joseph",
-    "ted": "theodore",
-    "tom": "thomas",
-}
+NICKNAME_PAIRS = NICKNAMES
 CULTURAL_AWARENESS_EXAMPLES = [
     (
         "Middle Eastern: patronymic marker variant",

@@ -22,7 +22,7 @@ Use public, auditable name data to replace or supplement synthetic examples wher
 | Name order and locale formatting | Unicode CLDR Person Names / UTS #35 | Locale name-field order, surname/given formatting patterns, name particles where available | Validates rule choices for family-name-first, surname placement, and particle handling | CLDR is a rules/reference source, not a person-record dataset |
 | Surname frequency priors | US Census 2010 surnames | Surname strings and frequency/rank only | Helps detect when a shared last name is weak evidence by itself, reducing false positives | Use surname frequency only; ignore demographic columns |
 | Given-name frequency priors | SSA baby names | Given-name strings and counts by year | Helps separate likely given names from likely surnames and improves given-name/surname role checks | US-focused, so it should be a prior, not a global truth |
-| Nicknames and aliases | Wikidata aliases plus a licensed nickname list if approved | Known public aliases and common short forms | Expands pairs like `Robert Smith` vs `Bob Smith` using explainable alias tables | Only use lists with clear licensing |
+| Nicknames and aliases | Wikidata aliases plus `carltonnorthern/nicknames` | Known public aliases and common short forms | Expands pairs like `Robert Smith` vs `Bob Smith` using explainable alias tables | Current repo uses a focused Apache-2.0 subset |
 | Conceptual naming rules | W3C Personal Names Around the World | Qualitative examples of global naming variation | Keeps taxonomy and explanations grounded in real naming-system issues | Reference only; not a benchmark dataset |
 
 ## Near-Term Implementation Order
@@ -39,6 +39,7 @@ Use public, auditable name data to replace or supplement synthetic examples wher
 - `data/wikidata_name_pairs.csv` is already used as a supplemental public-data-style evaluation slice.
 - `data/cross_script_name_pairs.csv` tests transliteration and script handling.
 - `data/holdout_name_pairs.csv` is synthetic, balanced, and independent; it remains useful for repeatable stress testing while public datasets are expanded.
+- `data/public_nicknames.csv` contains a focused Apache-2.0 nickname/diminutive subset from `carltonnorthern/nicknames`, loaded by `src/name_origin/nickname_aliases.py`.
 
 ## Example Commands
 
@@ -46,6 +47,7 @@ Use public, auditable name data to replace or supplement synthetic examples wher
 python3 -m src.name_origin.build_wikidata_pairs
 python3 -m src.name_origin.evaluate_convention_aware data/wikidata_name_pairs.csv
 python3 -m src.name_origin.evaluate_convention_aware data/cross_script_name_pairs.csv
+python3 -m src.name_origin.convention_aware_matcher "Margaret Hill" "Peggy Hill"
 ```
 
 ## Manager Summary

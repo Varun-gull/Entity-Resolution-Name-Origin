@@ -83,6 +83,7 @@ Week 7: gray-zone LLM tiebreaker pipeline.
 
 - Added `docs/public_data_source_plan.md` to map public sources to the name-convention signals they can support.
 - Planned public-source expansion around Wikidata labels/aliases, Unicode CLDR person-name rules, US Census surname frequency, SSA given-name frequency, and W3C naming references.
+- Added `data/public_nicknames.csv`, a focused Apache-2.0 nickname/diminutive subset from `carltonnorthern/nicknames`, loaded by `src/name_origin/nickname_aliases.py`.
 - Kept the data policy explicit: public data should support name-structure matching, not demographic or identity inference.
 
 ## Run The Trial Utility

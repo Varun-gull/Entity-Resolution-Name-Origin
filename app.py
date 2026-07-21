@@ -34,25 +34,10 @@ EXAMPLES = {
         "Майкл Джексон",
         "Baseline misses the match because the scripts differ. The convention-aware matcher checks transliteration aliases and recovers the match.",
     ),
-    "Baseline miss: patronymic spelling": (
-        "Hassan ibn Ali",
-        "Hasan bin Ali",
-        "Baseline already sees similarity, but the convention-aware matcher confirms the patronymic marker and spelling variant instead of treating it as a different name.",
-    ),
     "Baseline false match: shared surname": (
         "John Smith",
         "Jane Smith",
         "Baseline over-trusts the shared surname Smith. The convention-aware matcher checks the given-name role and catches the false match.",
-    ),
-    "Baseline false match: shared given name": (
-        "Michael Brown",
-        "Michael Green",
-        "Baseline over-trusts the shared given name Michael. The convention-aware matcher sees the surname changed and catches the false match.",
-    ),
-    "Cultural awareness examples": (
-        "Aisha bint Khalid",
-        "Aisha bt Khaled",
-        "Shows a collection of name-structure examples where the convention-aware matcher handles particles, patronymic markers, order, transliteration, initials, and misleading shared tokens differently from the baseline.",
     ),
 }
 DATASETS = {
@@ -66,20 +51,6 @@ PATRONYMIC_MARKERS = {"bin", "ibn", "bint", "bt"}
 NICKNAME_PAIRS = NICKNAMES
 CULTURAL_AWARENESS_EXAMPLES = [
     (
-        "Middle Eastern: patronymic marker variant",
-        "Hassan ibn Ali",
-        "Hasan bin Ali",
-        True,
-        "The matcher recognizes ibn/bin as structural markers and handles Hassan/Hasan spelling variation.",
-    ),
-    (
-        "Middle Eastern: shared chain, different given name",
-        "Hassan ibn Ali",
-        "Hussein ibn Ali",
-        False,
-        "Baseline over-trusts the shared patronymic chain. The convention-aware matcher lowers confidence because the given-name signal changed.",
-    ),
-    (
         "Spanish: compound surname initial",
         "Lucia Moreno Castro",
         "Lucia M. Castro",
@@ -87,25 +58,11 @@ CULTURAL_AWARENESS_EXAMPLES = [
         "The matcher treats M. as an abbreviation inside a compound surname pattern instead of dropping the middle surname signal.",
     ),
     (
-        "Spanish: particle false match caught",
-        "Carlos de la Cruz",
-        "Carlos de Leon",
-        False,
-        "Baseline over-trusts the shared given name and de particle. The convention-aware matcher sees the final surname token changed.",
-    ),
-    (
         "Asian: romanization variant recovered",
         "Hsiao Ming",
         "Xiao Ming",
         True,
         "The matcher normalizes known romanization variants so Hsiao/Xiao is treated as a plausible same-name spelling.",
-    ),
-    (
-        "Asian: family-name false match caught",
-        "Zhang Wei",
-        "Wang Wei",
-        False,
-        "Baseline over-trusts the shared given name Wei. The convention-aware matcher catches that the family-name token changed.",
     ),
     (
         "Asian: similar given-name syllable separated",
@@ -936,6 +893,335 @@ def apply_theme() -> None:
         .model-narrative strong {
             color: var(--ink);
         }
+        .case-hero {
+            background:
+                linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(12, 34, 58, 0.94)),
+                radial-gradient(circle at top right, rgba(85, 199, 247, 0.28), transparent 28rem);
+            border: 1px solid rgba(148, 163, 184, 0.28);
+            border-radius: 24px;
+            box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
+            color: #f8fafc;
+            overflow: hidden;
+            padding: 28px;
+            position: relative;
+        }
+        .case-hero::after {
+            background-image:
+                linear-gradient(rgba(148, 163, 184, 0.10) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(148, 163, 184, 0.10) 1px, transparent 1px);
+            background-size: 28px 28px;
+            content: "";
+            inset: 0;
+            opacity: 0.18;
+            pointer-events: none;
+            position: absolute;
+        }
+        .case-hero > * {
+            position: relative;
+            z-index: 1;
+        }
+        .case-kicker {
+            color: #75d7ff;
+            font-size: 0.78rem;
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+        .case-title {
+            color: #ffffff;
+            font-size: clamp(2rem, 4vw, 3.45rem);
+            font-weight: 950;
+            line-height: 1.05;
+            max-width: 980px;
+        }
+        .case-copy {
+            color: #cbd5e1;
+            font-size: 1.02rem;
+            font-weight: 650;
+            line-height: 1.55;
+            margin-top: 14px;
+            max-width: 920px;
+        }
+        .case-name-strip {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 14px;
+            align-items: center;
+            margin-top: 22px;
+        }
+        .case-name-card {
+            background: rgba(255, 255, 255, 0.10);
+            border: 1px solid rgba(203, 213, 225, 0.20);
+            border-radius: 16px;
+            padding: 14px;
+        }
+        .case-name-label {
+            color: #93a4b8;
+            font-size: 0.72rem;
+            font-weight: 900;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+        }
+        .case-name-value {
+            color: #ffffff;
+            font-size: 1.38rem;
+            font-weight: 950;
+            margin-top: 4px;
+            overflow-wrap: anywhere;
+        }
+        .case-link-pill {
+            background: #75d7ff;
+            border-radius: 999px;
+            color: #07111f;
+            font-size: 0.76rem;
+            font-weight: 950;
+            padding: 8px 12px;
+            text-align: center;
+            white-space: nowrap;
+        }
+        .case-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 18px;
+        }
+        .case-summary-tile {
+            background: rgba(255, 255, 255, 0.09);
+            border: 1px solid rgba(203, 213, 225, 0.18);
+            border-radius: 14px;
+            padding: 13px;
+        }
+        .case-summary-label {
+            color: #93a4b8;
+            font-size: 0.7rem;
+            font-weight: 900;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+        .case-summary-value {
+            color: #ffffff;
+            font-size: 1.16rem;
+            font-weight: 950;
+            margin-top: 4px;
+        }
+        .case-board {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 18px;
+            margin-top: 18px;
+        }
+        .case-pane {
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            box-shadow: 0 18px 44px rgba(15, 23, 42, 0.12);
+            overflow: hidden;
+        }
+        .case-pane.baseline-pane {
+            border-top: 6px solid var(--gold);
+        }
+        .case-pane.aware-pane {
+            border-top: 6px solid var(--green);
+        }
+        .case-pane-header {
+            background: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 18px;
+        }
+        .case-pane-title {
+            color: var(--ink);
+            font-size: 1.16rem;
+            font-weight: 950;
+        }
+        .case-pane-subtitle {
+            color: #64748b;
+            font-size: 0.86rem;
+            line-height: 1.45;
+            margin-top: 5px;
+        }
+        .case-decision-row {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 9px;
+            padding: 14px 18px 4px;
+        }
+        .case-decision-tile {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 11px;
+        }
+        .case-decision-label {
+            color: #64748b;
+            font-size: 0.66rem;
+            font-weight: 900;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+        .case-decision-value {
+            color: #0f172a;
+            font-size: 1.12rem;
+            font-weight: 950;
+            margin-top: 3px;
+        }
+        .case-flow {
+            padding: 16px 18px 18px;
+        }
+        .case-flow-node {
+            align-items: start;
+            display: grid;
+            grid-template-columns: 34px 1fr;
+            gap: 12px;
+            position: relative;
+        }
+        .case-flow-node + .case-flow-node {
+            margin-top: 12px;
+        }
+        .case-flow-node:not(:last-child)::after {
+            background: #cbd5e1;
+            content: "";
+            height: 18px;
+            left: 16px;
+            position: absolute;
+            top: 35px;
+            width: 2px;
+        }
+        .case-node-dot {
+            align-items: center;
+            background: #eef6ff;
+            border: 1px solid #cfe2ff;
+            border-radius: 999px;
+            color: #1d4ed8;
+            display: inline-flex;
+            font-size: 0.76rem;
+            font-weight: 950;
+            height: 34px;
+            justify-content: center;
+            width: 34px;
+        }
+        .aware-pane .case-node-dot {
+            background: #ecfdf5;
+            border-color: #bbf7d0;
+            color: #047857;
+        }
+        .baseline-pane .case-node-dot {
+            background: #fff7e6;
+            border-color: #f6d595;
+            color: #92400e;
+        }
+        .case-node-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 12px;
+        }
+        .case-node-title {
+            color: #0f172a;
+            font-size: 0.92rem;
+            font-weight: 950;
+            line-height: 1.3;
+        }
+        .case-node-copy {
+            color: #475569;
+            font-size: 0.83rem;
+            line-height: 1.42;
+            margin-top: 5px;
+        }
+        .case-token-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-top: 9px;
+        }
+        .case-token {
+            background: #eef6ff;
+            border: 1px solid #cfe2ff;
+            border-radius: 999px;
+            color: #173b66;
+            font-size: 0.76rem;
+            font-weight: 850;
+            padding: 5px 8px;
+        }
+        .case-token.warn {
+            background: #fff7e6;
+            border-color: #f6d595;
+            color: #92400e;
+        }
+        .case-token.good {
+            background: #ecfdf5;
+            border-color: #bbf7d0;
+            color: #047857;
+        }
+        .case-component-grid {
+            display: grid;
+            gap: 7px;
+            margin-top: 9px;
+        }
+        .case-component {
+            display: grid;
+            grid-template-columns: 98px 1fr 42px;
+            gap: 8px;
+            align-items: center;
+        }
+        .case-component-name {
+            color: #475569;
+            font-size: 0.72rem;
+            font-weight: 850;
+        }
+        .case-component-track {
+            background: #edf2f7;
+            border: 1px solid #d8e1ec;
+            border-radius: 999px;
+            height: 9px;
+            overflow: hidden;
+        }
+        .case-component-fill {
+            background: linear-gradient(90deg, #f59e0b, #64748b);
+            border-radius: 999px;
+            height: 100%;
+        }
+        .aware-pane .case-component-fill {
+            background: linear-gradient(90deg, #2563eb, #059669);
+        }
+        .case-component-value {
+            color: #0f172a;
+            font-size: 0.76rem;
+            font-weight: 950;
+            text-align: right;
+        }
+        .case-insight {
+            background: #f8fafc;
+            border: 1px solid #d8e1ec;
+            border-radius: 16px;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 14px;
+            margin-top: 18px;
+            padding: 16px;
+        }
+        .case-insight-title {
+            color: #0f172a;
+            font-size: 0.98rem;
+            font-weight: 950;
+            margin-bottom: 5px;
+        }
+        .case-insight-copy {
+            color: #475569;
+            font-size: 0.86rem;
+            line-height: 1.45;
+        }
+        .case-final-banner {
+            background: linear-gradient(90deg, #ecfdf5, #e9f8ff);
+            border: 1px solid #bbf7d0;
+            border-radius: 16px;
+            color: #064e3b;
+            font-size: 1rem;
+            font-weight: 900;
+            line-height: 1.45;
+            margin-top: 18px;
+            padding: 16px;
+        }
         .culture-example-list {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1203,8 +1489,15 @@ def apply_theme() -> None:
                 grid-template-columns: 1fr;
             }
             .convention-band,
-            .convention-grid {
+            .convention-grid,
+            .case-board,
+            .case-insight,
+            .case-name-strip,
+            .case-summary-grid {
                 grid-template-columns: 1fr;
+            }
+            .case-link-pill {
+                justify-self: start;
             }
             .tiebreaker-header {
                 display: block;
@@ -1829,8 +2122,242 @@ def render_detection(name: str, label: str) -> None:
     )
 
 
+def component_bar(label: str, value: float) -> str:
+    width = max(0, min(100, int(round(value * 100))))
+    return (
+        '<div class="case-component">'
+        f'<div class="case-component-name">{escape(label)}</div>'
+        '<div class="case-component-track">'
+        f'<div class="case-component-fill" style="width: {width}%;"></div>'
+        "</div>"
+        f'<div class="case-component-value">{format_score(value)}</div>'
+        "</div>"
+    )
+
+
+def flow_node(index: int, title: str, body: str, extra_html: str = "") -> str:
+    return (
+        '<div class="case-flow-node">'
+        f'<div class="case-node-dot">{index}</div>'
+        '<div class="case-node-card">'
+        f'<div class="case-node-title">{escape(title)}</div>'
+        f'<div class="case-node-copy">{escape(body)}</div>'
+        f"{extra_html}"
+        "</div>"
+        "</div>"
+    )
+
+
+def token_row(tokens: list[tuple[str, str]]) -> str:
+    chips = "".join(
+        f'<span class="case-token {escape(kind)}">{escape(label)}</span>'
+        for label, kind in tokens
+    )
+    return f'<div class="case-token-row">{chips}</div>'
+
+
+def render_case_study_tab() -> None:
+    """Render the main customer-facing cultural-awareness walkthrough."""
+    name_a = "S. Raman"
+    name_b = "Sundar Raman"
+    baseline = score_pair(name_a, name_b)
+    smart = score_pair_convention_aware(name_a, name_b)
+    detection_a = detect_convention(name_a)
+    detection_b = detect_convention(name_b)
+    decision_change = f"{decision_label(baseline.decision)} -> {decision_label(smart.decision)}"
+
+    baseline_components = "".join(
+        component_bar(label, value)
+        for label, value in [
+            ("Spelling", baseline.ratio_score),
+            ("Word order", baseline.token_sort_score),
+            ("Shared tokens", baseline.token_set_score),
+            ("Jaro-Winkler", baseline.jaro_winkler_score),
+            ("Phonetic", baseline.metaphone_score),
+        ]
+    )
+    aware_components = "".join(
+        component_bar(label, value)
+        for label, value in [
+            ("Baseline", smart.baseline_score),
+            ("Initial rule", smart.score),
+            ("Threshold", smart.threshold),
+        ]
+    )
+
+    baseline_flow = "".join(
+        [
+            flow_node(
+                1,
+                "Normalize both records",
+                f"Lowercase, remove punctuation, and compare the resulting text: '{baseline.normalized_a}' against '{baseline.normalized_b}'.",
+                token_row([("s", "warn"), ("raman", "good"), ("sundar", "warn"), ("raman", "good")]),
+            ),
+            flow_node(
+                2,
+                "Score surface similarity",
+                "The baseline does not know that a one-letter token can stand for a fuller given name. It only sees one shared token and one very short mismatch.",
+                f'<div class="case-component-grid">{baseline_components}</div>',
+            ),
+            flow_node(
+                3,
+                "Apply one global threshold",
+                f"The strongest baseline signal is {format_score(baseline.score)}. That is below the {format_score(baseline.threshold)} match threshold.",
+            ),
+            flow_node(
+                4,
+                "Return the baseline call",
+                f"Because the score is just under threshold, the baseline calls this pair {decision_label(baseline.decision).lower()}.",
+            ),
+        ]
+    )
+
+    aware_flow = "".join(
+        [
+            flow_node(
+                1,
+                "Start from the same baseline",
+                f"The convention-aware matcher keeps the baseline score visible: {format_score(smart.baseline_score)}.",
+            ),
+            flow_node(
+                2,
+                "Detect the name structure",
+                "The first record contains an initial-based pattern; the second contains the fuller given-name token plus the same surname token.",
+                token_row(
+                    [
+                        ("S. = initial", "good"),
+                        ("Sundar = expansion candidate", "good"),
+                        ("Raman = shared surname/final token", "good"),
+                    ]
+                ),
+            ),
+            flow_node(
+                3,
+                "Align token roles instead of raw text",
+                "The matcher checks whether the initial S can line up with Sundar and whether the remaining token still anchors both records.",
+                f'<div class="case-component-grid">{aware_components}</div>',
+            ),
+            flow_node(
+                4,
+                "Return an explainable match",
+                f"The initial-expansion rule raises the convention-aware score to {format_score(smart.score)} and the final call becomes {decision_label(smart.decision).lower()}.",
+            ),
+        ]
+    )
+
+    st.markdown(
+        f"""
+        <div class="case-hero">
+            <div class="case-kicker">Primary customer demo</div>
+            <div class="case-title">A name-structure case study built for auditability</div>
+            <div class="case-copy">
+                This page shows why the convention-aware matcher is more useful than a generic string matcher.
+                The example is not trying to identify a person's background. It is detecting a structure in the text:
+                an initial-based name record matched against a fuller version of the same name.
+            </div>
+            <div class="case-name-strip">
+                <div class="case-name-card">
+                    <div class="case-name-label">Record A</div>
+                    <div class="case-name-value">{escape(name_a)}</div>
+                </div>
+                <div class="case-link-pill">same person?</div>
+                <div class="case-name-card">
+                    <div class="case-name-label">Record B</div>
+                    <div class="case-name-value">{escape(name_b)}</div>
+                </div>
+            </div>
+            <div class="case-summary-grid">
+                <div class="case-summary-tile">
+                    <div class="case-summary-label">Baseline</div>
+                    <div class="case-summary-value">{escape(decision_label(baseline.decision))} · {format_score(baseline.score)}</div>
+                </div>
+                <div class="case-summary-tile">
+                    <div class="case-summary-label">Convention-aware</div>
+                    <div class="case-summary-value">{escape(decision_label(smart.decision))} · {format_score(smart.score)}</div>
+                </div>
+                <div class="case-summary-tile">
+                    <div class="case-summary-label">Decision movement</div>
+                    <div class="case-summary-value">{escape(decision_change)}</div>
+                </div>
+            </div>
+        </div>
+        <div class="case-board">
+            <div class="case-pane baseline-pane">
+                <div class="case-pane-header">
+                    <div class="case-pane-title">Origin-blind baseline</div>
+                    <div class="case-pane-subtitle">
+                        Treats the names as plain strings. It can see that Raman overlaps, but it does not understand that S. may be an initial for Sundar.
+                    </div>
+                </div>
+                <div class="case-decision-row">
+                    <div class="case-decision-tile">
+                        <div class="case-decision-label">Score</div>
+                        <div class="case-decision-value">{format_score(baseline.score)}</div>
+                    </div>
+                    <div class="case-decision-tile">
+                        <div class="case-decision-label">Threshold</div>
+                        <div class="case-decision-value">{format_score(baseline.threshold)}</div>
+                    </div>
+                    <div class="case-decision-tile">
+                        <div class="case-decision-label">Call</div>
+                        <div class="case-decision-value">{escape(decision_label(baseline.decision))}</div>
+                    </div>
+                </div>
+                <div class="case-flow">{baseline_flow}</div>
+            </div>
+            <div class="case-pane aware-pane">
+                <div class="case-pane-header">
+                    <div class="case-pane-title">Convention-aware matcher</div>
+                    <div class="case-pane-subtitle">
+                        Starts with the same score, then follows the detected name pattern and checks whether the initial aligns with the fuller token.
+                    </div>
+                </div>
+                <div class="case-decision-row">
+                    <div class="case-decision-tile">
+                        <div class="case-decision-label">Score</div>
+                        <div class="case-decision-value">{format_score(smart.score)}</div>
+                    </div>
+                    <div class="case-decision-tile">
+                        <div class="case-decision-label">Rule</div>
+                        <div class="case-decision-value">{escape(rule_label(smart.rule))}</div>
+                    </div>
+                    <div class="case-decision-tile">
+                        <div class="case-decision-label">Call</div>
+                        <div class="case-decision-value">{escape(decision_label(smart.decision))}</div>
+                    </div>
+                </div>
+                <div class="case-flow">{aware_flow}</div>
+            </div>
+        </div>
+        <div class="case-insight">
+            <div>
+                <div class="case-insight-title">What the baseline misses</div>
+                <div class="case-insight-copy">
+                    The baseline compares spelling, word overlap, word order, and phonetic similarity. It has no explicit place to say:
+                    this single-letter token is acting like a given-name initial.
+                </div>
+            </div>
+            <div>
+                <div class="case-insight-title">What the convention-aware layer adds</div>
+                <div class="case-insight-copy">
+                    It detects structural signals first. Here, {escape(', '.join(rule_label(f) for f in detection_a.detected_families))}
+                    in the first record and {escape(', '.join(rule_label(f) for f in detection_b.detected_families))}
+                    in the second record tell the matcher to test an initial-expansion rule before making the final call.
+                </div>
+            </div>
+        </div>
+        <div class="case-final-banner">
+            Bottom line: the baseline almost gets there, but the convention-aware matcher makes the decision explainable.
+            It does not infer identity or background; it uses visible name structure to turn a borderline no-match into a defensible match.
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
 NAV_ITEMS = {
     "overview": "Overview",
+    "case_study": "Case Study",
     "matcher": "Matcher",
     "conventions": "Conventions",
     "evaluation": "Evaluation",
@@ -1898,14 +2425,14 @@ def render_hero() -> None:
                         transliteration affect the final match decision.
                     </p>
                     <div class="pill-row">
-                        <a class="pill" href="/?view=matcher" target="_self">Baseline comparison</a>
+                        <a class="pill" href="/?view=case_study" target="_self">Visual case study</a>
                         <a class="pill" href="/?view=matcher" target="_self">Specific name-pattern reasoning</a>
                         <a class="pill" href="/?view=matcher" target="_self">Gray-zone escalation</a>
                         <a class="pill" href="/?view=evaluation" target="_self">Dataset-level evaluation</a>
                     </div>
                     <div class="hero-actions">
                         <a class="hero-button secondary" href="/?view=evaluation" target="_self">View metrics</a>
-                        <a class="hero-button primary" href="/?view=matcher" target="_self">Test names -></a>
+                        <a class="hero-button primary" href="/?view=case_study" target="_self">View case study -></a>
                     </div>
                 </div>
             </div>
@@ -2393,6 +2920,8 @@ def main() -> None:
         render_hero()
         render_impact_visuals(impact_rows, family_rows)
         render_demo_flow()
+    elif active_view == "case_study":
+        render_case_study_tab()
     elif active_view == "matcher":
         render_live_matcher_tab()
     elif active_view == "conventions":

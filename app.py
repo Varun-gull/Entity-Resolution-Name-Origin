@@ -2470,7 +2470,7 @@ def render_case_study_tab() -> None:
         <div class="case-insight">
             <div>
                 <div class="case-insight-title">What the baseline misses</div>
-                    <div class="case-insight-copy">
+                <div class="case-insight-copy">
                     The baseline compares spelling, word overlap, word order, and phonetic similarity. It has no explicit place to say:
                     this Arabic token maps to this Latin token through a known transliteration alias.
                 </div>

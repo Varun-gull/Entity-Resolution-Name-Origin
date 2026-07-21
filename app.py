@@ -2275,8 +2275,8 @@ def graph_edge(label: str) -> str:
 
 def render_case_study_tab() -> None:
     """Render the main customer-facing cultural-awareness walkthrough."""
-    name_a = "Muhammad Ali"
-    name_b = "محمد علي"
+    name_a = "Aisha bint Khalid"
+    name_b = "Aisha b. Khalid"
     baseline = score_pair(name_a, name_b)
     smart = score_pair_convention_aware(name_a, name_b)
     detection_a = detect_convention(name_a)
@@ -2302,19 +2302,19 @@ def render_case_study_tab() -> None:
         [
             '<div class="graph-converge">',
             graph_node(
-                "Latin-script record",
-                "The baseline normalizes the Latin text and treats the tokens as ordinary strings.",
+                "Record A tokens",
+                "The baseline normalizes the text and treats every token as an ordinary word.",
                 "alert",
-                token_row([("muhammad", "good"), ("ali", "good")]),
+                token_row([("aisha", "good"), ("bint", "warn"), ("khalid", "good")]),
             ),
             graph_node(
-                "Arabic-script record",
-                "The Arabic text is folded through generic normalization, but the baseline does not build explicit transliteration nodes.",
+                "Record B tokens",
+                "The abbreviation and punctuation are cleaned up, but the baseline does not understand the role of the marker.",
                 "alert",
-                token_row([("محمد", "warn"), ("علي", "warn")]),
+                token_row([("aisha", "good"), ("b", "warn"), ("khalid", "good")]),
             ),
             "</div>",
-            graph_edge("Step 1: normalize both scripts as text"),
+            graph_edge("Step 1: normalize both records as text"),
             graph_node(
                 "Surface similarity hub",
                 "The baseline compares spelling, word order, shared tokens, Jaro-Winkler similarity, and phonetic similarity. It gets a strong score, but the reason is still generic.",
@@ -2330,7 +2330,7 @@ def render_case_study_tab() -> None:
             graph_edge("Step 3: emit decision"),
             graph_node(
                 "Baseline decision",
-                f"Returns {decision_label(baseline.decision).lower()} at {format_score(baseline.score)}, but cannot show a clear script-to-script alignment.",
+                f"Returns {decision_label(baseline.decision).lower()} at {format_score(baseline.score)}, but cannot explain that bint and b. are the same kind of name marker.",
                 "span final good",
             ),
         ]
@@ -2340,7 +2340,7 @@ def render_case_study_tab() -> None:
         component_bar(label, value)
         for label, value in [
             ("Baseline", smart.baseline_score),
-            ("Alias graph", smart.score),
+            ("Marker graph", smart.score),
             ("Threshold", smart.threshold),
         ]
     )
@@ -2348,36 +2348,36 @@ def render_case_study_tab() -> None:
         [
             '<div class="graph-converge">',
             graph_node(
-                "Latin name nodes",
-                "The matcher keeps the Latin tokens as candidate canonical forms.",
+                "Record A structure",
+                "The matcher reads the tokens as name roles instead of only surface words.",
                 "good",
-                token_row([("muhammad", "good"), ("ali", "good")]),
+                token_row([("given: Aisha", "good"), ("marker: bint", "good"), ("chain: Khalid", "good")]),
             ),
             graph_node(
-                "Arabic alias nodes",
-                "The Arabic tokens are expanded into conservative romanized aliases before scoring.",
+                "Record B structure",
+                "The abbreviated marker is kept as evidence instead of being treated as a weak spelling mismatch.",
                 "good",
-                token_row([("محمد → muhammad", "good"), ("علي → ali", "good")]),
+                token_row([("given: Aisha", "good"), ("marker: b.", "good"), ("chain: Khalid", "good")]),
             ),
             "</div>",
-            graph_edge("Step 1: detect cross-script comparison"),
+            graph_edge("Step 1: detect patronymic-marker pattern"),
             graph_node(
-                "Transliteration graph",
-                "The system connects each visible token to a small set of approved romanized forms, then compares the aligned aliases.",
+                "Patronymic marker graph",
+                "The system connects marker variants that play the same structural role in the name.",
                 "span good",
-                token_row([("Muhammad ↔ محمد", "good"), ("Ali ↔ علي", "good")]),
+                token_row([("bint ↔ b.", "good"), ("Aisha ↔ Aisha", "good"), ("Khalid ↔ Khalid", "good")]),
             ),
-            graph_edge("Step 2: align equivalent alias nodes"),
+            graph_edge("Step 2: fold equivalent marker nodes"),
             graph_node(
                 "Confidence lift",
-                "The graph-backed comparison raises the score because both token pairs now have direct alias evidence instead of only generic similarity.",
+                "The graph-backed comparison raises the score because every important name-role node now lines up directly.",
                 "span good",
                 f'<div class="case-component-grid">{aware_components}</div>',
             ),
             graph_edge("Step 3: explain the stronger match"),
             graph_node(
                 "Convention-aware decision",
-                f"Returns {decision_label(smart.decision).lower()} at {format_score(smart.score)} because the graph shows direct cross-script token alignment.",
+                f"Returns {decision_label(smart.decision).lower()} at {format_score(smart.score)} because the graph shows the same given name, same patronymic marker role, and same following name token.",
                 "span final good",
             ),
         ]
@@ -2387,11 +2387,11 @@ def render_case_study_tab() -> None:
         f"""
         <div class="case-hero">
             <div class="case-kicker">Primary customer demo</div>
-            <div class="case-title">How It Works: a Middle Eastern cross-script match graph</div>
+            <div class="case-title">How It Works: a cultural-aware name-pattern graph</div>
             <div class="case-copy">
                 This page shows why the convention-aware matcher is more useful than a generic string matcher.
                 The baseline already makes the right call, but the convention-aware layer makes the match stronger and easier to defend:
-                it connects Latin and Arabic name tokens through explicit transliteration nodes.
+                it recognizes that bint and b. are equivalent patronymic markers in this name structure.
             </div>
             <div class="case-name-strip">
                 <div class="case-name-card">
@@ -2424,7 +2424,7 @@ def render_case_study_tab() -> None:
                 <div class="case-pane-header">
                     <div class="case-pane-title">Origin-blind baseline</div>
                     <div class="case-pane-subtitle">
-                        Treats the records as normalized strings. It reaches a match, but the reasoning is generic and does not show the cross-script link.
+                        Treats the records as normalized strings. It reaches a match, but the reasoning is generic and does not explain the name-marker pattern.
                     </div>
                 </div>
                 <div class="case-decision-row">
@@ -2447,7 +2447,7 @@ def render_case_study_tab() -> None:
                 <div class="case-pane-header">
                     <div class="case-pane-title">Convention-aware matcher</div>
                     <div class="case-pane-subtitle">
-                        Builds an alias graph before deciding: Latin tokens connect to Arabic tokens through conservative romanized forms.
+                        Builds a name-pattern graph before deciding: given-name, marker, and following-name roles are compared directly.
                     </div>
                 </div>
                 <div class="case-decision-row">
@@ -2472,7 +2472,7 @@ def render_case_study_tab() -> None:
                 <div class="case-insight-title">What the baseline misses</div>
                 <div class="case-insight-copy">
                     The baseline compares spelling, word overlap, word order, and phonetic similarity. It has no explicit place to say:
-                    this Arabic token maps to this Latin token through a known transliteration alias.
+                    bint and b. are equivalent patronymic markers, so they should strengthen the match instead of acting like ordinary text noise.
                 </div>
             </div>
             <div>
@@ -2480,12 +2480,12 @@ def render_case_study_tab() -> None:
                 <div class="case-insight-copy">
                     It detects structural signals first. Here, {escape(', '.join(rule_label(f) for f in detection_a.detected_families))}
                     in the first record and {escape(', '.join(rule_label(f) for f in detection_b.detected_families))}
-                    in the second record tell the matcher to build cross-script alias nodes before making the final call.
+                    in the second record tell the matcher to fold equivalent marker variants before making the final call.
                 </div>
             </div>
         </div>
         <div class="case-final-banner">
-            Bottom line: the baseline is not wrong here. The convention-aware graph improves it by turning a generic match into an auditable cross-script match with visible token-to-token evidence.
+            Bottom line: the baseline is not wrong here. The convention-aware graph improves it by turning a generic match into an auditable name-convention match with visible role-by-role evidence.
         </div>
         """,
         unsafe_allow_html=True,

@@ -1190,6 +1190,101 @@ def apply_theme() -> None:
             font-weight: 950;
             text-align: right;
         }
+        .case-graph {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px 18px;
+            padding: 16px 18px 18px;
+            position: relative;
+        }
+        .graph-node {
+            background: #ffffff;
+            border: 1px solid #dbe5f0;
+            border-radius: 14px;
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+            min-height: 112px;
+            padding: 13px;
+            position: relative;
+            z-index: 2;
+        }
+        .graph-node.span {
+            grid-column: 1 / -1;
+        }
+        .graph-node.alert {
+            border-color: #f6d595;
+            background: #fffaf0;
+        }
+        .graph-node.good {
+            border-color: #bbf7d0;
+            background: #f3fff8;
+        }
+        .graph-node-title {
+            color: #0f172a;
+            font-size: 0.9rem;
+            font-weight: 950;
+            line-height: 1.3;
+        }
+        .graph-node-copy {
+            color: #475569;
+            font-size: 0.82rem;
+            line-height: 1.42;
+            margin-top: 5px;
+        }
+        .graph-edge {
+            align-items: center;
+            display: grid;
+            grid-column: 1 / -1;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 10px;
+            min-height: 34px;
+            position: relative;
+            z-index: 1;
+        }
+        .graph-edge::before,
+        .graph-edge::after {
+            background: linear-gradient(90deg, transparent, #94a3b8);
+            content: "";
+            height: 2px;
+        }
+        .graph-edge::after {
+            background: linear-gradient(90deg, #94a3b8, transparent);
+        }
+        .graph-edge-label {
+            background: #0f172a;
+            border-radius: 999px;
+            color: #f8fafc;
+            font-size: 0.72rem;
+            font-weight: 900;
+            line-height: 1.2;
+            padding: 7px 10px;
+            text-align: center;
+            white-space: normal;
+        }
+        .aware-pane .graph-edge-label {
+            background: #047857;
+        }
+        .baseline-pane .graph-edge-label {
+            background: #92400e;
+        }
+        .graph-converge {
+            display: grid;
+            grid-column: 1 / -1;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 12px;
+        }
+        .graph-node.final {
+            border-width: 2px;
+        }
+        .graph-node.final.bad {
+            border-color: #f59e0b;
+        }
+        .graph-node.final.good {
+            border-color: #10b981;
+        }
+        .graph-node.final.guard {
+            border-color: #ef4444;
+            background: #fff7f7;
+        }
         .case-insight {
             background: #f8fafc;
             border: 1px solid #d8e1ec;
@@ -1492,6 +1587,8 @@ def apply_theme() -> None:
             .convention-grid,
             .case-board,
             .case-insight,
+            .case-graph,
+            .graph-converge,
             .case-name-strip,
             .case-summary-grid {
                 grid-template-columns: 1fr;
@@ -2156,10 +2253,30 @@ def token_row(tokens: list[tuple[str, str]]) -> str:
     return f'<div class="case-token-row">{chips}</div>'
 
 
+def graph_node(title: str, body: str, variant: str = "", extra_html: str = "") -> str:
+    return (
+        f'<div class="graph-node {escape(variant)}">'
+        f'<div class="graph-node-title">{escape(title)}</div>'
+        f'<div class="graph-node-copy">{escape(body)}</div>'
+        f"{extra_html}"
+        "</div>"
+    )
+
+
+def graph_edge(label: str) -> str:
+    return (
+        '<div class="graph-edge">'
+        "<span></span>"
+        f'<div class="graph-edge-label">{escape(label)}</div>'
+        "<span></span>"
+        "</div>"
+    )
+
+
 def render_case_study_tab() -> None:
     """Render the main customer-facing cultural-awareness walkthrough."""
-    name_a = "S. Raman"
-    name_b = "Sundar Raman"
+    name_a = "Hassan ibn Ali"
+    name_b = "Hussein ibn Ali"
     baseline = score_pair(name_a, name_b)
     smart = score_pair_convention_aware(name_a, name_b)
     detection_a = detect_convention(name_a)
@@ -2176,71 +2293,78 @@ def render_case_study_tab() -> None:
             ("Phonetic", baseline.metaphone_score),
         ]
     )
-    aware_components = "".join(
-        component_bar(label, value)
-        for label, value in [
-            ("Baseline", smart.baseline_score),
-            ("Initial rule", smart.score),
-            ("Threshold", smart.threshold),
-        ]
-    )
-
-    baseline_flow = "".join(
+    baseline_graph = "".join(
         [
-            flow_node(
-                1,
-                "Normalize both records",
-                f"Lowercase, remove punctuation, and compare the resulting text: '{baseline.normalized_a}' against '{baseline.normalized_b}'.",
-                token_row([("s", "warn"), ("raman", "good"), ("sundar", "warn"), ("raman", "good")]),
+            '<div class="graph-converge">',
+            graph_node(
+                "Record A tokens",
+                "The baseline sees three ordinary words with no role labels.",
+                "alert",
+                token_row([("hassan", "warn"), ("ibn", "good"), ("ali", "good")]),
             ),
-            flow_node(
-                2,
-                "Score surface similarity",
-                "The baseline does not know that a one-letter token can stand for a fuller given name. It only sees one shared token and one very short mismatch.",
+            graph_node(
+                "Record B tokens",
+                "The second record has two shared words and one similar-looking first token.",
+                "alert",
+                token_row([("hussein", "warn"), ("ibn", "good"), ("ali", "good")]),
+            ),
+            "</div>",
+            graph_edge("Step 1: normalize and compare text"),
+            graph_node(
+                "Surface similarity hub",
+                "Shared tokens ibn and ali dominate the comparison, and Hassan/Hussein are treated as spelling similarity rather than different role-bearing names.",
+                "span",
                 f'<div class="case-component-grid">{baseline_components}</div>',
             ),
-            flow_node(
-                3,
-                "Apply one global threshold",
-                f"The strongest baseline signal is {format_score(baseline.score)}. That is below the {format_score(baseline.threshold)} match threshold.",
+            graph_edge("Step 2: take strongest similarity signal"),
+            graph_node(
+                "Global threshold gate",
+                f"The best score is {format_score(baseline.score)}, above the {format_score(baseline.threshold)} threshold. The baseline has no structural veto at this point.",
+                "span",
             ),
-            flow_node(
-                4,
-                "Return the baseline call",
-                f"Because the score is just under threshold, the baseline calls this pair {decision_label(baseline.decision).lower()}.",
+            graph_edge("Step 3: emit decision"),
+            graph_node(
+                "Baseline decision",
+                f"Calls the pair {decision_label(baseline.decision).lower()} because the shared chain looks strong enough.",
+                "span final bad",
             ),
         ]
     )
 
-    aware_flow = "".join(
+    aware_graph = "".join(
         [
-            flow_node(
-                1,
-                "Start from the same baseline",
-                f"The convention-aware matcher keeps the baseline score visible: {format_score(smart.baseline_score)}.",
+            '<div class="graph-converge">',
+            graph_node(
+                "Record A structure",
+                "Hassan is the given-name token; ibn is a patronymic marker; Ali is the following chain/final token.",
+                "good",
+                token_row([("given: Hassan", "warn"), ("marker: ibn", "good"), ("chain: Ali", "good")]),
             ),
-            flow_node(
-                2,
-                "Detect the name structure",
-                "The first record contains an initial-based pattern; the second contains the fuller given-name token plus the same surname token.",
-                token_row(
-                    [
-                        ("S. = initial", "good"),
-                        ("Sundar = expansion candidate", "good"),
-                        ("Raman = shared surname/final token", "good"),
-                    ]
-                ),
+            graph_node(
+                "Record B structure",
+                "Hussein occupies the same given-name role; ibn and Ali are shared structural tokens.",
+                "good",
+                token_row([("given: Hussein", "warn"), ("marker: ibn", "good"), ("chain: Ali", "good")]),
             ),
-            flow_node(
-                3,
-                "Align token roles instead of raw text",
-                "The matcher checks whether the initial S can line up with Sundar and whether the remaining token still anchors both records.",
-                f'<div class="case-component-grid">{aware_components}</div>',
+            "</div>",
+            graph_edge("Step 1: detect patronymic marker and particle pattern"),
+            graph_node(
+                "Role-aware alignment",
+                "The graph connects equivalent roles: given name to given name, marker to marker, and chain token to chain token.",
+                "span good",
+                token_row([("Hassan ↔ Hussein = conflict", "warn"), ("ibn ↔ ibn = marker", "good"), ("Ali ↔ Ali = shared chain", "good")]),
             ),
-            flow_node(
-                4,
-                "Return an explainable match",
-                f"The initial-expansion rule raises the convention-aware score to {format_score(smart.score)} and the final call becomes {decision_label(smart.decision).lower()}.",
+            graph_edge("Step 2: evaluate the role-bearing conflict"),
+            graph_node(
+                "Decision guard",
+                "The matcher keeps the baseline score visible, but shared patronymic-chain tokens are not enough when the given-name node changes.",
+                "span alert",
+            ),
+            graph_edge("Step 3: explain final call"),
+            graph_node(
+                "Convention-aware decision",
+                f"Returns {decision_label(smart.decision).lower()} with the score kept at {format_score(smart.score)} because the role graph points to two different records.",
+                "span final guard",
             ),
         ]
     )
@@ -2249,11 +2373,11 @@ def render_case_study_tab() -> None:
         f"""
         <div class="case-hero">
             <div class="case-kicker">Primary customer demo</div>
-            <div class="case-title">A name-structure case study built for auditability</div>
+            <div class="case-title">A Middle Eastern name-structure graph built for auditability</div>
             <div class="case-copy">
                 This page shows why the convention-aware matcher is more useful than a generic string matcher.
-                The example is not trying to identify a person's background. It is detecting a structure in the text:
-                an initial-based name record matched against a fuller version of the same name.
+                The example is not identifying a person's background. It is reading visible name structure:
+                a patronymic marker, shared chain tokens, and a changed given-name node.
             </div>
             <div class="case-name-strip">
                 <div class="case-name-card">
@@ -2286,7 +2410,7 @@ def render_case_study_tab() -> None:
                 <div class="case-pane-header">
                     <div class="case-pane-title">Origin-blind baseline</div>
                     <div class="case-pane-subtitle">
-                        Treats the names as plain strings. It can see that Raman overlaps, but it does not understand that S. may be an initial for Sundar.
+                        Treats the names as plain strings. It sees two shared tokens and high spelling similarity, so the shared chain overwhelms the changed given name.
                     </div>
                 </div>
                 <div class="case-decision-row">
@@ -2303,13 +2427,13 @@ def render_case_study_tab() -> None:
                         <div class="case-decision-value">{escape(decision_label(baseline.decision))}</div>
                     </div>
                 </div>
-                <div class="case-flow">{baseline_flow}</div>
+                <div class="case-graph">{baseline_graph}</div>
             </div>
             <div class="case-pane aware-pane">
                 <div class="case-pane-header">
                     <div class="case-pane-title">Convention-aware matcher</div>
                     <div class="case-pane-subtitle">
-                        Starts with the same score, then follows the detected name pattern and checks whether the initial aligns with the fuller token.
+                        Builds a role graph before deciding: given-name node, patronymic-marker node, and chain/final-token node.
                     </div>
                 </div>
                 <div class="case-decision-row">
@@ -2326,7 +2450,7 @@ def render_case_study_tab() -> None:
                         <div class="case-decision-value">{escape(decision_label(smart.decision))}</div>
                     </div>
                 </div>
-                <div class="case-flow">{aware_flow}</div>
+                <div class="case-graph">{aware_graph}</div>
             </div>
         </div>
         <div class="case-insight">
@@ -2334,7 +2458,7 @@ def render_case_study_tab() -> None:
                 <div class="case-insight-title">What the baseline misses</div>
                 <div class="case-insight-copy">
                     The baseline compares spelling, word overlap, word order, and phonetic similarity. It has no explicit place to say:
-                    this single-letter token is acting like a given-name initial.
+                    ibn is a patronymic marker, Ali is a shared chain token, and Hassan/Hussein are different given-name nodes.
                 </div>
             </div>
             <div>
@@ -2342,13 +2466,13 @@ def render_case_study_tab() -> None:
                 <div class="case-insight-copy">
                     It detects structural signals first. Here, {escape(', '.join(rule_label(f) for f in detection_a.detected_families))}
                     in the first record and {escape(', '.join(rule_label(f) for f in detection_b.detected_families))}
-                    in the second record tell the matcher to test an initial-expansion rule before making the final call.
+                    in the second record tell the matcher to connect name-role nodes before making the final call.
                 </div>
             </div>
         </div>
         <div class="case-final-banner">
-            Bottom line: the baseline almost gets there, but the convention-aware matcher makes the decision explainable.
-            It does not infer identity or background; it uses visible name structure to turn a borderline no-match into a defensible match.
+            Bottom line: the baseline score stays visible, but the convention-aware graph changes the decision.
+            It does not infer identity or background; it uses visible name structure to prevent a high-confidence false match.
         </div>
         """,
         unsafe_allow_html=True,

@@ -39,6 +39,11 @@ EXAMPLES = {
         "Jane Smith",
         "Baseline over-trusts the shared surname Smith. The convention-aware matcher checks the given-name role and catches the false match.",
     ),
+    "Cultural awareness examples": (
+        "Aisha bint Khalid",
+        "Aisha b. Khalid",
+        "Shows a collection of cultural/name-convention examples where patronymic markers, initials, romanization variants, and token roles change the score.",
+    ),
 }
 DATASETS = {
     "Week 6 scaled synthetic benchmark": Path("data/week6_name_pairs.csv"),
@@ -50,6 +55,20 @@ SURNAME_PARTICLES = {"al", "da", "de", "del", "della", "der", "di", "du", "la", 
 PATRONYMIC_MARKERS = {"bin", "ibn", "bint", "bt"}
 NICKNAME_PAIRS = NICKNAMES
 CULTURAL_AWARENESS_EXAMPLES = [
+    (
+        "Middle Eastern: patronymic marker folded",
+        "Aisha bint Khalid",
+        "Aisha b. Khalid",
+        True,
+        "The matcher recognizes bint and b. as equivalent patronymic markers instead of treating the abbreviation as ordinary text noise.",
+    ),
+    (
+        "Middle Eastern: patronymic marker variant",
+        "Mohammed bin Salman",
+        "Mohamed b. Salman",
+        True,
+        "The matcher reads bin and b. as the same marker role, then compares the surrounding name tokens directly.",
+    ),
     (
         "Spanish: compound surname initial",
         "Lucia Moreno Castro",
@@ -65,18 +84,18 @@ CULTURAL_AWARENESS_EXAMPLES = [
         "The matcher normalizes known romanization variants so Hsiao/Xiao is treated as a plausible same-name spelling.",
     ),
     (
-        "Asian: similar given-name syllable separated",
+        "South Indian: initial expanded",
+        "S. Raman",
+        "Sundar Raman",
+        True,
+        "The matcher treats S. as evidence for Sundar when the surname token also lines up, recovering a true match that the baseline misses.",
+    ),
+    (
+        "Asian: similar given-name separated",
         "Wang Fang",
         "Wang Fei",
         False,
-        "Baseline sees very similar short tokens. The convention-aware matcher lowers confidence because the given-name syllable differs.",
-    ),
-    (
-        "Asian: cross-script alias recovered",
-        "Xi Jinping",
-        "习近平",
-        True,
-        "The matcher uses transliteration/alias handling so the Han-script label can be compared to the Latin-script record.",
+        "The matcher catches that the shared Wang token is not enough when the given-name tokens Fang and Fei point to different records.",
     ),
 ]
 CULTURAL_AWARENESS_SCENARIO = "Cultural awareness examples"

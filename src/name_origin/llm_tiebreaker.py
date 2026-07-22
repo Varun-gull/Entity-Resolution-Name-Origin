@@ -80,9 +80,9 @@ def is_gray_zone(score: float, lower: float = LOWER_GRAY_ZONE, upper: float = UP
 
 def _evidence_for_result(result: ConventionAwareMatchResult) -> list[str]:
     evidence = [
-        f"Convention-aware rule: {result.rule}",
+        f"Origin-aware rule: {result.rule}",
         f"Baseline score: {result.baseline_score:.2f}",
-        f"Convention-aware score: {result.score:.2f}",
+        f"Origin-aware score: {result.score:.2f}",
     ]
     if result.families_a:
         evidence.append(f"Name A structure: {', '.join(result.families_a)}")
@@ -211,7 +211,7 @@ def explain_tiebreaker_decision(result: ConventionAwareMatchResult, decision: bo
     return (
         f"Gray-zone tiebreaker recommends {label} at {score:.2f}. "
         f"It reviewed the baseline score ({result.baseline_score:.2f}), "
-        f"the convention-aware score ({result.score:.2f}), and the applied rule ({result.rule})."
+        f"the origin-aware score ({result.score:.2f}), and the applied rule ({result.rule})."
     )
 
 
@@ -253,7 +253,7 @@ def review_pair(
     else:
         decision = result.decision
         score = result.score
-        explanation = f"No escalation needed. The convention-aware score is outside the gray zone. {result.explanation}"
+        explanation = f"No escalation needed. The origin-aware score is outside the gray zone. {result.explanation}"
 
     latency_ms = round((time.perf_counter() - started) * 1000, 3)
     tiebreak = TiebreakerDecision(

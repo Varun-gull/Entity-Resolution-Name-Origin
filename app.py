@@ -22,27 +22,27 @@ EXAMPLES = {
     "Baseline miss: nickname variant": (
         "Robert Smith",
         "Bob Smith",
-        "Baseline under-scores because Robert and Bob look different. The convention-aware matcher recognizes the nickname relationship and recovers the match.",
+        "Baseline under-scores because Robert and Bob look different. The origin-aware matcher recognizes the nickname relationship and recovers the match.",
     ),
     "Baseline miss: initials expanded": (
         "S. Raman",
         "Sundar Raman",
-        "Baseline is just below the match threshold because S. is short. The convention-aware matcher expands the initial pattern and recovers the match.",
+        "Baseline is just below the match threshold because S. is short. The origin-aware matcher expands the initial pattern and recovers the match.",
     ),
     "Baseline miss: cross-script transliteration": (
         "Michael Jackson",
         "Майкл Джексон",
-        "Baseline misses the match because the scripts differ. The convention-aware matcher checks transliteration aliases and recovers the match.",
+        "Baseline misses the match because the scripts differ. The origin-aware matcher checks transliteration aliases and recovers the match.",
     ),
     "Baseline false match: shared surname": (
         "John Smith",
         "Jane Smith",
-        "Baseline over-trusts the shared surname Smith. The convention-aware matcher checks the given-name role and catches the false match.",
+        "Baseline over-trusts the shared surname Smith. The origin-aware matcher checks the given-name role and catches the false match.",
     ),
     "Cultural awareness examples": (
         "Aisha bint Khalid",
         "Aisha b. Khalid",
-        "Shows a collection of cultural/name-convention examples where patronymic markers, initials, romanization variants, and token roles change the score.",
+        "Shows a collection of cultural/name-origin examples where patronymic markers, initials, romanization variants, and token roles change the score.",
     ),
 }
 DATASETS = {
@@ -1862,7 +1862,7 @@ def render_score_story(baseline, smart) -> None:
         if baseline.decision != smart.decision
         else f"stays {decision_label(smart.decision)}"
     )
-    adjustment_label = "Decision guard" if smart.rule == "token_role_guard" else "Convention adjustment"
+    adjustment_label = "Decision guard" if smart.rule == "token_role_guard" else "Origin adjustment"
     adjustment_value = "score kept" if smart.rule == "token_role_guard" else score_delta_text(delta)
     st.markdown(
         f"""
@@ -1891,17 +1891,17 @@ def render_score_story(baseline, smart) -> None:
 def render_model_narrative(baseline, smart) -> None:
     if smart.rule == "token_role_guard":
         smart_summary = (
-            "The convention-aware matcher does not reward shared words blindly. It asks what role the shared token plays, "
+            "The origin-aware matcher does not reward shared words blindly. It asks what role the shared token plays, "
             "checks public frequency priors when available, keeps the baseline score, and changes only the final decision when a common surname or common given name is weak evidence by itself."
         )
     elif smart.score > baseline.score:
         smart_summary = (
-            "The convention-aware matcher starts from the same baseline score, then looks for a name pattern the baseline cannot understand well. "
+            "The origin-aware matcher starts from the same baseline score, then looks for a name pattern the baseline cannot understand well. "
             "When that pattern explains the difference, it raises the score and recovers a match the baseline was likely to miss."
         )
     else:
         smart_summary = (
-            "The convention-aware matcher checks the same name-pattern rules, but keeps the baseline score when no rule should change the decision."
+            "The origin-aware matcher checks the same name-pattern rules, but keeps the baseline score when no rule should change the decision."
         )
     st.markdown(
         f"""
@@ -1909,7 +1909,7 @@ def render_model_narrative(baseline, smart) -> None:
             <strong>Baseline process:</strong> normalize the two strings, compare spelling, word overlap, word order, and sound-like similarity, then use the single strongest score.
             {escape(baseline_component_text(baseline))}
             <br><br>
-            <strong>Convention-aware process:</strong> start with that same baseline score, detect the name pattern, apply the matching rule for that pattern, and explain why the score moved.
+            <strong>Origin-aware process:</strong> start with that same baseline score, detect the name pattern, apply the matching rule for that pattern, and explain why the score moved.
             {escape(smart_summary)}
         </div>
         """,
@@ -1995,7 +1995,7 @@ def load_metrics() -> tuple[list[dict[str, object]], list[dict[str, object]], li
                 "Dataset": label,
                 "Rows": len(evaluated),
                 "Baseline": baseline_metrics,
-                "Convention": smart_metrics,
+                "Origin-aware": smart_metrics,
                 "F1 Lift": smart_metrics.f1 - baseline_metrics.f1,
                 "Accuracy Lift": smart_metrics.accuracy - baseline_metrics.accuracy,
                 "Errors Reduced": (baseline_metrics.fp + baseline_metrics.fn) - (smart_metrics.fp + smart_metrics.fn),
@@ -2033,7 +2033,7 @@ def load_metrics() -> tuple[list[dict[str, object]], list[dict[str, object]], li
                     "Dataset": label,
                     "Family": family,
                     "Baseline F1": family_baseline.f1,
-                    "Convention F1": family_smart.f1,
+                    "Origin-aware F1": family_smart.f1,
                     "Lift": family_smart.f1 - family_baseline.f1,
                     "Rows": len(rows),
                 }
@@ -2092,7 +2092,7 @@ def render_impact_visuals(impact_rows: list[dict[str, object]], family_rows: lis
         return
     primary = next((row for row in impact_rows if row["Dataset"] == "Week 6 scaled synthetic benchmark"), impact_rows[0])
     baseline = primary["Baseline"]
-    smart = primary["Convention"]
+    smart = primary["Origin-aware"]
     rows = int(primary["Rows"])
     errors_reduced = int(primary["Errors Reduced"])
     recovered_positives = int(primary["Recovered Positives"])
@@ -2113,7 +2113,7 @@ def render_impact_visuals(impact_rows: list[dict[str, object]], family_rows: lis
     corrected_cards = "".join(
         '<div class="caught-card">'
         f'<div class="caught-title">{escape(str(row["primary_name"]))} vs {escape(str(row["variant_name"]))}</div>'
-        f'<div class="caught-note">Baseline called match at {format_score(float(row["baseline_score"]))}; convention-aware caught it as no match using {escape(rule_label(str(row["rule"])))}.</div>'
+        f'<div class="caught-note">Baseline called match at {format_score(float(row["baseline_score"]))}; origin-aware caught it as no match using {escape(rule_label(str(row["rule"])))}.</div>'
         "</div>"
         for row in corrected_examples
     )
@@ -2140,7 +2140,7 @@ def render_impact_visuals(impact_rows: list[dict[str, object]], family_rows: lis
         f"""
         <div class="section-label">Dataset Impact</div>
         <div class="section-subtitle">
-            Visual lift from the origin-blind baseline to the convention-aware matcher on the full {escape(primary_label)}.
+            Visual lift from the origin-blind baseline to the origin-aware matcher on the full {escape(primary_label)}.
         </div>
         <div class="impact-shell">
             <div class="impact-kpis">
@@ -2176,21 +2176,21 @@ def render_impact_visuals(impact_rows: list[dict[str, object]], family_rows: lis
                 </div>
             </div>
             <div class="visual-title">Specific Baseline False Matches Caught</div>
-            <div class="visual-subtitle">These are negative pairs where the baseline said match, but the convention-aware matcher corrected the call.</div>
+            <div class="visual-subtitle">These are negative pairs where the baseline said match, but the origin-aware matcher corrected the call.</div>
             <div class="caught-grid">{corrected_cards}</div>
             <div class="impact-grid">
                 <div class="visual-panel">
                     <div class="visual-title">Overall Metric Movement</div>
-                    <div class="visual-subtitle">Each metric compares baseline first, then convention-aware below it.</div>
+                    <div class="visual-subtitle">Each metric compares baseline first, then origin-aware below it.</div>
                     {metric_bars}
                     <div class="chart-legend">
                         <span class="legend-item"><span class="legend-swatch" style="background:#94a3b8;"></span>Baseline</span>
-                        <span class="legend-item"><span class="legend-swatch" style="background:#34d399;"></span>Convention-aware</span>
+                        <span class="legend-item"><span class="legend-swatch" style="background:#34d399;"></span>Origin-aware</span>
                     </div>
                 </div>
                 <div class="visual-panel">
                     <div class="visual-title">Largest F1 Gains By Name Pattern</div>
-                    <div class="visual-subtitle">Where the convention-aware rules helped most on the full benchmark.</div>
+                    <div class="visual-subtitle">Where the origin-aware rules helped most on the full benchmark.</div>
                     {family_bars}
                 </div>
             </div>
@@ -2395,7 +2395,7 @@ def render_case_study_tab() -> None:
             ),
             graph_edge("Step 3: explain the stronger match"),
             graph_node(
-                "Convention-aware decision",
+                "Origin-aware decision",
                 f"Returns {decision_label(smart.decision).lower()} at {format_score(smart.score)} because the graph shows the same given name, same patronymic marker role, and same following name token.",
                 "span final good",
             ),
@@ -2408,8 +2408,8 @@ def render_case_study_tab() -> None:
             <div class="case-kicker">Primary customer demo</div>
             <div class="case-title">How It Works: a cultural-aware name-pattern graph</div>
             <div class="case-copy">
-                This page shows why the convention-aware matcher is more useful than a generic string matcher.
-                The baseline already makes the right call, but the convention-aware layer makes the match stronger and easier to defend:
+                This page shows why the origin-aware matcher is more useful than a generic string matcher.
+                The baseline already makes the right call, but the origin-aware layer makes the match stronger and easier to defend:
                 it recognizes that bint and b. are equivalent patronymic markers in this name structure.
             </div>
             <div class="case-name-strip">
@@ -2429,7 +2429,7 @@ def render_case_study_tab() -> None:
                     <div class="case-summary-value">{escape(decision_label(baseline.decision))} · {format_score(baseline.score)}</div>
                 </div>
                 <div class="case-summary-tile">
-                    <div class="case-summary-label">Convention-aware</div>
+                    <div class="case-summary-label">Origin-aware</div>
                     <div class="case-summary-value">{escape(decision_label(smart.decision))} · {format_score(smart.score)}</div>
                 </div>
                 <div class="case-summary-tile">
@@ -2464,7 +2464,7 @@ def render_case_study_tab() -> None:
             </div>
             <div class="case-pane aware-pane">
                 <div class="case-pane-header">
-                    <div class="case-pane-title">Convention-aware matcher</div>
+                    <div class="case-pane-title">Origin-aware matcher</div>
                     <div class="case-pane-subtitle">
                         Builds a name-pattern graph before deciding: given-name, marker, and following-name roles are compared directly.
                     </div>
@@ -2495,7 +2495,7 @@ def render_case_study_tab() -> None:
                 </div>
             </div>
             <div>
-                <div class="case-insight-title">What the convention-aware layer adds</div>
+                <div class="case-insight-title">What the origin-aware layer adds</div>
                 <div class="case-insight-copy">
                     It detects structural signals first. Here, {escape(', '.join(rule_label(f) for f in detection_a.detected_families))}
                     in the first record and {escape(', '.join(rule_label(f) for f in detection_b.detected_families))}
@@ -2504,7 +2504,7 @@ def render_case_study_tab() -> None:
             </div>
         </div>
         <div class="case-final-banner">
-            Bottom line: the baseline is not wrong here. The convention-aware graph improves it by turning a generic match into an auditable name-convention match with visible role-by-role evidence.
+            Bottom line: the baseline is not wrong here. The origin-aware graph improves it by turning a generic match into an auditable name-origin match with visible role-by-role evidence.
         </div>
         """,
         unsafe_allow_html=True,
@@ -2515,7 +2515,7 @@ NAV_ITEMS = {
     "overview": "Overview",
     "case_study": "How It Works",
     "matcher": "Matcher",
-    "conventions": "Conventions",
+    "conventions": "Origins",
     "evaluation": "Evaluation",
 }
 
@@ -2576,7 +2576,7 @@ def render_hero() -> None:
                 <div>
                     <div class="hero-title">Name Origin Intelligence</div>
                     <p class="hero-copy">
-                        Compare a standard name-matching baseline with a convention-aware matcher
+                        Compare a standard name-matching baseline with an origin-aware matcher
                         that explains how initials, particles, token order, nicknames, and
                         transliteration affect the final match decision.
                     </p>
@@ -2610,7 +2610,7 @@ def render_demo_flow() -> None:
         ),
         (
             "Structure adjusts",
-            "The convention-aware layer detects initials, particles, order, transliteration, and surname-only traps.",
+            "The origin-aware layer detects initials, particles, order, transliteration, and surname-only traps.",
         ),
         (
             "Evidence explains",
@@ -2639,7 +2639,7 @@ def render_demo_flow() -> None:
 
 
 def render_convention_guide() -> None:
-    convention_cards = [
+    origin_cards = [
         (
             "Initials",
             "R. Madhavan vs Ranganathan Madhavan",
@@ -2702,7 +2702,7 @@ def render_convention_guide() -> None:
         ),
     ]
     cards_html = []
-    for title, example, action in convention_cards:
+    for title, example, action in origin_cards:
         cards_html.append(
             '<div class="convention-card">'
             f'<div class="convention-title">{escape(title)}</div>'
@@ -2713,7 +2713,7 @@ def render_convention_guide() -> None:
 
     st.markdown(
         f"""
-        <div class="section-label">How Name Conventions Change The Score</div>
+        <div class="section-label">How Name Origins Change The Score</div>
         <div class="section-subtitle">
             The system does not label a person's background. It detects structural patterns in the two name strings and changes the comparison rule only when that pattern matters.
         </div>
@@ -2726,7 +2726,7 @@ def render_convention_guide() -> None:
                     </div>
                 </div>
                 <div class="comparison-row">
-                    <div class="comparison-name">Convention-aware matcher</div>
+                    <div class="comparison-name">Origin-aware matcher</div>
                     <div class="comparison-copy">
                         First detects the name pattern, then chooses the matching rule that fits the pattern. That can raise a true variant or lower a misleading same-surname match.
                     </div>
@@ -2783,7 +2783,7 @@ def render_metric_tables(baseline_rows: list[dict[str, object]], smart_rows: lis
         st.caption("Origin-blind baseline")
         st.dataframe(formatted_baseline, hide_index=True, width="stretch")
     with metric_col_b:
-        st.caption("Convention-aware matcher")
+        st.caption("Origin-aware matcher")
         st.dataframe(formatted_smart, hide_index=True, width="stretch")
 
 
@@ -2892,17 +2892,17 @@ def render_decision_review(baseline, smart, tiebreaker) -> None:
 
     st.markdown('<div class="section-label">Decision Review</div>', unsafe_allow_html=True)
     st.markdown(
-        '<div class="section-subtitle">The baseline shows what a general string matcher would do. The convention-aware matcher shows how name structure changes the result.</div>',
+        '<div class="section-subtitle">The baseline shows what a general string matcher would do. The origin-aware matcher shows how name structure changes the result.</div>',
         unsafe_allow_html=True,
     )
 
     if changed:
         summary = (
-            f"The convention-aware matcher changed the call from {decision_label(baseline.decision).lower()} "
+            f"The origin-aware matcher changed the call from {decision_label(baseline.decision).lower()} "
             f"to {decision_label(smart.decision).lower()}."
         )
     elif abs(score_delta) >= 0.01:
-        summary = f"The decision stayed the same, but the convention-aware score moved by {score_delta:+.2f}."
+        summary = f"The decision stayed the same, but the origin-aware score moved by {score_delta:+.2f}."
     else:
         summary = "Both methods agree on this pair."
     st.markdown(
@@ -2929,7 +2929,7 @@ def render_decision_review(baseline, smart, tiebreaker) -> None:
         render_method_steps(baseline_steps(baseline))
     with result_col_b:
         render_decision_card(
-            "Convention-aware matcher",
+            "Origin-aware matcher",
             smart.decision,
             smart.score,
             smart.explanation,
@@ -2969,7 +2969,7 @@ def render_detected_structure(name_a: str, name_b: str, compact: bool = False) -
 def render_cultural_awareness_examples() -> None:
     st.markdown('<div class="section-label">Cultural Awareness Examples</div>', unsafe_allow_html=True)
     st.markdown(
-        '<div class="section-subtitle">Multiple examples where the convention-aware matcher fixes or improves the baseline by using name structure instead of surface similarity alone.</div>',
+        '<div class="section-subtitle">Multiple examples where the origin-aware matcher fixes or improves the baseline by using name structure instead of surface similarity alone.</div>',
         unsafe_allow_html=True,
     )
     cards = []

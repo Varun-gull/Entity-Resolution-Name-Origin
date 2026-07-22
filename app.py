@@ -941,16 +941,12 @@ def apply_theme() -> None:
             color: var(--ink);
         }
         .case-hero {
-            background:
-                linear-gradient(135deg, rgba(6, 15, 27, 0.98), rgba(14, 35, 58, 0.96) 58%, rgba(8, 47, 73, 0.94)),
-                linear-gradient(90deg, rgba(85, 199, 247, 0.18) 1px, transparent 1px),
-                linear-gradient(rgba(85, 199, 247, 0.10) 1px, transparent 1px);
-            background-size: auto, 42px 42px, 42px 42px;
-            border: 1px solid rgba(125, 211, 252, 0.34);
+            background: #ffffff;
+            border: 1px solid #d8e1ec;
             border-top: 5px solid #55c7f7;
             border-radius: 28px;
-            box-shadow: 0 28px 70px rgba(6, 15, 27, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
-            color: #f8fafc;
+            box-shadow: 0 22px 55px rgba(15, 23, 42, 0.10);
+            color: #0f172a;
             overflow: hidden;
             padding: 30px;
             position: relative;
@@ -964,7 +960,7 @@ def apply_theme() -> None:
             z-index: 1;
         }
         .case-kicker {
-            color: #67e8f9;
+            color: #0891b2;
             font-size: 0.78rem;
             font-weight: 900;
             letter-spacing: 0.08em;
@@ -972,14 +968,14 @@ def apply_theme() -> None:
             text-transform: uppercase;
         }
         .case-title {
-            color: #ffffff;
+            color: #0f172a;
             font-size: clamp(2rem, 4vw, 3.25rem);
             font-weight: 950;
             line-height: 1.05;
             max-width: 980px;
         }
         .case-copy {
-            color: #b8c7d9;
+            color: #475569;
             font-size: 0.98rem;
             font-weight: 650;
             line-height: 1.4;
@@ -994,28 +990,27 @@ def apply_theme() -> None:
             margin-top: 22px;
         }
         .case-name-card {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(203, 213, 225, 0.20);
+            background: #f8fafc;
+            border: 1px solid #dbe5f0;
             border-radius: 18px;
-            box-shadow: 0 12px 34px rgba(0, 0, 0, 0.14);
             padding: 14px;
         }
         .case-name-label {
-            color: #8fb4c9;
+            color: #64748b;
             font-size: 0.72rem;
             font-weight: 900;
             letter-spacing: 0.07em;
             text-transform: uppercase;
         }
         .case-name-value {
-            color: #ffffff;
+            color: #0f172a;
             font-size: 1.38rem;
             font-weight: 950;
             margin-top: 4px;
             overflow-wrap: anywhere;
         }
         .case-link-pill {
-            background: linear-gradient(135deg, #67e8f9, #22d3ee);
+            background: #75d7ff;
             border-radius: 999px;
             color: #07111f;
             font-size: 0.76rem;
@@ -1031,20 +1026,20 @@ def apply_theme() -> None:
             margin-top: 14px;
         }
         .case-summary-tile {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(203, 213, 225, 0.18);
+            background: #f8fafc;
+            border: 1px solid #dbe5f0;
             border-radius: 14px;
             padding: 10px 12px;
         }
         .case-summary-label {
-            color: #8fb4c9;
+            color: #64748b;
             font-size: 0.7rem;
             font-weight: 900;
             letter-spacing: 0.06em;
             text-transform: uppercase;
         }
         .case-summary-value {
-            color: #ffffff;
+            color: #0f172a;
             font-size: 1rem;
             font-weight: 950;
             margin-top: 4px;
@@ -1056,30 +1051,30 @@ def apply_theme() -> None:
             margin-top: 18px;
         }
         .case-pane {
-            background: linear-gradient(180deg, rgba(15, 23, 42, 0.98), rgba(12, 24, 43, 0.98));
-            border: 1px solid rgba(148, 163, 184, 0.24);
+            background: #ffffff;
+            border: 1px solid var(--line);
             border-radius: 22px;
-            box-shadow: 0 24px 60px rgba(6, 15, 27, 0.24);
+            box-shadow: 0 16px 42px rgba(15, 23, 42, 0.08);
             overflow: hidden;
         }
         .case-pane.baseline-pane {
-            border-top: 4px solid #f59e0b;
+            border-top: 4px solid var(--gold);
         }
         .case-pane.aware-pane {
-            border-top: 4px solid #10b981;
+            border-top: 4px solid var(--green);
         }
         .case-pane-header {
-            background: rgba(255, 255, 255, 0.04);
-            border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+            background: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
             padding: 18px;
         }
         .case-pane-title {
-            color: #f8fafc;
+            color: var(--ink);
             font-size: 1.16rem;
             font-weight: 950;
         }
         .case-pane-subtitle {
-            color: #9fb2c8;
+            color: #64748b;
             font-size: 0.86rem;
             line-height: 1.45;
             margin-top: 5px;
@@ -1091,20 +1086,20 @@ def apply_theme() -> None:
             padding: 14px 18px 0;
         }
         .case-decision-tile {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(148, 163, 184, 0.18);
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
             border-radius: 14px;
             padding: 11px;
         }
         .case-decision-label {
-            color: #8fb4c9;
+            color: #64748b;
             font-size: 0.66rem;
             font-weight: 900;
             letter-spacing: 0.06em;
             text-transform: uppercase;
         }
         .case-decision-value {
-            color: #ffffff;
+            color: #0f172a;
             font-size: 1.12rem;
             font-weight: 950;
             margin-top: 3px;
@@ -1179,23 +1174,23 @@ def apply_theme() -> None:
             margin-top: 9px;
         }
         .case-token {
-            background: rgba(103, 232, 249, 0.12);
-            border: 1px solid rgba(103, 232, 249, 0.30);
+            background: #eef6ff;
+            border: 1px solid #cfe2ff;
             border-radius: 999px;
-            color: #67e8f9;
+            color: #173b66;
             font-size: 0.76rem;
             font-weight: 850;
             padding: 5px 8px;
         }
         .case-token.warn {
-            background: rgba(245, 158, 11, 0.12);
-            border-color: rgba(245, 158, 11, 0.35);
-            color: #fbbf24;
+            background: #fff7e6;
+            border-color: #f6d595;
+            color: #92400e;
         }
         .case-token.good {
-            background: rgba(16, 185, 129, 0.12);
-            border-color: rgba(16, 185, 129, 0.35);
-            color: #34d399;
+            background: #ecfdf5;
+            border-color: #bbf7d0;
+            color: #047857;
         }
         .case-component-grid {
             display: grid;
@@ -1351,10 +1346,10 @@ def apply_theme() -> None:
             line-height: 1.45;
         }
         .case-final-banner {
-            background: linear-gradient(90deg, rgba(16, 185, 129, 0.12), rgba(85, 199, 247, 0.13));
-            border: 1px solid rgba(45, 212, 191, 0.28);
-            border-radius: 18px;
-            color: #0f766e;
+            background: linear-gradient(90deg, #ecfdf5, #e9f8ff);
+            border: 1px solid #bbf7d0;
+            border-radius: 16px;
+            color: #064e3b;
             font-size: 1rem;
             font-weight: 900;
             line-height: 1.45;
@@ -1384,13 +1379,12 @@ def apply_theme() -> None:
             color: #07111f;
         }
         div[data-testid="stButton"] > button {
-            background: linear-gradient(135deg, #ffffff, #e0f7ff);
-            border: 1px solid rgba(85, 199, 247, 0.65);
+            background: #ffffff;
+            border: 1px solid #c7d4e3;
             border-radius: 999px;
             color: #0f172a;
             font-weight: 900;
             min-height: 42px;
-            box-shadow: 0 12px 28px rgba(8, 47, 73, 0.12);
         }
         div[data-testid="stButton"] > button:hover {
             background: #e0f2fe;
@@ -1405,13 +1399,13 @@ def apply_theme() -> None:
             margin-bottom: 18px;
         }
         .origin-tree-title {
-            color: #07111f;
+            color: #0f172a;
             font-size: 1.3rem;
             font-weight: 950;
             line-height: 1.2;
         }
         .origin-tree-subtitle {
-            color: #52677d;
+            color: #64748b;
             font-size: 0.9rem;
             font-weight: 650;
             line-height: 1.45;
@@ -1419,8 +1413,8 @@ def apply_theme() -> None:
             max-width: 820px;
         }
         .origin-tree-badge {
-            background: linear-gradient(135deg, #ecfdf5, #e0f7ff);
-            border: 1px solid rgba(45, 212, 191, 0.36);
+            background: #ecfdf5;
+            border: 1px solid #bbf7d0;
             border-radius: 999px;
             color: #047857;
             font-size: 0.78rem;
@@ -1505,10 +1499,10 @@ def apply_theme() -> None:
             margin-top: 10px;
         }
         .origin-evidence-chip {
-            background: rgba(103, 232, 249, 0.12);
-            border: 1px solid rgba(103, 232, 249, 0.36);
+            background: #eef6ff;
+            border: 1px solid #cfe2ff;
             border-radius: 999px;
-            color: #e0faff;
+            color: #1d4ed8;
             font-size: 0.74rem;
             font-weight: 900;
             padding: 6px 9px;
@@ -1522,10 +1516,10 @@ def apply_theme() -> None:
         }
         .step-node {
             align-items: start;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(148, 163, 184, 0.20);
+            background: #f8fafc;
+            border: 1px solid #d8e1ec;
             border-radius: 18px;
-            color: #9fb2c8;
+            color: #475569;
             display: grid;
             gap: 12px;
             grid-template-columns: 34px 1fr;
@@ -1537,7 +1531,7 @@ def apply_theme() -> None:
             margin-top: 12px;
         }
         .step-node:not(:last-child)::after {
-            background: linear-gradient(#64748b, rgba(100, 116, 139, 0.18));
+            background: #cbd5e1;
             content: "";
             height: 14px;
             left: 30px;
@@ -1546,23 +1540,22 @@ def apply_theme() -> None:
             width: 2px;
         }
         .step-node.active.baseline {
-            background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(255, 255, 255, 0.06));
-            border-color: rgba(245, 158, 11, 0.72);
-            box-shadow: 0 16px 32px rgba(245, 158, 11, 0.16), 0 0 0 1px rgba(245, 158, 11, 0.12) inset;
-            color: #fbbf24;
+            background: #fff7e6;
+            border-color: #f59e0b;
+            box-shadow: 0 12px 28px rgba(245, 158, 11, 0.18);
+            color: #78350f;
         }
         .step-node.active.aware {
-            background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(103, 232, 249, 0.08));
-            border-color: rgba(16, 185, 129, 0.72);
-            box-shadow: 0 16px 32px rgba(16, 185, 129, 0.16), 0 0 0 1px rgba(16, 185, 129, 0.12) inset;
-            color: #34d399;
+            background: #ecfdf5;
+            border-color: #10b981;
+            box-shadow: 0 12px 28px rgba(16, 185, 129, 0.18);
+            color: #064e3b;
         }
         .step-node-number {
             align-items: center;
-            background: rgba(103, 232, 249, 0.12);
-            border: 1px solid rgba(103, 232, 249, 0.28);
+            background: #e0f2fe;
             border-radius: 999px;
-            color: #67e8f9;
+            color: #0369a1;
             display: inline-flex;
             font-size: 0.72rem;
             font-weight: 950;
@@ -1579,13 +1572,13 @@ def apply_theme() -> None:
             color: #ffffff;
         }
         .step-node-label {
-            color: #f8fafc;
+            color: #0f172a;
             font-size: 0.98rem;
             font-weight: 950;
             line-height: 1.2;
         }
         .step-node-copy {
-            color: #b8c7d9;
+            color: #475569;
             display: none;
             font-size: 0.88rem;
             font-weight: 750;
@@ -1596,8 +1589,8 @@ def apply_theme() -> None:
             display: block;
         }
         .step-evidence {
-            background: rgba(3, 7, 18, 0.28);
-            border: 1px solid rgba(148, 163, 184, 0.18);
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
             border-radius: 14px;
             display: none;
             margin-top: 12px;
@@ -1607,12 +1600,12 @@ def apply_theme() -> None:
             display: block;
         }
         .step-node.active.baseline .step-evidence {
-            background: rgba(245, 158, 11, 0.10);
-            border-color: rgba(245, 158, 11, 0.35);
+            background: #fffbeb;
+            border-color: #fde68a;
         }
         .step-node.active.aware .step-evidence {
-            background: rgba(16, 185, 129, 0.10);
-            border-color: rgba(16, 185, 129, 0.35);
+            background: #ecfdf5;
+            border-color: #bbf7d0;
         }
         .step-evidence-title {
             display: none;
@@ -1623,14 +1616,14 @@ def apply_theme() -> None:
             text-transform: uppercase;
         }
         .step-evidence-copy {
-            color: #e5f6ff;
+            color: #0f172a;
             font-size: 0.86rem;
             font-weight: 800;
             line-height: 1.2;
             margin-top: 5px;
         }
         .step-next-hint {
-            color: #8fb4c9;
+            color: #64748b;
             font-size: 0.72rem;
             font-weight: 850;
             margin-top: 7px;

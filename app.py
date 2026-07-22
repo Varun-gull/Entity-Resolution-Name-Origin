@@ -1511,71 +1511,125 @@ def apply_theme() -> None:
             padding: 16px 18px 20px;
         }
         .step-node-tree {
+            background: #ffffff;
+            border: 1px solid #e3ebf4;
+            border-radius: 24px;
+            box-shadow: 0 22px 50px rgba(15, 23, 42, 0.10);
             display: grid;
             gap: 0;
+            padding: 18px 18px 18px;
+            position: relative;
+        }
+        .step-node-tree::before {
+            background: #e5e7eb;
+            border-radius: 999px;
+            bottom: 46px;
+            content: "";
+            left: 39px;
+            position: absolute;
+            top: 46px;
+            width: 3px;
         }
         .step-node {
             align-items: start;
-            background: #f8fafc;
-            border: 1px solid #d8e1ec;
-            border-radius: 18px;
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 20px;
             color: #475569;
             display: grid;
             gap: 12px;
-            grid-template-columns: 34px 1fr;
-            padding: 14px;
+            grid-template-columns: 44px 1fr;
+            min-height: 88px;
+            padding: 10px 12px;
             position: relative;
             text-align: left;
+            z-index: 1;
         }
         .step-node + .step-node {
-            margin-top: 12px;
-        }
-        .step-node:not(:last-child)::after {
-            background: #cbd5e1;
-            content: "";
-            height: 14px;
-            left: 30px;
-            position: absolute;
-            top: calc(100% + 1px);
-            width: 2px;
+            margin-top: 2px;
         }
         .step-node.active.baseline {
-            background: #fff7e6;
+            background: #fffaf0;
             border-color: #f59e0b;
-            box-shadow: 0 12px 28px rgba(245, 158, 11, 0.18);
+            box-shadow: 0 18px 36px rgba(245, 158, 11, 0.15);
             color: #78350f;
         }
         .step-node.active.aware {
             background: #ecfdf5;
             border-color: #10b981;
-            box-shadow: 0 12px 28px rgba(16, 185, 129, 0.18);
+            box-shadow: 0 18px 36px rgba(16, 185, 129, 0.15);
             color: #064e3b;
+        }
+        .step-node.done .step-node-number {
+            background: #0f172a;
+            border-color: #0f172a;
+            color: #ffffff;
+        }
+        .step-node.pending .step-node-number {
+            background: #f3f4f6;
+            border-color: #d1d5db;
+            color: #6b7280;
         }
         .step-node-number {
             align-items: center;
-            background: #e0f2fe;
+            background: #ffffff;
+            border: 2px solid #0f172a;
             border-radius: 999px;
-            color: #0369a1;
+            box-shadow: 0 0 0 4px #ffffff;
+            color: #0f172a;
             display: inline-flex;
-            font-size: 0.72rem;
+            font-size: 0.78rem;
             font-weight: 950;
-            height: 24px;
+            height: 30px;
             justify-content: center;
-            width: 24px;
+            margin-top: 2px;
+            width: 30px;
         }
         .step-node.active.baseline .step-node-number {
             background: #f59e0b;
+            border-color: #111827;
             color: #111827;
         }
         .step-node.active.aware .step-node-number {
             background: #10b981;
+            border-color: #064e3b;
             color: #ffffff;
+        }
+        .step-node-meta {
+            color: #94a3b8;
+            font-size: 0.66rem;
+            font-weight: 950;
+            letter-spacing: 0.06em;
+            line-height: 1;
+            margin-bottom: 4px;
+            text-transform: uppercase;
         }
         .step-node-label {
             color: #0f172a;
-            font-size: 0.98rem;
+            font-size: 1rem;
             font-weight: 950;
             line-height: 1.2;
+        }
+        .step-status {
+            border-radius: 999px;
+            display: inline-flex;
+            font-size: 0.62rem;
+            font-weight: 900;
+            line-height: 1;
+            margin-top: 6px;
+            padding: 4px 7px;
+        }
+        .step-status.in-progress {
+            background: #eef6ff;
+            color: #1d4ed8;
+        }
+        .step-status.completed {
+            background: #dcfce7;
+            color: #047857;
+        }
+        .step-status.pending {
+            background: #f3f4f6;
+            color: #6b7280;
         }
         .step-node-copy {
             color: #475569;
@@ -2608,7 +2662,21 @@ def graph_edge(label: str) -> str:
 def step_progress_html(steps: list[dict[str, str]], active_index: int, variant: str) -> str:
     parts = []
     for index, step in enumerate(steps):
-        active_class = f"active {escape(variant)}" if index == active_index else ""
+        if index < active_index:
+            state_class = "done"
+            marker = "&#10003;"
+            status_label = "Completed"
+            status_class = "completed"
+        elif index == active_index:
+            state_class = f"active {escape(variant)}"
+            marker = str(index + 1)
+            status_label = "In progress"
+            status_class = "in-progress"
+        else:
+            state_class = "pending"
+            marker = "&bull;"
+            status_label = "Pending"
+            status_class = "pending"
         expanded_content = (
             f'<div class="step-node-copy">{escape(step["body"])}</div>'
             '<div class="step-evidence">'
@@ -2617,10 +2685,12 @@ def step_progress_html(steps: list[dict[str, str]], active_index: int, variant: 
             f'<div class="step-next-hint">{escape(step["hint"])}</div>'
         )
         parts.append(
-            f'<div class="step-node {active_class}">'
-            f'<div class="step-node-number">{index + 1}</div>'
+            f'<div class="step-node {state_class}">'
+            f'<div class="step-node-number">{marker}</div>'
             "<div>"
+            f'<div class="step-node-meta">Step {index + 1}</div>'
             f'<div class="step-node-label">{escape(step["title"])}</div>'
+            f'<div class="step-status {status_class}">{status_label}</div>'
             f"{expanded_content}"
             "</div>"
             "</div>"

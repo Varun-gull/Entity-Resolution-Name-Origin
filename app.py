@@ -1489,6 +1489,82 @@ def apply_theme() -> None:
             font-weight: 900;
             padding: 6px 9px;
         }
+        .step-panel-body {
+            padding: 16px 18px 18px;
+        }
+        .step-progress {
+            align-items: center;
+            display: flex;
+            gap: 7px;
+            margin-bottom: 14px;
+        }
+        .step-pill {
+            background: #e2e8f0;
+            border-radius: 999px;
+            height: 8px;
+            width: 100%;
+        }
+        .step-pill.active.baseline {
+            background: var(--gold);
+        }
+        .step-pill.active.aware {
+            background: var(--green);
+        }
+        .active-step-card {
+            background: #ffffff;
+            border: 1px solid #d8e1ec;
+            border-radius: 16px;
+            min-height: 290px;
+            padding: 16px;
+        }
+        .active-step-number {
+            color: #64748b;
+            font-size: 0.72rem;
+            font-weight: 950;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+        }
+        .active-step-title {
+            color: #0f172a;
+            font-size: 1.16rem;
+            font-weight: 950;
+            line-height: 1.24;
+            margin-top: 5px;
+        }
+        .active-step-copy {
+            color: #475569;
+            font-size: 0.9rem;
+            font-weight: 650;
+            line-height: 1.5;
+            margin-top: 8px;
+        }
+        .step-evidence {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            margin-top: 14px;
+            padding: 12px;
+        }
+        .step-evidence-title {
+            color: #64748b;
+            font-size: 0.68rem;
+            font-weight: 950;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+        }
+        .step-evidence-copy {
+            color: #0f172a;
+            font-size: 0.88rem;
+            font-weight: 800;
+            line-height: 1.45;
+            margin-top: 5px;
+        }
+        .step-next-hint {
+            color: #64748b;
+            font-size: 0.78rem;
+            font-weight: 850;
+            margin-top: 10px;
+        }
         .culture-example-list {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2466,6 +2542,37 @@ def graph_edge(label: str) -> str:
     )
 
 
+def step_progress_html(active_index: int, total: int, variant: str) -> str:
+    return (
+        '<div class="step-progress">'
+        + "".join(
+            f'<div class="step-pill {"active " + escape(variant) if index == active_index else ""}"></div>'
+            for index in range(total)
+        )
+        + "</div>"
+    )
+
+
+def step_panel_html(step: dict[str, str], active_index: int, total: int, variant: str) -> str:
+    return (
+        step_progress_html(active_index, total, variant)
+        + '<div class="active-step-card">'
+        + f'<div class="active-step-number">Step {active_index + 1} of {total}</div>'
+        + f'<div class="active-step-title">{escape(step["title"])}</div>'
+        + f'<div class="active-step-copy">{escape(step["body"])}</div>'
+        + '<div class="step-evidence">'
+        + '<div class="step-evidence-title">Simple evidence</div>'
+        + f'<div class="step-evidence-copy">{step["evidence"]}</div>'
+        + "</div>"
+        + f'<div class="step-next-hint">{escape(step["hint"])}</div>'
+        + "</div>"
+    )
+
+
+def advance_case_step(key: str, total: int) -> None:
+    st.session_state[key] = (int(st.session_state.get(key, 0)) + 1) % total
+
+
 def render_case_study_tab() -> None:
     """Render the main customer-facing cultural-awareness walkthrough."""
     name_a = "Aisha bint Khalid"
@@ -2481,33 +2588,86 @@ def render_case_study_tab() -> None:
         else decision_change
     )
 
-    origin_evidence = "".join(
-        f'<span class="origin-evidence-chip">{escape(chip)}</span>'
-        for chip in [
-            "Aisha matches Aisha",
-            "bint is a patronymic marker",
-            "b. is treated as marker shorthand",
-            "Khalid matches Khalid",
-        ]
-    )
     structure_a = ", ".join(rule_label(family) for family in detection_a.detected_families)
     structure_b = ", ".join(rule_label(family) for family in detection_b.detected_families)
-    score_movement = f"{format_score(baseline.score)} -> {format_score(smart.score)}"
-    score_change_note = (
-        f"Score strengthened by {smart.score - baseline.score:+.2f}."
-        if smart.score > baseline.score
-        else "Score stayed steady, but the evidence became easier to defend."
+    baseline_components = "".join(
+        component_bar(label, value)
+        for label, value in [
+            ("Spelling", baseline.ratio_score),
+            ("Word order", baseline.token_sort_score),
+            ("Shared tokens", baseline.token_set_score),
+            ("Jaro-Winkler", baseline.jaro_winkler_score),
+            ("Phonetic", baseline.metaphone_score),
+        ]
     )
+    aware_components = "".join(
+        component_bar(label, value)
+        for label, value in [
+            ("Baseline", smart.baseline_score),
+            ("Origin evidence", smart.score),
+            ("Threshold", smart.threshold),
+        ]
+    )
+    baseline_steps_for_case = [
+        {
+            "title": "Read both records as plain text",
+            "body": "The baseline starts by cleaning punctuation and spacing. It does not ask whether a token is a given name, surname, particle, or marker.",
+            "evidence": token_row([("aisha", "good"), ("bint", "warn"), ("khalid", "good"), ("aisha", "good"), ("b", "warn"), ("khalid", "good")]),
+            "hint": "Next: it turns that text into similarity scores.",
+        },
+        {
+            "title": "Compare surface similarity",
+            "body": "It compares spelling, shared words, word order, Jaro-Winkler similarity, and sound-like similarity, then keeps the strongest signal.",
+            "evidence": f'<div class="case-component-grid">{baseline_components}</div>',
+            "hint": "Next: it applies one global cutoff.",
+        },
+        {
+            "title": "Make a generic match call",
+            "body": f"The score is {format_score(baseline.score)}, which is above the {format_score(baseline.threshold)} threshold, so the baseline calls this a match.",
+            "evidence": f'<span class="origin-evidence-chip">Call: {escape(decision_label(baseline.decision))}</span><span class="origin-evidence-chip">Score: {format_score(baseline.score)}</span>',
+            "hint": "Next: it loops back to the first baseline step.",
+        },
+    ]
+    aware_steps_for_case = [
+        {
+            "title": "Detect name roles",
+            "body": "The origin-aware model starts from the same baseline score, then reads the name as roles: given name, patronymic marker, and following name token.",
+            "evidence": token_row([("given: Aisha", "good"), ("marker: bint", "good"), ("given: Aisha", "good"), ("marker: b.", "good")]),
+            "hint": "Next: it checks the cultural name pattern.",
+        },
+        {
+            "title": "Recognize the cultural pattern",
+            "body": "It recognizes that bint and b. are equivalent patronymic-marker signals in this name structure, not random extra text.",
+            "evidence": '<span class="origin-evidence-chip">bint = patronymic marker</span><span class="origin-evidence-chip">b. = marker shorthand</span>',
+            "hint": "Next: it aligns the role evidence.",
+        },
+        {
+            "title": "Align role-by-role evidence",
+            "body": "The model now has three aligned pieces of evidence: same given name, equivalent marker role, and same following name token.",
+            "evidence": token_row([("Aisha ↔ Aisha", "good"), ("bint ↔ b.", "good"), ("Khalid ↔ Khalid", "good")]),
+            "hint": "Next: it makes the origin-aware call.",
+        },
+        {
+            "title": "Increase certainty and explain why",
+            "body": f"The final score moves from {format_score(baseline.score)} to {format_score(smart.score)}. The important part is not perfection; it is that the model can explain why the match is stronger.",
+            "evidence": f'<div class="case-component-grid">{aware_components}</div>',
+            "hint": "Next: it loops back to the first origin-aware step.",
+        },
+    ]
+
+    baseline_key = "case_baseline_step"
+    aware_key = "case_aware_step"
+    st.session_state.setdefault(baseline_key, 0)
+    st.session_state.setdefault(aware_key, 0)
 
     st.markdown(
         f"""
         <div class="case-hero">
             <div class="case-kicker">Primary customer demo</div>
-            <div class="case-title">How It Works: cultural awareness as a simple tree</div>
+            <div class="case-title">How It Works: split-screen model walkthrough</div>
             <div class="case-copy">
-                The customer does not need code or script detection details. The point is simple:
-                the origin-aware matcher reads name roles, recognizes patterns that commonly appear in names from different naming traditions,
-                and uses that evidence to make the match more certain and explainable.
+                Compare the baseline and origin-aware model side by side. Use each Next button to see what that model checks,
+                what evidence it uses, and why cultural name-pattern awareness makes the final match easier to defend.
             </div>
             <div class="case-name-strip">
                 <div class="case-name-card">
@@ -2538,71 +2698,94 @@ def render_case_study_tab() -> None:
         <div class="origin-tree-shell">
             <div class="origin-tree-header">
                 <div>
-                    <div class="origin-tree-title">One name pair moving through the origin-aware tree</div>
+                    <div class="origin-tree-title">Step through each model side by side</div>
                     <div class="origin-tree-subtitle">
-                        Each level asks a very small question. By the bottom, the model has a score and plain-English evidence that explains why this is more than surface similarity.
+                        Use the Next buttons to walk each model forward. The baseline explains surface similarity; the origin-aware model shows the cultural name evidence it adds.
                     </div>
                 </div>
                 <div class="origin-tree-badge">No race, nationality, or identity inference</div>
             </div>
-            <div class="origin-tree">
-                <div class="origin-tree-level two">
-                    <div class="origin-tree-node primary">
-                        <div class="origin-tree-label">Record A</div>
-                        <div class="origin-tree-value">{escape(name_a)}</div>
-                        <div class="origin-tree-copy">Detected structure: {escape(structure_a)}.</div>
-                    </div>
-                    <div class="origin-tree-node primary">
-                        <div class="origin-tree-label">Record B</div>
-                        <div class="origin-tree-value">{escape(name_b)}</div>
-                        <div class="origin-tree-copy">Detected structure: {escape(structure_b)}.</div>
-                    </div>
-                </div>
-                <div class="origin-tree-arrow">↓</div>
-                <div class="origin-tree-level two">
-                    <div class="origin-tree-node signal">
-                        <div class="origin-tree-label">Baseline read</div>
-                        <div class="origin-tree-value">Text similarity: {format_score(baseline.score)}</div>
-                        <div class="origin-tree-copy">The baseline sees shared words and similar spelling. It can call match, but its reason is generic.</div>
-                    </div>
-                    <div class="origin-tree-node signal">
-                        <div class="origin-tree-label">Origin-aware read</div>
-                        <div class="origin-tree-value">Name roles, not just words</div>
-                        <div class="origin-tree-copy">The model separates given name, patronymic marker, and following name token before scoring.</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    model_col_a, model_col_b = st.columns(2, gap="large")
+    baseline_index = int(st.session_state[baseline_key])
+    aware_index = int(st.session_state[aware_key])
+
+    with model_col_a:
+        if st.button("Next baseline step ->", key="next_baseline_step", width="stretch"):
+            advance_case_step(baseline_key, len(baseline_steps_for_case))
+            st.rerun()
+        st.markdown(
+            f"""
+            <div class="case-pane baseline-pane">
+                <div class="case-pane-header">
+                    <div class="case-pane-title">Origin-blind baseline</div>
+                    <div class="case-pane-subtitle">
+                        Treats the records as text similarity. Detected structure shown for reference: {escape(structure_a)} / {escape(structure_b)}.
                     </div>
                 </div>
-                <div class="origin-tree-arrow">↓</div>
-                <div class="origin-tree-level three">
-                    <div class="origin-tree-node evidence">
-                        <div class="origin-tree-label">Given-name check</div>
-                        <div class="origin-tree-value">Aisha ↔ Aisha</div>
-                        <div class="origin-tree-copy">The first role lines up exactly.</div>
+                <div class="case-decision-row">
+                    <div class="case-decision-tile">
+                        <div class="case-decision-label">Score</div>
+                        <div class="case-decision-value">{format_score(baseline.score)}</div>
                     </div>
-                    <div class="origin-tree-node evidence">
-                        <div class="origin-tree-label">Cultural pattern</div>
-                        <div class="origin-tree-value">bint ↔ b.</div>
-                        <div class="origin-tree-copy">The model recognizes a patronymic marker and its shorthand instead of treating it as noise.</div>
+                    <div class="case-decision-tile">
+                        <div class="case-decision-label">Threshold</div>
+                        <div class="case-decision-value">{format_score(baseline.threshold)}</div>
                     </div>
-                    <div class="origin-tree-node evidence">
-                        <div class="origin-tree-label">Following token</div>
-                        <div class="origin-tree-value">Khalid ↔ Khalid</div>
-                        <div class="origin-tree-copy">The token after the marker also aligns.</div>
+                    <div class="case-decision-tile">
+                        <div class="case-decision-label">Call</div>
+                        <div class="case-decision-value">{escape(decision_label(baseline.decision))}</div>
                     </div>
                 </div>
-                <div class="origin-tree-arrow">↓</div>
-                <div class="origin-tree-level">
-                    <div class="origin-tree-node final">
-                        <div class="origin-tree-label">Final recommendation</div>
-                        <div class="origin-tree-value">{escape(decision_label(smart.decision))} · {score_movement}</div>
-                        <div class="origin-tree-copy">
-                            Rule used: {escape(rule_label(smart.rule))}. {escape(score_change_note)}
-                            The model is not saying who the person is or where they are from; it is using the structure of the written name.
-                        </div>
-                        <div class="origin-evidence-row">{origin_evidence}</div>
-                    </div>
+                <div class="step-panel-body">
+                    {step_panel_html(baseline_steps_for_case[baseline_index], baseline_index, len(baseline_steps_for_case), "baseline")}
                 </div>
             </div>
-        </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+    with model_col_b:
+        if st.button("Next origin-aware step ->", key="next_aware_step", width="stretch"):
+            advance_case_step(aware_key, len(aware_steps_for_case))
+            st.rerun()
+        st.markdown(
+            f"""
+            <div class="case-pane aware-pane">
+                <div class="case-pane-header">
+                    <div class="case-pane-title">Origin-aware matcher</div>
+                    <div class="case-pane-subtitle">
+                        Starts with the same score, then adds cultural name-pattern evidence before making the final call.
+                    </div>
+                </div>
+                <div class="case-decision-row">
+                    <div class="case-decision-tile">
+                        <div class="case-decision-label">Score</div>
+                        <div class="case-decision-value">{format_score(smart.score)}</div>
+                    </div>
+                    <div class="case-decision-tile">
+                        <div class="case-decision-label">Rule</div>
+                        <div class="case-decision-value">{escape(rule_label(smart.rule))}</div>
+                    </div>
+                    <div class="case-decision-tile">
+                        <div class="case-decision-label">Call</div>
+                        <div class="case-decision-value">{escape(decision_label(smart.decision))}</div>
+                    </div>
+                </div>
+                <div class="step-panel-body">
+                    {step_panel_html(aware_steps_for_case[aware_index], aware_index, len(aware_steps_for_case), "aware")}
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+    st.markdown(
+        f"""
         <div class="case-insight">
             <div>
                 <div class="case-insight-title">What the baseline misses</div>

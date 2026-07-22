@@ -2638,8 +2638,8 @@ def advance_case_step(key: str, total: int) -> None:
 
 def render_case_study_tab() -> None:
     """Render the main customer-facing cultural-awareness walkthrough."""
-    name_a = "Aisha bint Khalid"
-    name_b = "Aisha b. Khalid"
+    name_a = "S. Raman"
+    name_b = "Sundar Raman"
     baseline = score_pair(name_a, name_b)
     smart = score_pair_convention_aware(name_a, name_b)
     detection_a = detect_convention(name_a)
@@ -2657,7 +2657,7 @@ def render_case_study_tab() -> None:
         {
             "title": "Text only",
             "body": "Cleans the strings.",
-            "evidence": token_row([("aisha", "good"), ("bint", "warn"), ("khalid", "good"), ("aisha", "good"), ("b", "warn"), ("khalid", "good")]),
+            "evidence": token_row([("s", "warn"), ("raman", "good"), ("sundar", "good"), ("raman", "good")]),
             "hint": "Next: score.",
         },
         {
@@ -2677,19 +2677,19 @@ def render_case_study_tab() -> None:
         {
             "title": "Name roles",
             "body": "Finds name parts.",
-            "evidence": token_row([("given: Aisha", "good"), ("marker: bint", "good"), ("given: Aisha", "good"), ("marker: b.", "good")]),
+            "evidence": token_row([("initial: S.", "good"), ("given: Sundar", "good"), ("surname: Raman", "good")]),
             "hint": "Next: pattern.",
         },
         {
             "title": "Pattern",
-            "body": "bint and b. mean the same role.",
-            "evidence": '<span class="origin-evidence-chip">bint = patronymic marker</span><span class="origin-evidence-chip">b. = marker shorthand</span>',
+            "body": "S. can stand for Sundar.",
+            "evidence": '<span class="origin-evidence-chip">S. = initial</span><span class="origin-evidence-chip">Sundar = expansion</span>',
             "hint": "Next: align.",
         },
         {
             "title": "Align roles",
             "body": "Compares like with like.",
-            "evidence": token_row([("Aisha ↔ Aisha", "good"), ("bint ↔ b.", "good"), ("Khalid ↔ Khalid", "good")]),
+            "evidence": token_row([("S. ↔ Sundar", "good"), ("Raman ↔ Raman", "good")]),
             "hint": "Next: score.",
         },
         {

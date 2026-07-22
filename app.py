@@ -941,34 +941,26 @@ def apply_theme() -> None:
             color: var(--ink);
         }
         .case-hero {
-            background:
-                linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(12, 34, 58, 0.94)),
-                radial-gradient(circle at top right, rgba(85, 199, 247, 0.28), transparent 28rem);
-            border: 1px solid rgba(148, 163, 184, 0.28);
-            border-radius: 24px;
-            box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
-            color: #f8fafc;
+            background: #ffffff;
+            border: 1px solid #d8e1ec;
+            border-top: 5px solid #55c7f7;
+            border-radius: 28px;
+            box-shadow: 0 22px 55px rgba(15, 23, 42, 0.10);
+            color: #0f172a;
             overflow: hidden;
-            padding: 28px;
+            padding: 30px;
             position: relative;
         }
         .case-hero::after {
-            background-image:
-                linear-gradient(rgba(148, 163, 184, 0.10) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(148, 163, 184, 0.10) 1px, transparent 1px);
-            background-size: 28px 28px;
             content: "";
-            inset: 0;
-            opacity: 0.18;
-            pointer-events: none;
-            position: absolute;
+            display: none;
         }
         .case-hero > * {
             position: relative;
             z-index: 1;
         }
         .case-kicker {
-            color: #75d7ff;
+            color: #0891b2;
             font-size: 0.78rem;
             font-weight: 900;
             letter-spacing: 0.08em;
@@ -976,14 +968,14 @@ def apply_theme() -> None:
             text-transform: uppercase;
         }
         .case-title {
-            color: #ffffff;
-            font-size: clamp(2rem, 4vw, 3.45rem);
+            color: #0f172a;
+            font-size: clamp(2rem, 4vw, 3.25rem);
             font-weight: 950;
             line-height: 1.05;
             max-width: 980px;
         }
         .case-copy {
-            color: #cbd5e1;
+            color: #475569;
             font-size: 0.98rem;
             font-weight: 650;
             line-height: 1.4;
@@ -998,20 +990,20 @@ def apply_theme() -> None:
             margin-top: 22px;
         }
         .case-name-card {
-            background: rgba(255, 255, 255, 0.10);
-            border: 1px solid rgba(203, 213, 225, 0.20);
-            border-radius: 16px;
+            background: #f8fafc;
+            border: 1px solid #dbe5f0;
+            border-radius: 18px;
             padding: 14px;
         }
         .case-name-label {
-            color: #93a4b8;
+            color: #64748b;
             font-size: 0.72rem;
             font-weight: 900;
             letter-spacing: 0.07em;
             text-transform: uppercase;
         }
         .case-name-value {
-            color: #ffffff;
+            color: #0f172a;
             font-size: 1.38rem;
             font-weight: 950;
             margin-top: 4px;
@@ -1034,20 +1026,20 @@ def apply_theme() -> None:
             margin-top: 14px;
         }
         .case-summary-tile {
-            background: rgba(255, 255, 255, 0.09);
-            border: 1px solid rgba(203, 213, 225, 0.18);
+            background: #f8fafc;
+            border: 1px solid #dbe5f0;
             border-radius: 14px;
             padding: 10px 12px;
         }
         .case-summary-label {
-            color: #93a4b8;
+            color: #64748b;
             font-size: 0.7rem;
             font-weight: 900;
             letter-spacing: 0.06em;
             text-transform: uppercase;
         }
         .case-summary-value {
-            color: #ffffff;
+            color: #0f172a;
             font-size: 1rem;
             font-weight: 950;
             margin-top: 4px;
@@ -1059,17 +1051,17 @@ def apply_theme() -> None:
             margin-top: 18px;
         }
         .case-pane {
-            background: rgba(255, 255, 255, 0.92);
+            background: #ffffff;
             border: 1px solid var(--line);
-            border-radius: 18px;
-            box-shadow: 0 18px 44px rgba(15, 23, 42, 0.12);
+            border-radius: 22px;
+            box-shadow: 0 16px 42px rgba(15, 23, 42, 0.08);
             overflow: hidden;
         }
         .case-pane.baseline-pane {
-            border-top: 6px solid var(--gold);
+            border-top: 4px solid var(--gold);
         }
         .case-pane.aware-pane {
-            border-top: 6px solid var(--green);
+            border-top: 4px solid var(--green);
         }
         .case-pane-header {
             background: #ffffff;
@@ -1091,12 +1083,12 @@ def apply_theme() -> None:
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 9px;
-            padding: 14px 18px 4px;
+            padding: 14px 18px 0;
         }
         .case-decision-tile {
             background: #f8fafc;
             border: 1px solid #e2e8f0;
-            border-radius: 12px;
+            border-radius: 14px;
             padding: 11px;
         }
         .case-decision-label {
@@ -1365,13 +1357,39 @@ def apply_theme() -> None:
             padding: 16px;
         }
         .origin-tree-shell {
-            background: rgba(255, 255, 255, 0.96);
-            border: 1px solid var(--line);
-            border-radius: 22px;
-            box-shadow: 0 18px 44px rgba(15, 23, 42, 0.12);
-            margin-top: 18px;
+            background: transparent;
+            border: 0;
+            border-radius: 0;
+            box-shadow: none;
+            margin-top: 24px;
             overflow: hidden;
-            padding: 20px;
+            padding: 0;
+        }
+        .case-action-button div[data-testid="stButton"] > button {
+            background: #55c7f7;
+            border: 0;
+            border-radius: 999px;
+            color: #07111f;
+            font-weight: 950;
+            min-height: 44px;
+            box-shadow: 0 12px 28px rgba(85, 199, 247, 0.24);
+        }
+        .case-action-button div[data-testid="stButton"] > button:hover {
+            background: #38bdf8;
+            color: #07111f;
+        }
+        div[data-testid="stButton"] > button {
+            background: #ffffff;
+            border: 1px solid #c7d4e3;
+            border-radius: 999px;
+            color: #0f172a;
+            font-weight: 900;
+            min-height: 42px;
+        }
+        div[data-testid="stButton"] > button:hover {
+            background: #e0f2fe;
+            border-color: #55c7f7;
+            color: #07111f;
         }
         .origin-tree-header {
             align-items: start;
@@ -1490,35 +1508,36 @@ def apply_theme() -> None:
             padding: 6px 9px;
         }
         .step-panel-body {
-            padding: 16px 18px 18px;
+            padding: 16px 18px 20px;
         }
         .step-node-tree {
-            align-items: center;
             display: grid;
-            gap: 8px;
-            margin-bottom: 14px;
-        }
-        .step-node-row {
-            align-items: center;
-            display: grid;
-            gap: 8px;
-            grid-template-columns: 1fr 20px 1fr 20px 1fr;
-        }
-        .step-node-row.four {
-            grid-template-columns: 1fr 20px 1fr 20px 1fr 20px 1fr;
+            gap: 0;
         }
         .step-node {
-            align-items: center;
+            align-items: start;
             background: #f8fafc;
             border: 1px solid #d8e1ec;
-            border-radius: 16px;
+            border-radius: 18px;
             color: #475569;
             display: grid;
-            gap: 5px;
-            justify-items: center;
-            min-height: 78px;
-            padding: 10px 8px;
-            text-align: center;
+            gap: 12px;
+            grid-template-columns: 34px 1fr;
+            padding: 14px;
+            position: relative;
+            text-align: left;
+        }
+        .step-node + .step-node {
+            margin-top: 12px;
+        }
+        .step-node:not(:last-child)::after {
+            background: #cbd5e1;
+            content: "";
+            height: 14px;
+            left: 30px;
+            position: absolute;
+            top: calc(100% + 1px);
+            width: 2px;
         }
         .step-node.active.baseline {
             background: #fff7e6;
@@ -1553,56 +1572,38 @@ def apply_theme() -> None:
             color: #ffffff;
         }
         .step-node-label {
-            font-size: 0.78rem;
-            font-weight: 950;
-            line-height: 1.12;
-        }
-        .step-arrow {
-            color: #94a3b8;
-            font-size: 1.1rem;
-            font-weight: 950;
-            text-align: center;
-        }
-        .active-step-card {
-            background: linear-gradient(180deg, #ffffff, #f8fafc);
-            border: 1px solid #d8e1ec;
-            border-radius: 22px;
-            min-height: 172px;
-            padding: 16px;
-        }
-        .active-step-number {
-            color: #64748b;
-            font-size: 0.72rem;
-            font-weight: 950;
-            letter-spacing: 0.07em;
-            text-transform: uppercase;
-        }
-        .active-step-title {
             color: #0f172a;
-            font-size: 1.18rem;
+            font-size: 0.98rem;
             font-weight: 950;
-            line-height: 1.24;
-            margin-top: 6px;
+            line-height: 1.2;
         }
-        .active-step-copy {
+        .step-node-copy {
             color: #475569;
-            font-size: 0.92rem;
+            display: none;
+            font-size: 0.88rem;
             font-weight: 750;
-            line-height: 1.25;
-            margin-top: 8px;
+            line-height: 1.35;
+            margin-top: 5px;
+        }
+        .step-node.active .step-node-copy {
+            display: block;
         }
         .step-evidence {
-            background: #f8fafc;
+            background: #ffffff;
             border: 1px solid #e2e8f0;
-            border-radius: 18px;
+            border-radius: 14px;
+            display: none;
             margin-top: 12px;
             padding: 10px;
         }
-        .active-step-card.baseline .step-evidence {
+        .step-node.active .step-evidence {
+            display: block;
+        }
+        .step-node.active.baseline .step-evidence {
             background: #fffbeb;
             border-color: #fde68a;
         }
-        .active-step-card.aware .step-evidence {
+        .step-node.active.aware .step-evidence {
             background: #ecfdf5;
             border-color: #bbf7d0;
         }
@@ -1625,7 +1626,7 @@ def apply_theme() -> None:
             color: #64748b;
             font-size: 0.72rem;
             font-weight: 850;
-            margin-top: 8px;
+            margin-top: 7px;
         }
         .culture-example-list {
             display: grid;
@@ -2605,35 +2606,30 @@ def graph_edge(label: str) -> str:
 
 
 def step_progress_html(steps: list[dict[str, str]], active_index: int, variant: str) -> str:
-    node_count_class = "four" if len(steps) == 4 else ""
     parts = []
     for index, step in enumerate(steps):
         active_class = f"active {escape(variant)}" if index == active_index else ""
+        expanded_content = (
+            f'<div class="step-node-copy">{escape(step["body"])}</div>'
+            '<div class="step-evidence">'
+            f'<div class="step-evidence-copy">{step["evidence"]}</div>'
+            "</div>"
+            f'<div class="step-next-hint">{escape(step["hint"])}</div>'
+        )
         parts.append(
             f'<div class="step-node {active_class}">'
             f'<div class="step-node-number">{index + 1}</div>'
+            "<div>"
             f'<div class="step-node-label">{escape(step["title"])}</div>'
+            f"{expanded_content}"
+            "</div>"
             "</div>"
         )
-        if index < len(steps) - 1:
-            parts.append('<div class="step-arrow">-&gt;</div>')
-    return f'<div class="step-node-tree"><div class="step-node-row {node_count_class}">{"".join(parts)}</div></div>'
+    return f'<div class="step-node-tree">{"".join(parts)}</div>'
 
 
 def step_panel_html(steps: list[dict[str, str]], active_index: int, variant: str) -> str:
-    step = steps[active_index]
-    return (
-        step_progress_html(steps, active_index, variant)
-        + f'<div class="active-step-card {escape(variant)}">'
-        + f'<div class="active-step-number">Node {active_index + 1}</div>'
-        + f'<div class="active-step-title">{escape(step["title"])}</div>'
-        + f'<div class="active-step-copy">{escape(step["body"])}</div>'
-        + '<div class="step-evidence">'
-        + f'<div class="step-evidence-copy">{step["evidence"]}</div>'
-        + "</div>"
-        + f'<div class="step-next-hint">{escape(step["hint"])}</div>'
-        + "</div>"
-    )
+    return step_progress_html(steps, active_index, variant)
 
 
 def advance_case_step(key: str, total: int) -> None:
@@ -2657,24 +2653,6 @@ def render_case_study_tab() -> None:
 
     structure_a = ", ".join(rule_label(family) for family in detection_a.detected_families)
     structure_b = ", ".join(rule_label(family) for family in detection_b.detected_families)
-    baseline_components = "".join(
-        component_bar(label, value)
-        for label, value in [
-            ("Spelling", baseline.ratio_score),
-            ("Word order", baseline.token_sort_score),
-            ("Shared tokens", baseline.token_set_score),
-            ("Jaro-Winkler", baseline.jaro_winkler_score),
-            ("Phonetic", baseline.metaphone_score),
-        ]
-    )
-    aware_components = "".join(
-        component_bar(label, value)
-        for label, value in [
-            ("Baseline", smart.baseline_score),
-            ("Origin evidence", smart.score),
-            ("Threshold", smart.threshold),
-        ]
-    )
     baseline_steps_for_case = [
         {
             "title": "Text only",
@@ -2685,12 +2663,12 @@ def render_case_study_tab() -> None:
         {
             "title": "Similarity",
             "body": "Checks spelling and sound.",
-            "evidence": f'<div class="case-component-grid">{baseline_components}</div>',
+            "evidence": '<span class="origin-evidence-chip">spelling</span><span class="origin-evidence-chip">sound</span><span class="origin-evidence-chip">shared words</span>',
             "hint": "Next: cutoff.",
         },
         {
             "title": "Cutoff",
-            "body": f"{format_score(baseline.score)} > {format_score(baseline.threshold)}.",
+            "body": f"{format_score(baseline.score)} clears the cutoff.",
             "evidence": f'<span class="origin-evidence-chip">Call: {escape(decision_label(baseline.decision))}</span><span class="origin-evidence-chip">Score: {format_score(baseline.score)}</span>',
             "hint": "Next: restart.",
         },
@@ -2716,8 +2694,8 @@ def render_case_study_tab() -> None:
         },
         {
             "title": "Final score",
-            "body": f"{format_score(baseline.score)} -> {format_score(smart.score)}.",
-            "evidence": f'<div class="case-component-grid">{aware_components}</div>',
+            "body": f"{format_score(baseline.score)} becomes {format_score(smart.score)}.",
+            "evidence": f'<span class="origin-evidence-chip">baseline {format_score(smart.baseline_score)}</span><span class="origin-evidence-chip">final {format_score(smart.score)}</span>',
             "hint": "Next: restart.",
         },
     ]
@@ -2732,7 +2710,7 @@ def render_case_study_tab() -> None:
         <div class="case-hero">
             <div class="case-kicker">Primary customer demo</div>
             <div class="case-title">Decision tree</div>
-            <div class="case-copy">Baseline sees text. Origin-aware sees name roles.</div>
+            <div class="case-copy">One pair. Two matching paths.</div>
             <div class="case-name-strip">
                 <div class="case-name-card">
                     <div class="case-name-label">Record A</div>
@@ -2762,8 +2740,8 @@ def render_case_study_tab() -> None:
         <div class="origin-tree-shell">
             <div class="origin-tree-header">
                 <div>
-                    <div class="origin-tree-title">Two paths</div>
-                    <div class="origin-tree-subtitle">Click Next. Watch the active node move.</div>
+                    <div class="origin-tree-title">Step-by-step decision</div>
+                    <div class="origin-tree-subtitle">Use Next step to move through each matcher.</div>
                 </div>
                 <div class="origin-tree-badge">No race, nationality, or identity inference</div>
             </div>
@@ -2777,7 +2755,7 @@ def render_case_study_tab() -> None:
     aware_index = int(st.session_state[aware_key])
 
     with model_col_a:
-        if st.button("Next baseline node ->", key="next_baseline_step", width="stretch"):
+        if st.button("Next step", key="next_baseline_step", width="stretch"):
             advance_case_step(baseline_key, len(baseline_steps_for_case))
             st.rerun()
         st.markdown(
@@ -2812,7 +2790,7 @@ def render_case_study_tab() -> None:
         )
 
     with model_col_b:
-        if st.button("Next origin-aware node ->", key="next_aware_step", width="stretch"):
+        if st.button("Next step", key="next_aware_step", width="stretch"):
             advance_case_step(aware_key, len(aware_steps_for_case))
             st.rerun()
         st.markdown(

@@ -14,6 +14,12 @@ class ConventionDetectorTest(unittest.TestCase):
         self.assertTrue(result.has_patronymic_marker)
         self.assertIn("patronymic_marker", result.detected_families)
 
+    def test_detects_patronymic_marker_abbreviation(self):
+        result = detect_convention("Aisha b. Khalid")
+        self.assertTrue(result.has_patronymic_marker)
+        self.assertIn("patronymic_marker", result.detected_families)
+        self.assertNotIn("initial_based", result.detected_families)
+
     def test_detects_initials(self):
         result = detect_convention("R. Madhavan")
         self.assertTrue(result.has_initials)

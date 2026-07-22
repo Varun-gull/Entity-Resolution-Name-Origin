@@ -79,6 +79,29 @@ class ConventionAwareMatcherTest(unittest.TestCase):
         self.assertTrue(result.decision)
         self.assertEqual(result.rule, "romanization_variant")
 
+    def test_patronymic_marker_can_confirm_high_baseline_match(self):
+        result = score_pair_convention_aware("Mohammed bin Salman", "Mohammed Salman")
+        self.assertTrue(result.decision)
+        self.assertEqual(result.rule, "patronymic_marker_folding")
+        self.assertEqual(result.score, result.baseline_score)
+        self.assertIn("Confirmed match evidence", result.explanation)
+
+    def test_family_name_order_handles_three_token_rotation(self):
+        result = score_pair_convention_aware("Kim Min Jun", "Min Jun Kim")
+        self.assertTrue(result.decision)
+        self.assertEqual(result.rule, "family_name_order")
+
+    def test_slavic_patronymic_middle_name_can_be_optional(self):
+        result = score_pair_convention_aware("Ivan Petrovich Sokolov", "Ivan Sokolov")
+        self.assertTrue(result.decision)
+        self.assertEqual(result.rule, "optional_patronymic_middle")
+        self.assertIn("patronymic", result.explanation)
+
+    def test_compound_surname_can_confirm_partial_form(self):
+        result = score_pair_convention_aware("Maria Garcia Lopez", "Maria Garcia")
+        self.assertTrue(result.decision)
+        self.assertEqual(result.rule, "compound_surname_overlap")
+
     def test_benchmark_adds_no_new_errors_against_baseline(self):
         rows = read_name_pairs(Path("data/week2_name_pairs.csv"))
         evaluated = evaluate_rows(rows)

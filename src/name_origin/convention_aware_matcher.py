@@ -1,4 +1,4 @@
-"""Convention-aware name matcher built on top of the Week 2 baseline.
+"""Origin-aware name matcher built on top of the Week 2 baseline.
 
 The matcher uses structural signals from the rules-first detector. It does not
 infer nationality, race, ethnicity, birthplace, identity, or culture.
@@ -21,13 +21,17 @@ from src.name_origin.transliteration_aliases import transliteration_score
 NICKNAMES = load_nickname_aliases()
 PARTICLES = {"al", "da", "de", "del", "della", "der", "di", "du", "la", "le", "van", "von"}
 PATRONYMIC_MARKERS = {"bin", "ibn", "bint", "bt"}
+SLAVIC_PATRONYMIC_SUFFIXES = ("ovich", "evich", "ovna", "evna", "ich")
 ROMANIZATION_ALIASES = {
     "chang": "zhang",
     "hasan": "hassan",
+    "hashem": "hashim",
     "chou": "zhou",
     "chow": "zhou",
     "hsiao": "xiao",
     "rongfa": "runfa",
+    "wei": "wai",
+    "yu": "yue",
 }
 SMART_MATCH_THRESHOLD = 0.84
 
@@ -131,6 +135,10 @@ def _family_name_first_score(tokens_a: list[str], tokens_b: list[str]) -> float 
         return None
     if tokens_a == list(reversed(tokens_b)):
         return 0.96
+    if len(tokens_a) >= 3 and tokens_a[1:] + tokens_a[:1] == tokens_b:
+        return 0.94
+    if len(tokens_b) >= 3 and tokens_b[1:] + tokens_b[:1] == tokens_a:
+        return 0.94
     return None
 
 
@@ -140,7 +148,64 @@ def _compound_surname_score(tokens_a: list[str], tokens_b: list[str]) -> float |
     shared = set(tokens_a) & set(tokens_b)
     if tokens_a[0] == tokens_b[0] and len(shared) >= 3:
         return 0.90
+    if tokens_a[0] == tokens_b[0]:
+        longer, shorter = (tokens_a, tokens_b) if len(tokens_a) >= len(tokens_b) else (tokens_b, tokens_a)
+        if len(longer) >= 3 and len(shorter) >= 2:
+            aligned = all(
+                short == long
+                or (len(short) == 1 and _same_initial(short, long))
+                or (len(long) == 1 and _same_initial(long, short))
+                for short, long in zip(shorter, longer)
+            )
+            if aligned:
+                return 0.92
     return None
+
+
+def _is_slavic_patronymic(token: str) -> bool:
+    return len(token) > 5 and token.endswith(SLAVIC_PATRONYMIC_SUFFIXES)
+
+
+def _optional_middle_patronymic_score(tokens_a: list[str], tokens_b: list[str]) -> float | None:
+    longer, shorter = (tokens_a, tokens_b) if len(tokens_a) >= len(tokens_b) else (tokens_b, tokens_a)
+    if len(longer) != 3 or len(shorter) != 2:
+        return None
+    if longer[0] == shorter[0] and longer[-1] == shorter[-1] and _is_slavic_patronymic(longer[1]):
+        return 0.93
+    return None
+
+
+def _origin_pattern_label(rule: str) -> str:
+    labels = {
+        "initial_expansion": "initial expansion",
+        "nickname_normalization": "nickname normalization",
+        "romanization_variant": "romanization variant",
+        "family_name_order": "family-name order",
+        "particle_folding": "surname particle handling",
+        "patronymic_marker_folding": "patronymic marker handling",
+        "optional_patronymic_middle": "optional patronymic middle-name handling",
+        "compound_surname_overlap": "compound surname handling",
+        "transliteration_alias": "cross-script alias handling",
+    }
+    return labels.get(rule, rule.replace("_", " "))
+
+
+def _apply_origin_signal(
+    score: float,
+    rule: str,
+    explanation: str,
+    candidate_score: float | None,
+    candidate_rule: str,
+    raised_explanation: str,
+    confirmed_explanation: str,
+) -> tuple[float, str, str]:
+    if candidate_score is None or candidate_score < SMART_MATCH_THRESHOLD:
+        return score, rule, explanation
+    if candidate_score > score:
+        return candidate_score, candidate_rule, raised_explanation
+    if rule == "baseline":
+        return score, candidate_rule, confirmed_explanation
+    return score, rule, explanation
 
 
 def _negative_token_overlap_guard(
@@ -192,7 +257,7 @@ def _negative_token_overlap_guard(
 
 
 def score_pair_convention_aware(name_a: str, name_b: str) -> ConventionAwareMatchResult:
-    """Score a pair using baseline plus convention-aware structural rules."""
+    """Score a pair using baseline plus origin-aware structural rules."""
     baseline = score_pair(name_a, name_b)
     detection_a = detect_convention(name_a)
     detection_b = detect_convention(name_b)
@@ -204,11 +269,17 @@ def score_pair_convention_aware(name_a: str, name_b: str) -> ConventionAwareMatc
     explanation = "Used origin-blind baseline score."
     decision_override: bool | None = None
 
-    initial_score = _initial_expansion_score(tokens_a, tokens_b)
-    if initial_score and initial_score > score:
-        score = initial_score
-        rule = "initial_expansion"
-        explanation = "Raised score because initials align with expanded tokens."
+    has_initial_token = any(len(token) == 1 for token in tokens_a + tokens_b)
+    if has_initial_token:
+        score, rule, explanation = _apply_origin_signal(
+            score,
+            rule,
+            explanation,
+            _initial_expansion_score(tokens_a, tokens_b),
+            "initial_expansion",
+            "Raised score because initials align with expanded tokens.",
+            "Confirmed match evidence because initials align with expanded tokens.",
+        )
 
     transliterated = None
     if detection_a.needs_transliteration or detection_b.needs_transliteration:
@@ -219,46 +290,89 @@ def score_pair_convention_aware(name_a: str, name_b: str) -> ConventionAwareMatc
         explanation = transliterated.explanation
 
     nickname_score = _token_set_score(_canonical_tokens(tokens_a), _canonical_tokens(tokens_b))
-    if nickname_score > score and nickname_score >= SMART_MATCH_THRESHOLD:
-        score = nickname_score
-        rule = "nickname_normalization"
-        explanation = "Raised score after normalizing common nickname variants."
+    nickname_changed = _canonical_tokens(tokens_a) != tokens_a or _canonical_tokens(tokens_b) != tokens_b
+    if nickname_changed:
+        score, rule, explanation = _apply_origin_signal(
+            score,
+            rule,
+            explanation,
+            nickname_score,
+            "nickname_normalization",
+            "Raised score after normalizing common nickname variants.",
+            "Confirmed match evidence after normalizing common nickname variants.",
+        )
 
     romanized_tokens_a = _canonical_romanized_tokens(tokens_a)
     romanized_tokens_b = _canonical_romanized_tokens(tokens_b)
     romanized_score = _token_set_score(romanized_tokens_a, romanized_tokens_b)
     romanization_changed = romanized_tokens_a != tokens_a or romanized_tokens_b != tokens_b
-    if romanization_changed and romanized_score >= SMART_MATCH_THRESHOLD and (romanized_score > score or rule == "baseline"):
-        score = max(score, romanized_score)
-        rule = "romanization_variant"
-        explanation = "Raised score after normalizing known romanization variants."
+    if romanization_changed:
+        score, rule, explanation = _apply_origin_signal(
+            score,
+            rule,
+            explanation,
+            romanized_score,
+            "romanization_variant",
+            "Raised score after normalizing known romanization variants.",
+            "Confirmed match evidence after normalizing known romanization variants.",
+        )
 
-    family_order_score = _family_name_first_score(tokens_a, tokens_b)
-    if family_order_score and family_order_score > score:
-        score = family_order_score
-        rule = "family_name_order"
-        explanation = "Raised score because tokens match after family/given order reversal."
-
-    particle_score = _token_set_score(_without_particles(tokens_a), _without_particles(tokens_b))
-    if particle_score > score and particle_score >= SMART_MATCH_THRESHOLD:
-        score = particle_score
-        rule = "particle_folding"
-        explanation = "Raised score after folding name particles."
+    score, rule, explanation = _apply_origin_signal(
+        score,
+        rule,
+        explanation,
+        _family_name_first_score(tokens_a, tokens_b),
+        "family_name_order",
+        "Raised score because tokens match after family/given order reversal.",
+        "Confirmed match evidence because the same tokens fit family/given order reversal.",
+    )
 
     patronymic_tokens_a = _without_patronymic_markers(romanized_tokens_a)
     patronymic_tokens_b = _without_patronymic_markers(romanized_tokens_b)
     patronymic_score = _token_set_score(patronymic_tokens_a, patronymic_tokens_b)
     has_patronymic_signal = detection_a.has_patronymic_marker or detection_b.has_patronymic_marker
-    if has_patronymic_signal and patronymic_score >= SMART_MATCH_THRESHOLD and (patronymic_score > score or rule == "baseline"):
-        score = max(score, patronymic_score)
-        rule = "patronymic_marker_folding"
-        explanation = "Raised score after folding patronymic markers."
+    if has_patronymic_signal:
+        score, rule, explanation = _apply_origin_signal(
+            score,
+            rule,
+            explanation,
+            patronymic_score,
+            "patronymic_marker_folding",
+            "Raised score after folding patronymic markers.",
+            "Confirmed match evidence after folding patronymic markers.",
+        )
 
-    compound_score = _compound_surname_score(tokens_a, tokens_b)
-    if compound_score and compound_score > score:
-        score = compound_score
-        rule = "compound_surname_overlap"
-        explanation = "Raised score because given name and compound surname tokens overlap."
+    particle_score = _token_set_score(_without_particles(tokens_a), _without_particles(tokens_b))
+    if detection_a.has_particle or detection_b.has_particle:
+        score, rule, explanation = _apply_origin_signal(
+            score,
+            rule,
+            explanation,
+            particle_score,
+            "particle_folding",
+            "Raised score after folding name particles.",
+            "Confirmed match evidence after folding name particles.",
+        )
+
+    score, rule, explanation = _apply_origin_signal(
+        score,
+        rule,
+        explanation,
+        _optional_middle_patronymic_score(tokens_a, tokens_b),
+        "optional_patronymic_middle",
+        "Raised score because the middle patronymic can be optional while given and surname tokens align.",
+        "Confirmed match evidence because the middle patronymic can be optional while given and surname tokens align.",
+    )
+
+    score, rule, explanation = _apply_origin_signal(
+        score,
+        rule,
+        explanation,
+        _compound_surname_score(tokens_a, tokens_b),
+        "compound_surname_overlap",
+        "Raised score because given name and compound surname tokens overlap.",
+        "Confirmed match evidence because given name and compound surname tokens overlap.",
+    )
 
     guard = None
     if not detection_a.needs_transliteration and not detection_b.needs_transliteration:

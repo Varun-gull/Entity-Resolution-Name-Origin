@@ -38,6 +38,7 @@ MULTI_TOKEN_PARTICLES = {
     ("van", "de"),
 }
 PATRONYMIC_MARKERS = {"bin", "ibn", "bint", "bt"}
+B_PATRONYMIC_ABBREVIATION_RE = re.compile(r"\bb\.", re.IGNORECASE)
 INITIAL_RE = re.compile(r"^[a-z]\.?$")
 INITIAL_SEQUENCE_RE = re.compile(r"\b(?:[A-Za-z]\.\s*){2,}")
 HYPHEN_RE = re.compile(r"[A-Za-z]+-[A-Za-z]+")
@@ -108,9 +109,13 @@ def detect_convention(name: str) -> ConventionDetection:
     tokens = _tokens(normalized)
     script = detect_script(name)
 
+    has_patronymic_marker = any(token in PATRONYMIC_MARKERS for token in tokens) or bool(
+        B_PATRONYMIC_ABBREVIATION_RE.search(name)
+    )
     has_initials = _has_initials(name, tokens)
+    if has_patronymic_marker and len(tokens) >= 3:
+        has_initials = False
     has_particle = _has_particle(tokens)
-    has_patronymic_marker = any(token in PATRONYMIC_MARKERS for token in tokens)
     has_hyphenated_token = bool(HYPHEN_RE.search(name))
     has_comma_order = bool(COMMA_RE.search(name))
     is_mononym = len(tokens) == 1

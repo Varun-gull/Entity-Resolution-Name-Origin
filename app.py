@@ -2638,8 +2638,8 @@ def advance_case_step(key: str, total: int) -> None:
 
 def render_case_study_tab() -> None:
     """Render the main customer-facing cultural-awareness walkthrough."""
-    name_a = "S. Raman"
-    name_b = "Sundar Raman"
+    name_a = "Omar ibn al Khattab"
+    name_b = "Umar b. Khattab"
     baseline = score_pair(name_a, name_b)
     smart = score_pair_convention_aware(name_a, name_b)
     detection_a = detect_convention(name_a)
@@ -2657,7 +2657,7 @@ def render_case_study_tab() -> None:
         {
             "title": "Text only",
             "body": "Cleans the strings.",
-            "evidence": token_row([("s", "warn"), ("raman", "good"), ("sundar", "good"), ("raman", "good")]),
+            "evidence": token_row([("omar", "warn"), ("ibn", "warn"), ("al", "warn"), ("khattab", "good"), ("umar", "warn"), ("b", "warn"), ("khattab", "good")]),
             "hint": "Next: score.",
         },
         {
@@ -2677,19 +2677,19 @@ def render_case_study_tab() -> None:
         {
             "title": "Name roles",
             "body": "Finds name parts.",
-            "evidence": token_row([("initial: S.", "good"), ("given: Sundar", "good"), ("surname: Raman", "good")]),
+            "evidence": token_row([("given: Omar", "good"), ("marker: ibn", "good"), ("particle: al", "good"), ("family: Khattab", "good"), ("marker: b.", "good")]),
             "hint": "Next: pattern.",
         },
         {
             "title": "Pattern",
-            "body": "S. can stand for Sundar.",
-            "evidence": '<span class="origin-evidence-chip">S. = initial</span><span class="origin-evidence-chip">Sundar = expansion</span>',
+            "body": "ibn and b. play the same role.",
+            "evidence": '<span class="origin-evidence-chip">ibn = patronymic marker</span><span class="origin-evidence-chip">b. = marker shorthand</span><span class="origin-evidence-chip">al = name particle</span>',
             "hint": "Next: align.",
         },
         {
             "title": "Align roles",
             "body": "Compares like with like.",
-            "evidence": token_row([("S. ↔ Sundar", "good"), ("Raman ↔ Raman", "good")]),
+            "evidence": token_row([("Omar ↔ Umar", "good"), ("ibn/al ↔ b.", "good"), ("Khattab ↔ Khattab", "good")]),
             "hint": "Next: score.",
         },
         {

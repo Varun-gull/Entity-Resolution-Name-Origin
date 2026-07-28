@@ -1773,6 +1773,56 @@ def apply_theme() -> None:
             text-align: center;
             white-space: nowrap;
         }
+        .case-step-strip {
+            align-items: center;
+            background: rgba(255, 255, 255, 0.82);
+            border: 1px solid #dbe5f0;
+            border-radius: 20px;
+            display: grid;
+            gap: 10px;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            margin-bottom: 12px;
+            padding: 10px;
+        }
+        .case-step-pill {
+            background: #f8fafc;
+            border: 1px solid #dbe5f0;
+            border-radius: 16px;
+            color: #64748b;
+            font-size: 0.72rem;
+            font-weight: 950;
+            line-height: 1.15;
+            min-height: 54px;
+            padding: 9px;
+        }
+        .case-step-pill.done {
+            background: #ecfdf5;
+            border-color: #bbf7d0;
+            color: #047857;
+        }
+        .case-step-pill.current {
+            background: #e0f2fe;
+            border-color: #55c7f7;
+            box-shadow: 0 10px 24px rgba(85, 199, 247, 0.22);
+            color: #075985;
+        }
+        .case-step-number {
+            display: block;
+            font-size: 0.62rem;
+            letter-spacing: 0.08em;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+        .case-live-note {
+            background: #0f172a;
+            border-radius: 18px;
+            color: #ffffff;
+            font-size: 0.88rem;
+            font-weight: 850;
+            line-height: 1.35;
+            margin-bottom: 18px;
+            padding: 12px 14px;
+        }
         .model-split {
             display: grid;
             gap: 18px;
@@ -1851,6 +1901,10 @@ def apply_theme() -> None:
             background: #ecfdf5;
             color: #047857;
         }
+        .model-outcome-call.wait {
+            background: #eef6ff;
+            color: #1d4ed8;
+        }
         .tree-canvas {
             display: grid;
             gap: 14px;
@@ -1876,6 +1930,20 @@ def apply_theme() -> None:
             padding: 14px;
             position: relative;
             z-index: 2;
+        }
+        .tree-node.pending {
+            animation: none;
+            filter: grayscale(1);
+            opacity: 0.24;
+        }
+        .tree-node.current {
+            animation: node-rise 480ms cubic-bezier(.2,.8,.2,1) both;
+            box-shadow: 0 0 0 3px rgba(85, 199, 247, 0.22), 0 20px 42px rgba(15, 23, 42, 0.12);
+            transform: translateY(-2px);
+        }
+        .tree-node.done {
+            animation: none;
+            opacity: 1;
         }
         .tree-node.signal {
             background: linear-gradient(180deg, #f8fbff, #ffffff);
@@ -1947,6 +2015,10 @@ def apply_theme() -> None:
             gap: 10px;
             grid-template-columns: 1fr auto 1fr;
             min-height: 28px;
+            opacity: 0.24;
+        }
+        .moving-edge.active {
+            opacity: 1;
         }
         .moving-edge::before,
         .moving-edge::after {
@@ -1970,12 +2042,14 @@ def apply_theme() -> None:
             background: #047857;
         }
         .edge-pulse {
-            animation: path-pulse 1.8s ease-in-out infinite;
             background: linear-gradient(90deg, transparent, #55c7f7, transparent);
             border-radius: 999px;
             height: 3px;
             margin: 4px 0;
             width: 100%;
+        }
+        .moving-edge.active .edge-pulse {
+            animation: path-pulse 1.8s ease-in-out infinite;
         }
         .score-module {
             background: #f8fafc;
@@ -2010,7 +2084,7 @@ def apply_theme() -> None:
             overflow: hidden;
         }
         .score-fill-animated {
-            animation: score-sweep 1.4s ease-out both;
+            animation: score-sweep 900ms ease-out both;
             background: linear-gradient(90deg, #f59e0b, #facc15);
             border-radius: 999px;
             height: 100%;
@@ -2020,7 +2094,6 @@ def apply_theme() -> None:
             background: linear-gradient(90deg, #2563eb, #10b981);
         }
         .lift-badge {
-            animation: final-pop 1.2s ease-out 1s both;
             background: #ecfdf5;
             border: 1px solid #bbf7d0;
             border-radius: 999px;
@@ -2030,6 +2103,14 @@ def apply_theme() -> None:
             font-weight: 950;
             margin-top: 10px;
             padding: 7px 10px;
+        }
+        .lift-badge.pending {
+            background: #f8fafc;
+            border-color: #dbe5f0;
+            color: #64748b;
+        }
+        .lift-badge.current {
+            animation: final-pop 1.2s ease-out both;
         }
         @keyframes node-rise {
             0% { opacity: 0; transform: translateY(16px) scale(.98); }
@@ -2339,6 +2420,7 @@ def apply_theme() -> None:
             }
             .case-stage-hero,
             .case-pair-ribbon,
+            .case-step-strip,
             .model-split,
             .tree-row,
             .tree-row.two,
@@ -3104,6 +3186,62 @@ def render_case_study_tab() -> None:
     baseline_width = int(round(baseline.score * 100))
     smart_width = int(round(smart.score * 100))
     threshold_width = int(round(baseline.threshold * 100))
+    walkthrough_steps = [
+        ("Raw tokens", "The baseline reads every token as plain text."),
+        ("Surface score", "The baseline combines spelling, shared words, order, and sound."),
+        ("Baseline call", f"{base_score} is below the {threshold} cutoff, so baseline says no match."),
+        ("Name roles", "The origin-aware matcher tags given name, marker, particle, and family token."),
+        ("Marker fold", "It treats ibn and b. as equivalent patronymic markers."),
+        ("Role alignment", "It compares Omar/Umar and Khattab/Khattab in the right roles."),
+        ("Final lift", f"The score moves from {base_score} to {smart_score}, changing the call to match."),
+    ]
+    step_key = "case_manual_step"
+    st.session_state.setdefault(step_key, 0)
+    current_step = int(st.session_state[step_key])
+
+    control_cols = st.columns([1, 1, 1, 5], gap="small")
+    with control_cols[0]:
+        if st.button("Previous", key="case_previous_step", width="stretch", disabled=current_step == 0):
+            st.session_state[step_key] = max(0, current_step - 1)
+            st.rerun()
+    with control_cols[1]:
+        if st.button("Next step", key="case_next_step", width="stretch", disabled=current_step == len(walkthrough_steps) - 1):
+            st.session_state[step_key] = min(len(walkthrough_steps) - 1, current_step + 1)
+            st.rerun()
+    with control_cols[2]:
+        if st.button("Reset", key="case_reset_step", width="stretch"):
+            st.session_state[step_key] = 0
+            st.rerun()
+
+    def step_state(index: int) -> str:
+        if current_step == index:
+            return "current"
+        if current_step > index:
+            return "done"
+        return "pending"
+
+    def edge_state(index: int) -> str:
+        return "moving-edge active" if current_step >= index else "moving-edge"
+
+    def shown_width(width: int, index: int) -> int:
+        return width if current_step >= index else 0
+
+    def step_pill_html(index: int, title: str) -> str:
+        return (
+            f'<div class="case-step-pill {step_state(index)}">'
+            f'<span class="case-step-number">Step {index + 1}</span>'
+            f"{escape(title)}</div>"
+        )
+
+    step_strip = "".join(step_pill_html(index, title) for index, (title, _) in enumerate(walkthrough_steps))
+    live_note = walkthrough_steps[current_step][1]
+    baseline_outcome_score = base_score if current_step >= 2 else "..."
+    baseline_outcome_call = decision_label(baseline.decision) if current_step >= 2 else "waiting"
+    baseline_outcome_class = "no" if current_step >= 2 else "wait"
+    aware_outcome_score = smart_score if current_step >= 6 else base_score if current_step >= 3 else "..."
+    aware_outcome_call = decision_label(smart.decision) if current_step >= 6 else "checking" if current_step >= 3 else "waiting"
+    aware_outcome_class = "yes" if current_step >= 6 else "wait"
+    lift_label_class = "lift-badge current" if current_step >= 6 else "lift-badge pending"
 
     case_html = dedent(
         f"""
@@ -3113,8 +3251,8 @@ def render_case_study_tab() -> None:
                     <div class="case-stage-kicker">Interactive model map</div>
                     <div class="case-stage-title">How the match decision moves</div>
                     <div class="case-stage-copy">
-                        Same pair, two paths. The baseline follows surface similarity. The origin-aware matcher reads the name structure,
-                        folds Middle Eastern markers, and moves the score over the threshold.
+                        Click Next step to reveal the decision manually. The baseline follows surface similarity. The origin-aware matcher reads the name structure,
+                        folds Middle Eastern markers, and shows exactly when the score improves.
                     </div>
                 </div>
                 <div class="case-stage-badge">Name structure only · no identity inference</div>
@@ -3132,6 +3270,9 @@ def render_case_study_tab() -> None:
                 </div>
             </div>
 
+            <div class="case-step-strip">{step_strip}</div>
+            <div class="case-live-note">Now showing: {escape(live_note)}</div>
+
             <div class="model-split">
                 <div class="model-map baseline">
                     <div class="model-map-header">
@@ -3143,13 +3284,13 @@ def render_case_study_tab() -> None:
                             </div>
                         </div>
                         <div class="model-outcome">
-                            <div class="model-outcome-score">{base_score}</div>
-                            <div class="model-outcome-call no">{escape(decision_label(baseline.decision))}</div>
+                            <div class="model-outcome-score">{baseline_outcome_score}</div>
+                            <div class="model-outcome-call {baseline_outcome_class}">{escape(baseline_outcome_call)}</div>
                         </div>
                     </div>
                     <div class="tree-canvas">
                         <div class="tree-row">
-                            <div class="tree-node signal" style="animation-delay: 0ms;">
+                            <div class="tree-node signal {step_state(0)}">
                                 <div class="tree-node-kicker">Node 1</div>
                                 <div class="tree-node-title">Raw tokens</div>
                                 <div class="tree-node-copy">Everything is treated as plain text.</div>
@@ -3160,7 +3301,7 @@ def render_case_study_tab() -> None:
                                     <span class="tree-chip good" style="animation-delay: 320ms;">khattab</span>
                                 </div>
                             </div>
-                            <div class="tree-node signal" style="animation-delay: 160ms;">
+                            <div class="tree-node signal {step_state(1)}">
                                 <div class="tree-node-kicker">Node 2</div>
                                 <div class="tree-node-title">Surface similarity</div>
                                 <div class="tree-node-copy">Spelling and sound are close, but not enough.</div>
@@ -3170,13 +3311,13 @@ def render_case_study_tab() -> None:
                                     <span class="tree-chip neutral">shared token</span>
                                 </div>
                             </div>
-                            <div class="tree-node warn" style="animation-delay: 320ms;">
+                            <div class="tree-node warn {step_state(2)}">
                                 <div class="tree-node-kicker">Node 3</div>
                                 <div class="tree-node-title">Fixed threshold</div>
                                 <div class="tree-node-copy">{base_score} stays below {threshold}.</div>
                             </div>
                         </div>
-                        <div class="moving-edge">
+                        <div class="{edge_state(1)}">
                             <div class="edge-pulse"></div>
                             <div class="moving-edge-label">text path</div>
                             <div class="edge-pulse"></div>
@@ -3186,19 +3327,19 @@ def render_case_study_tab() -> None:
                                 <div class="score-row">
                                     <div class="score-name">Score</div>
                                     <div class="score-track-animated">
-                                        <div class="score-fill-animated" style="--score-width: {baseline_width}%;"></div>
+                                        <div class="score-fill-animated" style="--score-width: {shown_width(baseline_width, 2)}%;"></div>
                                     </div>
-                                    <div class="score-value">{base_score}</div>
+                                    <div class="score-value">{base_score if current_step >= 2 else "--"}</div>
                                 </div>
                                 <div class="score-row">
                                     <div class="score-name">Threshold</div>
                                     <div class="score-track-animated">
-                                        <div class="score-fill-animated" style="--score-width: {threshold_width}%; animation-delay: 280ms;"></div>
+                                        <div class="score-fill-animated" style="--score-width: {shown_width(threshold_width, 2)}%; animation-delay: 120ms;"></div>
                                     </div>
-                                    <div class="score-value">{threshold}</div>
+                                    <div class="score-value">{threshold if current_step >= 2 else "--"}</div>
                                 </div>
                             </div>
-                            <div class="tree-node final warn">
+                            <div class="tree-node final warn {step_state(2)}">
                                 <div class="tree-node-kicker">Decision</div>
                                 <div class="tree-node-title">{escape(decision_label(baseline.decision))}</div>
                                 <div class="tree-node-copy">The baseline sees a near miss and stops there.</div>
@@ -3217,13 +3358,13 @@ def render_case_study_tab() -> None:
                             </div>
                         </div>
                         <div class="model-outcome">
-                            <div class="model-outcome-score">{smart_score}</div>
-                            <div class="model-outcome-call yes">{escape(decision_label(smart.decision))}</div>
+                            <div class="model-outcome-score">{aware_outcome_score}</div>
+                            <div class="model-outcome-call {aware_outcome_class}">{escape(aware_outcome_call)}</div>
                         </div>
                     </div>
                     <div class="tree-canvas">
                         <div class="tree-row">
-                            <div class="tree-node good" style="animation-delay: 0ms;">
+                            <div class="tree-node good {step_state(3)}">
                                 <div class="tree-node-kicker">Node 1</div>
                                 <div class="tree-node-title">Recognize roles</div>
                                 <div class="tree-node-copy">The model tags the structural pieces.</div>
@@ -3234,7 +3375,7 @@ def render_case_study_tab() -> None:
                                     <span class="tree-chip good" style="animation-delay: 320ms;">family: Khattab</span>
                                 </div>
                             </div>
-                            <div class="tree-node good" style="animation-delay: 160ms;">
+                            <div class="tree-node good {step_state(4)}">
                                 <div class="tree-node-kicker">Node 2</div>
                                 <div class="tree-node-title">Fold marker pattern</div>
                                 <div class="tree-node-copy">ibn and b. are treated as related patronymic markers.</div>
@@ -3243,7 +3384,7 @@ def render_case_study_tab() -> None:
                                     <span class="tree-chip neutral">al folded</span>
                                 </div>
                             </div>
-                            <div class="tree-node good" style="animation-delay: 320ms;">
+                            <div class="tree-node good {step_state(5)}">
                                 <div class="tree-node-kicker">Node 3</div>
                                 <div class="tree-node-title">Align like roles</div>
                                 <div class="tree-node-copy">Given names, markers, and family token are compared in context.</div>
@@ -3253,7 +3394,7 @@ def render_case_study_tab() -> None:
                                 </div>
                             </div>
                         </div>
-                        <div class="moving-edge">
+                        <div class="{edge_state(4)}">
                             <div class="edge-pulse"></div>
                             <div class="moving-edge-label">structure-aware path</div>
                             <div class="edge-pulse"></div>
@@ -3263,20 +3404,20 @@ def render_case_study_tab() -> None:
                                 <div class="score-row">
                                     <div class="score-name">Baseline</div>
                                     <div class="score-track-animated">
-                                        <div class="score-fill-animated" style="--score-width: {baseline_width}%;"></div>
+                                        <div class="score-fill-animated" style="--score-width: {shown_width(baseline_width, 3)}%;"></div>
                                     </div>
-                                    <div class="score-value">{base_score}</div>
+                                    <div class="score-value">{base_score if current_step >= 3 else "--"}</div>
                                 </div>
                                 <div class="score-row">
                                     <div class="score-name">Aware</div>
                                     <div class="score-track-animated">
-                                        <div class="score-fill-animated" style="--score-width: {smart_width}%; animation-delay: 420ms;"></div>
+                                        <div class="score-fill-animated" style="--score-width: {shown_width(smart_width, 6)}%; animation-delay: 120ms;"></div>
                                     </div>
-                                    <div class="score-value">{smart_score}</div>
+                                    <div class="score-value">{smart_score if current_step >= 6 else "--"}</div>
                                 </div>
-                                <div class="lift-badge">+{lift:.2f} lift -> Match</div>
+                                <div class="{lift_label_class}">+{lift:.2f} lift -> Match</div>
                             </div>
-                            <div class="tree-node final good">
+                            <div class="tree-node final good {step_state(6)}">
                                 <div class="tree-node-kicker">Decision</div>
                                 <div class="tree-node-title">{escape(decision_label(smart.decision))}</div>
                                 <div class="tree-node-copy">The extra structure evidence moves the score above the cutoff.</div>

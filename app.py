@@ -6,6 +6,7 @@ import base64
 from collections import defaultdict
 from html import escape
 from pathlib import Path
+from textwrap import dedent
 
 import streamlit as st
 
@@ -1682,6 +1683,376 @@ def apply_theme() -> None:
             font-weight: 850;
             margin-top: 7px;
         }
+        .case-stage {
+            background:
+                linear-gradient(135deg, #f8fbff 0%, #edf6fb 58%, #f5fff8 100%);
+            border: 1px solid #d8e1ec;
+            border-radius: 28px;
+            box-shadow: 0 26px 70px rgba(15, 23, 42, 0.13);
+            min-height: calc(100vh - 150px);
+            overflow: hidden;
+            padding: 24px;
+        }
+        .case-stage-hero {
+            align-items: end;
+            display: grid;
+            gap: 18px;
+            grid-template-columns: minmax(0, 1fr) auto;
+            margin-bottom: 18px;
+        }
+        .case-stage-kicker {
+            color: #0891b2;
+            font-size: 0.72rem;
+            font-weight: 950;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+        .case-stage-title {
+            color: #0f172a;
+            font-size: clamp(2.2rem, 4vw, 4.1rem);
+            font-weight: 950;
+            line-height: 1;
+            margin-top: 8px;
+        }
+        .case-stage-copy {
+            color: #52677d;
+            font-size: 0.98rem;
+            font-weight: 750;
+            line-height: 1.45;
+            margin-top: 10px;
+            max-width: 760px;
+        }
+        .case-stage-badge {
+            background: #ecfdf5;
+            border: 1px solid #bbf7d0;
+            border-radius: 999px;
+            color: #047857;
+            font-size: 0.78rem;
+            font-weight: 950;
+            padding: 9px 12px;
+            white-space: nowrap;
+        }
+        .case-pair-ribbon {
+            align-items: center;
+            background: rgba(255, 255, 255, 0.84);
+            border: 1px solid #dbe5f0;
+            border-radius: 22px;
+            display: grid;
+            gap: 12px;
+            grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+            margin-bottom: 18px;
+            padding: 14px;
+        }
+        .case-pair-card {
+            background: #ffffff;
+            border: 1px solid #dbe5f0;
+            border-radius: 18px;
+            padding: 13px 15px;
+        }
+        .case-pair-label {
+            color: #64748b;
+            font-size: 0.66rem;
+            font-weight: 950;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+        }
+        .case-pair-value {
+            color: #0f172a;
+            font-size: 1.28rem;
+            font-weight: 950;
+            margin-top: 4px;
+            overflow-wrap: anywhere;
+        }
+        .case-pair-question {
+            background: #55c7f7;
+            border-radius: 999px;
+            color: #07111f;
+            font-size: 0.76rem;
+            font-weight: 950;
+            padding: 9px 12px;
+            text-align: center;
+            white-space: nowrap;
+        }
+        .model-split {
+            display: grid;
+            gap: 18px;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        }
+        .model-map {
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid #d8e1ec;
+            border-radius: 24px;
+            box-shadow: 0 20px 48px rgba(15, 23, 42, 0.10);
+            overflow: hidden;
+            position: relative;
+        }
+        .model-map.baseline {
+            border-top: 5px solid #f59e0b;
+        }
+        .model-map.aware {
+            border-top: 5px solid #10b981;
+        }
+        .model-map-header {
+            align-items: start;
+            border-bottom: 1px solid #e3ebf4;
+            display: grid;
+            gap: 12px;
+            grid-template-columns: minmax(0, 1fr) auto;
+            padding: 18px;
+        }
+        .model-tab-label {
+            background: #f8fafc;
+            border: 1px solid #dbe5f0;
+            border-radius: 999px;
+            color: #475569;
+            display: inline-flex;
+            font-size: 0.68rem;
+            font-weight: 950;
+            letter-spacing: 0.07em;
+            margin-bottom: 8px;
+            padding: 6px 9px;
+            text-transform: uppercase;
+        }
+        .model-map-title {
+            color: #0f172a;
+            font-size: 1.28rem;
+            font-weight: 950;
+            line-height: 1.15;
+        }
+        .model-map-subtitle {
+            color: #64748b;
+            font-size: 0.88rem;
+            font-weight: 700;
+            line-height: 1.4;
+            margin-top: 6px;
+        }
+        .model-outcome {
+            text-align: right;
+        }
+        .model-outcome-score {
+            color: #0f172a;
+            font-size: 1.8rem;
+            font-weight: 950;
+            line-height: 1;
+        }
+        .model-outcome-call {
+            border-radius: 999px;
+            display: inline-flex;
+            font-size: 0.78rem;
+            font-weight: 950;
+            margin-top: 8px;
+            padding: 6px 9px;
+        }
+        .model-outcome-call.no {
+            background: #fff7e6;
+            color: #92400e;
+        }
+        .model-outcome-call.yes {
+            background: #ecfdf5;
+            color: #047857;
+        }
+        .tree-canvas {
+            display: grid;
+            gap: 14px;
+            padding: 18px;
+            position: relative;
+        }
+        .tree-row {
+            align-items: stretch;
+            display: grid;
+            gap: 12px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            position: relative;
+        }
+        .tree-row.two {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .tree-node {
+            animation: node-rise 800ms cubic-bezier(.2,.8,.2,1) both;
+            background: #ffffff;
+            border: 1px solid #dbe5f0;
+            border-radius: 18px;
+            min-height: 118px;
+            padding: 14px;
+            position: relative;
+            z-index: 2;
+        }
+        .tree-node.signal {
+            background: linear-gradient(180deg, #f8fbff, #ffffff);
+        }
+        .tree-node.good {
+            background: #f3fff8;
+            border-color: #bbf7d0;
+        }
+        .tree-node.warn {
+            background: #fffaf0;
+            border-color: #f6d595;
+        }
+        .tree-node.final {
+            animation: final-pop 1.1s ease-out 900ms both;
+            min-height: 104px;
+        }
+        .tree-node-kicker {
+            color: #64748b;
+            font-size: 0.65rem;
+            font-weight: 950;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+        }
+        .tree-node-title {
+            color: #0f172a;
+            font-size: 0.98rem;
+            font-weight: 950;
+            line-height: 1.2;
+            margin-top: 6px;
+        }
+        .tree-node-copy {
+            color: #52677d;
+            font-size: 0.8rem;
+            font-weight: 750;
+            line-height: 1.34;
+            margin-top: 7px;
+        }
+        .token-chip-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-top: 10px;
+        }
+        .tree-chip {
+            animation: chip-pop 700ms cubic-bezier(.2,.8,.2,1) both;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 900;
+            padding: 6px 8px;
+        }
+        .tree-chip.neutral {
+            background: #eef6ff;
+            border: 1px solid #cfe2ff;
+            color: #1d4ed8;
+        }
+        .tree-chip.good {
+            background: #ecfdf5;
+            border: 1px solid #bbf7d0;
+            color: #047857;
+        }
+        .tree-chip.warn {
+            background: #fff7e6;
+            border: 1px solid #f6d595;
+            color: #92400e;
+        }
+        .moving-edge {
+            align-items: center;
+            display: grid;
+            gap: 10px;
+            grid-template-columns: 1fr auto 1fr;
+            min-height: 28px;
+        }
+        .moving-edge::before,
+        .moving-edge::after {
+            background: linear-gradient(90deg, transparent, #94a3b8, transparent);
+            content: "";
+            height: 2px;
+            overflow: hidden;
+            position: relative;
+        }
+        .moving-edge-label {
+            background: #0f172a;
+            border-radius: 999px;
+            color: #ffffff;
+            font-size: 0.68rem;
+            font-weight: 950;
+            padding: 6px 9px;
+            text-align: center;
+            white-space: nowrap;
+        }
+        .aware .moving-edge-label {
+            background: #047857;
+        }
+        .edge-pulse {
+            animation: path-pulse 1.8s ease-in-out infinite;
+            background: linear-gradient(90deg, transparent, #55c7f7, transparent);
+            border-radius: 999px;
+            height: 3px;
+            margin: 4px 0;
+            width: 100%;
+        }
+        .score-module {
+            background: #f8fafc;
+            border: 1px solid #e3ebf4;
+            border-radius: 18px;
+            padding: 14px;
+        }
+        .score-row {
+            align-items: center;
+            display: grid;
+            gap: 10px;
+            grid-template-columns: 92px 1fr 46px;
+        }
+        .score-row + .score-row {
+            margin-top: 10px;
+        }
+        .score-name {
+            color: #475569;
+            font-size: 0.78rem;
+            font-weight: 950;
+        }
+        .score-value {
+            color: #0f172a;
+            font-size: 0.88rem;
+            font-weight: 950;
+            text-align: right;
+        }
+        .score-track-animated {
+            background: #e8eef5;
+            border-radius: 999px;
+            height: 12px;
+            overflow: hidden;
+        }
+        .score-fill-animated {
+            animation: score-sweep 1.4s ease-out both;
+            background: linear-gradient(90deg, #f59e0b, #facc15);
+            border-radius: 999px;
+            height: 100%;
+            width: var(--score-width);
+        }
+        .aware .score-fill-animated {
+            background: linear-gradient(90deg, #2563eb, #10b981);
+        }
+        .lift-badge {
+            animation: final-pop 1.2s ease-out 1s both;
+            background: #ecfdf5;
+            border: 1px solid #bbf7d0;
+            border-radius: 999px;
+            color: #047857;
+            display: inline-flex;
+            font-size: 0.78rem;
+            font-weight: 950;
+            margin-top: 10px;
+            padding: 7px 10px;
+        }
+        @keyframes node-rise {
+            0% { opacity: 0; transform: translateY(16px) scale(.98); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes chip-pop {
+            0% { opacity: 0; transform: translateY(8px) scale(.94); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes path-pulse {
+            0% { transform: translateX(-40%); opacity: .25; }
+            50% { opacity: 1; }
+            100% { transform: translateX(40%); opacity: .25; }
+        }
+        @keyframes score-sweep {
+            0% { width: 0; }
+            100% { width: var(--score-width); }
+        }
+        @keyframes final-pop {
+            0% { opacity: 0; transform: scale(.96); }
+            70% { opacity: 1; transform: scale(1.025); }
+            100% { opacity: 1; transform: scale(1); }
+        }
         .culture-example-list {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1962,6 +2333,20 @@ def apply_theme() -> None:
             .origin-tree-level.two,
             .origin-tree-level.three {
                 grid-template-columns: 1fr;
+            }
+            .case-stage {
+                padding: 16px;
+            }
+            .case-stage-hero,
+            .case-pair-ribbon,
+            .model-split,
+            .tree-row,
+            .tree-row.two,
+            .model-map-header {
+                grid-template-columns: 1fr;
+            }
+            .model-outcome {
+                text-align: left;
             }
             .origin-tree-badge {
                 justify-self: start;
@@ -2707,197 +3092,204 @@ def advance_case_step(key: str, total: int) -> None:
 
 
 def render_case_study_tab() -> None:
-    """Render the main customer-facing cultural-awareness walkthrough."""
+    """Render the main customer-facing model-map walkthrough."""
     name_a = "Omar ibn al Khattab"
     name_b = "Umar b. Khattab"
     baseline = score_pair(name_a, name_b)
     smart = score_pair_convention_aware(name_a, name_b)
-    detection_a = detect_convention(name_a)
-    detection_b = detect_convention(name_b)
-    decision_change = f"{decision_label(baseline.decision)} -> {decision_label(smart.decision)}"
-    movement_text = (
-        f"{decision_label(smart.decision)} strengthened +{smart.score - baseline.score:.2f}"
-        if baseline.decision == smart.decision and smart.score > baseline.score
-        else decision_change
-    )
+    base_score = format_score(baseline.score)
+    smart_score = format_score(smart.score)
+    threshold = format_score(baseline.threshold)
+    lift = smart.score - baseline.score
+    baseline_width = int(round(baseline.score * 100))
+    smart_width = int(round(smart.score * 100))
+    threshold_width = int(round(baseline.threshold * 100))
 
-    structure_a = ", ".join(rule_label(family) for family in detection_a.detected_families)
-    structure_b = ", ".join(rule_label(family) for family in detection_b.detected_families)
-    baseline_steps_for_case = [
-        {
-            "title": "Text only",
-            "body": "Cleans the strings.",
-            "evidence": token_row([("omar", "warn"), ("ibn", "warn"), ("al", "warn"), ("khattab", "good"), ("umar", "warn"), ("b", "warn"), ("khattab", "good")]),
-            "hint": "Next: score.",
-        },
-        {
-            "title": "Similarity",
-            "body": "Checks spelling and sound.",
-            "evidence": '<span class="origin-evidence-chip">spelling</span><span class="origin-evidence-chip">sound</span><span class="origin-evidence-chip">shared words</span>',
-            "hint": "Next: cutoff.",
-        },
-        {
-            "title": "Cutoff",
-            "body": f"{format_score(baseline.score)} clears the cutoff.",
-            "evidence": f'<span class="origin-evidence-chip">Call: {escape(decision_label(baseline.decision))}</span><span class="origin-evidence-chip">Score: {format_score(baseline.score)}</span>',
-            "hint": "Next: restart.",
-        },
-    ]
-    aware_steps_for_case = [
-        {
-            "title": "Name roles",
-            "body": "Finds name parts.",
-            "evidence": token_row([("given: Omar", "good"), ("marker: ibn", "good"), ("particle: al", "good"), ("family: Khattab", "good"), ("marker: b.", "good")]),
-            "hint": "Next: pattern.",
-        },
-        {
-            "title": "Pattern",
-            "body": "ibn and b. play the same role.",
-            "evidence": '<span class="origin-evidence-chip">ibn = patronymic marker</span><span class="origin-evidence-chip">b. = marker shorthand</span><span class="origin-evidence-chip">al = name particle</span>',
-            "hint": "Next: align.",
-        },
-        {
-            "title": "Align roles",
-            "body": "Compares like with like.",
-            "evidence": token_row([("Omar ↔ Umar", "good"), ("ibn/al ↔ b.", "good"), ("Khattab ↔ Khattab", "good")]),
-            "hint": "Next: score.",
-        },
-        {
-            "title": "Final score",
-            "body": f"{format_score(baseline.score)} becomes {format_score(smart.score)}.",
-            "evidence": f'<span class="origin-evidence-chip">baseline {format_score(smart.baseline_score)}</span><span class="origin-evidence-chip">final {format_score(smart.score)}</span>',
-            "hint": "Next: restart.",
-        },
-    ]
-
-    baseline_key = "case_baseline_step"
-    aware_key = "case_aware_step"
-    st.session_state.setdefault(baseline_key, 0)
-    st.session_state.setdefault(aware_key, 0)
-
-    st.markdown(
+    case_html = dedent(
         f"""
-        <div class="case-hero">
-            <div class="case-kicker">Primary customer demo</div>
-            <div class="case-title">Decision tree</div>
-            <div class="case-copy">One pair. Two matching paths.</div>
-            <div class="case-name-strip">
-                <div class="case-name-card">
-                    <div class="case-name-label">Record A</div>
-                    <div class="case-name-value">{escape(name_a)}</div>
-                </div>
-                <div class="case-link-pill">same person?</div>
-                <div class="case-name-card">
-                    <div class="case-name-label">Record B</div>
-                    <div class="case-name-value">{escape(name_b)}</div>
-                </div>
-            </div>
-            <div class="case-summary-grid">
-                <div class="case-summary-tile">
-                    <div class="case-summary-label">Baseline</div>
-                    <div class="case-summary-value">{escape(decision_label(baseline.decision))} · {format_score(baseline.score)}</div>
-                </div>
-                <div class="case-summary-tile">
-                    <div class="case-summary-label">Origin-aware</div>
-                    <div class="case-summary-value">{escape(decision_label(smart.decision))} · {format_score(smart.score)}</div>
-                </div>
-                <div class="case-summary-tile">
-                    <div class="case-summary-label">Improvement</div>
-                    <div class="case-summary-value">{escape(movement_text)}</div>
-                </div>
-            </div>
-        </div>
-        <div class="origin-tree-shell">
-            <div class="origin-tree-header">
+        <div class="case-stage">
+            <div class="case-stage-hero">
                 <div>
-                    <div class="origin-tree-title">Step-by-step decision</div>
-                    <div class="origin-tree-subtitle">Use Next step to move through each matcher.</div>
+                    <div class="case-stage-kicker">Interactive model map</div>
+                    <div class="case-stage-title">How the match decision moves</div>
+                    <div class="case-stage-copy">
+                        Same pair, two paths. The baseline follows surface similarity. The origin-aware matcher reads the name structure,
+                        folds Middle Eastern markers, and moves the score over the threshold.
+                    </div>
                 </div>
-                <div class="origin-tree-badge">No race, nationality, or identity inference</div>
+                <div class="case-stage-badge">Name structure only · no identity inference</div>
+            </div>
+
+            <div class="case-pair-ribbon">
+                <div class="case-pair-card">
+                    <div class="case-pair-label">Record A</div>
+                    <div class="case-pair-value">{escape(name_a)}</div>
+                </div>
+                <div class="case-pair-question">same person?</div>
+                <div class="case-pair-card">
+                    <div class="case-pair-label">Record B</div>
+                    <div class="case-pair-value">{escape(name_b)}</div>
+                </div>
+            </div>
+
+            <div class="model-split">
+                <div class="model-map baseline">
+                    <div class="model-map-header">
+                        <div>
+                            <div class="model-tab-label">Tab 1 · baseline</div>
+                            <div class="model-map-title">Origin-blind baseline</div>
+                            <div class="model-map-subtitle">
+                                Compares normalized text, spelling, token overlap, and sound. It does not know which tokens are name markers.
+                            </div>
+                        </div>
+                        <div class="model-outcome">
+                            <div class="model-outcome-score">{base_score}</div>
+                            <div class="model-outcome-call no">{escape(decision_label(baseline.decision))}</div>
+                        </div>
+                    </div>
+                    <div class="tree-canvas">
+                        <div class="tree-row">
+                            <div class="tree-node signal" style="animation-delay: 0ms;">
+                                <div class="tree-node-kicker">Node 1</div>
+                                <div class="tree-node-title">Raw tokens</div>
+                                <div class="tree-node-copy">Everything is treated as plain text.</div>
+                                <div class="token-chip-row">
+                                    <span class="tree-chip warn" style="animation-delay: 80ms;">omar</span>
+                                    <span class="tree-chip warn" style="animation-delay: 160ms;">ibn</span>
+                                    <span class="tree-chip warn" style="animation-delay: 240ms;">al</span>
+                                    <span class="tree-chip good" style="animation-delay: 320ms;">khattab</span>
+                                </div>
+                            </div>
+                            <div class="tree-node signal" style="animation-delay: 160ms;">
+                                <div class="tree-node-kicker">Node 2</div>
+                                <div class="tree-node-title">Surface similarity</div>
+                                <div class="tree-node-copy">Spelling and sound are close, but not enough.</div>
+                                <div class="token-chip-row">
+                                    <span class="tree-chip neutral">spelling</span>
+                                    <span class="tree-chip neutral">sound</span>
+                                    <span class="tree-chip neutral">shared token</span>
+                                </div>
+                            </div>
+                            <div class="tree-node warn" style="animation-delay: 320ms;">
+                                <div class="tree-node-kicker">Node 3</div>
+                                <div class="tree-node-title">Fixed threshold</div>
+                                <div class="tree-node-copy">{base_score} stays below {threshold}.</div>
+                            </div>
+                        </div>
+                        <div class="moving-edge">
+                            <div class="edge-pulse"></div>
+                            <div class="moving-edge-label">text path</div>
+                            <div class="edge-pulse"></div>
+                        </div>
+                        <div class="tree-row two">
+                            <div class="score-module">
+                                <div class="score-row">
+                                    <div class="score-name">Score</div>
+                                    <div class="score-track-animated">
+                                        <div class="score-fill-animated" style="--score-width: {baseline_width}%;"></div>
+                                    </div>
+                                    <div class="score-value">{base_score}</div>
+                                </div>
+                                <div class="score-row">
+                                    <div class="score-name">Threshold</div>
+                                    <div class="score-track-animated">
+                                        <div class="score-fill-animated" style="--score-width: {threshold_width}%; animation-delay: 280ms;"></div>
+                                    </div>
+                                    <div class="score-value">{threshold}</div>
+                                </div>
+                            </div>
+                            <div class="tree-node final warn">
+                                <div class="tree-node-kicker">Decision</div>
+                                <div class="tree-node-title">{escape(decision_label(baseline.decision))}</div>
+                                <div class="tree-node-copy">The baseline sees a near miss and stops there.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="model-map aware">
+                    <div class="model-map-header">
+                        <div>
+                            <div class="model-tab-label">Tab 2 · origin-aware</div>
+                            <div class="model-map-title">Origin-aware matcher</div>
+                            <div class="model-map-subtitle">
+                                Starts with the same text score, then recognizes name roles and marker patterns before making the final call.
+                            </div>
+                        </div>
+                        <div class="model-outcome">
+                            <div class="model-outcome-score">{smart_score}</div>
+                            <div class="model-outcome-call yes">{escape(decision_label(smart.decision))}</div>
+                        </div>
+                    </div>
+                    <div class="tree-canvas">
+                        <div class="tree-row">
+                            <div class="tree-node good" style="animation-delay: 0ms;">
+                                <div class="tree-node-kicker">Node 1</div>
+                                <div class="tree-node-title">Recognize roles</div>
+                                <div class="tree-node-copy">The model tags the structural pieces.</div>
+                                <div class="token-chip-row">
+                                    <span class="tree-chip good" style="animation-delay: 80ms;">given: Omar</span>
+                                    <span class="tree-chip neutral" style="animation-delay: 160ms;">marker: ibn</span>
+                                    <span class="tree-chip neutral" style="animation-delay: 240ms;">particle: al</span>
+                                    <span class="tree-chip good" style="animation-delay: 320ms;">family: Khattab</span>
+                                </div>
+                            </div>
+                            <div class="tree-node good" style="animation-delay: 160ms;">
+                                <div class="tree-node-kicker">Node 2</div>
+                                <div class="tree-node-title">Fold marker pattern</div>
+                                <div class="tree-node-copy">ibn and b. are treated as related patronymic markers.</div>
+                                <div class="token-chip-row">
+                                    <span class="tree-chip neutral">ibn -> b.</span>
+                                    <span class="tree-chip neutral">al folded</span>
+                                </div>
+                            </div>
+                            <div class="tree-node good" style="animation-delay: 320ms;">
+                                <div class="tree-node-kicker">Node 3</div>
+                                <div class="tree-node-title">Align like roles</div>
+                                <div class="tree-node-copy">Given names, markers, and family token are compared in context.</div>
+                                <div class="token-chip-row">
+                                    <span class="tree-chip good">Omar ~ Umar</span>
+                                    <span class="tree-chip good">Khattab = Khattab</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="moving-edge">
+                            <div class="edge-pulse"></div>
+                            <div class="moving-edge-label">structure-aware path</div>
+                            <div class="edge-pulse"></div>
+                        </div>
+                        <div class="tree-row two">
+                            <div class="score-module">
+                                <div class="score-row">
+                                    <div class="score-name">Baseline</div>
+                                    <div class="score-track-animated">
+                                        <div class="score-fill-animated" style="--score-width: {baseline_width}%;"></div>
+                                    </div>
+                                    <div class="score-value">{base_score}</div>
+                                </div>
+                                <div class="score-row">
+                                    <div class="score-name">Aware</div>
+                                    <div class="score-track-animated">
+                                        <div class="score-fill-animated" style="--score-width: {smart_width}%; animation-delay: 420ms;"></div>
+                                    </div>
+                                    <div class="score-value">{smart_score}</div>
+                                </div>
+                                <div class="lift-badge">+{lift:.2f} lift -> Match</div>
+                            </div>
+                            <div class="tree-node final good">
+                                <div class="tree-node-kicker">Decision</div>
+                                <div class="tree-node-title">{escape(decision_label(smart.decision))}</div>
+                                <div class="tree-node-copy">The extra structure evidence moves the score above the cutoff.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
         """,
-        unsafe_allow_html=True,
-    )
-
-    model_col_a, model_col_b = st.columns(2, gap="large")
-    baseline_index = int(st.session_state[baseline_key])
-    aware_index = int(st.session_state[aware_key])
-
-    with model_col_a:
-        if st.button("Next step", key="next_baseline_step", width="stretch"):
-            advance_case_step(baseline_key, len(baseline_steps_for_case))
-            st.rerun()
-        st.markdown(
-            f"""
-            <div class="case-pane baseline-pane">
-                <div class="case-pane-header">
-                    <div class="case-pane-title">Origin-blind baseline</div>
-                    <div class="case-pane-subtitle">
-                        String matching only.
-                    </div>
-                </div>
-                <div class="case-decision-row">
-                    <div class="case-decision-tile">
-                        <div class="case-decision-label">Score</div>
-                        <div class="case-decision-value">{format_score(baseline.score)}</div>
-                    </div>
-                    <div class="case-decision-tile">
-                        <div class="case-decision-label">Threshold</div>
-                        <div class="case-decision-value">{format_score(baseline.threshold)}</div>
-                    </div>
-                    <div class="case-decision-tile">
-                        <div class="case-decision-label">Call</div>
-                        <div class="case-decision-value">{escape(decision_label(baseline.decision))}</div>
-                    </div>
-                </div>
-                <div class="step-panel-body">
-                    {step_panel_html(baseline_steps_for_case, baseline_index, "baseline")}
-                </div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-
-    with model_col_b:
-        if st.button("Next step", key="next_aware_step", width="stretch"):
-            advance_case_step(aware_key, len(aware_steps_for_case))
-            st.rerun()
-        st.markdown(
-            f"""
-            <div class="case-pane aware-pane">
-                <div class="case-pane-header">
-                    <div class="case-pane-title">Origin-aware matcher</div>
-                    <div class="case-pane-subtitle">
-                        String score + name roles.
-                    </div>
-                </div>
-                <div class="case-decision-row">
-                    <div class="case-decision-tile">
-                        <div class="case-decision-label">Score</div>
-                        <div class="case-decision-value">{format_score(smart.score)}</div>
-                    </div>
-                    <div class="case-decision-tile">
-                        <div class="case-decision-label">Rule</div>
-                        <div class="case-decision-value">{escape(rule_label(smart.rule))}</div>
-                    </div>
-                    <div class="case-decision-tile">
-                        <div class="case-decision-label">Call</div>
-                        <div class="case-decision-value">{escape(decision_label(smart.decision))}</div>
-                    </div>
-                </div>
-                <div class="step-panel-body">
-                    {step_panel_html(aware_steps_for_case, aware_index, "aware")}
-                </div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-
+    ).strip().replace("\n\n", "\n")
     st.markdown(
-        f"""
-        <div class="case-final-banner">Takeaway: same text score, better name-role evidence.</div>
-        """,
+        case_html,
         unsafe_allow_html=True,
     )
 

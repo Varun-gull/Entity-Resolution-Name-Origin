@@ -1685,51 +1685,51 @@ def apply_theme() -> None:
         }
         .case-stage {
             background:
-                linear-gradient(135deg, #f8fbff 0%, #edf6fb 58%, #f5fff8 100%);
-            border: 1px solid #d8e1ec;
-            border-radius: 28px;
-            box-shadow: 0 26px 70px rgba(15, 23, 42, 0.13);
-            min-height: calc(100vh - 150px);
+                linear-gradient(180deg, #f6f8fb 0%, #eef3f7 100%);
+            border: 1px solid #cfd8e3;
+            border-radius: 24px;
+            box-shadow: 0 24px 56px rgba(15, 23, 42, 0.10);
+            min-height: calc(100vh - 120px);
             overflow: hidden;
-            padding: 24px;
+            padding: 18px;
         }
         .case-stage-hero {
-            align-items: end;
+            align-items: center;
             display: grid;
-            gap: 18px;
+            gap: 12px;
             grid-template-columns: minmax(0, 1fr) auto;
-            margin-bottom: 18px;
+            margin-bottom: 12px;
         }
         .case-stage-kicker {
-            color: #0891b2;
-            font-size: 0.72rem;
+            color: #12824c;
+            font-size: 0.68rem;
             font-weight: 950;
             letter-spacing: 0.08em;
             text-transform: uppercase;
         }
         .case-stage-title {
             color: #0f172a;
-            font-size: clamp(2.2rem, 4vw, 4.1rem);
+            font-size: clamp(1.5rem, 2.8vw, 2.4rem);
             font-weight: 950;
-            line-height: 1;
-            margin-top: 8px;
+            line-height: 1.05;
+            margin-top: 6px;
         }
         .case-stage-copy {
-            color: #52677d;
-            font-size: 0.98rem;
-            font-weight: 750;
+            color: #5b6b80;
+            font-size: 0.86rem;
+            font-weight: 780;
             line-height: 1.45;
-            margin-top: 10px;
-            max-width: 760px;
+            margin-top: 8px;
+            max-width: 700px;
         }
         .case-stage-badge {
-            background: #ecfdf5;
-            border: 1px solid #bbf7d0;
+            background: #ffffff;
+            border: 1px solid #cfd8e3;
             border-radius: 999px;
-            color: #047857;
-            font-size: 0.78rem;
+            color: #2a3b4f;
+            font-size: 0.72rem;
             font-weight: 950;
-            padding: 9px 12px;
+            padding: 8px 11px;
             white-space: nowrap;
         }
         .case-pair-ribbon {
@@ -1744,13 +1744,13 @@ def apply_theme() -> None:
             padding: 14px;
         }
         .case-pair-card {
-            background: #ffffff;
-            border: 1px solid #dbe5f0;
-            border-radius: 18px;
-            padding: 13px 15px;
+            background: linear-gradient(180deg, #ffffff, #f8fbfd);
+            border: 1px solid #d6deea;
+            border-radius: 16px;
+            padding: 12px 14px;
         }
         .case-pair-label {
-            color: #64748b;
+            color: #6b7788;
             font-size: 0.66rem;
             font-weight: 950;
             letter-spacing: 0.07em;
@@ -1758,7 +1758,7 @@ def apply_theme() -> None:
         }
         .case-pair-value {
             color: #0f172a;
-            font-size: 1.28rem;
+            font-size: 1.12rem;
             font-weight: 950;
             margin-top: 4px;
             overflow-wrap: anywhere;
@@ -1774,99 +1774,106 @@ def apply_theme() -> None:
             white-space: nowrap;
         }
         .case-control-note {
-            color: #64748b;
+            color: #6b7788;
+            display: block;
             font-size: 0.68rem;
             font-weight: 900;
             letter-spacing: 0.08em;
-            margin-bottom: 8px;
+            margin-bottom: 10px;
             text-align: center;
             text-transform: uppercase;
         }
         .case-step-status {
-            background: #ffffff;
-            border: 1px solid #dbe5f0;
-            border-radius: 16px;
+            background: linear-gradient(180deg, #ffffff, #f5f8fb);
+            border: 1px solid #d6deea;
+            border-radius: 14px;
             color: #0f172a;
-            font-size: 0.8rem;
+            font-size: 0.76rem;
             font-weight: 900;
             line-height: 1.3;
-            margin: 14px auto 12px;
-            max-width: 560px;
-            padding: 10px 14px;
+            margin: 8px auto 10px;
+            max-width: 380px;
+            padding: 9px 12px;
             text-align: center;
         }
         .case-step-status strong {
-            color: #0891b2;
+            color: #12824c;
             display: block;
-            font-size: 0.68rem;
+            font-size: 0.64rem;
             letter-spacing: 0.08em;
             margin-bottom: 4px;
             text-transform: uppercase;
         }
         .case-live-note {
-            background: #0f172a;
-            border-radius: 18px;
-            color: #ffffff;
-            font-size: 0.88rem;
-            font-weight: 850;
+            background: #233140;
+            border-radius: 14px;
+            color: #f8fbff;
+            font-size: 0.82rem;
+            font-weight: 830;
             line-height: 1.35;
-            margin-bottom: 18px;
-            padding: 12px 14px;
+            margin-bottom: 14px;
+            padding: 10px 12px;
         }
         .diagram-split {
-            background: rgba(255, 255, 255, 0.72);
-            border: 1px solid #d8e1ec;
-            border-radius: 26px;
+            background: #f8fbfd;
+            border: 1px solid #d6deea;
+            border-radius: 20px;
             display: grid;
             grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
             overflow: hidden;
         }
         .diagram-panel {
-            min-height: 780px;
-            padding: 20px;
+            min-height: 760px;
+            padding: 16px;
             position: relative;
         }
         .diagram-panel + .diagram-panel {
-            border-left: 1px solid #d8e1ec;
+            border-left: 1px solid #d6deea;
         }
         .diagram-panel.baseline {
-            background: linear-gradient(180deg, rgba(255, 251, 235, 0.58), rgba(255, 255, 255, 0.88));
+            background:
+                radial-gradient(circle at 1px 1px, rgba(151, 164, 183, 0.18) 1px, transparent 0),
+                linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(248, 251, 253, 0.98));
+            background-size: 20px 20px, auto;
         }
         .diagram-panel.aware {
-            background: linear-gradient(180deg, rgba(236, 253, 245, 0.66), rgba(255, 255, 255, 0.9));
+            background:
+                radial-gradient(circle at 1px 1px, rgba(151, 164, 183, 0.18) 1px, transparent 0),
+                linear-gradient(180deg, rgba(250, 255, 252, 0.98), rgba(245, 251, 248, 0.98));
+            background-size: 20px 20px, auto;
         }
         .diagram-title-row {
             align-items: start;
             display: grid;
-            gap: 12px;
+            gap: 10px;
             grid-template-columns: minmax(0, 1fr) auto;
-            margin-bottom: 18px;
+            margin-bottom: 14px;
         }
         .diagram-title {
             color: #0f172a;
-            font-size: 1.28rem;
+            font-size: 1.08rem;
             font-weight: 950;
             line-height: 1.1;
         }
         .diagram-subtitle {
-            color: #52677d;
-            font-size: 0.82rem;
+            color: #5f6f84;
+            font-size: 0.76rem;
             font-weight: 800;
             line-height: 1.35;
-            margin-top: 5px;
-            max-width: 420px;
+            margin-top: 4px;
+            max-width: 360px;
         }
         .diagram-result {
             background: #ffffff;
-            border: 1px solid #dbe5f0;
-            border-radius: 18px;
-            min-width: 118px;
-            padding: 10px 12px;
+            border: 1px solid #d6deea;
+            border-radius: 14px;
+            min-width: 104px;
+            padding: 8px 10px;
             text-align: right;
         }
         .diagram-result-score {
             color: #0f172a;
-            font-size: 1.85rem;
+            font-size: 1.55rem;
             font-weight: 950;
             line-height: 1;
         }
@@ -1891,37 +1898,37 @@ def apply_theme() -> None:
             color: #1d4ed8;
         }
         .model-diagram {
-            min-height: 680px;
+            min-height: 660px;
             position: relative;
         }
         .diagram-node {
             align-items: center;
             background: #ffffff;
-            border: 2px solid #dbe5f0;
-            border-radius: 999px;
-            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+            border: 2px solid #d7dfeb;
+            border-radius: 18px;
+            box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
             color: #0f172a;
             display: flex;
             flex-direction: column;
             justify-content: center;
-            min-height: 74px;
-            padding: 12px 16px;
+            min-height: 72px;
+            padding: 10px 12px;
             position: absolute;
             text-align: center;
             transform: translate(-50%, -50%);
             transition: border-color 220ms ease, box-shadow 220ms ease, opacity 220ms ease, transform 220ms ease;
-            width: 178px;
+            width: 170px;
             z-index: 3;
         }
         .diagram-node.small {
-            min-height: 60px;
-            width: 142px;
+            min-height: 56px;
+            width: 136px;
         }
         .diagram-node.wide {
-            width: 220px;
+            width: 212px;
         }
         .diagram-node.score {
-            min-height: 84px;
+            min-height: 92px;
             width: 132px;
         }
         .diagram-node.pending {
@@ -1933,42 +1940,42 @@ def apply_theme() -> None:
         }
         .diagram-node.current {
             animation: diagram-pop 620ms cubic-bezier(.2,.8,.2,1) both, diagram-glow 1.8s ease-in-out infinite;
-            border-color: #55c7f7;
-            box-shadow: 0 0 0 5px rgba(85, 199, 247, 0.20), 0 24px 52px rgba(15, 23, 42, 0.16);
+            border-color: #4aa1ff;
+            box-shadow: 0 0 0 4px rgba(74, 161, 255, 0.15), 0 18px 40px rgba(15, 23, 42, 0.14);
             opacity: 1;
         }
         .diagram-panel.baseline .diagram-node.current {
-            border-color: #f59e0b;
-            box-shadow: 0 0 0 5px rgba(245, 158, 11, 0.20), 0 24px 52px rgba(15, 23, 42, 0.16);
+            border-color: #6b7788;
+            box-shadow: 0 0 0 4px rgba(107, 119, 136, 0.16), 0 18px 40px rgba(15, 23, 42, 0.14);
         }
         .diagram-panel.aware .diagram-node.current {
-            border-color: #10b981;
-            box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.20), 0 24px 52px rgba(15, 23, 42, 0.16);
+            border-color: #12824c;
+            box-shadow: 0 0 0 4px rgba(18, 130, 76, 0.18), 0 18px 40px rgba(15, 23, 42, 0.14);
         }
         .diagram-node-label {
-            color: #64748b;
-            font-size: 0.62rem;
+            color: #6b7788;
+            font-size: 0.58rem;
             font-weight: 950;
             letter-spacing: 0.08em;
             text-transform: uppercase;
         }
         .diagram-node-title {
             color: #0f172a;
-            font-size: 0.96rem;
+            font-size: 0.9rem;
             font-weight: 950;
             line-height: 1.1;
-            margin-top: 4px;
+            margin-top: 3px;
         }
         .diagram-node-copy {
-            color: #52677d;
-            font-size: 0.7rem;
+            color: #5f6f84;
+            font-size: 0.66rem;
             font-weight: 800;
             line-height: 1.2;
-            margin-top: 5px;
+            margin-top: 4px;
         }
         .diagram-score {
             color: #0f172a;
-            font-size: 1.55rem;
+            font-size: 1.42rem;
             font-weight: 950;
             line-height: 1;
             margin-top: 4px;
@@ -1991,22 +1998,22 @@ def apply_theme() -> None:
         }
         .diagram-link {
             fill: none;
-            opacity: 0.14;
-            stroke: #94a3b8;
+            opacity: 0.16;
+            stroke: #b4c0cf;
             stroke-linecap: round;
-            stroke-width: 3;
+            stroke-width: 2.5;
             transition: opacity 220ms ease;
         }
         .diagram-link.active {
             animation: link-draw 900ms ease-out both, link-flow 1.8s ease-in-out infinite 900ms;
             opacity: 1;
-            stroke-dasharray: 10 10;
+            stroke-dasharray: 8 8;
         }
         .diagram-panel.baseline .diagram-link.active {
-            stroke: #f59e0b;
+            stroke: #64748b;
         }
         .diagram-panel.aware .diagram-link.active {
-            stroke: #10b981;
+            stroke: #12824c;
         }
         .diagram-link.new-score {
             stroke-width: 4;

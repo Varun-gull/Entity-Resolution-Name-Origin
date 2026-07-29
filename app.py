@@ -1823,6 +1823,221 @@ def apply_theme() -> None:
             margin-bottom: 18px;
             padding: 12px 14px;
         }
+        .diagram-split {
+            background: rgba(255, 255, 255, 0.72);
+            border: 1px solid #d8e1ec;
+            border-radius: 26px;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            overflow: hidden;
+        }
+        .diagram-panel {
+            min-height: 780px;
+            padding: 20px;
+            position: relative;
+        }
+        .diagram-panel + .diagram-panel {
+            border-left: 1px solid #d8e1ec;
+        }
+        .diagram-panel.baseline {
+            background: linear-gradient(180deg, rgba(255, 251, 235, 0.58), rgba(255, 255, 255, 0.88));
+        }
+        .diagram-panel.aware {
+            background: linear-gradient(180deg, rgba(236, 253, 245, 0.66), rgba(255, 255, 255, 0.9));
+        }
+        .diagram-title-row {
+            align-items: start;
+            display: grid;
+            gap: 12px;
+            grid-template-columns: minmax(0, 1fr) auto;
+            margin-bottom: 18px;
+        }
+        .diagram-title {
+            color: #0f172a;
+            font-size: 1.28rem;
+            font-weight: 950;
+            line-height: 1.1;
+        }
+        .diagram-subtitle {
+            color: #52677d;
+            font-size: 0.82rem;
+            font-weight: 800;
+            line-height: 1.35;
+            margin-top: 5px;
+            max-width: 420px;
+        }
+        .diagram-result {
+            background: #ffffff;
+            border: 1px solid #dbe5f0;
+            border-radius: 18px;
+            min-width: 118px;
+            padding: 10px 12px;
+            text-align: right;
+        }
+        .diagram-result-score {
+            color: #0f172a;
+            font-size: 1.85rem;
+            font-weight: 950;
+            line-height: 1;
+        }
+        .diagram-result-call {
+            border-radius: 999px;
+            display: inline-flex;
+            font-size: 0.72rem;
+            font-weight: 950;
+            margin-top: 7px;
+            padding: 5px 8px;
+        }
+        .diagram-result-call.no {
+            background: #fff7e6;
+            color: #92400e;
+        }
+        .diagram-result-call.yes {
+            background: #ecfdf5;
+            color: #047857;
+        }
+        .diagram-result-call.wait {
+            background: #eef6ff;
+            color: #1d4ed8;
+        }
+        .model-diagram {
+            min-height: 680px;
+            position: relative;
+        }
+        .diagram-node {
+            align-items: center;
+            background: #ffffff;
+            border: 2px solid #dbe5f0;
+            border-radius: 999px;
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+            color: #0f172a;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 74px;
+            padding: 12px 16px;
+            position: absolute;
+            text-align: center;
+            transform: translate(-50%, -50%);
+            transition: border-color 220ms ease, box-shadow 220ms ease, opacity 220ms ease, transform 220ms ease;
+            width: 178px;
+            z-index: 3;
+        }
+        .diagram-node.small {
+            min-height: 60px;
+            width: 142px;
+        }
+        .diagram-node.wide {
+            width: 220px;
+        }
+        .diagram-node.score {
+            min-height: 84px;
+            width: 132px;
+        }
+        .diagram-node.pending {
+            filter: grayscale(1);
+            opacity: 0.18;
+        }
+        .diagram-node.done {
+            opacity: 1;
+        }
+        .diagram-node.current {
+            animation: diagram-pop 620ms cubic-bezier(.2,.8,.2,1) both, diagram-glow 1.8s ease-in-out infinite;
+            border-color: #55c7f7;
+            box-shadow: 0 0 0 5px rgba(85, 199, 247, 0.20), 0 24px 52px rgba(15, 23, 42, 0.16);
+            opacity: 1;
+        }
+        .diagram-panel.baseline .diagram-node.current {
+            border-color: #f59e0b;
+            box-shadow: 0 0 0 5px rgba(245, 158, 11, 0.20), 0 24px 52px rgba(15, 23, 42, 0.16);
+        }
+        .diagram-panel.aware .diagram-node.current {
+            border-color: #10b981;
+            box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.20), 0 24px 52px rgba(15, 23, 42, 0.16);
+        }
+        .diagram-node-label {
+            color: #64748b;
+            font-size: 0.62rem;
+            font-weight: 950;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+        .diagram-node-title {
+            color: #0f172a;
+            font-size: 0.96rem;
+            font-weight: 950;
+            line-height: 1.1;
+            margin-top: 4px;
+        }
+        .diagram-node-copy {
+            color: #52677d;
+            font-size: 0.7rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-top: 5px;
+        }
+        .diagram-score {
+            color: #0f172a;
+            font-size: 1.55rem;
+            font-weight: 950;
+            line-height: 1;
+            margin-top: 4px;
+        }
+        .diagram-lift {
+            background: #ecfdf5;
+            border: 1px solid #bbf7d0;
+            border-radius: 999px;
+            color: #047857;
+            font-size: 0.7rem;
+            font-weight: 950;
+            margin-top: 7px;
+            padding: 4px 7px;
+        }
+        .diagram-svg {
+            inset: 0;
+            pointer-events: none;
+            position: absolute;
+            z-index: 1;
+        }
+        .diagram-link {
+            fill: none;
+            opacity: 0.14;
+            stroke: #94a3b8;
+            stroke-linecap: round;
+            stroke-width: 3;
+            transition: opacity 220ms ease;
+        }
+        .diagram-link.active {
+            animation: link-draw 900ms ease-out both, link-flow 1.8s ease-in-out infinite 900ms;
+            opacity: 1;
+            stroke-dasharray: 10 10;
+        }
+        .diagram-panel.baseline .diagram-link.active {
+            stroke: #f59e0b;
+        }
+        .diagram-panel.aware .diagram-link.active {
+            stroke: #10b981;
+        }
+        .diagram-link.new-score {
+            stroke-width: 4;
+        }
+        @keyframes diagram-pop {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(.86); }
+            68% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); }
+            100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+        @keyframes diagram-glow {
+            0%, 100% { filter: saturate(1); }
+            50% { filter: saturate(1.2); }
+        }
+        @keyframes link-draw {
+            0% { stroke-dashoffset: 140; }
+            100% { stroke-dashoffset: 0; }
+        }
+        @keyframes link-flow {
+            0% { stroke-dashoffset: 0; }
+            100% { stroke-dashoffset: -40; }
+        }
         .model-split {
             display: grid;
             gap: 18px;
@@ -2421,11 +2636,25 @@ def apply_theme() -> None:
             .case-stage-hero,
             .case-pair-ribbon,
             .case-step-strip,
+            .diagram-split,
             .model-split,
             .tree-row,
             .tree-row.two,
             .model-map-header {
                 grid-template-columns: 1fr;
+            }
+            .diagram-panel {
+                min-height: 780px;
+            }
+            .diagram-panel + .diagram-panel {
+                border-left: 0;
+                border-top: 1px solid #d8e1ec;
+            }
+            .diagram-node {
+                width: 148px;
+            }
+            .diagram-node.wide {
+                width: 180px;
             }
             .model-outcome {
                 text-align: left;
@@ -3241,7 +3470,36 @@ def render_case_study_tab() -> None:
     aware_outcome_score = smart_score if current_step >= 6 else base_score if current_step >= 3 else "..."
     aware_outcome_call = decision_label(smart.decision) if current_step >= 6 else "checking" if current_step >= 3 else "waiting"
     aware_outcome_class = "yes" if current_step >= 6 else "wait"
-    lift_label_class = "lift-badge current" if current_step >= 6 else "lift-badge pending"
+    baseline_final_score = base_score if current_step >= 2 else "--"
+    aware_start_score = base_score if current_step >= 6 else "--"
+    aware_final_score = smart_score if current_step >= 6 else "--"
+    baseline_new_score_text = "same score" if current_step >= 2 else "waiting"
+    aware_lift_text = f"+{lift:.2f} lift" if current_step >= 6 else "waiting"
+
+    def diagram_node(
+        index: int,
+        label: str,
+        title: str,
+        copy: str,
+        left: int,
+        top: int,
+        extra_class: str = "",
+        extra_html: str = "",
+    ) -> str:
+        class_name = f"diagram-node {extra_class} {step_state(index)}".strip()
+        return (
+            f'<div class="{class_name}" style="left: {left}%; top: {top}%;">'
+            f'<div class="diagram-node-label">{escape(label)}</div>'
+            f'<div class="diagram-node-title">{escape(title)}</div>'
+            f'<div class="diagram-node-copy">{escape(copy)}</div>'
+            f"{extra_html}"
+            "</div>"
+        )
+
+    def diagram_link(index: int, path: str, extra_class: str = "") -> str:
+        active_class = "active" if current_step >= index else ""
+        class_name = f"diagram-link {extra_class} {active_class}".strip()
+        return f'<path class="{class_name}" d="{path}" />'
 
     case_html = dedent(
         f"""
@@ -3273,158 +3531,70 @@ def render_case_study_tab() -> None:
             <div class="case-step-strip">{step_strip}</div>
             <div class="case-live-note">Now showing: {escape(live_note)}</div>
 
-            <div class="model-split">
-                <div class="model-map baseline">
-                    <div class="model-map-header">
+            <div class="diagram-split">
+                <section class="diagram-panel baseline">
+                    <div class="diagram-title-row">
                         <div>
                             <div class="model-tab-label">Tab 1 · baseline</div>
-                            <div class="model-map-title">Origin-blind baseline</div>
-                            <div class="model-map-subtitle">
-                                Compares normalized text, spelling, token overlap, and sound. It does not know which tokens are name markers.
-                            </div>
+                            <div class="diagram-title">Baseline</div>
+                            <div class="diagram-subtitle">Name 1 and Name 2 become plain tokens, then one similarity score decides the match.</div>
                         </div>
-                        <div class="model-outcome">
-                            <div class="model-outcome-score">{baseline_outcome_score}</div>
-                            <div class="model-outcome-call {baseline_outcome_class}">{escape(baseline_outcome_call)}</div>
+                        <div class="diagram-result">
+                            <div class="diagram-result-score">{baseline_outcome_score}</div>
+                            <div class="diagram-result-call {baseline_outcome_class}">{escape(baseline_outcome_call)}</div>
                         </div>
                     </div>
-                    <div class="tree-canvas">
-                        <div class="tree-row">
-                            <div class="tree-node signal {step_state(0)}">
-                                <div class="tree-node-kicker">Node 1</div>
-                                <div class="tree-node-title">Raw tokens</div>
-                                <div class="tree-node-copy">Everything is treated as plain text.</div>
-                                <div class="token-chip-row">
-                                    <span class="tree-chip warn" style="animation-delay: 80ms;">omar</span>
-                                    <span class="tree-chip warn" style="animation-delay: 160ms;">ibn</span>
-                                    <span class="tree-chip warn" style="animation-delay: 240ms;">al</span>
-                                    <span class="tree-chip good" style="animation-delay: 320ms;">khattab</span>
-                                </div>
-                            </div>
-                            <div class="tree-node signal {step_state(1)}">
-                                <div class="tree-node-kicker">Node 2</div>
-                                <div class="tree-node-title">Surface similarity</div>
-                                <div class="tree-node-copy">Spelling and sound are close, but not enough.</div>
-                                <div class="token-chip-row">
-                                    <span class="tree-chip neutral">spelling</span>
-                                    <span class="tree-chip neutral">sound</span>
-                                    <span class="tree-chip neutral">shared token</span>
-                                </div>
-                            </div>
-                            <div class="tree-node warn {step_state(2)}">
-                                <div class="tree-node-kicker">Node 3</div>
-                                <div class="tree-node-title">Fixed threshold</div>
-                                <div class="tree-node-copy">{base_score} stays below {threshold}.</div>
-                            </div>
-                        </div>
-                        <div class="{edge_state(1)}">
-                            <div class="edge-pulse"></div>
-                            <div class="moving-edge-label">text path</div>
-                            <div class="edge-pulse"></div>
-                        </div>
-                        <div class="tree-row two">
-                            <div class="score-module">
-                                <div class="score-row">
-                                    <div class="score-name">Score</div>
-                                    <div class="score-track-animated">
-                                        <div class="score-fill-animated" style="--score-width: {shown_width(baseline_width, 2)}%;"></div>
-                                    </div>
-                                    <div class="score-value">{base_score if current_step >= 2 else "--"}</div>
-                                </div>
-                                <div class="score-row">
-                                    <div class="score-name">Threshold</div>
-                                    <div class="score-track-animated">
-                                        <div class="score-fill-animated" style="--score-width: {shown_width(threshold_width, 2)}%; animation-delay: 120ms;"></div>
-                                    </div>
-                                    <div class="score-value">{threshold if current_step >= 2 else "--"}</div>
-                                </div>
-                            </div>
-                            <div class="tree-node final warn {step_state(2)}">
-                                <div class="tree-node-kicker">Decision</div>
-                                <div class="tree-node-title">{escape(decision_label(baseline.decision))}</div>
-                                <div class="tree-node-copy">The baseline sees a near miss and stops there.</div>
-                            </div>
-                        </div>
+                    <div class="model-diagram">
+                        <svg class="diagram-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                            {diagram_link(0, "M22 12 C22 18 22 21 22 26")}
+                            {diagram_link(0, "M78 12 C78 18 78 21 78 26")}
+                            {diagram_link(1, "M22 38 C22 48 38 49 50 55")}
+                            {diagram_link(1, "M78 38 C78 48 62 49 50 55")}
+                            {diagram_link(2, "M50 62 C50 70 35 70 32 76")}
+                            {diagram_link(2, "M32 82 C42 86 58 86 68 80", "new-score")}
+                        </svg>
+                        {diagram_node(0, "Name 1", name_a, "Read as raw text", 22, 11, "small")}
+                        {diagram_node(0, "Name 2", name_b, "Read as raw text", 78, 11, "small")}
+                        {diagram_node(0, "Tokens", "Plain tokens", "omar · ibn · al · khattab", 22, 31, "small")}
+                        {diagram_node(0, "Tokens", "Plain tokens", "umar · b · khattab", 78, 31, "small")}
+                        {diagram_node(1, "Compare", "Similarity", "spelling + sound + overlap", 50, 56, "wide")}
+                        {diagram_node(2, "Old score", "Surface score", f"below {threshold}", 32, 80, "score", f'<div class="diagram-score">{baseline_final_score}</div>')}
+                        {diagram_node(2, "New score", "No adjustment", baseline_new_score_text, 70, 80, "score", f'<div class="diagram-score">{baseline_final_score}</div>')}
                     </div>
-                </div>
+                </section>
 
-                <div class="model-map aware">
-                    <div class="model-map-header">
+                <section class="diagram-panel aware">
+                    <div class="diagram-title-row">
                         <div>
                             <div class="model-tab-label">Tab 2 · origin-aware</div>
-                            <div class="model-map-title">Origin-aware matcher</div>
-                            <div class="model-map-subtitle">
-                                Starts with the same text score, then recognizes name roles and marker patterns before making the final call.
-                            </div>
+                            <div class="diagram-title">Origin-aware matcher</div>
+                            <div class="diagram-subtitle">Name 1 and Name 2 become roles first, then marker folding and alignment improve the score.</div>
                         </div>
-                        <div class="model-outcome">
-                            <div class="model-outcome-score">{aware_outcome_score}</div>
-                            <div class="model-outcome-call {aware_outcome_class}">{escape(aware_outcome_call)}</div>
+                        <div class="diagram-result">
+                            <div class="diagram-result-score">{aware_outcome_score}</div>
+                            <div class="diagram-result-call {aware_outcome_class}">{escape(aware_outcome_call)}</div>
                         </div>
                     </div>
-                    <div class="tree-canvas">
-                        <div class="tree-row">
-                            <div class="tree-node good {step_state(3)}">
-                                <div class="tree-node-kicker">Node 1</div>
-                                <div class="tree-node-title">Recognize roles</div>
-                                <div class="tree-node-copy">The model tags the structural pieces.</div>
-                                <div class="token-chip-row">
-                                    <span class="tree-chip good" style="animation-delay: 80ms;">given: Omar</span>
-                                    <span class="tree-chip neutral" style="animation-delay: 160ms;">marker: ibn</span>
-                                    <span class="tree-chip neutral" style="animation-delay: 240ms;">particle: al</span>
-                                    <span class="tree-chip good" style="animation-delay: 320ms;">family: Khattab</span>
-                                </div>
-                            </div>
-                            <div class="tree-node good {step_state(4)}">
-                                <div class="tree-node-kicker">Node 2</div>
-                                <div class="tree-node-title">Fold marker pattern</div>
-                                <div class="tree-node-copy">ibn and b. are treated as related patronymic markers.</div>
-                                <div class="token-chip-row">
-                                    <span class="tree-chip neutral">ibn -> b.</span>
-                                    <span class="tree-chip neutral">al folded</span>
-                                </div>
-                            </div>
-                            <div class="tree-node good {step_state(5)}">
-                                <div class="tree-node-kicker">Node 3</div>
-                                <div class="tree-node-title">Align like roles</div>
-                                <div class="tree-node-copy">Given names, markers, and family token are compared in context.</div>
-                                <div class="token-chip-row">
-                                    <span class="tree-chip good">Omar ~ Umar</span>
-                                    <span class="tree-chip good">Khattab = Khattab</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="{edge_state(4)}">
-                            <div class="edge-pulse"></div>
-                            <div class="moving-edge-label">structure-aware path</div>
-                            <div class="edge-pulse"></div>
-                        </div>
-                        <div class="tree-row two">
-                            <div class="score-module">
-                                <div class="score-row">
-                                    <div class="score-name">Baseline</div>
-                                    <div class="score-track-animated">
-                                        <div class="score-fill-animated" style="--score-width: {shown_width(baseline_width, 3)}%;"></div>
-                                    </div>
-                                    <div class="score-value">{base_score if current_step >= 3 else "--"}</div>
-                                </div>
-                                <div class="score-row">
-                                    <div class="score-name">Aware</div>
-                                    <div class="score-track-animated">
-                                        <div class="score-fill-animated" style="--score-width: {shown_width(smart_width, 6)}%; animation-delay: 120ms;"></div>
-                                    </div>
-                                    <div class="score-value">{smart_score if current_step >= 6 else "--"}</div>
-                                </div>
-                                <div class="{lift_label_class}">+{lift:.2f} lift -> Match</div>
-                            </div>
-                            <div class="tree-node final good {step_state(6)}">
-                                <div class="tree-node-kicker">Decision</div>
-                                <div class="tree-node-title">{escape(decision_label(smart.decision))}</div>
-                                <div class="tree-node-copy">The extra structure evidence moves the score above the cutoff.</div>
-                            </div>
-                        </div>
+                    <div class="model-diagram">
+                        <svg class="diagram-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                            {diagram_link(3, "M22 12 C22 18 22 21 22 26")}
+                            {diagram_link(3, "M78 12 C78 18 78 21 78 26")}
+                            {diagram_link(4, "M22 38 C25 48 42 47 50 50")}
+                            {diagram_link(4, "M78 38 C75 48 58 47 50 50")}
+                            {diagram_link(5, "M50 57 C50 61 50 63 50 66")}
+                            {diagram_link(6, "M50 72 C49 79 39 80 34 84")}
+                            {diagram_link(6, "M34 88 C45 93 59 92 69 86", "new-score")}
+                        </svg>
+                        {diagram_node(3, "Name 1", name_a, "Split into name roles", 22, 11, "small")}
+                        {diagram_node(3, "Name 2", name_b, "Split into name roles", 78, 11, "small")}
+                        {diagram_node(3, "Roles", "Name 1 roles", "given · marker · particle · family", 22, 31, "small")}
+                        {diagram_node(3, "Roles", "Name 2 roles", "given · marker · family", 78, 31, "small")}
+                        {diagram_node(4, "Rule", "Marker fold", "ibn maps to b. · al is folded", 50, 52, "wide")}
+                        {diagram_node(5, "Compare", "Alignment", "Omar ~ Umar · Khattab = Khattab", 50, 68, "wide")}
+                        {diagram_node(6, "Old score", "Baseline score", "before convention rule", 34, 88, "score", f'<div class="diagram-score">{aware_start_score}</div>')}
+                        {diagram_node(6, "New score", "Aware score", "after role evidence", 72, 88, "score", f'<div class="diagram-score">{aware_final_score}</div><div class="diagram-lift">{aware_lift_text}</div>')}
                     </div>
-                </div>
+                </section>
             </div>
         </div>
         """,

@@ -1763,6 +1763,29 @@ def apply_theme() -> None:
             margin-top: 4px;
             overflow-wrap: anywhere;
         }
+        .case-topbar {
+            align-items: start;
+            display: grid;
+            gap: 12px;
+            grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+            margin-bottom: 12px;
+        }
+        .case-topbar-center {
+            min-width: 320px;
+        }
+        .case-topbar-title {
+            color: #0f172a;
+            font-size: 1.28rem;
+            font-weight: 950;
+            line-height: 1.08;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .case-topbar-buttons {
+            display: grid;
+            gap: 8px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
         .case-pair-question {
             background: #55c7f7;
             border-radius: 999px;
@@ -1772,16 +1795,6 @@ def apply_theme() -> None:
             padding: 9px 12px;
             text-align: center;
             white-space: nowrap;
-        }
-        .case-control-note {
-            color: #6b7788;
-            display: block;
-            font-size: 0.68rem;
-            font-weight: 900;
-            letter-spacing: 0.08em;
-            margin-bottom: 10px;
-            text-align: center;
-            text-transform: uppercase;
         }
         .case-step-status {
             background: linear-gradient(180deg, #ffffff, #f5f8fb);
@@ -2630,6 +2643,7 @@ def apply_theme() -> None:
             .case-stage {
                 padding: 16px;
             }
+            .case-topbar,
             .case-stage-hero,
             .case-pair-ribbon,
             .diagram-split,
@@ -2637,6 +2651,14 @@ def apply_theme() -> None:
             .tree-row,
             .tree-row.two,
             .model-map-header {
+                grid-template-columns: 1fr;
+            }
+            .case-topbar-center,
+            .case-topbar-title {
+                min-width: 0;
+                text-align: left;
+            }
+            .case-topbar-buttons {
                 grid-template-columns: 1fr;
             }
             .diagram-panel {
@@ -3474,17 +3496,6 @@ def render_case_study_tab() -> None:
     case_html = dedent(
         f"""
         <div class="case-stage">
-            <div class="case-stage-hero">
-                <div>
-                    <div class="case-stage-kicker">Interactive model map</div>
-                    <div class="case-stage-title">How the match decision moves</div>
-                    <div class="case-stage-copy">
-                        Click Next step to reveal the decision manually. The baseline follows surface similarity. The origin-aware matcher reads the name structure,
-                        folds Middle Eastern markers, and shows exactly when the score improves.
-                    </div>
-                </div>
-                <div class="case-stage-badge">Name structure only · no identity inference</div>
-            </div>
             <div class="case-step-status">
                 <strong>Step {current_step + 1} of {len(walkthrough_steps)}</strong>
                 {escape(walkthrough_steps[current_step][0])}
@@ -3559,8 +3570,8 @@ def render_case_study_tab() -> None:
         </div>
         """,
     ).strip().replace("\n\n", "\n")
-    pair_cols = st.columns([4, 1.6, 4], gap="small")
-    with pair_cols[0]:
+    top_cols = st.columns([4, 2.2, 4], gap="small")
+    with top_cols[0]:
         st.markdown(
             f"""
             <div class="case-pair-card">
@@ -3570,21 +3581,22 @@ def render_case_study_tab() -> None:
             """,
             unsafe_allow_html=True,
         )
-    with pair_cols[1]:
-        st.markdown('<div class="case-control-note">Both models move together</div>', unsafe_allow_html=True)
-        if st.button("Next step", key="case_next_step", width="stretch", disabled=current_step == len(walkthrough_steps) - 1):
-            st.session_state[step_key] = min(len(walkthrough_steps) - 1, current_step + 1)
-            st.rerun()
-        mini_cols = st.columns(2, gap="small")
-        with mini_cols[0]:
-            if st.button("Back", key="case_previous_step", width="stretch", disabled=current_step == 0):
+    with top_cols[1]:
+        st.markdown('<div class="case-topbar-title">How the match decision moves</div>', unsafe_allow_html=True)
+        button_cols = st.columns(3, gap="small")
+        with button_cols[0]:
+            if st.button("Previous", key="case_previous_step", width="stretch", disabled=current_step == 0):
                 st.session_state[step_key] = max(0, current_step - 1)
                 st.rerun()
-        with mini_cols[1]:
+        with button_cols[1]:
+            if st.button("Next step", key="case_next_step", width="stretch", disabled=current_step == len(walkthrough_steps) - 1):
+                st.session_state[step_key] = min(len(walkthrough_steps) - 1, current_step + 1)
+                st.rerun()
+        with button_cols[2]:
             if st.button("Reset", key="case_reset_step", width="stretch"):
                 st.session_state[step_key] = 0
                 st.rerun()
-    with pair_cols[2]:
+    with top_cols[2]:
         st.markdown(
             f"""
             <div class="case-pair-card">

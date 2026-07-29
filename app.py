@@ -1747,6 +1747,7 @@ def apply_theme() -> None:
             background: linear-gradient(180deg, #ffffff, #f8fbfd);
             border: 1px solid #d6deea;
             border-radius: 16px;
+            min-height: 74px;
             padding: 12px 14px;
         }
         .case-pair-label {
@@ -1785,6 +1786,11 @@ def apply_theme() -> None:
             display: grid;
             gap: 8px;
             grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .case-topbar-spacer {
+            display: block;
+            height: 18px;
+            line-height: 18px;
         }
         .case-pair-question {
             background: #55c7f7;
@@ -3607,6 +3613,7 @@ def render_case_study_tab() -> None:
             unsafe_allow_html=True,
         )
 
+    st.markdown('<div class="case-topbar-spacer">&nbsp;</div>', unsafe_allow_html=True)
     st.markdown(case_html, unsafe_allow_html=True)
 
 

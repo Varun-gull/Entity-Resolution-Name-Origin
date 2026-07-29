@@ -1824,26 +1824,27 @@ def apply_theme() -> None:
             text-transform: uppercase;
         }
         .case-live-note {
-            background: #233140;
-            border-radius: 14px;
+            background: linear-gradient(90deg, #0f172a, #1d4ed8);
+            border-radius: 18px;
             color: #f8fbff;
-            font-size: 0.82rem;
-            font-weight: 830;
+            font-size: 0.95rem;
+            font-weight: 900;
             line-height: 1.35;
-            margin-bottom: 14px;
-            padding: 10px 12px;
+            margin-bottom: 16px;
+            padding: 14px 18px;
         }
         .diagram-split {
             background: #f8fbfd;
             border: 1px solid #d6deea;
-            border-radius: 20px;
+            border-radius: 26px;
             display: grid;
             grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
             overflow: hidden;
+            box-shadow: 0 24px 70px rgba(15, 23, 42, 0.12);
         }
         .diagram-panel {
-            min-height: 760px;
-            padding: 16px;
+            min-height: 1040px;
+            padding: 22px;
             position: relative;
         }
         .diagram-panel + .diagram-panel {
@@ -1866,33 +1867,33 @@ def apply_theme() -> None:
             display: grid;
             gap: 10px;
             grid-template-columns: minmax(0, 1fr) auto;
-            margin-bottom: 14px;
+            margin-bottom: 18px;
         }
         .diagram-title {
             color: #0f172a;
-            font-size: 1.08rem;
+            font-size: 1.35rem;
             font-weight: 950;
             line-height: 1.1;
         }
         .diagram-subtitle {
             color: #5f6f84;
-            font-size: 0.76rem;
+            font-size: 0.84rem;
             font-weight: 800;
             line-height: 1.35;
             margin-top: 4px;
-            max-width: 360px;
+            max-width: 440px;
         }
         .diagram-result {
             background: #ffffff;
             border: 1px solid #d6deea;
-            border-radius: 14px;
-            min-width: 104px;
-            padding: 8px 10px;
+            border-radius: 18px;
+            min-width: 126px;
+            padding: 10px 12px;
             text-align: right;
         }
         .diagram-result-score {
             color: #0f172a;
-            font-size: 1.55rem;
+            font-size: 1.85rem;
             font-weight: 950;
             line-height: 1;
         }
@@ -1917,42 +1918,56 @@ def apply_theme() -> None:
             color: #1d4ed8;
         }
         .model-diagram {
-            min-height: 660px;
+            min-height: 900px;
             position: relative;
         }
         .diagram-node {
             align-items: center;
-            background: #ffffff;
-            border: 2px solid #d7dfeb;
-            border-radius: 18px;
-            box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+            background:
+                linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(248, 251, 253, 0.96));
+            border: 2px solid #d4dde9;
+            border-radius: 24px;
+            box-shadow: 0 14px 30px rgba(15, 23, 42, 0.10);
             color: #0f172a;
             display: flex;
             flex-direction: column;
             justify-content: center;
-            min-height: 72px;
-            padding: 10px 12px;
+            min-height: 102px;
+            padding: 14px 16px;
             position: absolute;
             text-align: center;
             transform: translate(-50%, -50%);
-            transition: border-color 220ms ease, box-shadow 220ms ease, opacity 220ms ease, transform 220ms ease;
-            width: 170px;
+            transition: border-color 220ms ease, box-shadow 220ms ease, opacity 220ms ease, transform 220ms ease, background 220ms ease;
+            width: 222px;
             z-index: 3;
         }
+        .diagram-node::before {
+            background: #e2e8f0;
+            border: 4px solid #ffffff;
+            border-radius: 999px;
+            box-shadow: 0 0 0 2px #cbd5e1;
+            content: "";
+            height: 16px;
+            left: 16px;
+            position: absolute;
+            top: 16px;
+            width: 16px;
+        }
         .diagram-node.small {
-            min-height: 56px;
-            width: 136px;
+            min-height: 92px;
+            width: 188px;
         }
         .diagram-node.wide {
-            width: 212px;
+            min-height: 110px;
+            width: 286px;
         }
         .diagram-node.score {
-            min-height: 92px;
-            width: 132px;
+            min-height: 126px;
+            width: 174px;
         }
         .diagram-node.pending {
             filter: grayscale(1);
-            opacity: 0.18;
+            opacity: 0.48;
         }
         .diagram-node.done {
             opacity: 1;
@@ -1964,40 +1979,52 @@ def apply_theme() -> None:
             opacity: 1;
         }
         .diagram-panel.baseline .diagram-node.current {
-            border-color: #6b7788;
-            box-shadow: 0 0 0 4px rgba(107, 119, 136, 0.16), 0 18px 40px rgba(15, 23, 42, 0.14);
+            background: linear-gradient(180deg, #ffffff, #f1f5f9);
+            border-color: #64748b;
+            box-shadow: 0 0 0 6px rgba(100, 116, 139, 0.16), 0 24px 52px rgba(15, 23, 42, 0.18);
+        }
+        .diagram-panel.baseline .diagram-node.current::before,
+        .diagram-panel.baseline .diagram-node.done::before {
+            background: #64748b;
+            box-shadow: 0 0 0 2px #94a3b8, 0 0 24px rgba(100, 116, 139, 0.38);
         }
         .diagram-panel.aware .diagram-node.current {
+            background: linear-gradient(180deg, #ffffff, #ecfdf5);
             border-color: #12824c;
-            box-shadow: 0 0 0 4px rgba(18, 130, 76, 0.18), 0 18px 40px rgba(15, 23, 42, 0.14);
+            box-shadow: 0 0 0 6px rgba(18, 130, 76, 0.18), 0 24px 52px rgba(15, 23, 42, 0.18);
+        }
+        .diagram-panel.aware .diagram-node.current::before,
+        .diagram-panel.aware .diagram-node.done::before {
+            background: #10b981;
+            box-shadow: 0 0 0 2px #86efac, 0 0 24px rgba(16, 185, 129, 0.38);
         }
         .diagram-node-label {
             color: #6b7788;
-            font-size: 0.58rem;
+            font-size: 0.64rem;
             font-weight: 950;
             letter-spacing: 0.08em;
             text-transform: uppercase;
         }
         .diagram-node-title {
             color: #0f172a;
-            font-size: 0.9rem;
+            font-size: 1.06rem;
             font-weight: 950;
             line-height: 1.1;
-            margin-top: 3px;
+            margin-top: 5px;
         }
         .diagram-node-copy {
             color: #5f6f84;
-            font-size: 0.66rem;
-            font-weight: 800;
-            line-height: 1.2;
-            margin-top: 4px;
+            font-size: 0.76rem;
+            font-weight: 850;
+            line-height: 1.28;
+            margin-top: 6px;
         }
         .diagram-score {
             color: #0f172a;
-            font-size: 1.42rem;
+            font-size: 1.85rem;
             font-weight: 950;
             line-height: 1;
-            margin-top: 4px;
+            margin-top: 8px;
         }
         .diagram-lift {
             background: #ecfdf5;
@@ -2017,16 +2044,16 @@ def apply_theme() -> None:
         }
         .diagram-link {
             fill: none;
-            opacity: 0.16;
+            opacity: 0.28;
             stroke: #b4c0cf;
             stroke-linecap: round;
-            stroke-width: 2.5;
+            stroke-width: 4;
             transition: opacity 220ms ease;
         }
         .diagram-link.active {
             animation: link-draw 900ms ease-out both, link-flow 1.8s ease-in-out infinite 900ms;
             opacity: 1;
-            stroke-dasharray: 8 8;
+            stroke-dasharray: 12 10;
         }
         .diagram-panel.baseline .diagram-link.active {
             stroke: #64748b;
@@ -2035,7 +2062,7 @@ def apply_theme() -> None:
             stroke: #12824c;
         }
         .diagram-link.new-score {
-            stroke-width: 4;
+            stroke-width: 6;
         }
         @keyframes diagram-pop {
             0% { opacity: 0; transform: translate(-50%, -50%) scale(.86); }
@@ -2668,17 +2695,17 @@ def apply_theme() -> None:
                 grid-template-columns: 1fr;
             }
             .diagram-panel {
-                min-height: 780px;
+                min-height: 980px;
             }
             .diagram-panel + .diagram-panel {
                 border-left: 0;
                 border-top: 1px solid #d8e1ec;
             }
             .diagram-node {
-                width: 148px;
+                width: 168px;
             }
             .diagram-node.wide {
-                width: 180px;
+                width: 210px;
             }
             .model-outcome {
                 text-align: left;
@@ -3440,13 +3467,13 @@ def render_case_study_tab() -> None:
     smart_width = int(round(smart.score * 100))
     threshold_width = int(round(baseline.threshold * 100))
     walkthrough_steps = [
-        ("Raw tokens", "The baseline reads every token as plain text."),
-        ("Surface score", "The baseline combines spelling, shared words, order, and sound."),
-        ("Baseline call", f"{base_score} is below the {threshold} cutoff, so baseline says no match."),
-        ("Name roles", "The origin-aware matcher tags given name, marker, particle, and family token."),
-        ("Marker fold", "It treats ibn and b. as equivalent patronymic markers."),
-        ("Role alignment", "It compares Omar/Umar and Khattab/Khattab in the right roles."),
-        ("Final lift", f"The score moves from {base_score} to {smart_score}, changing the call to match."),
+        ("Plain-text read", "Baseline normalizes both names and turns every word into ordinary text tokens."),
+        ("Generic similarity", "Baseline scores spelling, sound, shared words, and word order without knowing name roles."),
+        ("Baseline call", f"Baseline stops at {base_score}, below the {threshold} match cutoff."),
+        ("Role detection", "Origin-aware matcher labels each token as given name, marker, particle, or family name."),
+        ("Marker folding", "It folds ibn and b. as the same patronymic marker pattern, and treats al as a family-name particle."),
+        ("Role alignment", "It compares like roles: given name to given name, family name to family name, marker to marker."),
+        ("Final lift", f"That structure evidence raises the score from {base_score} to {smart_score} and changes the call to match."),
     ]
     step_key = "case_manual_step"
     st.session_state.setdefault(step_key, 0)
@@ -3462,16 +3489,16 @@ def render_case_study_tab() -> None:
     def edge_state(index: int) -> str:
         return "moving-edge active" if current_step >= index else "moving-edge"
     live_note = walkthrough_steps[current_step][1]
-    baseline_outcome_score = base_score if current_step >= 2 else "..."
+    baseline_outcome_score = base_score if current_step >= 2 else "--"
     baseline_outcome_call = decision_label(baseline.decision) if current_step >= 2 else "waiting"
     baseline_outcome_class = "no" if current_step >= 2 else "wait"
-    aware_outcome_score = smart_score if current_step >= 6 else base_score if current_step >= 3 else "..."
+    aware_outcome_score = smart_score if current_step >= 6 else base_score if current_step >= 3 else "--"
     aware_outcome_call = decision_label(smart.decision) if current_step >= 6 else "checking" if current_step >= 3 else "waiting"
     aware_outcome_class = "yes" if current_step >= 6 else "wait"
     baseline_final_score = base_score if current_step >= 2 else "--"
     aware_start_score = base_score if current_step >= 6 else "--"
     aware_final_score = smart_score if current_step >= 6 else "--"
-    baseline_new_score_text = "same score" if current_step >= 2 else "waiting"
+    baseline_new_score_text = "keeps raw score" if current_step >= 2 else "waiting"
     aware_lift_text = f"+{lift:.2f} lift" if current_step >= 6 else "waiting"
 
     def diagram_node(
@@ -3523,20 +3550,20 @@ def render_case_study_tab() -> None:
                     </div>
                     <div class="model-diagram">
                         <svg class="diagram-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                            {diagram_link(0, "M22 12 C22 18 22 21 22 26")}
-                            {diagram_link(0, "M78 12 C78 18 78 21 78 26")}
-                            {diagram_link(1, "M22 38 C22 48 38 49 50 55")}
-                            {diagram_link(1, "M78 38 C78 48 62 49 50 55")}
-                            {diagram_link(2, "M50 62 C50 70 35 70 32 76")}
-                            {diagram_link(2, "M32 82 C42 86 58 86 68 80", "new-score")}
+                            {diagram_link(0, "M22 10 C22 17 22 21 22 26")}
+                            {diagram_link(0, "M78 10 C78 17 78 21 78 26")}
+                            {diagram_link(1, "M22 38 C24 50 39 52 50 56")}
+                            {diagram_link(1, "M78 38 C76 50 61 52 50 56")}
+                            {diagram_link(2, "M50 63 C50 72 37 74 32 78")}
+                            {diagram_link(2, "M32 84 C43 89 58 89 70 84", "new-score")}
                         </svg>
-                        {diagram_node(0, "Name 1", name_a, "Read as raw text", 22, 11, "small")}
-                        {diagram_node(0, "Name 2", name_b, "Read as raw text", 78, 11, "small")}
-                        {diagram_node(0, "Tokens", "Plain tokens", "omar · ibn · al · khattab", 22, 31, "small")}
-                        {diagram_node(0, "Tokens", "Plain tokens", "umar · b · khattab", 78, 31, "small")}
-                        {diagram_node(1, "Compare", "Similarity", "spelling + sound + overlap", 50, 56, "wide")}
-                        {diagram_node(2, "Old score", "Surface score", f"below {threshold}", 32, 80, "score", f'<div class="diagram-score">{baseline_final_score}</div>')}
-                        {diagram_node(2, "New score", "No adjustment", baseline_new_score_text, 70, 80, "score", f'<div class="diagram-score">{baseline_final_score}</div>')}
+                        {diagram_node(0, "Name 1", name_a, "Normalize letters only", 22, 10, "small")}
+                        {diagram_node(0, "Name 2", name_b, "No marker or role detection", 78, 10, "small")}
+                        {diagram_node(0, "Tokens", "Plain text tokens", "keeps ibn + al as ordinary words", 22, 31, "small")}
+                        {diagram_node(0, "Tokens", "Plain text tokens", "keeps b. as ordinary text", 78, 31, "small")}
+                        {diagram_node(1, "Compare", "Generic similarity", "spelling, sound, overlap, word order", 50, 58, "wide")}
+                        {diagram_node(2, "Score", "Raw score", f"{base_score} is below cutoff {threshold}", 32, 82, "score", f'<div class="diagram-score">{baseline_final_score}</div>')}
+                        {diagram_node(2, "Call", "Baseline decision", baseline_new_score_text, 70, 82, "score", f'<div class="diagram-score">{baseline_final_score}</div>')}
                     </div>
                 </section>
 
@@ -3554,22 +3581,22 @@ def render_case_study_tab() -> None:
                     </div>
                     <div class="model-diagram">
                         <svg class="diagram-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                            {diagram_link(3, "M22 12 C22 18 22 21 22 26")}
-                            {diagram_link(3, "M78 12 C78 18 78 21 78 26")}
-                            {diagram_link(4, "M22 38 C25 48 42 47 50 50")}
-                            {diagram_link(4, "M78 38 C75 48 58 47 50 50")}
-                            {diagram_link(5, "M50 57 C50 61 50 63 50 66")}
-                            {diagram_link(6, "M50 72 C49 79 39 80 34 84")}
-                            {diagram_link(6, "M34 88 C45 93 59 92 69 86", "new-score")}
+                            {diagram_link(3, "M22 10 C22 17 22 21 22 26")}
+                            {diagram_link(3, "M78 10 C78 17 78 21 78 26")}
+                            {diagram_link(4, "M22 38 C24 48 41 49 50 51")}
+                            {diagram_link(4, "M78 38 C76 48 59 49 50 51")}
+                            {diagram_link(5, "M50 58 C50 63 50 66 50 70")}
+                            {diagram_link(6, "M50 76 C49 82 40 83 34 87")}
+                            {diagram_link(6, "M34 91 C45 96 59 95 72 89", "new-score")}
                         </svg>
-                        {diagram_node(3, "Name 1", name_a, "Split into name roles", 22, 11, "small")}
-                        {diagram_node(3, "Name 2", name_b, "Split into name roles", 78, 11, "small")}
-                        {diagram_node(3, "Roles", "Name 1 roles", "given · marker · particle · family", 22, 31, "small")}
-                        {diagram_node(3, "Roles", "Name 2 roles", "given · marker · family", 78, 31, "small")}
-                        {diagram_node(4, "Rule", "Marker fold", "ibn maps to b. · al is folded", 50, 52, "wide")}
-                        {diagram_node(5, "Compare", "Alignment", "Omar ~ Umar · Khattab = Khattab", 50, 68, "wide")}
-                        {diagram_node(6, "Old score", "Baseline score", "before convention rule", 34, 88, "score", f'<div class="diagram-score">{aware_start_score}</div>')}
-                        {diagram_node(6, "New score", "Aware score", "after role evidence", 72, 88, "score", f'<div class="diagram-score">{aware_final_score}</div><div class="diagram-lift">{aware_lift_text}</div>')}
+                        {diagram_node(3, "Name 1", name_a, "Detect given / marker / family roles", 22, 10, "small")}
+                        {diagram_node(3, "Name 2", name_b, "Detect abbreviation and family role", 78, 10, "small")}
+                        {diagram_node(3, "Roles", "Name 1 roles", "Omar=given, ibn=marker, al=particle, Khattab=family", 22, 31, "small")}
+                        {diagram_node(3, "Roles", "Name 2 roles", "Umar=given, b.=marker, Khattab=family", 78, 31, "small")}
+                        {diagram_node(4, "Rule", "Fold patronymic marker", "ibn and b. mean the same name-structure pattern", 50, 54, "wide")}
+                        {diagram_node(5, "Compare", "Role alignment", "given-to-given, marker-to-marker, family-to-family", 50, 72, "wide")}
+                        {diagram_node(6, "Start", "Baseline score", "same starting score before name rules", 34, 91, "score", f'<div class="diagram-score">{aware_start_score}</div>')}
+                        {diagram_node(6, "Lift", "Adjusted score", "structure evidence raises the score", 72, 91, "score", f'<div class="diagram-score">{aware_final_score}</div><div class="diagram-lift">{aware_lift_text}</div>')}
                     </div>
                 </section>
             </div>

@@ -1773,42 +1773,32 @@ def apply_theme() -> None:
             text-align: center;
             white-space: nowrap;
         }
-        .case-step-strip {
-            align-items: center;
-            background: rgba(255, 255, 255, 0.82);
-            border: 1px solid #dbe5f0;
-            border-radius: 20px;
-            display: grid;
-            gap: 10px;
-            grid-template-columns: repeat(7, minmax(0, 1fr));
-            margin-bottom: 12px;
-            padding: 10px;
+        .case-control-note {
+            color: #64748b;
+            font-size: 0.68rem;
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            margin-bottom: 8px;
+            text-align: center;
+            text-transform: uppercase;
         }
-        .case-step-pill {
-            background: #f8fafc;
+        .case-step-status {
+            background: #ffffff;
             border: 1px solid #dbe5f0;
             border-radius: 16px;
-            color: #64748b;
-            font-size: 0.72rem;
-            font-weight: 950;
-            line-height: 1.15;
-            min-height: 54px;
-            padding: 9px;
+            color: #0f172a;
+            font-size: 0.8rem;
+            font-weight: 900;
+            line-height: 1.3;
+            margin: 14px auto 12px;
+            max-width: 560px;
+            padding: 10px 14px;
+            text-align: center;
         }
-        .case-step-pill.done {
-            background: #ecfdf5;
-            border-color: #bbf7d0;
-            color: #047857;
-        }
-        .case-step-pill.current {
-            background: #e0f2fe;
-            border-color: #55c7f7;
-            box-shadow: 0 10px 24px rgba(85, 199, 247, 0.22);
-            color: #075985;
-        }
-        .case-step-number {
+        .case-step-status strong {
+            color: #0891b2;
             display: block;
-            font-size: 0.62rem;
+            font-size: 0.68rem;
             letter-spacing: 0.08em;
             margin-bottom: 4px;
             text-transform: uppercase;
@@ -2635,7 +2625,6 @@ def apply_theme() -> None:
             }
             .case-stage-hero,
             .case-pair-ribbon,
-            .case-step-strip,
             .diagram-split,
             .model-split,
             .tree-row,
@@ -3428,20 +3417,6 @@ def render_case_study_tab() -> None:
     st.session_state.setdefault(step_key, 0)
     current_step = int(st.session_state[step_key])
 
-    control_cols = st.columns([1, 1, 1, 5], gap="small")
-    with control_cols[0]:
-        if st.button("Previous", key="case_previous_step", width="stretch", disabled=current_step == 0):
-            st.session_state[step_key] = max(0, current_step - 1)
-            st.rerun()
-    with control_cols[1]:
-        if st.button("Next step", key="case_next_step", width="stretch", disabled=current_step == len(walkthrough_steps) - 1):
-            st.session_state[step_key] = min(len(walkthrough_steps) - 1, current_step + 1)
-            st.rerun()
-    with control_cols[2]:
-        if st.button("Reset", key="case_reset_step", width="stretch"):
-            st.session_state[step_key] = 0
-            st.rerun()
-
     def step_state(index: int) -> str:
         if current_step == index:
             return "current"
@@ -3451,18 +3426,6 @@ def render_case_study_tab() -> None:
 
     def edge_state(index: int) -> str:
         return "moving-edge active" if current_step >= index else "moving-edge"
-
-    def shown_width(width: int, index: int) -> int:
-        return width if current_step >= index else 0
-
-    def step_pill_html(index: int, title: str) -> str:
-        return (
-            f'<div class="case-step-pill {step_state(index)}">'
-            f'<span class="case-step-number">Step {index + 1}</span>'
-            f"{escape(title)}</div>"
-        )
-
-    step_strip = "".join(step_pill_html(index, title) for index, (title, _) in enumerate(walkthrough_steps))
     live_note = walkthrough_steps[current_step][1]
     baseline_outcome_score = base_score if current_step >= 2 else "..."
     baseline_outcome_call = decision_label(baseline.decision) if current_step >= 2 else "waiting"
@@ -3515,20 +3478,10 @@ def render_case_study_tab() -> None:
                 </div>
                 <div class="case-stage-badge">Name structure only · no identity inference</div>
             </div>
-
-            <div class="case-pair-ribbon">
-                <div class="case-pair-card">
-                    <div class="case-pair-label">Record A</div>
-                    <div class="case-pair-value">{escape(name_a)}</div>
-                </div>
-                <div class="case-pair-question">same person?</div>
-                <div class="case-pair-card">
-                    <div class="case-pair-label">Record B</div>
-                    <div class="case-pair-value">{escape(name_b)}</div>
-                </div>
+            <div class="case-step-status">
+                <strong>Step {current_step + 1} of {len(walkthrough_steps)}</strong>
+                {escape(walkthrough_steps[current_step][0])}
             </div>
-
-            <div class="case-step-strip">{step_strip}</div>
             <div class="case-live-note">Now showing: {escape(live_note)}</div>
 
             <div class="diagram-split">
@@ -3599,10 +3552,43 @@ def render_case_study_tab() -> None:
         </div>
         """,
     ).strip().replace("\n\n", "\n")
-    st.markdown(
-        case_html,
-        unsafe_allow_html=True,
-    )
+    pair_cols = st.columns([4, 1.6, 4], gap="small")
+    with pair_cols[0]:
+        st.markdown(
+            f"""
+            <div class="case-pair-card">
+                <div class="case-pair-label">Name 1</div>
+                <div class="case-pair-value">{escape(name_a)}</div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+    with pair_cols[1]:
+        st.markdown('<div class="case-control-note">Both models move together</div>', unsafe_allow_html=True)
+        if st.button("Next step", key="case_next_step", width="stretch", disabled=current_step == len(walkthrough_steps) - 1):
+            st.session_state[step_key] = min(len(walkthrough_steps) - 1, current_step + 1)
+            st.rerun()
+        mini_cols = st.columns(2, gap="small")
+        with mini_cols[0]:
+            if st.button("Back", key="case_previous_step", width="stretch", disabled=current_step == 0):
+                st.session_state[step_key] = max(0, current_step - 1)
+                st.rerun()
+        with mini_cols[1]:
+            if st.button("Reset", key="case_reset_step", width="stretch"):
+                st.session_state[step_key] = 0
+                st.rerun()
+    with pair_cols[2]:
+        st.markdown(
+            f"""
+            <div class="case-pair-card">
+                <div class="case-pair-label">Name 2</div>
+                <div class="case-pair-value">{escape(name_b)}</div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+    st.markdown(case_html, unsafe_allow_html=True)
 
 
 NAV_ITEMS = {

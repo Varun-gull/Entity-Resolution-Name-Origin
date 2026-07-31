@@ -1,0 +1,8 @@
+README.md
+docs/naming_convention_taxonomy.md
+docs/week6_evaluation_report.md
+docs/week7_llm_tiebreaker_report.md
+docs/public_data_source_plan.md
+docs/holdout_evaluation_report.md
+src/name_origin/*.py files inspected from the current worktree
+Local Streamlit screenshots captured from http://localhost:8701

@@ -8,3 +8,4 @@ __pycache__/
 *.log
 logs/
 .Rhistory
+deck_build/node_modules/

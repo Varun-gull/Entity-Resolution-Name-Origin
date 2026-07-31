@@ -1,0 +1,795 @@
+{
+  "schema": "openai.presentation.layout/v4",
+  "unit": "px",
+  "slide": {
+    "aid": "sl/n0dldz",
+    "id": "n0dldz",
+    "slide": 11,
+    "layoutId": "f40c321e-7ab6-4273-aaba-955dadbaa08f",
+    "layoutName": "Title Slide",
+    "layoutType": "title",
+    "masterLayoutId": "913835ee-0a79-42ed-96a5-fe3dbe94b94f",
+    "masterLayoutName": "Master",
+    "backgroundColor": "#FFFFFF",
+    "frame": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "theme": {
+    "colorSchemeName": "ChatGPT",
+    "colors": {
+      "accent1": "#156082",
+      "accent2": "#E97132",
+      "accent3": "#196B24",
+      "accent4": "#0F9ED5",
+      "accent5": "#A02B93",
+      "accent6": "#4EA72E",
+      "bg1": "#FFFFFF",
+      "bg2": "#000000",
+      "tx1": "#1F1F1F",
+      "tx2": "#FFFFFF",
+      "dk1": "#000000",
+      "lt1": "#FFFFFF",
+      "dk2": "#0E2841",
+      "lt2": "#E8E8E8",
+      "hlink": "#467886",
+      "folHlink": "#96607D"
+    },
+    "typefaces": [
+      "+mn-lt"
+    ]
+  },
+  "inheritedLayers": [
+    {
+      "scope": "layout",
+      "id": "f40c321e-7ab6-4273-aaba-955dadbaa08f",
+      "name": "Title Slide",
+      "type": "title",
+      "parentLayoutId": "913835ee-0a79-42ed-96a5-fe3dbe94b94f",
+      "elements": []
+    },
+    {
+      "scope": "master",
+      "id": "913835ee-0a79-42ed-96a5-fe3dbe94b94f",
+      "name": "Master",
+      "type": "master",
+      "elements": []
+    }
+  ],
+  "elements": [
+    {
+      "order": 1,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/qpov650f",
+      "id": "1",
+      "bbox": [
+        64,
+        54,
+        880,
+        92
+      ],
+      "geometry": "rect",
+      "text": "Appendix: implementation reference",
+      "textPreview": "Appendix: implementation reference",
+      "resolvedFontSize": 40,
+      "resolvedTextStyle": {
+        "fontSize": 40,
+        "typeface": "+mn-lt",
+        "color": "#0F172A",
+        "bold": true,
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Appendix: implementation reference"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Appendix: implementation reference",
+          "resolvedTextStyle": {
+            "fontSize": 40,
+            "color": "#0F172A",
+            "bold": true,
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Appendix: implementation reference",
+              "fontSize": 40,
+              "color": "#0F172A",
+              "bold": true,
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 2,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/dsfe1kz6",
+      "id": "2",
+      "bbox": [
+        66,
+        152,
+        920,
+        44
+      ],
+      "geometry": "rect",
+      "text": "This slide is not intended for presentation; it is here for follow-up questions.",
+      "textPreview": "This slide is not intended for presentation; it is here for follow-up questions.",
+      "resolvedFontSize": 18,
+      "resolvedTextStyle": {
+        "fontSize": 18,
+        "typeface": "+mn-lt",
+        "color": "#64748B",
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "This slide is not intended for presentation; it is here for follow-up questions."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "This slide is not intended for presentation; it is here for follow-up questions.",
+          "resolvedTextStyle": {
+            "fontSize": 18,
+            "color": "#64748B",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "This slide is not intended for presentation; it is here for follow-up questions.",
+              "fontSize": 18,
+              "color": "#64748B",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 3,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/sr6x8fil",
+      "id": "3",
+      "bbox": [
+        1010,
+        58,
+        205,
+        28
+      ],
+      "geometry": "rect",
+      "text": "Name Origin Intelligence",
+      "textPreview": "Name Origin Intelligence",
+      "resolvedFontSize": 14,
+      "resolvedTextStyle": {
+        "fontSize": 14,
+        "typeface": "+mn-lt",
+        "color": "#94A3B8",
+        "bold": true,
+        "alignment": "right",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Name Origin Intelligence"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Name Origin Intelligence",
+          "resolvedTextStyle": {
+            "fontSize": 14,
+            "color": "#94A3B8",
+            "bold": true,
+            "alignment": "right"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Name Origin Intelligence",
+              "fontSize": 14,
+              "color": "#94A3B8",
+              "bold": true,
+              "alignment": "right"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 4,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/32dwvq1o",
+      "id": "4",
+      "bbox": [
+        64,
+        206,
+        1152,
+        1
+      ],
+      "geometry": "rect",
+      "fillColor": "#D8E1EC",
+      "lineColor": "#D8E1EC",
+      "lineWidth": 0
+    },
+    {
+      "order": 5,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/i14v250j",
+      "id": "5",
+      "bbox": [
+        78,
+        220,
+        514,
+        320
+      ],
+      "geometry": "roundRect",
+      "fillColor": "#F1F5F9",
+      "lineColor": "#D8E1EC",
+      "lineWidth": 1
+    },
+    {
+      "order": 6,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/5ovex0ju",
+      "id": "6",
+      "bbox": [
+        108,
+        250,
+        420,
+        30
+      ],
+      "geometry": "rect",
+      "text": "Core files",
+      "textPreview": "Core files",
+      "resolvedFontSize": 25,
+      "resolvedTextStyle": {
+        "fontSize": 25,
+        "typeface": "+mn-lt",
+        "color": "#0F172A",
+        "bold": true,
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Core files"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Core files",
+          "resolvedTextStyle": {
+            "fontSize": 25,
+            "color": "#0F172A",
+            "bold": true,
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Core files",
+              "fontSize": 25,
+              "color": "#0F172A",
+              "bold": true,
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 7,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/4nmd4vi9",
+      "id": "7",
+      "bbox": [
+        108,
+        300,
+        430,
+        155
+      ],
+      "geometry": "rect",
+      "text": "src/name_origin/baseline_matcher.py\nsrc/name_origin/convention_detector.py\nsrc/name_origin/convention_aware_matcher.py\nsrc/name_origin/llm_tiebreaker.py\napp.py",
+      "textPreview": "src/name_origin/baseline_matcher.py | src/name_origin/convention_detector.py | src/name_origin/convention_aware_matcher.py | src/name_ori...",
+      "resolvedFontSize": 18,
+      "resolvedTextStyle": {
+        "fontSize": 18,
+        "typeface": "+mn-lt",
+        "color": "#334155",
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 5,
+        "lines": [
+          {
+            "index": 1,
+            "text": "src/name_origin/baseline_matcher.py"
+          },
+          {
+            "index": 2,
+            "text": "src/name_origin/convention_detector.py"
+          },
+          {
+            "index": 3,
+            "text": "src/name_origin/convention_aware_matcher.py"
+          },
+          {
+            "index": 4,
+            "text": "src/name_origin/llm_tiebreaker.py"
+          },
+          {
+            "index": 5,
+            "text": "app.py"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "src/name_origin/baseline_matcher.py",
+          "resolvedTextStyle": {
+            "fontSize": 18,
+            "color": "#334155",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "src/name_origin/baseline_matcher.py",
+              "fontSize": 18,
+              "color": "#334155",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 2,
+          "text": "src/name_origin/convention_detector.py",
+          "resolvedTextStyle": {
+            "fontSize": 18,
+            "color": "#334155",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "src/name_origin/convention_detector.py",
+              "fontSize": 18,
+              "color": "#334155",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 3,
+          "text": "src/name_origin/convention_aware_matcher.py",
+          "resolvedTextStyle": {
+            "fontSize": 18,
+            "color": "#334155",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "src/name_origin/convention_aware_matcher.py",
+              "fontSize": 18,
+              "color": "#334155",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 4,
+          "text": "src/name_origin/llm_tiebreaker.py",
+          "resolvedTextStyle": {
+            "fontSize": 18,
+            "color": "#334155",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "src/name_origin/llm_tiebreaker.py",
+              "fontSize": 18,
+              "color": "#334155",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 5,
+          "text": "app.py",
+          "resolvedTextStyle": {
+            "fontSize": 18,
+            "color": "#334155",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "app.py",
+              "fontSize": 18,
+              "color": "#334155",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 8,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/nihw7uh8",
+      "id": "8",
+      "bbox": [
+        660,
+        220,
+        514,
+        320
+      ],
+      "geometry": "roundRect",
+      "fillColor": "#EAF7FF",
+      "lineColor": "#CBEAFE",
+      "lineWidth": 1
+    },
+    {
+      "order": 9,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/2x8fep0n",
+      "id": "9",
+      "bbox": [
+        690,
+        250,
+        420,
+        30
+      ],
+      "geometry": "rect",
+      "text": "Useful commands",
+      "textPreview": "Useful commands",
+      "resolvedFontSize": 25,
+      "resolvedTextStyle": {
+        "fontSize": 25,
+        "typeface": "+mn-lt",
+        "color": "#0F172A",
+        "bold": true,
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Useful commands"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Useful commands",
+          "resolvedTextStyle": {
+            "fontSize": 25,
+            "color": "#0F172A",
+            "bold": true,
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Useful commands",
+              "fontSize": 25,
+              "color": "#0F172A",
+              "bold": true,
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 10,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/8jut8r2p",
+      "id": "10",
+      "bbox": [
+        690,
+        300,
+        430,
+        175
+      ],
+      "geometry": "rect",
+      "text": "python3 -m src.name_origin.evaluate_week6\npython3 -m src.name_origin.evaluate_holdout\npython3 -m src.name_origin.evaluate_week7\npython3 -m unittest discover tests\npython3 -m streamlit run app.py --server.port 8701",
+      "textPreview": "python3 -m src.name_origin.evaluate_week6 | python3 -m src.name_origin.evaluate_holdout | python3 -m src.name_origin.evaluate_week7 | pyt...",
+      "resolvedFontSize": 17,
+      "resolvedTextStyle": {
+        "fontSize": 17,
+        "typeface": "+mn-lt",
+        "color": "#334155",
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 5,
+        "lines": [
+          {
+            "index": 1,
+            "text": "python3 -m src.name_origin.evaluate_week6"
+          },
+          {
+            "index": 2,
+            "text": "python3 -m src.name_origin.evaluate_holdout"
+          },
+          {
+            "index": 3,
+            "text": "python3 -m src.name_origin.evaluate_week7"
+          },
+          {
+            "index": 4,
+            "text": "python3 -m unittest discover tests"
+          },
+          {
+            "index": 5,
+            "text": "python3 -m streamlit run app.py --server.port 8701"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "python3 -m src.name_origin.evaluate_week6",
+          "resolvedTextStyle": {
+            "fontSize": 17,
+            "color": "#334155",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "python3 -m src.name_origin.evaluate_week6",
+              "fontSize": 17,
+              "color": "#334155",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 2,
+          "text": "python3 -m src.name_origin.evaluate_holdout",
+          "resolvedTextStyle": {
+            "fontSize": 17,
+            "color": "#334155",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "python3 -m src.name_origin.evaluate_holdout",
+              "fontSize": 17,
+              "color": "#334155",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 3,
+          "text": "python3 -m src.name_origin.evaluate_week7",
+          "resolvedTextStyle": {
+            "fontSize": 17,
+            "color": "#334155",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "python3 -m src.name_origin.evaluate_week7",
+              "fontSize": 17,
+              "color": "#334155",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 4,
+          "text": "python3 -m unittest discover tests",
+          "resolvedTextStyle": {
+            "fontSize": 17,
+            "color": "#334155",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "python3 -m unittest discover tests",
+              "fontSize": 17,
+              "color": "#334155",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 5,
+          "text": "python3 -m streamlit run app.py --server.port 8701",
+          "resolvedTextStyle": {
+            "fontSize": 17,
+            "color": "#334155",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "python3 -m streamlit run app.py --server.port 8701",
+              "fontSize": 17,
+              "color": "#334155",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 11,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/9k3u1w3a",
+      "id": "11",
+      "bbox": [
+        82,
+        590,
+        950,
+        32
+      ],
+      "geometry": "rect",
+      "text": "Exact metrics: Week 6 synthetic F1 0.63 -> 0.81; real slice F1 0.77 -> 0.95.",
+      "textPreview": "Exact metrics: Week 6 synthetic F1 0.63 -> 0.81; real slice F1 0.77 -> 0.95.",
+      "resolvedFontSize": 18,
+      "resolvedTextStyle": {
+        "fontSize": 18,
+        "typeface": "+mn-lt",
+        "color": "#0F172A",
+        "bold": true,
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Exact metrics: Week 6 synthetic F1 0.63 -> 0.81; real slice F1 0.77 -> 0.95."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Exact metrics: Week 6 synthetic F1 0.63 -> 0.81; real slice F1 0.77 -> 0.95.",
+          "resolvedTextStyle": {
+            "fontSize": 18,
+            "color": "#0F172A",
+            "bold": true,
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Exact metrics: Week 6 synthetic F1 0.63 -> 0.81; real slice F1 0.77 -> 0.95.",
+              "fontSize": 18,
+              "color": "#0F172A",
+              "bold": true,
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    }
+  ],
+  "composeRuns": []
+}

@@ -22,29 +22,34 @@ from src.name_origin.name_frequency_priors import describe_prior
 
 
 EXAMPLES = {
-    "Baseline miss: nickname variant": (
-        "Robert Smith",
-        "Bob Smith",
-        "Baseline under-scores because Robert and Bob look different. The origin-aware matcher recognizes the nickname relationship and recovers the match.",
+    "Baseline miss: Middle Eastern structure": (
+        "Omar ibn al Khattab",
+        "Umar b. Khattab",
+        "Baseline stays under the match cutoff because the words look different. The origin-aware matcher folds ibn/b. and the al particle, then recovers the match.",
     ),
-    "Baseline miss: initials expanded": (
-        "S. Raman",
-        "Sundar Raman",
-        "Baseline is just below the match threshold because S. is short. The origin-aware matcher expands the initial pattern and recovers the match.",
+    "Baseline miss: South Indian initials": (
+        "C. V. Raman",
+        "Chandrasekhara Venkata Raman",
+        "Baseline under-scores because two name parts are initials. The origin-aware matcher treats C. and V. as initials for the fuller given-name parts.",
     ),
-    "Baseline miss: cross-script transliteration": (
-        "Michael Jackson",
-        "Майкл Джексон",
-        "Baseline misses the match because the scripts differ. The origin-aware matcher checks transliteration aliases and recovers the match.",
+    "Baseline miss: Slavic patronymic initials": (
+        "Sergei Ivanovich Petrov",
+        "S. I. Petrov",
+        "Baseline misses the abbreviated form. The origin-aware matcher aligns the given name, patronymic initial, and surname.",
     ),
-    "Baseline false match: shared surname": (
-        "John Smith",
-        "Jane Smith",
-        "Baseline over-trusts the shared surname Smith. The origin-aware matcher checks the given-name role and catches the false match.",
+    "Baseline miss: public nickname": (
+        "Thomas Alan Moore",
+        "Tom Moore",
+        "Baseline stays low because Tom and Thomas look different. The origin-aware matcher uses the public nickname table and recovers the match.",
+    ),
+    "Baseline miss: Arabic cross-script": (
+        "Omar Sharif",
+        "عمر الشريف",
+        "Baseline cannot compare the Latin and Arabic scripts well. The origin-aware matcher checks a transliteration alias and recovers the match.",
     ),
     "Cultural awareness examples": (
-        "Aisha bint Khalid",
-        "Aisha b. Khalid",
+        "Omar ibn al Khattab",
+        "Umar b. Khattab",
         "Shows a collection of cultural/name-origin examples where patronymic markers, initials, romanization variants, and token roles change the score.",
     ),
 }
@@ -59,74 +64,60 @@ PATRONYMIC_MARKERS = {"bin", "ibn", "bint", "bt"}
 NICKNAME_PAIRS = NICKNAMES
 CULTURAL_AWARENESS_EXAMPLES = [
     (
-        "Middle Eastern: patronymic marker folded",
-        "Aisha bint Khalid",
-        "Aisha b. Khalid",
+        "Middle Eastern: patronymic marker plus particle",
+        "Omar ibn al Khattab",
+        "Umar b. Khattab",
         True,
-        "The matcher recognizes bint and b. as equivalent patronymic markers instead of treating the abbreviation as ordinary text noise.",
+        "The matcher folds ibn and b. as the same patronymic marker, treats al as a surname particle, and raises the pair across the cutoff.",
     ),
     (
-        "Middle Eastern: patronymic marker variant",
-        "Mohammed bin Salman",
-        "Mohamed b. Salman",
+        "Arabic cross-script: public transliteration",
+        "Omar Sharif",
+        "عمر الشريف",
         True,
-        "The matcher reads bin and b. as the same marker role, then compares the surrounding name tokens directly.",
+        "The matcher uses a transliteration alias instead of comparing Arabic and Latin characters directly.",
     ),
     (
-        "Spanish: compound surname initial",
+        "Arabic cross-script: literary name",
+        "Naguib Mahfouz",
+        "نجيب محفوظ",
+        True,
+        "The matcher recognizes the public cross-script alias and recovers the match that the baseline misses.",
+    ),
+    (
+        "South Indian: two initials expanded",
+        "C. V. Raman",
+        "Chandrasekhara Venkata Raman",
+        True,
+        "The matcher treats C. and V. as initials for longer name parts, then checks that Raman still lines up.",
+    ),
+    (
+        "South Indian: abbreviated given-name chain",
+        "P. V. Sindhu",
+        "Pusarla Venkata Sindhu",
+        True,
+        "The matcher expands the two initials before comparing the shared final name.",
+    ),
+    (
+        "Slavic: patronymic initials",
+        "Sergei Ivanovich Petrov",
+        "S. I. Petrov",
+        True,
+        "The matcher reads S. I. as initials for the given name and patronymic middle name.",
+    ),
+    (
+        "Asian cross-script: romanized Chinese label",
+        "Narendra Modi",
+        "纳伦德拉·莫迪",
+        True,
+        "The matcher uses a cross-script alias so the same public name can match across scripts.",
+    ),
+    (
+        "Spanish: compound surname explained",
         "Lucia Moreno Castro",
         "Lucia M. Castro",
         True,
-        "The matcher treats M. as an abbreviation inside a compound surname pattern instead of dropping the middle surname signal.",
-    ),
-    (
-        "Hispanic: second surname dropped",
-        "Maria Garcia Lopez",
-        "Maria Garcia",
-        True,
-        "The matcher recognizes a compound surname pattern and treats the shorter record as a plausible partial form, not a totally different name.",
-    ),
-    (
-        "Arabic particle: article folded",
-        "Ahmed al Fayed",
-        "Ahmed Fayed",
-        True,
-        "The matcher treats al as a surname particle, so the missing article adds evidence instead of creating confusion.",
-    ),
-    (
-        "East Asian: family-name-first order",
-        "Kim Min Jun",
-        "Min Jun Kim",
-        True,
-        "The matcher checks whether the family name appears first in one record and last in another before judging the order difference.",
-    ),
-    (
-        "Asian: romanization variant recovered",
-        "Hsiao Ming",
-        "Xiao Ming",
-        True,
-        "The matcher normalizes known romanization variants so Hsiao/Xiao is treated as a plausible same-name spelling.",
-    ),
-    (
-        "South Indian: initial expanded",
-        "S. Raman",
-        "Sundar Raman",
-        True,
-        "The matcher treats S. as evidence for Sundar when the surname token also lines up, recovering a true match that the baseline misses.",
-    ),
-    (
-        "Slavic: patronymic middle name optional",
-        "Ivan Petrovich Sokolov",
-        "Ivan Sokolov",
-        True,
-        "The matcher recognizes the middle patronymic as a name-role token that may be present in one source and omitted in another.",
-    ),
-    (
-        "Asian: similar given-name separated",
-        "Wang Fang",
-        "Wang Fei",
-        False,
-        "The matcher catches that the shared Wang token is not enough when the given-name tokens Fang and Fei point to different records.",
+        "The matcher identifies the compound-surname initial and adds a structural explanation even though the baseline already sees a match.",
     ),
 ]
 CULTURAL_AWARENESS_SCENARIO = "Cultural awareness examples"
@@ -1960,6 +1951,7 @@ def apply_theme() -> None:
             width: 8px;
         }
         .gw-legend .given::before { background: var(--gw-given); }
+        .gw-legend .initial::before { background: var(--gw-marker); }
         .gw-legend .marker::before { background: var(--gw-marker); }
         .gw-legend .particle::before { background: var(--gw-particle); }
         .gw-legend .family::before { background: var(--gw-family); }
@@ -2001,6 +1993,7 @@ def apply_theme() -> None:
         .gw-lane.base .gw-wire.live { stroke: var(--gw-steel); }
         .gw-lane.aware .gw-wire.live { stroke: var(--gw-given); }
         .gw-wire.given { stroke: var(--gw-given); }
+        .gw-wire.initial { stroke: var(--gw-marker); }
         .gw-wire.marker { stroke: var(--gw-marker); }
         .gw-wire.family { stroke: var(--gw-family); }
         .gw-wire.bond {
@@ -2129,11 +2122,13 @@ def apply_theme() -> None:
         /* role colouring */
         .gw-node.steel .gw-orb { border-color: #b6c3d6; color: #475569; }
         .gw-node.given .gw-orb { background: var(--gw-given-soft); border-color: var(--gw-given); color: #075985; }
+        .gw-node.initial .gw-orb { background: var(--gw-marker-soft); border-color: var(--gw-marker); color: #4c3d9e; }
         .gw-node.marker .gw-orb { background: var(--gw-marker-soft); border-color: var(--gw-marker); color: #4c3d9e; }
         .gw-node.family .gw-orb { background: var(--gw-family-soft); border-color: var(--gw-family); color: #8a5a10; }
         .gw-node.particle .gw-orb { background: var(--gw-particle-soft); border-color: var(--gw-particle); color: #a5163a; }
         .gw-node.steel.now .gw-orb { box-shadow: 0 0 0 6px rgba(100, 116, 139, 0.12), 0 10px 22px rgba(15, 23, 42, 0.10); }
         .gw-node.given.now .gw-orb { box-shadow: 0 0 0 6px rgba(2, 132, 199, 0.14), 0 10px 22px rgba(15, 23, 42, 0.10); }
+        .gw-node.initial.now .gw-orb { box-shadow: 0 0 0 6px rgba(109, 91, 208, 0.14), 0 10px 22px rgba(15, 23, 42, 0.10); }
         .gw-node.marker.now .gw-orb { box-shadow: 0 0 0 6px rgba(109, 91, 208, 0.14), 0 10px 22px rgba(15, 23, 42, 0.10); }
         .gw-node.family.now .gw-orb { box-shadow: 0 0 0 6px rgba(183, 121, 31, 0.14), 0 10px 22px rgba(15, 23, 42, 0.10); }
         .gw-node.particle.now .gw-orb { box-shadow: 0 0 0 6px rgba(225, 29, 72, 0.12), 0 10px 22px rgba(15, 23, 42, 0.10); }
@@ -2179,6 +2174,7 @@ def apply_theme() -> None:
             white-space: nowrap;
         }
         .gw-node.given .gw-cap { color: var(--gw-given); }
+        .gw-node.initial .gw-cap { color: var(--gw-marker); }
         .gw-node.marker .gw-cap { color: var(--gw-marker); }
         .gw-node.family .gw-cap { color: var(--gw-family); }
         .gw-node.particle .gw-cap { color: var(--gw-particle); }
@@ -2265,6 +2261,8 @@ def apply_theme() -> None:
         }
         .gw-fact.given { background: var(--gw-given-soft); color: #075985; }
         .gw-fact.given::before { background: var(--gw-given); }
+        .gw-fact.initial { background: var(--gw-marker-soft); color: #4c3d9e; }
+        .gw-fact.initial::before { background: var(--gw-marker); }
         .gw-fact.marker { background: var(--gw-marker-soft); color: #4c3d9e; }
         .gw-fact.marker::before { background: var(--gw-marker); }
         .gw-fact.family { background: var(--gw-family-soft); color: #8a5a10; }
@@ -4405,8 +4403,105 @@ def flatten_html(markup: str) -> str:
 
 def render_case_study_tab() -> None:
     """Render the How It Works walkthrough: both matchers stepping through the same graph side by side."""
-    name_a = "Omar ibn al Khattab"
-    name_b = "Umar b. Khattab"
+    cases = {
+        "Middle Eastern structure": {
+            "name_a": "Omar ibn al Khattab",
+            "name_b": "Umar b. Khattab",
+            "tokens_a": [("Omar", "given"), ("ibn", "marker"), ("al", "particle"), ("Khattab", "family")],
+            "tokens_b": [("Umar", "given"), ("b.", "marker"), ("Khattab", "family")],
+            "fold_title": "marker folding",
+            "fold_facts": [("marker", "ibn == b."), ("particle", "al -> particle, dropped")],
+            "align_facts": [("given", "Omar <-> Umar"), ("marker", "marker <-> marker"), ("family", "Khattab <-> Khattab")],
+            "bonds": [(1, 1, "marker"), (0, 0, "given"), (3, 2, "family")],
+            "steps": [
+                ("Read the pair", [("both", "Both matchers receive the same two spellings. Nothing has been interpreted yet.")]),
+                (
+                    "Break the name apart",
+                    [
+                        ("base", "Seven words, every one the same kind of thing."),
+                        ("aware", "The same seven words, each labelled with the part it plays."),
+                    ],
+                ),
+                (
+                    "Look for evidence",
+                    [
+                        ("base", "Measures spelling, sound, word overlap and word order."),
+                        ("aware", "Folds <b>ibn</b> and <b>b.</b> into one marker, and drops the particle <b>al</b>."),
+                    ],
+                ),
+                (
+                    "Weigh what matters",
+                    [
+                        ("base", "There is no structure step, so the raw string score stands."),
+                        ("aware", "Compares given to given, marker to marker, family to family."),
+                    ],
+                ),
+                (
+                    "Decide",
+                    [
+                        ("base", "The baseline stays under the cutoff. No match."),
+                        ("aware", "The structure-adjusted score clears the cutoff. Match."),
+                    ],
+                ),
+            ],
+        },
+        "South Indian initials": {
+            "name_a": "C. V. Raman",
+            "name_b": "Chandrasekhara Venkata Raman",
+            "tokens_a": [("C.", "initial"), ("V.", "initial"), ("Raman", "family")],
+            "tokens_b": [("Chandrasekhara", "given"), ("Venkata", "given"), ("Raman", "family")],
+            "fold_title": "initial expansion",
+            "fold_facts": [("initial", "C. -> Chandrasekhara"), ("initial", "V. -> Venkata")],
+            "align_facts": [("initial", "C. <-> Chandrasekhara"), ("initial", "V. <-> Venkata"), ("family", "Raman <-> Raman")],
+            "bonds": [(0, 0, "initial"), (1, 1, "initial"), (2, 2, "family")],
+            "steps": [
+                ("Read the pair", [("both", "Both matchers receive one abbreviated record and one full record.")]),
+                (
+                    "Break the name apart",
+                    [
+                        ("base", "The initials are just short text tokens."),
+                        ("aware", "The initials are labelled as possible expanded name parts."),
+                    ],
+                ),
+                (
+                    "Look for evidence",
+                    [
+                        ("base", "Measures spelling, sound, word overlap and word order."),
+                        ("aware", "Checks whether <b>C.</b> and <b>V.</b> can stand for the two fuller name parts."),
+                    ],
+                ),
+                (
+                    "Weigh what matters",
+                    [
+                        ("base", "The missing letters keep the generic score low."),
+                        ("aware", "Aligns initial to full name, initial to full name, and surname to surname."),
+                    ],
+                ),
+                (
+                    "Decide",
+                    [
+                        ("base", "The baseline stays under the cutoff. No match."),
+                        ("aware", "The initial-expansion rule clears the cutoff. Match."),
+                    ],
+                ),
+            ],
+        },
+    }
+    case_key = "case_study_example"
+    st.session_state.setdefault(case_key, "Middle Eastern structure")
+    selected_case = st.session_state[case_key]
+    case = cases[selected_case]
+
+    switch_cols = st.columns([1.4, 1.4, 6], gap="small")
+    for label, column in zip(cases, switch_cols[:2]):
+        with column:
+            if st.button(label, key=f"case_example_{label}", width="stretch", type="primary" if selected_case == label else "secondary"):
+                st.session_state[case_key] = label
+                st.session_state["case_manual_step"] = 0
+                st.rerun()
+
+    name_a = str(case["name_a"])
+    name_b = str(case["name_b"])
     baseline = score_pair(name_a, name_b)
     smart = score_pair_convention_aware(name_a, name_b)
     base_score = format_score(baseline.score)
@@ -4415,40 +4510,14 @@ def render_case_study_tab() -> None:
     lift = smart.score - baseline.score
 
     # One click advances both lanes, so every step is a direct baseline-vs-origin-aware comparison.
-    steps = [
-        (
-            "Read the pair",
-            [("both", "Both matchers receive the same two spellings. Nothing has been interpreted yet.")],
-        ),
-        (
-            "Break the name apart",
-            [
-                ("base", "Seven words, every one the same kind of thing."),
-                ("aware", "The same seven words, each labelled with the part it plays."),
-            ],
-        ),
-        (
-            "Look for evidence",
-            [
-                ("base", "Measures spelling, sound, word overlap and word order."),
-                ("aware", "Folds <b>ibn</b> and <b>b.</b> into one marker, and drops the particle <b>al</b>."),
-            ],
-        ),
-        (
-            "Weigh what matters",
-            [
-                ("base", "There is no structure step, so the raw string score stands."),
-                ("aware", "Compares given to given, marker to marker, family to family."),
-            ],
-        ),
-        (
-            "Decide",
-            [
-                ("base", f"<b>{base_score}</b> stays under the <b>{threshold}</b> cutoff. No match."),
-                ("aware", f"<b>{smart_score}</b> clears it. Match, from the same starting score."),
-            ],
-        ),
-    ]
+    steps = list(case["steps"])
+    steps[-1] = (
+        "Decide",
+        [
+            ("base", f"<b>{base_score}</b> stays under the <b>{threshold}</b> cutoff. No match."),
+            ("aware", f"<b>{smart_score}</b> clears it. Match, from the same starting score."),
+        ],
+    )
     step_key = "case_manual_step"
     st.session_state.setdefault(step_key, 0)
     current_step = max(0, min(len(steps) - 1, int(st.session_state[step_key])))
@@ -4456,8 +4525,17 @@ def render_case_study_tab() -> None:
     # Both lanes share this row grid, so the difference between them is what occupies each row.
     row_name, row_word, row_hub, row_join, row_score = 10, 29, 50, 70, 89
     x_name_a, x_name_b = 26, 74
-    x_words_a = [8, 20, 32, 44]
-    x_words_b = [58, 70, 82]
+    tokens_a = list(case["tokens_a"])
+    tokens_b = list(case["tokens_b"])
+
+    def spread(start: float, end: float, count: int) -> list[float]:
+        if count <= 1:
+            return [(start + end) / 2]
+        step = (end - start) / (count - 1)
+        return [start + step * index for index in range(count)]
+
+    x_words_a = spread(8, 44, len(tokens_a))
+    x_words_b = spread(58, 82, len(tokens_b))
     x_hub, x_old, x_new = 40, 26, 68
 
     def state(reveal: int) -> str:
@@ -4546,6 +4624,15 @@ def render_case_study_tab() -> None:
             for x in x_words_a + x_words_b
         )
 
+    def bond_wires(reveal: int) -> str:
+        wires = []
+        for index_a, index_b, tone in case["bonds"]:
+            x_a = x_words_a[index_a]
+            x_b = x_words_b[index_b]
+            height = 16 + min(index_a, index_b) * 2.4
+            wires.append(wire(reveal, f"M{x_a} {row_word} C{x_a} {height} {x_b} {height} {x_b} {row_word}", f"bond {tone}", persist=True))
+        return "".join(wires)
+
     # ── baseline lane ────────────────────────────────────────────────────
     baseline_words = readout(
         "generic similarity",
@@ -4590,12 +4677,12 @@ def render_case_study_tab() -> None:
                 {"".join(
                     node(1, x, row_word, word, kind="tok", tone="steel", below="text",
                          note="The baseline has no idea what part of the name this is.")
-                    for x, word in zip(x_words_a, ["omar", "ibn", "al", "khattab"])
+                    for x, (word, _role) in zip(x_words_a, tokens_a)
                 )}
                 {"".join(
                     node(1, x, row_word, word, kind="tok", tone="steel", below="text",
                          note="The baseline has no idea what part of the name this is.")
-                    for x, word in zip(x_words_b, ["umar", "b.", "khattab"])
+                    for x, (word, _role) in zip(x_words_b, tokens_b)
                 )}
                 {node(2, x_hub, row_hub, "Similarity", kind="hub", tone="steel", readout=baseline_words,
                       note="Four generic string measures, averaged over all seven words at once.")}
@@ -4612,22 +4699,29 @@ def render_case_study_tab() -> None:
     """
 
     # ── origin-aware lane ────────────────────────────────────────────────
+    def fact_list(items: list[tuple[str, str]]) -> str:
+        return "".join(fact(tone, text) for tone, text in items)
+
     fold_readout = readout(
-        "marker folding",
-        fact("marker", "ibn ≡ b.") + fact("particle", "al → particle, dropped"),
+        str(case["fold_title"]),
+        fact_list(case["fold_facts"]),
     )
     align_readout = readout(
         "role alignment",
-        fact("given", "Omar ↔ Umar") + fact("marker", "marker ↔ marker") + fact("family", "Khattab ↔ Khattab"),
+        fact_list(case["align_facts"]),
     )
-    roles_a = [("Omar", "given"), ("ibn", "marker"), ("al", "particle"), ("Khattab", "family")]
-    roles_b = [("Umar", "given"), ("b.", "marker"), ("Khattab", "family")]
     role_notes = {
         "given": "Given name. Compared only against the other name's given name.",
+        "initial": "Initial. Checked as evidence for a fuller name part.",
         "marker": "Patronymic marker. It signals a relationship, not an identity.",
         "particle": "Family-name particle. It carries no identity of its own.",
         "family": "Family name. The strongest identity signal in the pair.",
     }
+    legend_roles = []
+    for _word, role in tokens_a + tokens_b:
+        if role not in legend_roles:
+            legend_roles.append(role)
+    legend = "".join(f'<span class="{escape(role)}">{escape(role)}</span>' for role in legend_roles)
     aware_lane = f"""
         <div class="gw-lane aware">
             <div class="gw-lane-head">
@@ -4638,8 +4732,7 @@ def render_case_study_tab() -> None:
                 {verdict(4, smart_score, decision_label(smart.decision), "yes")}
             </div>
             <div class="gw-legend">
-                <span class="given">given</span><span class="marker">marker</span>
-                <span class="particle">particle</span><span class="family">family</span>
+                {legend}
             </div>
             <div class="gw-canvas">
                 <svg class="gw-wires" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -4653,9 +4746,7 @@ def render_case_study_tab() -> None:
                     {branch_wires(1, x_name_b, x_words_b)}
                     {funnel_wires(2)}
                     {wire(3, f"M{x_hub} {row_hub} L{x_hub} {row_join}")}
-                    {wire(3, "M20 29 C20 16.5 70 16.5 70 29", "bond marker", persist=True)}
-                    {wire(3, "M8 29 C8 18.7 58 18.7 58 29", "bond given", persist=True)}
-                    {wire(3, "M44 29 C44 21 82 21 82 29", "bond family", persist=True)}
+                    {bond_wires(3)}
                     {wire(4, f"M{x_hub} {row_join} C{x_hub - 7} {row_join + 6} {x_old} {row_join + 12} {x_old} {row_score}")}
                     {wire(4, f"M{x_old + 8.5} {row_score} L{x_new - 9} {row_score}", "lift", arrow="gw-arrow-aware")}
                 </svg>
@@ -4669,15 +4760,15 @@ def render_case_study_tab() -> None:
                 {node(0, x_name_b, row_name, name_b, kind="name", sub="name 2",
                       note="The origin-aware matcher reads structure before it compares anything.")}
                 {"".join(
-                    node(1, x, row_word, word, kind="tok", tone=role, below=role, note=role_notes[role])
-                    for x, (word, role) in zip(x_words_a, roles_a)
+                    node(1, x, row_word, word, kind="tok", tone=role, below=role, note=role_notes.get(role, "Name-structure role."))
+                    for x, (word, role) in zip(x_words_a, tokens_a)
                 )}
                 {"".join(
-                    node(1, x, row_word, word, kind="tok", tone=role, below=role, note=role_notes[role])
-                    for x, (word, role) in zip(x_words_b, roles_b)
+                    node(1, x, row_word, word, kind="tok", tone=role, below=role, note=role_notes.get(role, "Name-structure role."))
+                    for x, (word, role) in zip(x_words_b, tokens_b)
                 )}
-                {node(2, x_hub, row_hub, "Fold", kind="hub", tone="marker", readout=fold_readout,
-                      note="Two spellings of the same patronymic marker become one. The particle drops out.")}
+                {node(2, x_hub, row_hub, "Rule", kind="hub", tone="marker", readout=fold_readout,
+                      note="The matcher applies the structural rule for this name pattern.")}
                 {node(3, x_hub, row_join, "Align", kind="hub", tone="given", readout=align_readout,
                       note="Like is compared with like, so a matching family name counts far more than a matching word.")}
                 {node(4, x_old, row_score, base_score, kind="score", tone="steel", sub="baseline",
@@ -5043,10 +5134,11 @@ def cached_review_pair(name_a: str, name_b: str):
 
 
 SCENARIO_CHIPS = {
-    "Baseline miss: nickname variant": "Nickname",
-    "Baseline miss: initials expanded": "Initials",
-    "Baseline miss: cross-script transliteration": "Cross-script",
-    "Baseline false match: shared surname": "Shared surname",
+    "Baseline miss: Middle Eastern structure": "Middle Eastern",
+    "Baseline miss: South Indian initials": "South Indian",
+    "Baseline miss: Slavic patronymic initials": "Slavic",
+    "Baseline miss: public nickname": "Nickname",
+    "Baseline miss: Arabic cross-script": "Cross-script",
     "Cultural awareness examples": "Cultural set",
 }
 

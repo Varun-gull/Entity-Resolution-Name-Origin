@@ -8,7 +8,7 @@ Create a convention-aware name matching pipeline that can compare an origin-blin
 
 ## Current Phase
 
-Week 7: gray-zone LLM tiebreaker pipeline.
+Week 7+: interactive demo polish, scaled evaluation, holdout testing, and gray-zone local LLM review.
 
 ## Week 1 Progress
 
@@ -39,7 +39,7 @@ Week 7: gray-zone LLM tiebreaker pipeline.
 - Added a convention-aware matcher in `src/name_origin/convention_aware_matcher.py`.
 - Added a baseline-vs-smart comparison evaluator in `src/name_origin/evaluate_convention_aware.py`.
 - Added rules for initials, nicknames, family-name order, particles, patronymic markers, compound surnames, and token-role false-positive guards.
-- Improved synthetic benchmark F1 from `0.62` to `0.73`.
+- Improved the early synthetic benchmark F1 from `0.62` to `0.73`.
 - Added a conservative transliteration alias layer for cross-script Wikidata labels.
 - Improved supplemental Wikidata F1 from `0.68` to `0.93`.
 - Added a broader 20-row cross-script evaluation set in `data/cross_script_name_pairs.csv`.
@@ -51,15 +51,20 @@ Week 7: gray-zone LLM tiebreaker pipeline.
 - Added preset examples plus a custom name testing mode for trying arbitrary name pairs.
 - Wired the page through the full flow: two names in, structure detection, baseline score, convention-aware score, final decision, and plain-English explanation.
 - Added example-specific explanations for initials, surname particles, family-name order, nicknames, transliteration, and false-positive surname/given-name overlap.
-- Polished the demo into a dark, dashboard-style interface called Name Origin Intelligence.
+- Polished the demo into a light, modern interface called Name Origin Intelligence.
+- Added the current navigation views: Overview, How It Works, Matcher, Origins, and Evaluation.
+- Added an interactive How It Works model map that steps both the baseline and origin-aware matcher through the same name pair.
+- Added matcher scenario chips, custom pair testing, structure chips, score movement rail, gray-zone review details, and cultural-awareness example cards.
 
 ## Week 6 Progress
 
-- Added `data/week6_name_pairs.csv`, a 6,000-row scaled synthetic evaluation set with 500 rows per convention family.
+- Added `data/week6_name_pairs.csv`, a 12,000-row scaled synthetic evaluation set with 1,000 rows per convention family.
 - Added `src/name_origin/build_week6_pairs.py` to regenerate the scaled benchmark deterministically.
 - Added `src/name_origin/evaluate_week6.py` to report overall lift, per-family lift, error-rate range, and error-rate standard deviation.
 - Added `docs/week6_evaluation_report.md` with separate sections for the scaled synthetic benchmark and human-checkable Wikidata/cross-script slice.
 - Updated the Streamlit app to show the Week 6 scaled synthetic benchmark in the dataset-level results.
+- Current scaled synthetic result: baseline F1 `0.63` to convention-aware F1 `0.81`, with accuracy moving from `0.51` to `0.77`.
+- Current human-checkable Wikidata/cross-script slice result: baseline F1 `0.77` to convention-aware F1 `0.95`.
 
 ## Week 7 Progress
 
@@ -86,6 +91,14 @@ Week 7: gray-zone LLM tiebreaker pipeline.
 - Added `data/public_nicknames.csv`, a focused Apache-2.0 nickname/diminutive subset from `carltonnorthern/nicknames`, loaded by `src/name_origin/nickname_aliases.py`.
 - Added `data/public_name_frequencies.csv`, a focused public frequency-prior seed from US Census surnames and SSA given-name rankings, loaded by `src/name_origin/name_frequency_priors.py`.
 - Kept the data policy explicit: public data should support name-structure matching, not demographic or identity inference.
+
+## Current Demo Features
+
+- Overview dashboard with headline lift metrics and dataset impact.
+- How It Works walkthrough showing the same Middle Eastern name pair through two lanes: origin-blind baseline and origin-aware matcher.
+- Matcher page with prepared scenarios, a custom two-name test box, detected structure chips, baseline vs origin-aware score movement, and gray-zone tiebreaker explanation.
+- Origins page with clickable convention examples for initials, particles, family-name order, patronymics, transliteration, compound surnames, mononyms, romanization variants, Slavic patronymics, nicknames, and false-positive guards.
+- Evaluation page with dataset-level metric cards and raw metric tables.
 
 ## Run The Trial Utility
 
@@ -151,3 +164,8 @@ streamlit run app.py
 ```
 
 Open the local URL Streamlit prints, usually `http://localhost:8501`.
+For the current local demo sessions in this project, we have also been using port `8701`:
+
+```bash
+python3 -m streamlit run app.py --server.port 8701 --server.headless true
+```

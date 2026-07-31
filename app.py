@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import base64
+import re
 from collections import defaultdict
 from html import escape
 from pathlib import Path
 from textwrap import dedent
+from urllib.parse import quote
 
 import streamlit as st
 
@@ -131,6 +133,15 @@ CULTURAL_AWARENESS_SCENARIO = "Cultural awareness examples"
 
 
 def apply_theme() -> None:
+    # Kept in its own <style> element: @import is only honoured before other rules.
+    st.markdown(
+        """
+        <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap');
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
     st.markdown(
         """
         <style>
@@ -154,6 +165,7 @@ def apply_theme() -> None:
             --cyan: #0891b2;
             --cyan-soft: #e7f8fc;
             --surface-soft: #f8fafc;
+            --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
         }
         .stApp {
             background:
@@ -165,8 +177,11 @@ def apply_theme() -> None:
         [data-testid="stHeader"] {
             display: none;
         }
-        div[data-testid="stMainBlockContainer"] div[data-testid="stVerticalBlock"] > div[data-testid="stElementContainer"]:first-child {
-            margin-bottom: -16px;
+        /* The injected <style> blocks render as zero-height containers that still take a
+           flex row, which pushed the nav off the top of the page. Drop them from the flow
+           entirely — a <style> still applies from inside a display:none subtree. */
+        div[data-testid="stElementContainer"]:has(> div[data-testid="stMarkdown"] style) {
+            display: none;
         }
         .block-container {
             padding-top: 0;
@@ -1683,403 +1698,651 @@ def apply_theme() -> None:
             font-weight: 850;
             margin-top: 7px;
         }
-        .case-stage {
-            background:
-                linear-gradient(180deg, #f6f8fb 0%, #eef3f7 100%);
+        /* ── How It Works · graph workspace ───────────────────────────── */
+        .gw-shell {
+            /* every colour below is a site token, re-lit for a white canvas */
+            --gw-canvas: #ffffff;
+            --gw-grid: #dbe4f0;
+            --gw-line: #d8e1ec;
+            --gw-ink: #0f172a;
+            --gw-mute: #64748b;
+            --gw-faint: #94a3b8;
+            --gw-steel: #64748b;
+            --gw-steel-soft: #f1f5f9;
+            --gw-given: #0284c7;
+            --gw-given-soft: #e9f8ff;
+            --gw-marker: #6d5bd0;
+            --gw-marker-soft: #f0edff;
+            --gw-family: #b7791f;
+            --gw-family-soft: #fff7e6;
+            --gw-particle: #e11d48;
+            --gw-particle-soft: #fff1f2;
+            --gw-yes: #059669;
+            --gw-yes-soft: #ecfdf5;
+            --gw-no: #b45309;
+            --gw-no-soft: #fff7e6;
+            --gw-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+            background: linear-gradient(180deg, #ffffff 0%, #f7fafd 100%);
             border: 1px solid #cfd8e3;
             border-radius: 24px;
             box-shadow: 0 24px 56px rgba(15, 23, 42, 0.10);
-            min-height: calc(100vh - 120px);
+            color: var(--gw-ink);
             overflow: hidden;
-            padding: 18px;
+            padding: 20px;
         }
-        .case-stage-hero {
-            align-items: center;
-            display: grid;
-            gap: 12px;
-            grid-template-columns: minmax(0, 1fr) auto;
-            margin-bottom: 12px;
-        }
-        .case-stage-kicker {
-            color: #12824c;
-            font-size: 0.68rem;
-            font-weight: 950;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-        .case-stage-title {
-            color: #0f172a;
-            font-size: clamp(1.5rem, 2.8vw, 2.4rem);
-            font-weight: 950;
-            line-height: 1.05;
-            margin-top: 6px;
-        }
-        .case-stage-copy {
-            color: #5b6b80;
-            font-size: 0.86rem;
-            font-weight: 780;
-            line-height: 1.45;
-            margin-top: 8px;
-            max-width: 700px;
-        }
-        .case-stage-badge {
-            background: #ffffff;
-            border: 1px solid #cfd8e3;
-            border-radius: 999px;
-            color: #2a3b4f;
-            font-size: 0.72rem;
-            font-weight: 950;
-            padding: 8px 11px;
-            white-space: nowrap;
-        }
-        .case-pair-ribbon {
-            align-items: center;
-            background: rgba(255, 255, 255, 0.84);
-            border: 1px solid #dbe5f0;
-            border-radius: 22px;
-            display: grid;
-            gap: 12px;
-            grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-            margin-bottom: 18px;
-            padding: 14px;
-        }
-        .case-pair-card {
+
+        /* ── top bar: name · control · name ─────────────────────────── */
+        .gw-pair {
             background: linear-gradient(180deg, #ffffff, #f8fbfd);
-            border: 1px solid #d6deea;
-            border-radius: 16px;
-            min-height: 74px;
-            padding: 12px 14px;
-        }
-        .case-pair-label {
-            color: #6b7788;
-            font-size: 0.66rem;
-            font-weight: 950;
-            letter-spacing: 0.07em;
-            text-transform: uppercase;
-        }
-        .case-pair-value {
-            color: #0f172a;
-            font-size: 1.12rem;
-            font-weight: 950;
-            margin-top: 4px;
-            overflow-wrap: anywhere;
-        }
-        .case-topbar {
-            align-items: start;
-            display: grid;
-            gap: 12px;
-            grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-            margin-bottom: 12px;
-        }
-        .case-topbar-center {
-            min-width: 320px;
-        }
-        .case-topbar-title {
-            color: #0f172a;
-            font-size: 1.28rem;
-            font-weight: 950;
-            line-height: 1.08;
-            margin-bottom: 10px;
-            text-align: center;
-        }
-        .case-topbar-buttons {
-            display: grid;
-            gap: 8px;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-        }
-        .case-topbar-spacer {
-            display: block;
-            height: 18px;
-            line-height: 18px;
-        }
-        .case-pair-question {
-            background: #55c7f7;
-            border-radius: 999px;
-            color: #07111f;
-            font-size: 0.76rem;
-            font-weight: 950;
-            padding: 9px 12px;
-            text-align: center;
-            white-space: nowrap;
-        }
-        .case-step-status {
-            background: linear-gradient(180deg, #ffffff, #f5f8fb);
-            border: 1px solid #d6deea;
-            border-radius: 14px;
-            color: #0f172a;
-            font-size: 0.76rem;
-            font-weight: 900;
-            line-height: 1.3;
-            margin: 8px auto 10px;
-            max-width: 380px;
-            padding: 9px 12px;
-            text-align: center;
-        }
-        .case-step-status strong {
-            color: #12824c;
-            display: block;
-            font-size: 0.64rem;
-            letter-spacing: 0.08em;
-            margin-bottom: 4px;
-            text-transform: uppercase;
-        }
-        .case-live-note {
-            background: linear-gradient(90deg, #0f172a, #1d4ed8);
+            border: 1px solid var(--gw-line);
             border-radius: 18px;
-            color: #f8fbff;
-            font-size: 0.95rem;
-            font-weight: 900;
-            line-height: 1.35;
-            margin-bottom: 16px;
+            min-height: 92px;
             padding: 14px 18px;
         }
-        .diagram-split {
-            background: #f8fbfd;
-            border: 1px solid #d6deea;
-            border-radius: 26px;
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-            overflow: hidden;
-            box-shadow: 0 24px 70px rgba(15, 23, 42, 0.12);
+        .gw-pair.b { text-align: right; }
+        .gw-pair-label {
+            color: var(--gw-faint);
+            font-family: var(--gw-mono);
+            font-size: 0.66rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
         }
-        .diagram-panel {
-            min-height: 1040px;
-            padding: 22px;
-            position: relative;
+        .gw-pair-value {
+            color: var(--gw-ink);
+            font-family: var(--gw-mono);
+            font-size: clamp(1.05rem, 1.6vw, 1.5rem);
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            margin-top: 6px;
+            overflow-wrap: anywhere;
         }
-        .diagram-panel + .diagram-panel {
-            border-left: 1px solid #d6deea;
+        .gw-console {
+            padding: 4px 0 6px;
+            text-align: center;
         }
-        .diagram-panel.baseline {
-            background:
-                radial-gradient(circle at 1px 1px, rgba(151, 164, 183, 0.18) 1px, transparent 0),
-                linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(248, 251, 253, 0.98));
-            background-size: 20px 20px, auto;
+        .gw-console-step {
+            color: var(--gw-given);
+            font-family: var(--gw-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
         }
-        .diagram-panel.aware {
-            background:
-                radial-gradient(circle at 1px 1px, rgba(151, 164, 183, 0.18) 1px, transparent 0),
-                linear-gradient(180deg, rgba(250, 255, 252, 0.98), rgba(245, 251, 248, 0.98));
-            background-size: 20px 20px, auto;
-        }
-        .diagram-title-row {
-            align-items: start;
-            display: grid;
-            gap: 10px;
-            grid-template-columns: minmax(0, 1fr) auto;
-            margin-bottom: 18px;
-        }
-        .diagram-title {
-            color: #0f172a;
-            font-size: 1.35rem;
+        .gw-console-title {
+            color: var(--gw-ink);
+            font-size: 1.28rem;
             font-weight: 950;
-            line-height: 1.1;
+            letter-spacing: -0.01em;
+            line-height: 1.15;
+            margin: 4px 0 10px;
         }
-        .diagram-subtitle {
-            color: #5f6f84;
+        .gw-rail {
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+            margin-top: 12px;
+        }
+        .gw-rail i {
+            background: #cbd8e8;
+            border-radius: 99px;
+            display: block;
+            height: 4px;
+            transition: background 240ms ease, width 240ms ease;
+            width: 18px;
+        }
+        .gw-rail i.on { background: #0f172a; }
+        .gw-rail i.now { background: #0ea5e9; width: 34px; }
+
+        .st-key-case_previous_step button,
+        .st-key-case_next_step button,
+        .st-key-case_reset_step button {
+            border-radius: 11px;
             font-size: 0.84rem;
             font-weight: 800;
-            line-height: 1.35;
-            margin-top: 4px;
-            max-width: 440px;
         }
-        .diagram-result {
-            background: #ffffff;
-            border: 1px solid #d6deea;
-            border-radius: 18px;
-            min-width: 126px;
-            padding: 10px 12px;
+        .st-key-case_next_step button {
+            background: #0f172a;
+            border-color: #0f172a;
+            color: #f8fbff;
+        }
+        .st-key-case_next_step button:hover {
+            background: #1d3350;
+            border-color: #1d3350;
+            color: #ffffff;
+        }
+
+        /* ── narration: one column per lane, aligned to the lanes below ── */
+        .gw-narrate {
+            border-bottom: 1px solid var(--gw-line);
+            display: grid;
+            gap: 16px;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            margin-bottom: 16px;
+            padding-bottom: 16px;
+        }
+        .gw-say {
+            align-items: baseline;
+            display: flex;
+            gap: 10px;
+        }
+        .gw-say.both { grid-column: 1 / -1; }
+        .gw-say-tag {
+            border-radius: 99px;
+            font-family: var(--gw-mono);
+            font-size: 0.62rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            padding: 5px 10px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+        .gw-say.base .gw-say-tag { background: var(--gw-steel-soft); color: var(--gw-steel); }
+        .gw-say.aware .gw-say-tag { background: var(--gw-given-soft); color: var(--gw-given); }
+        .gw-say.both .gw-say-tag { background: var(--gw-marker-soft); color: var(--gw-marker); }
+        .gw-say-copy {
+            color: var(--gw-ink);
+            font-size: clamp(0.98rem, 1.2vw, 1.2rem);
+            font-weight: 800;
+            line-height: 1.4;
+        }
+        /* mono spaces its periods for alignment, which reads as "0 . 82" mid-sentence */
+        .gw-say-copy b {
+            color: #0b2540;
+            font-weight: 950;
+        }
+
+        /* ── lanes ──────────────────────────────────────────────────── */
+        .gw-lanes {
+            display: grid;
+            gap: 16px;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        }
+        .gw-lane {
+            border: 1px solid var(--gw-line);
+            border-radius: 20px;
+            padding: 14px 16px 4px;
+        }
+        .gw-lane.base {
+            background:
+                radial-gradient(circle at 1px 1px, var(--gw-grid) 1px, transparent 0),
+                linear-gradient(180deg, #fbfcfe, #f6f8fb);
+            background-size: 24px 24px, auto;
+        }
+        .gw-lane.aware {
+            background:
+                radial-gradient(circle at 1px 1px, var(--gw-grid) 1px, transparent 0),
+                linear-gradient(180deg, #ffffff, #f6fcff);
+            background-size: 24px 24px, auto;
+        }
+        .gw-lane-head {
+            align-items: center;
+            border-bottom: 1px solid var(--gw-line);
+            display: grid;
+            gap: 12px;
+            grid-template-columns: minmax(0, 1fr) auto;
+            padding-bottom: 12px;
+        }
+        .gw-lane-eyebrow {
+            color: var(--gw-faint);
+            font-family: var(--gw-mono);
+            font-size: 0.64rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+        }
+        .gw-lane-title {
+            color: var(--gw-ink);
+            font-size: 1.3rem;
+            font-weight: 950;
+            letter-spacing: -0.01em;
+            line-height: 1.1;
+            margin-top: 3px;
+        }
+        .gw-verdict {
+            border: 1px solid var(--gw-line);
+            border-radius: 14px;
+            min-width: 112px;
+            padding: 8px 12px;
             text-align: right;
         }
-        .diagram-result-score {
-            color: #0f172a;
-            font-size: 1.85rem;
-            font-weight: 950;
+        .gw-verdict-score {
+            font-family: var(--gw-mono);
+            font-size: 1.72rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
             line-height: 1;
         }
-        .diagram-result-call {
-            border-radius: 999px;
+        .gw-verdict-call {
+            font-family: var(--gw-mono);
+            font-size: 0.64rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            margin-top: 6px;
+            text-transform: uppercase;
+        }
+        .gw-verdict.wait { color: var(--gw-faint); }
+        .gw-verdict.wait .gw-verdict-score { color: #cbd5e1; }
+        .gw-verdict.no {
+            background: var(--gw-no-soft);
+            border-color: #f0d3a8;
+        }
+        .gw-verdict.no .gw-verdict-score,
+        .gw-verdict.no .gw-verdict-call { color: var(--gw-no); }
+        .gw-verdict.yes {
+            background: var(--gw-yes-soft);
+            border-color: #a7e8cd;
+            box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.08);
+        }
+        .gw-verdict.yes .gw-verdict-score,
+        .gw-verdict.yes .gw-verdict-call { color: var(--gw-yes); }
+
+        .gw-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 10px 0 0;
+        }
+        .gw-legend span {
+            align-items: center;
+            color: var(--gw-mute);
             display: inline-flex;
+            font-family: var(--gw-mono);
+            font-size: 0.62rem;
+            font-weight: 500;
+            gap: 6px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+        .gw-legend span::before {
+            border-radius: 99px;
+            content: "";
+            height: 8px;
+            width: 8px;
+        }
+        .gw-legend .given::before { background: var(--gw-given); }
+        .gw-legend .marker::before { background: var(--gw-marker); }
+        .gw-legend .particle::before { background: var(--gw-particle); }
+        .gw-legend .family::before { background: var(--gw-family); }
+        .gw-legend .text::before { background: var(--gw-steel); }
+
+        /* ── canvas ─────────────────────────────────────────────────── */
+        .gw-canvas {
+            height: 680px;
+            position: relative;
+        }
+        .gw-wires {
+            height: 100%;
+            left: 0;
+            pointer-events: none;
+            position: absolute;
+            top: 0;
+            width: 100%;
+            z-index: 1;
+        }
+        .gw-wire {
+            fill: none;
+            opacity: 0;
+            stroke: #c3d0e2;
+            stroke-linecap: round;
+            stroke-width: 1.6;
+            transition: opacity 320ms ease;
+            vector-effect: non-scaling-stroke;
+        }
+        .gw-wire.on {
+            animation: gw-draw 620ms ease-out both;
+            opacity: 0.75;
+        }
+        .gw-wire.live {
+            animation: gw-draw 620ms ease-out both, gw-flow 1.5s linear infinite 620ms;
+            opacity: 1;
+            stroke-dasharray: 5 7;
+            stroke-width: 2.4;
+        }
+        .gw-lane.base .gw-wire.live { stroke: var(--gw-steel); }
+        .gw-lane.aware .gw-wire.live { stroke: var(--gw-given); }
+        .gw-wire.given { stroke: var(--gw-given); }
+        .gw-wire.marker { stroke: var(--gw-marker); }
+        .gw-wire.family { stroke: var(--gw-family); }
+        .gw-wire.bond {
+            opacity: 0;
+            stroke-width: 2.6;
+        }
+        .gw-wire.bond.on {
+            animation: gw-draw 760ms ease-out both;
+            opacity: 1;
+        }
+        .gw-wire.lift {
+            stroke-dasharray: none;
+            stroke-width: 2.6;
+        }
+
+        .gw-tag {
+            background: #ffffff;
+            border: 1px solid var(--gw-line);
+            border-radius: 99px;
+            color: var(--gw-mute);
+            font-family: var(--gw-mono);
+            font-size: 0.62rem;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            opacity: 0;
+            padding: 3px 8px;
+            position: absolute;
+            transform: translate(-50%, -50%);
+            transition: opacity 320ms ease 240ms;
+            white-space: nowrap;
+            z-index: 2;
+        }
+        .gw-tag.on { opacity: 1; }
+
+        /* ── nodes ──────────────────────────────────────────────────── */
+        .gw-node {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            z-index: 3;
+        }
+        .gw-orb {
+            align-items: center;
+            background: #ffffff;
+            border: 2px solid #cbd5e1;
+            border-radius: 99px;
+            box-shadow: 0 10px 22px rgba(15, 23, 42, 0.09);
+            color: var(--gw-ink);
+            display: flex;
+            flex-direction: column;
+            font-family: var(--gw-mono);
+            height: 88px;
+            justify-content: center;
+            line-height: 1.12;
+            padding: 8px;
+            text-align: center;
+            transition: transform 260ms cubic-bezier(.2,.8,.2,1), border-color 260ms ease,
+                box-shadow 260ms ease, background 260ms ease;
+            width: 88px;
+        }
+        .gw-node.name .gw-orb {
+            height: 112px;
+            padding: 10px;
+            width: 112px;
+        }
+        .gw-node.tok .gw-orb {
             font-size: 0.72rem;
-            font-weight: 950;
+            height: 62px;
+            width: 62px;
+        }
+        .gw-node.hub .gw-orb {
+            font-size: 0.84rem;
+            height: 106px;
+            width: 106px;
+        }
+        .gw-node.score .gw-orb {
+            height: 100px;
+            width: 100px;
+        }
+        .gw-orb-cap {
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+        .gw-node.name .gw-orb-cap {
+            font-size: 0.76rem;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+        .gw-node.hub .gw-orb-cap { font-size: 0.92rem; }
+        .gw-orb-num {
+            font-size: 1.6rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -0.03em;
+        }
+        .gw-orb-sub {
+            color: var(--gw-faint);
+            font-size: 0.55rem;
+            font-weight: 500;
+            letter-spacing: 0.14em;
+            margin-top: 5px;
+            text-transform: uppercase;
+        }
+
+        /* node states — pending nodes stay as faint scaffolding */
+        .gw-node.pending {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+        .gw-node.pending .gw-cap,
+        .gw-node.pending .gw-readout,
+        .gw-node.pending .gw-delta { display: none; }
+        .gw-node.done { opacity: 1; }
+        .gw-node.done .gw-orb { animation: gw-pop 520ms cubic-bezier(.2,.8,.2,1) both; }
+        .gw-node.now { opacity: 1; }
+        .gw-node.now .gw-orb {
+            animation: gw-pop 520ms cubic-bezier(.2,.8,.2,1) both;
+            transform: scale(1.05);
+        }
+        .gw-node:hover { z-index: 9; }
+        .gw-node:hover .gw-orb {
+            box-shadow: 0 16px 32px rgba(15, 23, 42, 0.16);
+            transform: scale(1.08);
+        }
+
+        /* role colouring */
+        .gw-node.steel .gw-orb { border-color: #b6c3d6; color: #475569; }
+        .gw-node.given .gw-orb { background: var(--gw-given-soft); border-color: var(--gw-given); color: #075985; }
+        .gw-node.marker .gw-orb { background: var(--gw-marker-soft); border-color: var(--gw-marker); color: #4c3d9e; }
+        .gw-node.family .gw-orb { background: var(--gw-family-soft); border-color: var(--gw-family); color: #8a5a10; }
+        .gw-node.particle .gw-orb { background: var(--gw-particle-soft); border-color: var(--gw-particle); color: #a5163a; }
+        .gw-node.steel.now .gw-orb { box-shadow: 0 0 0 6px rgba(100, 116, 139, 0.12), 0 10px 22px rgba(15, 23, 42, 0.10); }
+        .gw-node.given.now .gw-orb { box-shadow: 0 0 0 6px rgba(2, 132, 199, 0.14), 0 10px 22px rgba(15, 23, 42, 0.10); }
+        .gw-node.marker.now .gw-orb { box-shadow: 0 0 0 6px rgba(109, 91, 208, 0.14), 0 10px 22px rgba(15, 23, 42, 0.10); }
+        .gw-node.family.now .gw-orb { box-shadow: 0 0 0 6px rgba(183, 121, 31, 0.14), 0 10px 22px rgba(15, 23, 42, 0.10); }
+        .gw-node.particle.now .gw-orb { box-shadow: 0 0 0 6px rgba(225, 29, 72, 0.12), 0 10px 22px rgba(15, 23, 42, 0.10); }
+        .gw-node.yes .gw-orb {
+            background: var(--gw-yes-soft);
+            border-color: var(--gw-yes);
+            box-shadow: 0 0 0 7px rgba(5, 150, 105, 0.12), 0 14px 30px rgba(15, 23, 42, 0.12);
+            color: #046c4e;
+        }
+        .gw-node.no .gw-orb {
+            background: var(--gw-no-soft);
+            border-color: #d99b4a;
+            color: var(--gw-no);
+        }
+        .gw-node.ghost .gw-orb {
+            background: transparent;
+            border: 1.5px dashed #c3d0e2;
+            box-shadow: none;
+            color: var(--gw-faint);
+        }
+        .gw-node.ghost .gw-orb-cap { font-size: 1.3rem; font-weight: 400; }
+        /* last, so it beats the tone colours: scaffolding shows the graph's shape, never the answer */
+        .gw-shell .gw-node.pending .gw-orb {
+            background: transparent;
+            border-color: #e3eaf4;
+            box-shadow: none;
+        }
+        .gw-shell .gw-node.pending .gw-orb * { color: transparent; }
+
+        /* caption under an orb */
+        .gw-cap {
+            color: var(--gw-faint);
+            font-family: var(--gw-mono);
+            font-size: 0.58rem;
+            font-weight: 700;
+            left: 50%;
+            letter-spacing: 0.1em;
+            position: absolute;
+            text-align: center;
+            text-transform: uppercase;
+            top: calc(100% + 7px);
+            transform: translateX(-50%);
+            white-space: nowrap;
+        }
+        .gw-node.given .gw-cap { color: var(--gw-given); }
+        .gw-node.marker .gw-cap { color: var(--gw-marker); }
+        .gw-node.family .gw-cap { color: var(--gw-family); }
+        .gw-node.particle .gw-cap { color: var(--gw-particle); }
+
+        /* ── evidence card docked beside a hub ──────────────────────── */
+        .gw-readout {
+            background: #ffffff;
+            border: 1px solid var(--gw-line);
+            border-radius: 14px;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.10);
+            left: calc(100% + 16px);
+            padding: 12px 14px;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 216px;
+        }
+        .gw-node.now .gw-readout {
+            border-color: #b9cadd;
+            box-shadow: 0 16px 34px rgba(15, 23, 42, 0.14);
+        }
+        .gw-readout-title {
+            border-bottom: 1px solid #eef3f8;
+            color: var(--gw-mute);
+            font-family: var(--gw-mono);
+            font-size: 0.6rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            padding-bottom: 7px;
+            text-transform: uppercase;
+        }
+        .gw-meter {
+            align-items: center;
+            display: grid;
+            gap: 8px;
+            grid-template-columns: 52px 1fr 28px;
+            margin-top: 7px;
+        }
+        .gw-meter-key {
+            color: var(--gw-mute);
+            font-family: var(--gw-mono);
+            font-size: 0.62rem;
+            letter-spacing: 0.02em;
+        }
+        .gw-meter-track {
+            background: #eaf0f7;
+            border-radius: 99px;
+            height: 6px;
+            overflow: hidden;
+        }
+        .gw-meter-fill {
+            animation: gw-fill 720ms cubic-bezier(.2,.8,.2,1) both;
+            background: var(--gw-steel);
+            border-radius: 99px;
+            height: 100%;
+        }
+        .gw-meter-val {
+            color: var(--gw-ink);
+            font-family: var(--gw-mono);
+            font-size: 0.68rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            text-align: right;
+        }
+        .gw-fact {
+            align-items: center;
+            border-radius: 8px;
+            color: var(--gw-ink);
+            display: flex;
+            font-family: var(--gw-mono);
+            font-size: 0.7rem;
+            font-weight: 500;
+            gap: 8px;
+            line-height: 1.3;
             margin-top: 7px;
             padding: 5px 8px;
         }
-        .diagram-result-call.no {
-            background: #fff7e6;
-            color: #92400e;
-        }
-        .diagram-result-call.yes {
-            background: #ecfdf5;
-            color: #047857;
-        }
-        .diagram-result-call.wait {
-            background: #eef6ff;
-            color: #1d4ed8;
-        }
-        .model-diagram {
-            min-height: 900px;
-            position: relative;
-        }
-        .diagram-node {
-            align-items: center;
-            background:
-                linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(248, 251, 253, 0.96));
-            border: 2px solid #d4dde9;
-            border-radius: 24px;
-            box-shadow: 0 14px 30px rgba(15, 23, 42, 0.10);
-            color: #0f172a;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            min-height: 102px;
-            padding: 14px 16px;
-            position: absolute;
-            text-align: center;
-            transform: translate(-50%, -50%);
-            transition: border-color 220ms ease, box-shadow 220ms ease, opacity 220ms ease, transform 220ms ease, background 220ms ease;
-            width: 222px;
-            z-index: 3;
-        }
-        .diagram-node::before {
-            background: #e2e8f0;
-            border: 4px solid #ffffff;
-            border-radius: 999px;
-            box-shadow: 0 0 0 2px #cbd5e1;
+        .gw-fact::before {
+            border-radius: 99px;
             content: "";
-            height: 16px;
-            left: 16px;
+            flex: 0 0 auto;
+            height: 7px;
+            width: 7px;
+        }
+        .gw-fact.given { background: var(--gw-given-soft); color: #075985; }
+        .gw-fact.given::before { background: var(--gw-given); }
+        .gw-fact.marker { background: var(--gw-marker-soft); color: #4c3d9e; }
+        .gw-fact.marker::before { background: var(--gw-marker); }
+        .gw-fact.family { background: var(--gw-family-soft); color: #8a5a10; }
+        .gw-fact.family::before { background: var(--gw-family); }
+        .gw-fact.particle { background: var(--gw-particle-soft); color: #a5163a; }
+        .gw-fact.particle::before { background: var(--gw-particle); }
+        .gw-fact.steel { background: var(--gw-steel-soft); color: var(--gw-mute); }
+        .gw-fact.steel::before { background: #b6c3d6; }
+
+        .gw-delta {
+            background: var(--gw-yes-soft);
+            border: 1px solid #a7e8cd;
+            border-radius: 99px;
+            color: var(--gw-yes);
+            font-family: var(--gw-mono);
+            font-size: 0.68rem;
+            font-weight: 700;
+            left: 50%;
+            padding: 4px 10px;
             position: absolute;
-            top: 16px;
-            width: 16px;
+            top: calc(100% + 9px);
+            transform: translateX(-50%);
+            white-space: nowrap;
         }
-        .diagram-node.small {
-            min-height: 92px;
-            width: 188px;
+        .gw-delta.flat {
+            background: var(--gw-steel-soft);
+            border-color: #dde5ef;
+            color: var(--gw-mute);
         }
-        .diagram-node.wide {
-            min-height: 110px;
-            width: 286px;
-        }
-        .diagram-node.score {
-            min-height: 126px;
-            width: 174px;
-        }
-        .diagram-node.pending {
-            filter: grayscale(1);
-            opacity: 0.48;
-        }
-        .diagram-node.done {
-            opacity: 1;
-        }
-        .diagram-node.current {
-            animation: diagram-pop 620ms cubic-bezier(.2,.8,.2,1) both, diagram-glow 1.8s ease-in-out infinite;
-            border-color: #4aa1ff;
-            box-shadow: 0 0 0 4px rgba(74, 161, 255, 0.15), 0 18px 40px rgba(15, 23, 42, 0.14);
-            opacity: 1;
-        }
-        .diagram-panel.baseline .diagram-node.current {
-            background: linear-gradient(180deg, #ffffff, #f1f5f9);
-            border-color: #64748b;
-            box-shadow: 0 0 0 6px rgba(100, 116, 139, 0.16), 0 24px 52px rgba(15, 23, 42, 0.18);
-        }
-        .diagram-panel.baseline .diagram-node.current::before,
-        .diagram-panel.baseline .diagram-node.done::before {
-            background: #64748b;
-            box-shadow: 0 0 0 2px #94a3b8, 0 0 24px rgba(100, 116, 139, 0.38);
-        }
-        .diagram-panel.aware .diagram-node.current {
-            background: linear-gradient(180deg, #ffffff, #ecfdf5);
-            border-color: #12824c;
-            box-shadow: 0 0 0 6px rgba(18, 130, 76, 0.18), 0 24px 52px rgba(15, 23, 42, 0.18);
-        }
-        .diagram-panel.aware .diagram-node.current::before,
-        .diagram-panel.aware .diagram-node.done::before {
-            background: #10b981;
-            box-shadow: 0 0 0 2px #86efac, 0 0 24px rgba(16, 185, 129, 0.38);
-        }
-        .diagram-node-label {
-            color: #6b7788;
-            font-size: 0.64rem;
-            font-weight: 950;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-        .diagram-node-title {
-            color: #0f172a;
-            font-size: 1.06rem;
-            font-weight: 950;
-            line-height: 1.1;
-            margin-top: 5px;
-        }
-        .diagram-node-copy {
-            color: #5f6f84;
-            font-size: 0.76rem;
-            font-weight: 850;
-            line-height: 1.28;
-            margin-top: 6px;
-        }
-        .diagram-score {
-            color: #0f172a;
-            font-size: 1.85rem;
-            font-weight: 950;
-            line-height: 1;
-            margin-top: 8px;
-        }
-        .diagram-lift {
-            background: #ecfdf5;
-            border: 1px solid #bbf7d0;
-            border-radius: 999px;
-            color: #047857;
-            font-size: 0.7rem;
-            font-weight: 950;
-            margin-top: 7px;
-            padding: 4px 7px;
-        }
-        .diagram-svg {
-            inset: 0;
+
+        /* hover detail */
+        .gw-note {
+            background: #0f172a;
+            border-radius: 10px;
+            bottom: calc(100% + 10px);
+            box-shadow: 0 14px 30px rgba(15, 23, 42, 0.28);
+            color: #f1f6fd;
+            font-size: 0.74rem;
+            font-weight: 600;
+            left: 50%;
+            line-height: 1.35;
+            opacity: 0;
+            padding: 9px 11px;
             pointer-events: none;
             position: absolute;
-            z-index: 1;
+            transform: translate(-50%, 4px);
+            transition: opacity 180ms ease, transform 180ms ease;
+            width: 196px;
+            z-index: 12;
         }
-        .diagram-link {
-            fill: none;
-            opacity: 0.28;
-            stroke: #b4c0cf;
-            stroke-linecap: round;
-            stroke-width: 4;
-            transition: opacity 220ms ease;
-        }
-        .diagram-link.active {
-            animation: link-draw 900ms ease-out both, link-flow 1.8s ease-in-out infinite 900ms;
+        .gw-node:hover .gw-note {
             opacity: 1;
-            stroke-dasharray: 12 10;
+            transform: translate(-50%, 0);
         }
-        .diagram-panel.baseline .diagram-link.active {
-            stroke: #64748b;
+
+        @keyframes gw-pop {
+            0% { opacity: 0; transform: scale(.6); }
+            70% { opacity: 1; transform: scale(1.07); }
+            100% { opacity: 1; transform: scale(1); }
         }
-        .diagram-panel.aware .diagram-link.active {
-            stroke: #12824c;
+        @keyframes gw-draw {
+            0% { stroke-dasharray: 300; stroke-dashoffset: 300; }
+            100% { stroke-dasharray: 300; stroke-dashoffset: 0; }
         }
-        .diagram-link.new-score {
-            stroke-width: 6;
-        }
-        @keyframes diagram-pop {
-            0% { opacity: 0; transform: translate(-50%, -50%) scale(.86); }
-            68% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); }
-            100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-        }
-        @keyframes diagram-glow {
-            0%, 100% { filter: saturate(1); }
-            50% { filter: saturate(1.2); }
-        }
-        @keyframes link-draw {
-            0% { stroke-dashoffset: 140; }
-            100% { stroke-dashoffset: 0; }
-        }
-        @keyframes link-flow {
+        @keyframes gw-flow {
             0% { stroke-dashoffset: 0; }
-            100% { stroke-dashoffset: -40; }
+            100% { stroke-dashoffset: -24; }
+        }
+        @keyframes gw-fill {
+            0% { width: 0; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .gw-node .gw-orb,
+            .gw-wire,
+            .gw-meter-fill {
+                animation: none !important;
+            }
+            .gw-node.now .gw-orb { transform: scale(1.05); }
         }
         .model-split {
             display: grid;
@@ -2267,48 +2530,6 @@ def apply_theme() -> None:
             border: 1px solid #f6d595;
             color: #92400e;
         }
-        .moving-edge {
-            align-items: center;
-            display: grid;
-            gap: 10px;
-            grid-template-columns: 1fr auto 1fr;
-            min-height: 28px;
-            opacity: 0.24;
-        }
-        .moving-edge.active {
-            opacity: 1;
-        }
-        .moving-edge::before,
-        .moving-edge::after {
-            background: linear-gradient(90deg, transparent, #94a3b8, transparent);
-            content: "";
-            height: 2px;
-            overflow: hidden;
-            position: relative;
-        }
-        .moving-edge-label {
-            background: #0f172a;
-            border-radius: 999px;
-            color: #ffffff;
-            font-size: 0.68rem;
-            font-weight: 950;
-            padding: 6px 9px;
-            text-align: center;
-            white-space: nowrap;
-        }
-        .aware .moving-edge-label {
-            background: #047857;
-        }
-        .edge-pulse {
-            background: linear-gradient(90deg, transparent, #55c7f7, transparent);
-            border-radius: 999px;
-            height: 3px;
-            margin: 4px 0;
-            width: 100%;
-        }
-        .moving-edge.active .edge-pulse {
-            animation: path-pulse 1.8s ease-in-out infinite;
-        }
         .score-module {
             background: #f8fafc;
             border: 1px solid #e3ebf4;
@@ -2464,6 +2685,693 @@ def apply_theme() -> None:
         .culture-example-warn {
             color: #b45309;
         }
+        /* ── Matcher console ────────────────────────────────────────── */
+        .mx-head {
+            align-items: baseline;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+        .mx-head-title {
+            color: var(--ink);
+            font-size: 1.24rem;
+            font-weight: 950;
+            letter-spacing: -0.01em;
+        }
+        .mx-head-note {
+            color: var(--muted);
+            font-size: 0.86rem;
+            font-weight: 700;
+        }
+        .mx-deck {
+            background: linear-gradient(180deg, #ffffff, #f8fbfd);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+            margin-bottom: 18px;
+            padding: 16px 18px 6px;
+        }
+        .mx-eyebrow {
+            color: #94a3b8;
+            font-family: var(--mono);
+            font-size: 0.64rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+        /* scenario chips */
+        .st-key-mx_chips button {
+            border-radius: 999px;
+        }
+        div[class*="st-key-mx_chip_"] button {
+            background: #ffffff;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            color: #334155;
+            font-size: 0.8rem;
+            font-weight: 800;
+            padding: 6px 10px;
+            transition: border-color 160ms ease, color 160ms ease, transform 160ms ease;
+        }
+        div[class*="st-key-mx_chip_"] button:hover {
+            border-color: var(--primary-strong);
+            color: var(--primary-strong);
+            transform: translateY(-1px);
+        }
+        div[class*="st-key-mx_chip_"] button[kind="primary"] {
+            background: #0f172a;
+            border-color: #0f172a;
+            color: #f8fbff;
+        }
+        .mx-scale {
+            color: #94a3b8;
+            display: flex;
+            font-family: var(--mono);
+            font-size: 0.62rem;
+            font-weight: 500;
+            justify-content: space-between;
+            margin-top: 7px;
+        }
+        .st-key-mx_swap button {
+            border-radius: 999px;
+            font-size: 1.05rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+        .st-key-mx_swap button:hover {
+            border-color: var(--primary-strong);
+            color: var(--primary-strong);
+        }
+        .mx-struct {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 8px 0 0;
+            min-height: 42px;
+            padding-bottom: 16px;
+        }
+        .mx-struct-chip {
+            background: var(--primary-soft);
+            border: 1px solid #bfe6f8;
+            border-radius: 999px;
+            color: #075985;
+            font-family: var(--mono);
+            font-size: 0.64rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            padding: 3px 9px;
+        }
+        .mx-struct-chip.script {
+            background: #f1f5f9;
+            border-color: #dde5ef;
+            color: #475569;
+        }
+        .mx-struct-chip.warn {
+            background: var(--gold-soft);
+            border-color: #f0d3a8;
+            color: #92400e;
+        }
+
+        /* ── verdict masthead ───────────────────────────────────────── */
+        .mx-verdict {
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            box-shadow: 0 20px 46px rgba(15, 23, 42, 0.09);
+            margin-bottom: 18px;
+            padding: 20px 24px 24px;
+        }
+        .mx-verdict.yes {
+            background: linear-gradient(180deg, #f4fdf9 0%, #ffffff 46%);
+            border-color: #b6e7d3;
+        }
+        .mx-verdict.no {
+            background: linear-gradient(180deg, #fffaf1 0%, #ffffff 46%);
+            border-color: #f0d9b6;
+        }
+        .mx-verdict-head {
+            align-items: start;
+            display: grid;
+            gap: 16px;
+            grid-template-columns: minmax(0, 1fr) auto;
+            margin-bottom: 22px;
+        }
+        .mx-verdict-call {
+            font-size: clamp(2rem, 3.4vw, 2.9rem);
+            font-weight: 950;
+            letter-spacing: -0.035em;
+            line-height: 1;
+            margin-top: 6px;
+        }
+        .mx-verdict.yes .mx-verdict-call { color: #047857; }
+        .mx-verdict.no .mx-verdict-call { color: #b45309; }
+        .mx-verdict-why {
+            color: #3f5068;
+            font-size: 0.95rem;
+            font-weight: 750;
+            line-height: 1.4;
+            margin-top: 9px;
+            max-width: 58ch;
+        }
+        .mx-rule {
+            background: #ffffff;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 10px 14px;
+            text-align: right;
+            white-space: nowrap;
+        }
+        .mx-rule-label {
+            color: #94a3b8;
+            font-family: var(--mono);
+            font-size: 0.6rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+        .mx-rule-value {
+            color: var(--ink);
+            font-size: 0.94rem;
+            font-weight: 900;
+            margin-top: 5px;
+        }
+
+        /* the threshold track — one scale, two scores, one cutoff */
+        .mx-track { padding-top: 26px; }
+        .mx-rail {
+            background: #e7edf5;
+            border-radius: 999px;
+            height: 10px;
+            position: relative;
+        }
+        .mx-cut {
+            background: #0f172a;
+            border-radius: 2px;
+            bottom: -7px;
+            position: absolute;
+            top: -7px;
+            width: 2px;
+        }
+        .mx-cut-label {
+            background: #0f172a;
+            border-radius: 999px;
+            bottom: calc(100% + 11px);
+            color: #ffffff;
+            font-family: var(--mono);
+            font-size: 0.62rem;
+            font-weight: 700;
+            left: 50%;
+            padding: 3px 8px;
+            position: absolute;
+            transform: translateX(-50%);
+            white-space: nowrap;
+        }
+        .mx-delta {
+            border-radius: 999px;
+            bottom: 0;
+            position: absolute;
+            top: 0;
+        }
+        .mx-delta.up { background: linear-gradient(90deg, #a7d8ee, var(--green)); }
+        .mx-delta.down { background: linear-gradient(90deg, var(--gold), #e9c893); }
+        .mx-pip {
+            border-radius: 999px;
+            height: 22px;
+            position: absolute;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 22px;
+            z-index: 2;
+        }
+        .mx-pip.base {
+            background: #ffffff;
+            border: 3px solid #94a3b8;
+        }
+        .mx-pip.aware {
+            animation: mx-land 620ms cubic-bezier(.2,.8,.2,1) both;
+            background: #ffffff;
+            border: 4px solid var(--green);
+            box-shadow: 0 0 0 5px rgba(5, 150, 105, 0.14);
+            height: 26px;
+            width: 26px;
+        }
+        .mx-pip.aware.no {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 5px rgba(183, 121, 31, 0.14);
+        }
+        .mx-pip.aware.override {
+            background: var(--gold-soft);
+            border-color: var(--gold);
+            border-style: dashed;
+            box-shadow: 0 0 0 5px rgba(183, 121, 31, 0.16);
+        }
+        .mx-legend-item.flagged .mx-legend-val { color: var(--gold); }
+        .mx-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 18px;
+        }
+        .mx-legend-item {
+            align-items: baseline;
+            display: flex;
+            gap: 8px;
+        }
+        .mx-legend-key {
+            color: var(--muted);
+            font-family: var(--mono);
+            font-size: 0.64rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+        .mx-legend-val {
+            color: var(--ink);
+            font-family: var(--mono);
+            font-size: 1.02rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+        .mx-legend-item.moved .mx-legend-val { color: var(--green); }
+        .mx-legend-item.dropped .mx-legend-val { color: var(--gold); }
+
+        /* ── reasoning columns ──────────────────────────────────────── */
+        .mx-reason {
+            background: #ffffff;
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+            height: 100%;
+            padding: 16px 18px 18px;
+        }
+        .mx-reason-head {
+            align-items: center;
+            border-bottom: 1px solid #eef3f8;
+            display: flex;
+            gap: 10px;
+            justify-content: space-between;
+            padding-bottom: 12px;
+        }
+        .mx-reason-tag {
+            border-radius: 999px;
+            font-family: var(--mono);
+            font-size: 0.62rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            padding: 5px 10px;
+            text-transform: uppercase;
+        }
+        .mx-reason.base .mx-reason-tag { background: #f1f5f9; color: #475569; }
+        .mx-reason.aware .mx-reason-tag { background: var(--primary-soft); color: #075985; }
+        .mx-reason-score {
+            color: var(--ink);
+            font-family: var(--mono);
+            font-size: 1.02rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+        .mx-reason-score small {
+            color: var(--muted);
+            font-size: 0.68rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            margin-right: 8px;
+            text-transform: uppercase;
+        }
+        .mx-step {
+            display: grid;
+            gap: 12px;
+            grid-template-columns: 22px minmax(0, 1fr);
+            padding: 12px 0;
+        }
+        .mx-step + .mx-step { border-top: 1px dashed #edf2f8; }
+        .mx-step-num {
+            align-items: center;
+            border-radius: 999px;
+            display: flex;
+            font-family: var(--mono);
+            font-size: 0.66rem;
+            font-weight: 700;
+            height: 22px;
+            justify-content: center;
+            width: 22px;
+        }
+        .mx-reason.base .mx-step-num { background: #eef2f7; color: #475569; }
+        .mx-reason.aware .mx-step-num { background: var(--primary-soft); color: #075985; }
+        .mx-step-title {
+            color: var(--ink);
+            font-size: 0.92rem;
+            font-weight: 900;
+            line-height: 1.25;
+        }
+        .mx-step-copy {
+            color: #55677d;
+            font-size: 0.84rem;
+            font-weight: 650;
+            line-height: 1.42;
+            margin-top: 4px;
+        }
+
+        /* ── gray-zone strip ────────────────────────────────────────── */
+        .mx-gray {
+            align-items: center;
+            background: #ffffff;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 18px;
+            padding: 12px 16px;
+        }
+        .mx-gray.on { background: var(--violet-soft); border-color: #d6cdf5; }
+        .mx-gray-badge {
+            background: #f1f5f9;
+            border-radius: 999px;
+            color: #475569;
+            font-family: var(--mono);
+            font-size: 0.62rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            padding: 5px 10px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+        .mx-gray.on .mx-gray-badge { background: var(--violet); color: #ffffff; }
+        .mx-gray-copy {
+            color: #3f5068;
+            flex: 1 1 340px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            line-height: 1.35;
+        }
+        .mx-gray-meta {
+            color: var(--muted);
+            font-family: var(--mono);
+            font-size: 0.68rem;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        /* ── Origins: cards that launch the matcher ─────────────────── */
+        .og-grid {
+            display: grid;
+            gap: 14px;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        }
+        .og-card {
+            background: #ffffff;
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            box-shadow: 0 10px 26px rgba(15, 23, 42, 0.05);
+            display: block;
+            padding: 16px 18px;
+            position: relative;
+            text-decoration: none !important;
+            transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+        }
+        .og-card:hover {
+            border-color: var(--primary-strong);
+            box-shadow: 0 18px 38px rgba(15, 23, 42, 0.12);
+            transform: translateY(-3px);
+        }
+        .og-card:focus-visible {
+            outline: 3px solid var(--primary-strong);
+            outline-offset: 3px;
+        }
+        .og-card-title {
+            color: var(--ink);
+            font-size: 1rem;
+            font-weight: 900;
+            letter-spacing: -0.01em;
+            padding-right: 26px;
+        }
+        .og-card-pair {
+            align-items: center;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-top: 10px;
+        }
+        .og-name {
+            background: #f6f9fc;
+            border: 1px solid #e3ebf4;
+            border-radius: 8px;
+            color: #1e293b;
+            font-family: var(--mono);
+            font-size: 0.74rem;
+            font-weight: 500;
+            padding: 4px 8px;
+        }
+        .og-vs {
+            color: #94a3b8;
+            font-family: var(--mono);
+            font-size: 0.66rem;
+            font-weight: 700;
+        }
+        .og-card-copy {
+            color: #55677d;
+            font-size: 0.83rem;
+            font-weight: 650;
+            line-height: 1.42;
+            margin-top: 11px;
+        }
+        .og-run {
+            color: #cbd5e1;
+            font-size: 1.05rem;
+            font-weight: 900;
+            position: absolute;
+            right: 16px;
+            top: 15px;
+            transition: color 180ms ease, transform 180ms ease;
+        }
+        .og-card:hover .og-run {
+            color: var(--primary-strong);
+            transform: translateX(3px);
+        }
+        .og-roles {
+            display: grid;
+            gap: 12px;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            margin-bottom: 20px;
+        }
+        .og-role {
+            background: #ffffff;
+            border: 1px solid var(--line);
+            border-left: 4px solid var(--primary-strong);
+            border-radius: 14px;
+            padding: 13px 16px;
+        }
+        .og-role.aware { border-left-color: var(--green); }
+        .og-role.gray { border-left-color: var(--violet); }
+        .og-role-name {
+            color: var(--ink);
+            font-size: 0.92rem;
+            font-weight: 900;
+        }
+        .og-role-copy {
+            color: #55677d;
+            font-size: 0.82rem;
+            font-weight: 650;
+            line-height: 1.4;
+            margin-top: 5px;
+        }
+
+        /* ── Evaluation: dataset comparison cards ───────────────────── */
+        .ev-kpis {
+            display: grid;
+            gap: 12px;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            margin: 16px 0 22px;
+        }
+        .ev-kpi {
+            background: #ffffff;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            box-shadow: 0 10px 26px rgba(15, 23, 42, 0.05);
+            min-height: 104px;
+            padding: 15px 16px;
+        }
+        .ev-kpi-label {
+            color: #64748b;
+            font-family: var(--mono);
+            font-size: 0.62rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+        .ev-kpi-value {
+            color: var(--ink);
+            font-family: var(--mono);
+            font-size: 1.42rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            line-height: 1;
+            margin-top: 14px;
+        }
+        .ev-kpi-note {
+            color: var(--green);
+            font-size: 0.76rem;
+            font-weight: 900;
+            line-height: 1.25;
+            margin-top: 12px;
+        }
+        .ev-grid {
+            display: grid;
+            gap: 16px;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+        }
+        .ev-card {
+            background: #ffffff;
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            box-shadow: 0 14px 34px rgba(15, 23, 42, 0.06);
+            padding: 18px 20px 20px;
+        }
+        .ev-card-head {
+            align-items: start;
+            border-bottom: 1px solid #eef3f8;
+            display: grid;
+            gap: 12px;
+            grid-template-columns: minmax(0, 1fr) auto;
+            padding-bottom: 14px;
+        }
+        .ev-card-title {
+            color: var(--ink);
+            font-size: 1.04rem;
+            font-weight: 900;
+            letter-spacing: -0.01em;
+            line-height: 1.2;
+        }
+        .ev-card-rows {
+            color: var(--muted);
+            font-family: var(--mono);
+            font-size: 0.66rem;
+            font-weight: 500;
+            margin-top: 5px;
+        }
+        .ev-lift {
+            border-radius: 12px;
+            padding: 8px 12px;
+            text-align: center;
+            white-space: nowrap;
+        }
+        .ev-lift.up { background: var(--green-soft); }
+        .ev-lift.flat { background: #f1f5f9; }
+        .ev-lift-value {
+            font-family: var(--mono);
+            font-size: 1.18rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            line-height: 1;
+        }
+        .ev-lift.up .ev-lift-value { color: var(--green); }
+        .ev-lift.flat .ev-lift-value { color: var(--muted); }
+        .ev-lift-label {
+            color: var(--muted);
+            font-family: var(--mono);
+            font-size: 0.56rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            margin-top: 5px;
+            text-transform: uppercase;
+        }
+        .ev-metric { margin-top: 14px; }
+        .ev-metric-top {
+            align-items: baseline;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+        }
+        .ev-metric-name {
+            color: #334155;
+            font-size: 0.8rem;
+            font-weight: 850;
+        }
+        .ev-metric-nums {
+            color: var(--muted);
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            font-weight: 500;
+            font-variant-numeric: tabular-nums;
+        }
+        .ev-metric-nums b {
+            color: var(--ink);
+            font-weight: 700;
+        }
+        .ev-bar {
+            background: #eef3f8;
+            border-radius: 999px;
+            height: 7px;
+            overflow: hidden;
+        }
+        .ev-bar + .ev-bar { margin-top: 4px; }
+        .ev-bar-fill {
+            border-radius: 999px;
+            height: 100%;
+        }
+        .ev-bar-fill.base { background: #a9b8cc; }
+        .ev-bar-fill.aware { background: linear-gradient(90deg, var(--primary-strong), var(--green)); }
+        .ev-counts {
+            border-top: 1px solid #eef3f8;
+            display: grid;
+            gap: 8px;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            margin-top: 16px;
+            padding-top: 14px;
+        }
+        .ev-count-label {
+            color: #94a3b8;
+            font-family: var(--mono);
+            font-size: 0.58rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+        .ev-count-value {
+            color: var(--ink);
+            font-family: var(--mono);
+            font-size: 0.86rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            margin-top: 3px;
+        }
+        .ev-count-move {
+            font-family: var(--mono);
+            font-size: 0.64rem;
+            font-weight: 700;
+            margin-top: 2px;
+        }
+        .ev-count-move.good { color: var(--green); }
+        .ev-count-move.bad { color: var(--gold); }
+        .ev-count-move.flat { color: #b6c3d6; }
+
+        /* caught cards become launchers too */
+        a.caught-card {
+            display: block;
+            text-decoration: none !important;
+            transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+        }
+        a.caught-card:hover {
+            border-color: var(--primary-strong);
+            box-shadow: 0 16px 34px rgba(15, 23, 42, 0.12);
+            transform: translateY(-3px);
+        }
+        a.caught-card:focus-visible {
+            outline: 3px solid var(--primary-strong);
+            outline-offset: 3px;
+        }
+
+        @keyframes mx-land {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(.3); }
+            70% { opacity: 1; transform: translate(-50%, -50%) scale(1.18); }
+            100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .mx-pip.aware { animation: none !important; }
+            .og-card:hover,
+            a.caught-card:hover { transform: none; }
+        }
         @media (max-width: 900px) {
             .culture-example-list {
                 grid-template-columns: 1fr;
@@ -2612,6 +3520,53 @@ def apply_theme() -> None:
         div[data-testid="stTabs"] [data-baseweb="tab-panel"] {
             padding-top: 12px;
         }
+        /* Each lane needs roughly 640px before the seven word nodes start colliding. */
+        @media (max-width: 1300px) {
+            .gw-lanes,
+            .gw-narrate {
+                grid-template-columns: 1fr;
+            }
+            .gw-pair.b {
+                text-align: left;
+            }
+        }
+        @media (max-width: 680px) {
+            .gw-canvas {
+                height: 560px;
+            }
+            .gw-orb {
+                font-size: 0.68rem;
+                height: 66px;
+                width: 66px;
+            }
+            .gw-node.tok .gw-orb {
+                font-size: 0.6rem;
+                height: 44px;
+                width: 44px;
+            }
+            .gw-node.name .gw-orb {
+                height: 84px;
+                width: 84px;
+            }
+            .gw-node.hub .gw-orb {
+                font-size: 0.64rem;
+                height: 82px;
+                width: 82px;
+            }
+            .gw-node.score .gw-orb {
+                height: 70px;
+                width: 70px;
+            }
+            .gw-orb-cap { font-size: 0.66rem; }
+            .gw-node.name .gw-orb-cap { font-size: 0.58rem; }
+            .gw-node.hub .gw-orb-cap { font-size: 0.68rem; }
+            .gw-orb-num { font-size: 1.15rem; }
+            .gw-readout {
+                left: calc(100% + 8px);
+                padding: 8px 9px;
+                width: 132px;
+            }
+        }
         @media (max-width: 760px) {
             .top-nav {
                 grid-template-columns: 1fr;
@@ -2673,39 +3628,24 @@ def apply_theme() -> None:
             .origin-tree-level.three {
                 grid-template-columns: 1fr;
             }
-            .case-stage {
-                padding: 16px;
+            .gw-shell {
+                padding: 14px;
             }
-            .case-topbar,
-            .case-stage-hero,
-            .case-pair-ribbon,
-            .diagram-split,
+            .gw-lanes,
             .model-split,
             .tree-row,
             .tree-row.two,
             .model-map-header {
                 grid-template-columns: 1fr;
             }
-            .case-topbar-center,
-            .case-topbar-title {
-                min-width: 0;
+            .gw-pair.b {
                 text-align: left;
             }
-            .case-topbar-buttons {
-                grid-template-columns: 1fr;
+            .gw-canvas {
+                height: 620px;
             }
-            .diagram-panel {
-                min-height: 980px;
-            }
-            .diagram-panel + .diagram-panel {
-                border-left: 0;
-                border-top: 1px solid #d8e1ec;
-            }
-            .diagram-node {
-                width: 168px;
-            }
-            .diagram-node.wide {
-                width: 210px;
+            .gw-readout {
+                width: 138px;
             }
             .model-outcome {
                 text-align: left;
@@ -3225,10 +4165,10 @@ def render_impact_visuals(impact_rows: list[dict[str, object]], family_rows: lis
         if len(corrected_examples) == 4:
             break
     corrected_cards = "".join(
-        '<div class="caught-card">'
+        f'<a class="caught-card" target="_self" href="{matcher_link(str(row["primary_name"]), str(row["variant_name"]))}">'
         f'<div class="caught-title">{escape(str(row["primary_name"]))} vs {escape(str(row["variant_name"]))}</div>'
         f'<div class="caught-note">Baseline called match at {format_score(float(row["baseline_score"]))}; origin-aware caught it as no match using {escape(rule_label(str(row["rule"])))}.</div>'
-        "</div>"
+        "</a>"
         for row in corrected_examples
     )
 
@@ -3453,8 +4393,18 @@ def advance_case_step(key: str, total: int) -> None:
     st.session_state[key] = (int(st.session_state.get(key, 0)) + 1) % total
 
 
+def flatten_html(markup: str) -> str:
+    """Collapse multi-line markup to one line so Streamlit does not read it as a code block.
+
+    Lines are joined with a space so prose that wraps in the source keeps its word breaks,
+    then whitespace between tags is squeezed back out so inline elements do not gain gaps.
+    """
+    joined = " ".join(line.strip() for line in markup.splitlines() if line.strip())
+    return re.sub(r">\s+<", "><", joined)
+
+
 def render_case_study_tab() -> None:
-    """Render the main customer-facing model-map walkthrough."""
+    """Render the How It Works walkthrough: both matchers stepping through the same graph side by side."""
     name_a = "Omar ibn al Khattab"
     name_b = "Umar b. Khattab"
     baseline = score_pair(name_a, name_b)
@@ -3463,185 +4413,339 @@ def render_case_study_tab() -> None:
     smart_score = format_score(smart.score)
     threshold = format_score(baseline.threshold)
     lift = smart.score - baseline.score
-    baseline_width = int(round(baseline.score * 100))
-    smart_width = int(round(smart.score * 100))
-    threshold_width = int(round(baseline.threshold * 100))
-    walkthrough_steps = [
-        ("Plain-text read", "Baseline normalizes both names and turns every word into ordinary text tokens."),
-        ("Generic similarity", "Baseline scores spelling, sound, shared words, and word order without knowing name roles."),
-        ("Baseline call", f"Baseline stops at {base_score}, below the {threshold} match cutoff."),
-        ("Role detection", "Origin-aware matcher labels each token as given name, marker, particle, or family name."),
-        ("Marker folding", "It folds ibn and b. as the same patronymic marker pattern, and treats al as a family-name particle."),
-        ("Role alignment", "It compares like roles: given name to given name, family name to family name, marker to marker."),
-        ("Final lift", f"That structure evidence raises the score from {base_score} to {smart_score} and changes the call to match."),
+
+    # One click advances both lanes, so every step is a direct baseline-vs-origin-aware comparison.
+    steps = [
+        (
+            "Read the pair",
+            [("both", "Both matchers receive the same two spellings. Nothing has been interpreted yet.")],
+        ),
+        (
+            "Break the name apart",
+            [
+                ("base", "Seven words, every one the same kind of thing."),
+                ("aware", "The same seven words, each labelled with the part it plays."),
+            ],
+        ),
+        (
+            "Look for evidence",
+            [
+                ("base", "Measures spelling, sound, word overlap and word order."),
+                ("aware", "Folds <b>ibn</b> and <b>b.</b> into one marker, and drops the particle <b>al</b>."),
+            ],
+        ),
+        (
+            "Weigh what matters",
+            [
+                ("base", "There is no structure step, so the raw string score stands."),
+                ("aware", "Compares given to given, marker to marker, family to family."),
+            ],
+        ),
+        (
+            "Decide",
+            [
+                ("base", f"<b>{base_score}</b> stays under the <b>{threshold}</b> cutoff. No match."),
+                ("aware", f"<b>{smart_score}</b> clears it. Match, from the same starting score."),
+            ],
+        ),
     ]
     step_key = "case_manual_step"
     st.session_state.setdefault(step_key, 0)
-    current_step = int(st.session_state[step_key])
+    current_step = max(0, min(len(steps) - 1, int(st.session_state[step_key])))
 
-    def step_state(index: int) -> str:
-        if current_step == index:
-            return "current"
-        if current_step > index:
-            return "done"
-        return "pending"
+    # Both lanes share this row grid, so the difference between them is what occupies each row.
+    row_name, row_word, row_hub, row_join, row_score = 10, 29, 50, 70, 89
+    x_name_a, x_name_b = 26, 74
+    x_words_a = [8, 20, 32, 44]
+    x_words_b = [58, 70, 82]
+    x_hub, x_old, x_new = 40, 26, 68
 
-    def edge_state(index: int) -> str:
-        return "moving-edge active" if current_step >= index else "moving-edge"
-    live_note = walkthrough_steps[current_step][1]
-    baseline_outcome_score = base_score if current_step >= 2 else "--"
-    baseline_outcome_call = decision_label(baseline.decision) if current_step >= 2 else "waiting"
-    baseline_outcome_class = "no" if current_step >= 2 else "wait"
-    aware_outcome_score = smart_score if current_step >= 6 else base_score if current_step >= 3 else "--"
-    aware_outcome_call = decision_label(smart.decision) if current_step >= 6 else "checking" if current_step >= 3 else "waiting"
-    aware_outcome_class = "yes" if current_step >= 6 else "wait"
-    baseline_final_score = base_score if current_step >= 2 else "--"
-    aware_start_score = base_score if current_step >= 6 else "--"
-    aware_final_score = smart_score if current_step >= 6 else "--"
-    baseline_new_score_text = "keeps raw score" if current_step >= 2 else "waiting"
-    aware_lift_text = f"+{lift:.2f} lift" if current_step >= 6 else "waiting"
+    def state(reveal: int) -> str:
+        if current_step < reveal:
+            return "pending"
+        return "now" if current_step == reveal else "done"
 
-    def diagram_node(
-        index: int,
-        label: str,
-        title: str,
-        copy: str,
-        left: int,
-        top: int,
-        extra_class: str = "",
-        extra_html: str = "",
+    def wire(reveal: int, path: str, extra: str = "", persist: bool = False, arrow: str = "") -> str:
+        if current_step < reveal:
+            status = ""
+        elif persist or current_step > reveal:
+            status = "on"
+        else:
+            status = "live"
+        marker = f' marker-end="url(#{arrow})"' if arrow and current_step >= reveal else ""
+        return f'<path class="gw-wire {extra} {status}" d="{path}"{marker} />'
+
+    def tag(reveal: int, label: str, x: float, y: float) -> str:
+        status = "on" if current_step == reveal else ""
+        return f'<div class="gw-tag {status}" style="left: {x}%; top: {y}%;">{escape(label)}</div>'
+
+    def node(
+        reveal: int,
+        x: float,
+        y: float,
+        cap: str,
+        *,
+        kind: str = "",
+        tone: str = "",
+        sub: str = "",
+        below: str = "",
+        readout: str = "",
+        note: str = "",
+        badge: tuple[str, str] | None = None,
     ) -> str:
-        class_name = f"diagram-node {extra_class} {step_state(index)}".strip()
+        cap_class = "gw-orb-num" if kind == "score" else "gw-orb-cap"
+        inner = f'<span class="{cap_class}">{escape(cap)}</span>'
+        if sub:
+            inner += f'<span class="gw-orb-sub">{escape(sub)}</span>'
+        parts = [f'<div class="gw-orb">{inner}</div>']
+        if below:
+            parts.append(f'<div class="gw-cap">{escape(below)}</div>')
+        if badge:
+            parts.append(f'<div class="gw-delta{badge[1]}">{escape(badge[0])}</div>')
+        if readout:
+            parts.append(readout)
+        if note:
+            parts.append(f'<div class="gw-note">{escape(note)}</div>')
+        classes = " ".join(part for part in ("gw-node", kind, tone, state(reveal)) if part)
+        return f'<div class="{classes}" style="left: {x}%; top: {y}%;">{"".join(parts)}</div>'
+
+    def meter(key: str, value: float) -> str:
         return (
-            f'<div class="{class_name}" style="left: {left}%; top: {top}%;">'
-            f'<div class="diagram-node-label">{escape(label)}</div>'
-            f'<div class="diagram-node-title">{escape(title)}</div>'
-            f'<div class="diagram-node-copy">{escape(copy)}</div>'
-            f"{extra_html}"
+            '<div class="gw-meter">'
+            f'<span class="gw-meter-key">{escape(key)}</span>'
+            f'<span class="gw-meter-track"><span class="gw-meter-fill" style="width: {int(round(value * 100))}%;"></span></span>'
+            f'<span class="gw-meter-val">{format_score(value)}</span>'
             "</div>"
         )
 
-    def diagram_link(index: int, path: str, extra_class: str = "") -> str:
-        active_class = "active" if current_step >= index else ""
-        class_name = f"diagram-link {extra_class} {active_class}".strip()
-        return f'<path class="{class_name}" d="{path}" />'
+    def fact(tone: str, text: str) -> str:
+        return f'<div class="gw-fact {tone}">{escape(text)}</div>'
 
-    case_html = dedent(
-        f"""
-        <div class="case-stage">
-            <div class="case-step-status">
-                <strong>Step {current_step + 1} of {len(walkthrough_steps)}</strong>
-                {escape(walkthrough_steps[current_step][0])}
+    def readout(title: str, body: str) -> str:
+        return f'<div class="gw-readout"><div class="gw-readout-title">{escape(title)}</div>{body}</div>'
+
+    def verdict(reveal: int, score: str, call: str, tone: str) -> str:
+        if current_step < reveal:
+            score, call, tone = "--", "pending", "wait"
+        return (
+            f'<div class="gw-verdict {tone}">'
+            f'<div class="gw-verdict-score">{escape(score)}</div>'
+            f'<div class="gw-verdict-call">{escape(call)}</div>'
+            "</div>"
+        )
+
+    def branch_wires(reveal: int, x_from: float, x_targets: list[int]) -> str:
+        return "".join(
+            wire(reveal, f"M{x_from} {row_name} C{x_from} {row_name + 8} {x} {row_name + 12} {x} {row_word}")
+            for x in x_targets
+        )
+
+    def funnel_wires(reveal: int) -> str:
+        return "".join(
+            wire(reveal, f"M{x} {row_word} C{x} {row_word + 7} {x_hub} {row_hub - 7} {x_hub} {row_hub}")
+            for x in x_words_a + x_words_b
+        )
+
+    # ── baseline lane ────────────────────────────────────────────────────
+    baseline_words = readout(
+        "generic similarity",
+        meter("spelling", baseline.ratio_score)
+        + meter("sound", baseline.metaphone_score)
+        + meter("overlap", baseline.token_set_score)
+        + meter("order", baseline.token_sort_score),
+    )
+    baseline_lane = f"""
+        <div class="gw-lane base">
+            <div class="gw-lane-head">
+                <div>
+                    <div class="gw-lane-eyebrow">Lane 01 · string similarity</div>
+                    <div class="gw-lane-title">Baseline</div>
+                </div>
+                {verdict(4, base_score, decision_label(baseline.decision), "no")}
             </div>
-            <div class="case-live-note">Now showing: {escape(live_note)}</div>
+            <div class="gw-legend"><span class="text">text</span></div>
+            <div class="gw-canvas">
+                <svg class="gw-wires" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                    <defs>
+                        <marker id="gw-arrow-base" viewBox="0 0 10 8" refX="9" refY="4"
+                            markerWidth="7" markerHeight="6" orient="auto-start-reverse" markerUnits="strokeWidth">
+                            <path d="M0 0 L10 4 L0 8 z" fill="#64748b" />
+                        </marker>
+                    </defs>
+                    {branch_wires(1, x_name_a, x_words_a)}
+                    {branch_wires(1, x_name_b, x_words_b)}
+                    {funnel_wires(2)}
+                    {wire(4, f"M{x_hub} {row_hub} C{x_hub - 7} {row_hub + 8} {x_old} {row_join - 6} {x_old} {row_score}")}
+                    {wire(4, f"M{x_old + 8.5} {row_score} L{x_new - 9} {row_score}", "lift", arrow="gw-arrow-base")}
+                </svg>
+                {tag(1, ":TOKENIZES", x_name_a, 21)}
+                {tag(1, ":TOKENIZES", x_name_b, 21)}
+                {tag(2, ":COMPARED_AS_TEXT", x_hub, 40)}
+                {tag(4, "no change", 47, 84.5)}
 
-            <div class="diagram-split">
-                <section class="diagram-panel baseline">
-                    <div class="diagram-title-row">
-                        <div>
-                            <div class="model-tab-label">Tab 1 · baseline</div>
-                            <div class="diagram-title">Baseline</div>
-                            <div class="diagram-subtitle">Name 1 and Name 2 become plain tokens, then one similarity score decides the match.</div>
-                        </div>
-                        <div class="diagram-result">
-                            <div class="diagram-result-score">{baseline_outcome_score}</div>
-                            <div class="diagram-result-call {baseline_outcome_class}">{escape(baseline_outcome_call)}</div>
-                        </div>
-                    </div>
-                    <div class="model-diagram">
-                        <svg class="diagram-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                            {diagram_link(0, "M22 10 C22 17 22 21 22 26")}
-                            {diagram_link(0, "M78 10 C78 17 78 21 78 26")}
-                            {diagram_link(1, "M22 38 C24 50 39 52 50 56")}
-                            {diagram_link(1, "M78 38 C76 50 61 52 50 56")}
-                            {diagram_link(2, "M50 63 C50 72 37 74 32 78")}
-                            {diagram_link(2, "M32 84 C43 89 58 89 70 84", "new-score")}
-                        </svg>
-                        {diagram_node(0, "Name 1", name_a, "Normalize letters only", 22, 10, "small")}
-                        {diagram_node(0, "Name 2", name_b, "No marker or role detection", 78, 10, "small")}
-                        {diagram_node(0, "Tokens", "Plain text tokens", "keeps ibn + al as ordinary words", 22, 31, "small")}
-                        {diagram_node(0, "Tokens", "Plain text tokens", "keeps b. as ordinary text", 78, 31, "small")}
-                        {diagram_node(1, "Compare", "Generic similarity", "spelling, sound, overlap, word order", 50, 58, "wide")}
-                        {diagram_node(2, "Score", "Raw score", f"{base_score} is below cutoff {threshold}", 32, 82, "score", f'<div class="diagram-score">{baseline_final_score}</div>')}
-                        {diagram_node(2, "Call", "Baseline decision", baseline_new_score_text, 70, 82, "score", f'<div class="diagram-score">{baseline_final_score}</div>')}
-                    </div>
-                </section>
-
-                <section class="diagram-panel aware">
-                    <div class="diagram-title-row">
-                        <div>
-                            <div class="model-tab-label">Tab 2 · origin-aware</div>
-                            <div class="diagram-title">Origin-aware matcher</div>
-                            <div class="diagram-subtitle">Name 1 and Name 2 become roles first, then marker folding and alignment improve the score.</div>
-                        </div>
-                        <div class="diagram-result">
-                            <div class="diagram-result-score">{aware_outcome_score}</div>
-                            <div class="diagram-result-call {aware_outcome_class}">{escape(aware_outcome_call)}</div>
-                        </div>
-                    </div>
-                    <div class="model-diagram">
-                        <svg class="diagram-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                            {diagram_link(3, "M22 10 C22 17 22 21 22 26")}
-                            {diagram_link(3, "M78 10 C78 17 78 21 78 26")}
-                            {diagram_link(4, "M22 38 C24 48 41 49 50 51")}
-                            {diagram_link(4, "M78 38 C76 48 59 49 50 51")}
-                            {diagram_link(5, "M50 58 C50 63 50 66 50 70")}
-                            {diagram_link(6, "M50 76 C49 82 40 83 34 87")}
-                            {diagram_link(6, "M34 91 C45 96 59 95 72 89", "new-score")}
-                        </svg>
-                        {diagram_node(3, "Name 1", name_a, "Detect given / marker / family roles", 22, 10, "small")}
-                        {diagram_node(3, "Name 2", name_b, "Detect abbreviation and family role", 78, 10, "small")}
-                        {diagram_node(3, "Roles", "Name 1 roles", "Omar=given, ibn=marker, al=particle, Khattab=family", 22, 31, "small")}
-                        {diagram_node(3, "Roles", "Name 2 roles", "Umar=given, b.=marker, Khattab=family", 78, 31, "small")}
-                        {diagram_node(4, "Rule", "Fold patronymic marker", "ibn and b. mean the same name-structure pattern", 50, 54, "wide")}
-                        {diagram_node(5, "Compare", "Role alignment", "given-to-given, marker-to-marker, family-to-family", 50, 72, "wide")}
-                        {diagram_node(6, "Start", "Baseline score", "same starting score before name rules", 34, 91, "score", f'<div class="diagram-score">{aware_start_score}</div>')}
-                        {diagram_node(6, "Lift", "Adjusted score", "structure evidence raises the score", 72, 91, "score", f'<div class="diagram-score">{aware_final_score}</div><div class="diagram-lift">{aware_lift_text}</div>')}
-                    </div>
-                </section>
+                {node(0, x_name_a, row_name, name_a, kind="name", tone="steel", sub="name 1",
+                      note="The baseline normalizes the text and stops there.")}
+                {node(0, x_name_b, row_name, name_b, kind="name", tone="steel", sub="name 2",
+                      note="The baseline normalizes the text and stops there.")}
+                {"".join(
+                    node(1, x, row_word, word, kind="tok", tone="steel", below="text",
+                         note="The baseline has no idea what part of the name this is.")
+                    for x, word in zip(x_words_a, ["omar", "ibn", "al", "khattab"])
+                )}
+                {"".join(
+                    node(1, x, row_word, word, kind="tok", tone="steel", below="text",
+                         note="The baseline has no idea what part of the name this is.")
+                    for x, word in zip(x_words_b, ["umar", "b.", "khattab"])
+                )}
+                {node(2, x_hub, row_hub, "Similarity", kind="hub", tone="steel", readout=baseline_words,
+                      note="Four generic string measures, averaged over all seven words at once.")}
+                {node(3, x_hub, row_join, "—", kind="hub ghost",
+                      readout=readout("structure step", fact("steel", "not performed")),
+                      note="The baseline has no stage that reads name structure. This is the gap.")}
+                {node(4, x_old, row_score, base_score, kind="score", tone="steel", sub="baseline",
+                      below="raw string score", note=f"Below the {threshold} match cutoff.")}
+                {node(4, x_new, row_score, base_score, kind="score", tone="no", sub="final",
+                      badge=("no rules applied", " flat"),
+                      note="Nothing was learned between the two scores, so the answer stands: no match.")}
             </div>
         </div>
-        """,
-    ).strip().replace("\n\n", "\n")
-    top_cols = st.columns([4, 2.2, 4], gap="small")
-    with top_cols[0]:
-        st.markdown(
-            f"""
-            <div class="case-pair-card">
-                <div class="case-pair-label">Name 1</div>
-                <div class="case-pair-value">{escape(name_a)}</div>
+    """
+
+    # ── origin-aware lane ────────────────────────────────────────────────
+    fold_readout = readout(
+        "marker folding",
+        fact("marker", "ibn ≡ b.") + fact("particle", "al → particle, dropped"),
+    )
+    align_readout = readout(
+        "role alignment",
+        fact("given", "Omar ↔ Umar") + fact("marker", "marker ↔ marker") + fact("family", "Khattab ↔ Khattab"),
+    )
+    roles_a = [("Omar", "given"), ("ibn", "marker"), ("al", "particle"), ("Khattab", "family")]
+    roles_b = [("Umar", "given"), ("b.", "marker"), ("Khattab", "family")]
+    role_notes = {
+        "given": "Given name. Compared only against the other name's given name.",
+        "marker": "Patronymic marker. It signals a relationship, not an identity.",
+        "particle": "Family-name particle. It carries no identity of its own.",
+        "family": "Family name. The strongest identity signal in the pair.",
+    }
+    aware_lane = f"""
+        <div class="gw-lane aware">
+            <div class="gw-lane-head">
+                <div>
+                    <div class="gw-lane-eyebrow">Lane 02 · name structure</div>
+                    <div class="gw-lane-title">Origin-aware</div>
+                </div>
+                {verdict(4, smart_score, decision_label(smart.decision), "yes")}
             </div>
-            """,
+            <div class="gw-legend">
+                <span class="given">given</span><span class="marker">marker</span>
+                <span class="particle">particle</span><span class="family">family</span>
+            </div>
+            <div class="gw-canvas">
+                <svg class="gw-wires" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                    <defs>
+                        <marker id="gw-arrow-aware" viewBox="0 0 10 8" refX="9" refY="4"
+                            markerWidth="7" markerHeight="6" orient="auto-start-reverse" markerUnits="strokeWidth">
+                            <path d="M0 0 L10 4 L0 8 z" fill="#059669" />
+                        </marker>
+                    </defs>
+                    {branch_wires(1, x_name_a, x_words_a)}
+                    {branch_wires(1, x_name_b, x_words_b)}
+                    {funnel_wires(2)}
+                    {wire(3, f"M{x_hub} {row_hub} L{x_hub} {row_join}")}
+                    {wire(3, "M20 29 C20 16.5 70 16.5 70 29", "bond marker", persist=True)}
+                    {wire(3, "M8 29 C8 18.7 58 18.7 58 29", "bond given", persist=True)}
+                    {wire(3, "M44 29 C44 21 82 21 82 29", "bond family", persist=True)}
+                    {wire(4, f"M{x_hub} {row_join} C{x_hub - 7} {row_join + 6} {x_old} {row_join + 12} {x_old} {row_score}")}
+                    {wire(4, f"M{x_old + 8.5} {row_score} L{x_new - 9} {row_score}", "lift", arrow="gw-arrow-aware")}
+                </svg>
+                {tag(1, ":HAS_ROLE", x_name_a, 21)}
+                {tag(1, ":HAS_ROLE", x_name_b, 21)}
+                {tag(2, ":FOLDS_INTO", x_hub, 40)}
+                {tag(4, f"+{lift:.2f}", 47, 84.5)}
+
+                {node(0, x_name_a, row_name, name_a, kind="name", sub="name 1",
+                      note="The origin-aware matcher reads structure before it compares anything.")}
+                {node(0, x_name_b, row_name, name_b, kind="name", sub="name 2",
+                      note="The origin-aware matcher reads structure before it compares anything.")}
+                {"".join(
+                    node(1, x, row_word, word, kind="tok", tone=role, below=role, note=role_notes[role])
+                    for x, (word, role) in zip(x_words_a, roles_a)
+                )}
+                {"".join(
+                    node(1, x, row_word, word, kind="tok", tone=role, below=role, note=role_notes[role])
+                    for x, (word, role) in zip(x_words_b, roles_b)
+                )}
+                {node(2, x_hub, row_hub, "Fold", kind="hub", tone="marker", readout=fold_readout,
+                      note="Two spellings of the same patronymic marker become one. The particle drops out.")}
+                {node(3, x_hub, row_join, "Align", kind="hub", tone="given", readout=align_readout,
+                      note="Like is compared with like, so a matching family name counts far more than a matching word.")}
+                {node(4, x_old, row_score, base_score, kind="score", tone="steel", sub="baseline",
+                      below="same starting score", note="The origin-aware matcher starts from the identical baseline score.")}
+                {node(4, x_new, row_score, smart_score, kind="score", tone="yes", sub="final",
+                      badge=(f"+{lift:.2f} from structure", ""),
+                      note=f"Rule applied: {rule_label(smart.rule)}. {smart.explanation}")}
+            </div>
+        </div>
+    """
+
+    step_title, lines = steps[current_step]
+    rail = "".join(
+        f'<i class="{"now" if index == current_step else "on" if index < current_step else ""}"></i>'
+        for index in range(len(steps))
+    )
+    lane_names = {"base": "baseline", "aware": "origin-aware", "both": "both matchers"}
+    narration = "".join(
+        f'<div class="gw-say {lane}">'
+        f'<span class="gw-say-tag">{escape(lane_names[lane])}</span>'
+        f'<span class="gw-say-copy">{copy}</span>'
+        "</div>"
+        for lane, copy in lines
+    )
+
+    top = st.columns([4, 3.2, 4], gap="small")
+    with top[0]:
+        st.markdown(
+            f'<div class="gw-pair"><div class="gw-pair-label">Name 1</div>'
+            f'<div class="gw-pair-value">{escape(name_a)}</div></div>',
             unsafe_allow_html=True,
         )
-    with top_cols[1]:
-        st.markdown('<div class="case-topbar-title">How the match decision moves</div>', unsafe_allow_html=True)
-        button_cols = st.columns(3, gap="small")
-        with button_cols[0]:
-            if st.button("Previous", key="case_previous_step", width="stretch", disabled=current_step == 0):
-                st.session_state[step_key] = max(0, current_step - 1)
+    with top[1]:
+        st.markdown(
+            f'<div class="gw-console">'
+            f'<div class="gw-console-step">STEP {current_step + 1:02d} / {len(steps):02d}</div>'
+            f'<div class="gw-console-title">{escape(step_title)}</div></div>',
+            unsafe_allow_html=True,
+        )
+        buttons = st.columns(3, gap="small")
+        with buttons[0]:
+            if st.button("Back", key="case_previous_step", width="stretch", disabled=current_step == 0):
+                st.session_state[step_key] = current_step - 1
                 st.rerun()
-        with button_cols[1]:
-            if st.button("Next step", key="case_next_step", width="stretch", disabled=current_step == len(walkthrough_steps) - 1):
-                st.session_state[step_key] = min(len(walkthrough_steps) - 1, current_step + 1)
+        with buttons[1]:
+            if st.button("Next step", key="case_next_step", width="stretch", disabled=current_step == len(steps) - 1):
+                st.session_state[step_key] = current_step + 1
                 st.rerun()
-        with button_cols[2]:
-            if st.button("Reset", key="case_reset_step", width="stretch"):
+        with buttons[2]:
+            if st.button("Restart", key="case_reset_step", width="stretch"):
                 st.session_state[step_key] = 0
                 st.rerun()
-    with top_cols[2]:
+        st.markdown(f'<div class="gw-rail">{rail}</div>', unsafe_allow_html=True)
+    with top[2]:
         st.markdown(
-            f"""
-            <div class="case-pair-card">
-                <div class="case-pair-label">Name 2</div>
-                <div class="case-pair-value">{escape(name_b)}</div>
-            </div>
-            """,
+            f'<div class="gw-pair b"><div class="gw-pair-label">Name 2</div>'
+            f'<div class="gw-pair-value">{escape(name_b)}</div></div>',
             unsafe_allow_html=True,
         )
 
-    st.markdown('<div class="case-topbar-spacer">&nbsp;</div>', unsafe_allow_html=True)
-    st.markdown(case_html, unsafe_allow_html=True)
+    shell = f"""
+        <div class="gw-shell">
+            <div class="gw-narrate">{narration}</div>
+            <div class="gw-lanes">{baseline_lane}{aware_lane}</div>
+        </div>
+    """
+    # Streamlit reads indented lines as a code fence, so hand it one flat line of markup.
+    st.markdown(flatten_html(shell), unsafe_allow_html=True)
 
 
 NAV_ITEMS = {
@@ -3771,113 +4875,7 @@ def render_demo_flow() -> None:
     )
 
 
-def render_convention_guide() -> None:
-    origin_cards = [
-        (
-            "Initials",
-            "R. Madhavan vs Ranganathan Madhavan",
-            "Treats a single-letter token as possible evidence for a fuller given name instead of penalizing the missing letters.",
-        ),
-        (
-            "Surname particles",
-            "Anna van der Berg vs Anna Vanderberg",
-            "Handles particles like van, der, de, al, and von as surname structure, so spacing differences do not dominate the score.",
-        ),
-        (
-            "Family-name order",
-            "Xi Jinping vs Jinping Xi",
-            "Checks whether the same name parts appear in family-name-first order before treating the reversed tokens as a mismatch.",
-        ),
-        (
-            "Patronymic markers",
-            "Mohammed bin Salman vs Mohamed b. Salman",
-            "Recognizes markers like bin, ibn, bint, and bt as structural words around the name rather than unrelated extra tokens.",
-        ),
-        (
-            "Transliteration",
-            "Michael Jackson vs Майкл Джексон",
-            "Detects script differences and compares romanized variants before deciding the names are unrelated.",
-        ),
-        (
-            "Shared-surname guard",
-            "John Smith vs Jane Smith",
-            "Reduces false positives when the only strong overlap is a shared surname but the given names point to different records.",
-        ),
-        (
-            "Spanish compound surnames",
-            "Gabriel García Márquez vs Gabriel García",
-            "Treats paternal and maternal surnames as separable tokens, so a dropped maternal surname does not read as a mismatch.",
-        ),
-        (
-            "Hyphenated and multi-word surnames",
-            "Maria Lopez-Garcia vs Maria Lopez Garcia",
-            "Normalizes hyphen and spacing variants of a compound surname before comparing tokens.",
-        ),
-        (
-            "Mononyms",
-            "Sukarno vs Sukarno",
-            "Recognizes single-token names instead of assuming a missing given or family name.",
-        ),
-        (
-            "Chinese romanization variants",
-            "Zhang Wei vs Chang Wei",
-            "Accounts for differing romanization systems (Pinyin vs Wade-Giles) for the same underlying name.",
-        ),
-        (
-            "Slavic patronymics",
-            "Ivan Petrovich Sokolov vs Ivan Sokolov",
-            "Treats a patronymic as an optional middle element rather than a missing or mismatched surname.",
-        ),
-        (
-            "Nicknames and diminutives",
-            "Robert Smith vs Bob Smith",
-            "Matches informal given-name variants against formal records using a nickname mapping rather than string similarity alone.",
-        ),
-    ]
-    cards_html = []
-    for title, example, action in origin_cards:
-        cards_html.append(
-            '<div class="convention-card">'
-            f'<div class="convention-title">{escape(title)}</div>'
-            f'<div class="convention-example">{escape(example)}</div>'
-            f'<div class="convention-action">{escape(action)}</div>'
-            "</div>"
-        )
 
-    st.markdown(
-        f"""
-        <div class="section-label">How Name Origins Change The Score</div>
-        <div class="section-subtitle">
-            The system does not label a person's background. It detects structural patterns in the two name strings and changes the comparison rule only when that pattern matters.
-        </div>
-        <div class="convention-band">
-            <div class="comparison-panel">
-                <div class="comparison-row">
-                    <div class="comparison-name">Origin-blind baseline</div>
-                    <div class="comparison-copy">
-                        Compares every pair mostly the same way: spelling, shared words, word order, and pronunciation-like similarity.
-                    </div>
-                </div>
-                <div class="comparison-row">
-                    <div class="comparison-name">Origin-aware matcher</div>
-                    <div class="comparison-copy">
-                        First detects the name pattern, then chooses the matching rule that fits the pattern. That can raise a true variant or lower a misleading same-surname match.
-                    </div>
-                </div>
-                <div class="comparison-row">
-                    <div class="comparison-name">Gray-zone reviewer</div>
-                    <div class="comparison-copy">
-                        If the score is uncertain, the tiebreaker reviews the detected structure and explains why the final decision should be match or no match.
-                    </div>
-                </div>
-            </div>
-            <div class="convention-grid">
-                {''.join(cards_html)}
-            </div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
 
 
 def display_dataset_label(label: str) -> str:
@@ -3976,129 +4974,6 @@ def render_tiebreaker_panel(decision) -> None:
     )
 
 
-def render_name_pair_workspace() -> tuple[str, str, str | None]:
-    st.markdown(
-        '<div class="section-label">Name Pair Workspace</div>',
-        unsafe_allow_html=True,
-    )
-    st.markdown(
-        '<div class="section-subtitle">Use a prepared scenario or switch to custom testing and type any two names.</div>',
-        unsafe_allow_html=True,
-    )
-    with st.container(border=True, key="name_pair_workspace"):
-        input_mode = st.radio(
-            "Input mode",
-            ["Example scenario", "Custom name test"],
-            horizontal=True,
-        )
-
-        if input_mode == "Example scenario":
-            selected = st.selectbox("Scenario", list(EXAMPLES.keys()))
-            default_a, default_b, example_note = EXAMPLES[selected]
-
-            col_a, col_b = st.columns(2)
-            with col_a:
-                name_a = st.text_input("First name record", value=default_a, key=f"example_a_{selected}")
-            with col_b:
-                name_b = st.text_input("Second name record", value=default_b, key=f"example_b_{selected}")
-
-            st.caption(example_note)
-        else:
-            selected = None
-            st.caption("Type any two name records below. The results update automatically.")
-            col_a, col_b = st.columns(2)
-            with col_a:
-                name_a = st.text_input("Custom name A", placeholder="Example: Anna van der Berg")
-            with col_b:
-                name_b = st.text_input("Custom name B", placeholder="Example: Anna Vanderberg")
-
-            if not name_a.strip() or not name_b.strip():
-                st.info("Enter both names to run the comparison.")
-                st.stop()
-
-    return name_a, name_b, selected
-
-
-def render_decision_review(baseline, smart, tiebreaker) -> None:
-    changed = baseline.decision != smart.decision
-    score_delta = smart.score - baseline.score
-
-    st.markdown('<div class="section-label">Decision Review</div>', unsafe_allow_html=True)
-    st.markdown(
-        '<div class="section-subtitle">The baseline shows what a general string matcher would do. The origin-aware matcher shows how name structure changes the result.</div>',
-        unsafe_allow_html=True,
-    )
-
-    if changed:
-        summary = (
-            f"The origin-aware matcher changed the call from {decision_label(baseline.decision).lower()} "
-            f"to {decision_label(smart.decision).lower()}."
-        )
-    elif abs(score_delta) >= 0.01:
-        summary = f"The decision stayed the same, but the origin-aware score moved by {score_delta:+.2f}."
-    else:
-        summary = "Both methods agree on this pair."
-    st.markdown(
-        f"""
-        <div class="winner">
-            Recommendation: {escape(decision_label(tiebreaker.decision))} · {escape(summary)}
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-    render_score_story(baseline, smart)
-    render_model_narrative(baseline, smart)
-
-    result_col_a, result_col_b = st.columns(2)
-    with result_col_a:
-        render_decision_card(
-            "Origin-blind baseline",
-            baseline.decision,
-            baseline.score,
-            "Compares normalized strings, token overlap, spelling similarity, and phonetic similarity.",
-            f"Threshold {baseline.threshold:.2f}",
-            "warn" if changed else None,
-        )
-        render_method_steps(baseline_steps(baseline))
-    with result_col_b:
-        render_decision_card(
-            "Origin-aware matcher",
-            smart.decision,
-            smart.score,
-            smart.explanation,
-            rule_label(smart.rule),
-        )
-        render_method_steps(convention_aware_steps(smart))
-
-
-def render_gray_zone_review(tiebreaker) -> None:
-    st.markdown('<div class="section-label">Gray-Zone Escalation</div>', unsafe_allow_html=True)
-    st.markdown(
-        '<div class="section-subtitle">Customer-facing audit view of whether the pair needed a tiebreaker and what evidence was reviewed.</div>',
-        unsafe_allow_html=True,
-    )
-    render_tiebreaker_panel(tiebreaker)
-
-
-def render_detected_structure(name_a: str, name_b: str, compact: bool = False) -> None:
-    st.markdown('<div class="section-label">Detected Name Structure</div>', unsafe_allow_html=True)
-    st.markdown(
-        '<div class="section-subtitle">These are structural signals in the strings, not demographic labels.</div>',
-        unsafe_allow_html=True,
-    )
-    if compact:
-        render_detection(name_a, "First record")
-        st.markdown('<div style="height: 10px;"></div>', unsafe_allow_html=True)
-        render_detection(name_b, "Second record")
-        return
-
-    det_col_a, det_col_b = st.columns(2)
-    with det_col_a:
-        render_detection(name_a, "First record")
-    with det_col_b:
-        render_detection(name_b, "Second record")
-
-
 def render_cultural_awareness_examples() -> None:
     st.markdown('<div class="section-label">Cultural Awareness Examples</div>', unsafe_allow_html=True)
     st.markdown(
@@ -4167,6 +5042,263 @@ def cached_review_pair(name_a: str, name_b: str):
     return review_pair(name_a, name_b, log_path=None)
 
 
+SCENARIO_CHIPS = {
+    "Baseline miss: nickname variant": "Nickname",
+    "Baseline miss: initials expanded": "Initials",
+    "Baseline miss: cross-script transliteration": "Cross-script",
+    "Baseline false match: shared surname": "Shared surname",
+    "Cultural awareness examples": "Cultural set",
+}
+
+
+def matcher_link(name_a: str, name_b: str) -> str:
+    """URL that opens the Matcher with this pair already loaded."""
+    return f"?view=matcher&a={quote(name_a)}&b={quote(name_b)}"
+
+
+def consume_pair_query() -> None:
+    """Load a pair passed in the URL (from an Origins or Overview card) into the workspace once."""
+    incoming_a = query_value("a", "").strip()
+    incoming_b = query_value("b", "").strip()
+    if not incoming_a or not incoming_b:
+        return
+    token = f"{incoming_a}|{incoming_b}"
+    if st.session_state.get("mx_loaded_token") == token:
+        return
+    st.session_state["mx_loaded_token"] = token
+    st.session_state["mx_name_a"] = incoming_a
+    st.session_state["mx_name_b"] = incoming_b
+    st.session_state["mx_scenario"] = None
+
+
+def structure_chips(name: str) -> str:
+    detection = detect_convention(name)
+    chips = [f'<span class="mx-struct-chip script">{escape(detection.dominant_script)}</span>']
+    chips += [
+        f'<span class="mx-struct-chip">{escape(rule_label(family))}</span>'
+        for family in detection.detected_families
+    ]
+    if detection.needs_transliteration:
+        chips.append('<span class="mx-struct-chip warn">needs transliteration</span>')
+    return f'<div class="mx-struct">{"".join(chips)}</div>'
+
+
+def render_name_pair_workspace() -> tuple[str, str, str | None]:
+    consume_pair_query()
+    first_key = next(iter(EXAMPLES))
+    st.session_state.setdefault("mx_scenario", first_key)
+    st.session_state.setdefault("mx_name_a", EXAMPLES[first_key][0])
+    st.session_state.setdefault("mx_name_b", EXAMPLES[first_key][1])
+
+    st.markdown(
+        '<div class="mx-head">'
+        '<span class="mx-head-title">Try a pair</span>'
+        '<span class="mx-head-note">Pick a scenario, or type any two names. Results update as you type.</span>'
+        "</div>",
+        unsafe_allow_html=True,
+    )
+
+    st.markdown('<div class="mx-eyebrow">Scenarios</div>', unsafe_allow_html=True)
+    chip_cols = st.columns(len(SCENARIO_CHIPS), gap="small")
+    for index, (scenario, short) in enumerate(SCENARIO_CHIPS.items()):
+        with chip_cols[index]:
+            is_active = st.session_state.get("mx_scenario") == scenario
+            if st.button(
+                short,
+                key=f"mx_chip_{index}",
+                width="stretch",
+                type="primary" if is_active else "secondary",
+            ):
+                st.session_state["mx_name_a"] = EXAMPLES[scenario][0]
+                st.session_state["mx_name_b"] = EXAMPLES[scenario][1]
+                st.session_state["mx_scenario"] = scenario
+                st.session_state.pop("mx_loaded_token", None)
+                st.query_params.clear()
+                st.query_params["view"] = "matcher"
+                st.rerun()
+
+    field_cols = st.columns([6, 1, 6], gap="small", vertical_alignment="center")
+    # written before the text inputs so the swap can still rewrite their state this run
+    with field_cols[1]:
+        if st.button("⇄", key="mx_swap", width="stretch", help="Swap the two records"):
+            st.session_state["mx_name_a"], st.session_state["mx_name_b"] = (
+                st.session_state["mx_name_b"],
+                st.session_state["mx_name_a"],
+            )
+            st.rerun()
+    with field_cols[0]:
+        name_a = st.text_input("First record", key="mx_name_a", placeholder="Anna van der Berg")
+    with field_cols[2]:
+        name_b = st.text_input("Second record", key="mx_name_b", placeholder="Anna Vanderberg")
+
+    name_a, name_b = name_a.strip(), name_b.strip()
+    if not name_a or not name_b:
+        st.info("Enter both records to run the comparison.")
+        st.stop()
+
+    struct_cols = st.columns([6, 1, 6], gap="small")
+    with struct_cols[0]:
+        st.markdown(structure_chips(name_a), unsafe_allow_html=True)
+    with struct_cols[2]:
+        st.markdown(structure_chips(name_b), unsafe_allow_html=True)
+
+    scenario = st.session_state.get("mx_scenario")
+    if scenario and (name_a, name_b) != (EXAMPLES[scenario][0], EXAMPLES[scenario][1]):
+        scenario = None
+    return name_a, name_b, scenario
+
+
+def threshold_track_html(baseline, smart) -> str:
+    """One scale, two scores, one cutoff — the whole decision in a single graphic."""
+    cutoff = baseline.threshold
+    delta = smart.score - baseline.score
+    low, high = sorted((baseline.score, smart.score))
+    direction = "up" if delta >= 0 else "down"
+    # A role guard can reject a pair whose score still sits above the cutoff, so the
+    # pip alone would read as a match. Mark that case instead of letting it mislead.
+    overridden = smart.decision != (smart.score >= smart.threshold)
+    pip_tone = "override" if overridden else "" if smart.decision else "no"
+    move_class = "moved" if delta > 0.005 else "dropped" if delta < -0.005 else ""
+    move_text = score_delta_text(delta) if abs(delta) >= 0.005 else "no change"
+    extra = ""
+    if overridden:
+        extra = (
+            '<div class="mx-legend-item flagged"><span class="mx-legend-key">decision</span>'
+            f'<span class="mx-legend-val">guard says {escape(decision_label(smart.decision).lower())}</span></div>'
+        )
+    elif baseline.decision != smart.decision:
+        extra = (
+            '<div class="mx-legend-item moved"><span class="mx-legend-key">decision</span>'
+            f'<span class="mx-legend-val">{escape(decision_label(baseline.decision).lower())} &rarr; '
+            f'{escape(decision_label(smart.decision).lower())}</span></div>'
+        )
+    return (
+        '<div class="mx-track">'
+        '<div class="mx-rail">'
+        f'<div class="mx-delta {direction}" style="left: {low * 100:.1f}%; width: {(high - low) * 100:.1f}%;"></div>'
+        f'<div class="mx-cut" style="left: {cutoff * 100:.1f}%;">'
+        f'<span class="mx-cut-label">cutoff {format_score(cutoff)}</span></div>'
+        f'<div class="mx-pip base" style="left: {baseline.score * 100:.1f}%;"></div>'
+        f'<div class="mx-pip aware {pip_tone}" style="left: {smart.score * 100:.1f}%;"></div>'
+        "</div>"
+        '<div class="mx-scale"><span>0.00</span><span>1.00</span></div>'
+        '<div class="mx-legend">'
+        '<div class="mx-legend-item"><span class="mx-legend-key">baseline</span>'
+        f'<span class="mx-legend-val">{format_score(baseline.score)}</span></div>'
+        '<div class="mx-legend-item"><span class="mx-legend-key">origin-aware</span>'
+        f'<span class="mx-legend-val">{format_score(smart.score)}</span></div>'
+        f'<div class="mx-legend-item {move_class}"><span class="mx-legend-key">movement</span>'
+        f'<span class="mx-legend-val">{escape(move_text)}</span></div>'
+        f"{extra}"
+        "</div>"
+        "</div>"
+    )
+
+
+def reason_column_html(variant: str, tag: str, decision: bool, score: float, steps: list[tuple[str, str]]) -> str:
+    rows = "".join(
+        '<div class="mx-step">'
+        f'<div class="mx-step-num">{index}</div>'
+        f'<div><div class="mx-step-title">{escape(title)}</div>'
+        f'<div class="mx-step-copy">{escape(body)}</div></div>'
+        "</div>"
+        for index, (title, body) in enumerate(steps, start=1)
+    )
+    return (
+        f'<div class="mx-reason {variant}">'
+        '<div class="mx-reason-head">'
+        f'<span class="mx-reason-tag">{escape(tag)}</span>'
+        f'<span class="mx-reason-score"><small>{escape(decision_label(decision))}</small>{format_score(score)}</span>'
+        "</div>"
+        f"{rows}</div>"
+    )
+
+
+def render_decision_review(baseline, smart, tiebreaker) -> None:
+    changed = baseline.decision != smart.decision
+    delta = smart.score - baseline.score
+
+    if changed and abs(delta) >= 0.01:
+        why = (
+            f"Name structure changed the call from {decision_label(baseline.decision).lower()} "
+            f"to {decision_label(smart.decision).lower()}."
+        )
+    elif changed:
+        why = (
+            "The score did not move, but a name-role guard changed the call from "
+            f"{decision_label(baseline.decision).lower()} to {decision_label(smart.decision).lower()}."
+        )
+    elif abs(delta) >= 0.01:
+        why = f"Both methods agree, but name structure moved the score by {delta:+.2f}."
+    else:
+        why = "Both methods agree on this pair, and name structure did not change the score."
+
+    st.markdown(
+        flatten_html(
+            f"""
+            <div class="mx-verdict {'yes' if tiebreaker.decision else 'no'}">
+                <div class="mx-verdict-head">
+                    <div>
+                        <div class="mx-eyebrow">Recommendation</div>
+                        <div class="mx-verdict-call">{escape(decision_label(tiebreaker.decision))}</div>
+                        <div class="mx-verdict-why">{escape(why)}</div>
+                    </div>
+                    <div class="mx-rule">
+                        <div class="mx-rule-label">Rule applied</div>
+                        <div class="mx-rule-value">{escape(rule_label(smart.rule))}</div>
+                    </div>
+                </div>
+                {threshold_track_html(baseline, smart)}
+            </div>
+            """
+        ),
+        unsafe_allow_html=True,
+    )
+
+    reason_cols = st.columns(2, gap="medium")
+    with reason_cols[0]:
+        st.markdown(
+            flatten_html(
+                reason_column_html("base", "baseline", baseline.decision, baseline.score, baseline_steps(baseline))
+            ),
+            unsafe_allow_html=True,
+        )
+    with reason_cols[1]:
+        st.markdown(
+            flatten_html(
+                reason_column_html("aware", "origin-aware", smart.decision, smart.score, convention_aware_steps(smart))
+            ),
+            unsafe_allow_html=True,
+        )
+
+
+def render_gray_zone_review(tiebreaker) -> None:
+    reviewer = "Local Ollama" if tiebreaker.reviewer == "ollama" else "Deterministic rules"
+    if tiebreaker.escalated:
+        badge, copy = "Escalated", tiebreaker.explanation
+    else:
+        badge = "Not escalated"
+        copy = (
+            f"The origin-aware score sits outside the {LOWER_GRAY_ZONE:.2f}-{UPPER_GRAY_ZONE:.2f} "
+            "gray zone, so no tiebreaker was needed."
+        )
+    st.markdown(
+        flatten_html(
+            f"""
+            <div class="mx-gray {'on' if tiebreaker.escalated else ''}">
+                <span class="mx-gray-badge">{escape(badge)}</span>
+                <span class="mx-gray-copy">{escape(copy)}</span>
+                <span class="mx-gray-meta">{escape(reviewer)} · {tiebreaker.latency_ms:.2f} ms · ${tiebreaker.estimated_cost_usd:.2f}</span>
+            </div>
+            """
+        ),
+        unsafe_allow_html=True,
+    )
+    with st.expander("Evidence the tiebreaker reviewed"):
+        for item in tiebreaker.evidence:
+            st.markdown(f"- {item}")
+
+
 def render_live_matcher_tab() -> None:
     name_a, name_b, selected_scenario = render_name_pair_workspace()
     baseline = score_pair(name_a, name_b)
@@ -4177,25 +5309,262 @@ def render_live_matcher_tab() -> None:
         render_cultural_awareness_examples()
         return
 
-    result_col, audit_col = st.columns([0.66, 0.34], gap="large")
-    with result_col:
-        render_decision_review(baseline, smart, tiebreaker)
-    with audit_col:
-        render_detected_structure(name_a, name_b, compact=True)
-
+    render_decision_review(baseline, smart, tiebreaker)
     render_gray_zone_review(tiebreaker)
+
+
+ORIGIN_CARDS = [
+    (
+        "Initials",
+        "R. Madhavan",
+        "Ranganathan Madhavan",
+        "Treats a single-letter token as possible evidence for a fuller given name instead of penalizing the missing letters.",
+    ),
+    (
+        "Surname particles",
+        "Anna van der Berg",
+        "Anna Vanderberg",
+        "Handles particles like van, der, de, al, and von as surname structure, so spacing differences do not dominate the score.",
+    ),
+    (
+        "Family-name order",
+        "Xi Jinping",
+        "Jinping Xi",
+        "Checks whether the same name parts appear in family-name-first order before treating the reversed tokens as a mismatch.",
+    ),
+    (
+        "Patronymic markers",
+        "Mohammed bin Salman",
+        "Mohamed b. Salman",
+        "Recognizes markers like bin, ibn, bint, and bt as structural words around the name rather than unrelated extra tokens.",
+    ),
+    (
+        "Transliteration",
+        "Michael Jackson",
+        "Майкл Джексон",
+        "Detects script differences and compares romanized variants before deciding the names are unrelated.",
+    ),
+    (
+        "Shared-surname guard",
+        "John Smith",
+        "Jane Smith",
+        "Reduces false positives when the only strong overlap is a shared surname but the given names point to different records.",
+    ),
+    (
+        "Spanish compound surnames",
+        "Gabriel García Márquez",
+        "Gabriel García",
+        "Treats paternal and maternal surnames as separable tokens, so a dropped maternal surname does not read as a mismatch.",
+    ),
+    (
+        "Hyphenated and multi-word surnames",
+        "Maria Lopez-Garcia",
+        "Maria Lopez Garcia",
+        "Normalizes hyphen and spacing variants of a compound surname before comparing tokens.",
+    ),
+    (
+        "Mononyms",
+        "Sukarno",
+        "Sukarno",
+        "Recognizes single-token names instead of assuming a missing given or family name.",
+    ),
+    (
+        "Chinese romanization variants",
+        "Zhang Wei",
+        "Chang Wei",
+        "Accounts for differing romanization systems (Pinyin vs Wade-Giles) for the same underlying name.",
+    ),
+    (
+        "Slavic patronymics",
+        "Ivan Petrovich Sokolov",
+        "Ivan Sokolov",
+        "Treats a patronymic as an optional middle element rather than a missing or mismatched surname.",
+    ),
+    (
+        "Nicknames and diminutives",
+        "Robert Smith",
+        "Bob Smith",
+        "Matches informal given-name variants against formal records using a nickname mapping rather than string similarity alone.",
+    ),
+]
+
+
+def render_convention_guide() -> None:
+    roles = [
+        (
+            "",
+            "Origin-blind baseline",
+            "Compares every pair mostly the same way: spelling, shared words, word order, and pronunciation-like similarity.",
+        ),
+        (
+            "aware",
+            "Origin-aware matcher",
+            "First detects the name pattern, then picks the rule that fits it. That can raise a true variant or lower a misleading same-surname match.",
+        ),
+        (
+            "gray",
+            "Gray-zone reviewer",
+            "When the score is uncertain, the tiebreaker reviews the detected structure and explains the final call.",
+        ),
+    ]
+    role_html = "".join(
+        f'<div class="og-role {tone}"><div class="og-role-name">{escape(name)}</div>'
+        f'<div class="og-role-copy">{escape(copy)}</div></div>'
+        for tone, name, copy in roles
+    )
+    cards_html = "".join(
+        f'<a class="og-card" href="{matcher_link(name_a, name_b)}" target="_self">'
+        '<span class="og-run">&rarr;</span>'
+        f'<div class="og-card-title">{escape(title)}</div>'
+        '<div class="og-card-pair">'
+        f'<span class="og-name">{escape(name_a)}</span>'
+        '<span class="og-vs">vs</span>'
+        f'<span class="og-name">{escape(name_b)}</span>'
+        "</div>"
+        f'<div class="og-card-copy">{escape(copy)}</div>'
+        "</a>"
+        for title, name_a, name_b, copy in ORIGIN_CARDS
+    )
+    st.markdown(
+        flatten_html(
+            f"""
+            <div class="section-label">How name origins change the score</div>
+            <div class="section-subtitle">
+                The system does not label a person's background. It detects structural patterns in the two name
+                strings and changes the comparison rule only when that pattern matters.
+                Pick any pattern below to run it in the matcher.
+            </div>
+            <div class="og-roles">{role_html}</div>
+            <div class="og-grid">{cards_html}</div>
+            """
+        ),
+        unsafe_allow_html=True,
+    )
+
+
+def ev_metric_html(name: str, base_value: float, smart_value: float) -> str:
+    return (
+        '<div class="ev-metric">'
+        '<div class="ev-metric-top">'
+        f'<span class="ev-metric-name">{escape(name)}</span>'
+        f'<span class="ev-metric-nums">{format_score(base_value)} &rarr; <b>{format_score(smart_value)}</b></span>'
+        "</div>"
+        f'<div class="ev-bar"><div class="ev-bar-fill base" style="width: {max(0.0, min(1.0, base_value)) * 100:.1f}%;"></div></div>'
+        f'<div class="ev-bar"><div class="ev-bar-fill aware" style="width: {max(0.0, min(1.0, smart_value)) * 100:.1f}%;"></div></div>'
+        "</div>"
+    )
+
+
+def ev_count_html(label: str, base_value: int, smart_value: int, lower_is_better: bool) -> str:
+    move = smart_value - base_value
+    if move == 0:
+        tone, text = "flat", "no change"
+    else:
+        improved = move < 0 if lower_is_better else move > 0
+        tone = "good" if improved else "bad"
+        text = f"{move:+,}"
+    return (
+        "<div>"
+        f'<div class="ev-count-label">{escape(label)}</div>'
+        f'<div class="ev-count-value">{smart_value:,}</div>'
+        f'<div class="ev-count-move {tone}">{escape(text)}</div>'
+        "</div>"
+    )
+
+
+def evaluation_kpi_strip_html(impact_rows: list[dict[str, object]]) -> str:
+    if not impact_rows:
+        return ""
+    primary = next((row for row in impact_rows if row["Dataset"] == "Week 6 scaled synthetic benchmark"), impact_rows[0])
+    baseline = primary["Baseline"]
+    smart = primary["Origin-aware"]
+    return (
+        '<div class="ev-kpis">'
+        '<div class="ev-kpi">'
+        '<div class="ev-kpi-label">Rows evaluated</div>'
+        f'<div class="ev-kpi-value">{int(primary["Rows"]):,}</div>'
+        '<div class="ev-kpi-note">full benchmark</div>'
+        "</div>"
+        '<div class="ev-kpi">'
+        '<div class="ev-kpi-label">F1 lift</div>'
+        f'<div class="ev-kpi-value">{point_text(float(primary["F1 Lift"]))}</div>'
+        f'<div class="ev-kpi-note">{percent_text(baseline.f1)} -> {percent_text(smart.f1)}</div>'
+        "</div>"
+        '<div class="ev-kpi">'
+        '<div class="ev-kpi-label">Accuracy lift</div>'
+        f'<div class="ev-kpi-value">{point_text(float(primary["Accuracy Lift"]))}</div>'
+        f'<div class="ev-kpi-note">{percent_text(baseline.accuracy)} -> {percent_text(smart.accuracy)}</div>'
+        "</div>"
+        '<div class="ev-kpi">'
+        '<div class="ev-kpi-label">Baseline misses recovered</div>'
+        f'<div class="ev-kpi-value">{int(primary["Recovered Positives"]):,}</div>'
+        '<div class="ev-kpi-note">true matches baseline missed</div>'
+        "</div>"
+        '<div class="ev-kpi">'
+        '<div class="ev-kpi-label">False matches caught</div>'
+        f'<div class="ev-kpi-value">{int(primary["Corrected False Matches"]):,}</div>'
+        '<div class="ev-kpi-note">baseline match calls corrected</div>'
+        "</div>"
+        '<div class="ev-kpi">'
+        '<div class="ev-kpi-label">Errors reduced</div>'
+        f'<div class="ev-kpi-value">{signed_int_text(int(primary["Errors Reduced"]))}</div>'
+        '<div class="ev-kpi-note">fewer wrong calls</div>'
+        "</div>"
+        "</div>"
+    )
 
 
 def render_evaluation_tab(
     baseline_rows: list[dict[str, object]],
     smart_rows: list[dict[str, object]],
+    impact_rows: list[dict[str, object]],
 ) -> None:
-    st.markdown('<div class="section-label">Dataset-Level Results</div>', unsafe_allow_html=True)
+    smart_by_dataset = {row["Dataset"]: row for row in smart_rows}
+    cards = []
+    for base in baseline_rows:
+        dataset = base["Dataset"]
+        smart = smart_by_dataset.get(dataset)
+        if smart is None:
+            continue
+        rows = int(base["TP"]) + int(base["FP"]) + int(base["TN"]) + int(base["FN"])
+        lift = float(smart["F1"]) - float(base["F1"])
+        cards.append(
+            '<div class="ev-card">'
+            '<div class="ev-card-head">'
+            f'<div><div class="ev-card-title">{escape(display_dataset_label(str(dataset)))}</div>'
+            f'<div class="ev-card-rows">{rows:,} pairs</div></div>'
+            f'<div class="ev-lift {"up" if lift >= 0.005 else "flat"}">'
+            f'<div class="ev-lift-value">{lift:+.2f}</div>'
+            '<div class="ev-lift-label">F1 lift</div></div>'
+            "</div>"
+            + ev_metric_html("Precision", float(base["Precision"]), float(smart["Precision"]))
+            + ev_metric_html("Recall", float(base["Recall"]), float(smart["Recall"]))
+            + ev_metric_html("F1", float(base["F1"]), float(smart["F1"]))
+            + ev_metric_html("Accuracy", float(base["Accuracy"]), float(smart["Accuracy"]))
+            + '<div class="ev-counts">'
+            + ev_count_html("True pos", int(base["TP"]), int(smart["TP"]), lower_is_better=False)
+            + ev_count_html("False pos", int(base["FP"]), int(smart["FP"]), lower_is_better=True)
+            + ev_count_html("True neg", int(base["TN"]), int(smart["TN"]), lower_is_better=False)
+            + ev_count_html("False neg", int(base["FN"]), int(smart["FN"]), lower_is_better=True)
+            + "</div></div>"
+        )
+
     st.markdown(
-        '<div class="section-subtitle">Side-by-side evaluation across the current synthetic, Wikidata, and cross-script datasets.</div>',
+        flatten_html(
+            f"""
+            <div class="section-label">Dataset-level results</div>
+            <div class="section-subtitle">
+                Every dataset, baseline against origin-aware. The pale bar is the baseline; the coloured bar
+                below it is the origin-aware matcher. Counts show the origin-aware value and how far it moved.
+            </div>
+            {evaluation_kpi_strip_html(impact_rows)}
+            <div class="ev-grid">{''.join(cards)}</div>
+            """
+        ),
         unsafe_allow_html=True,
     )
-    render_metric_tables(baseline_rows, smart_rows)
+    with st.expander("Raw metric tables"):
+        render_metric_tables(baseline_rows, smart_rows)
 
 
 def main() -> None:
@@ -4216,7 +5585,7 @@ def main() -> None:
     elif active_view == "conventions":
         render_convention_guide()
     elif active_view == "evaluation":
-        render_evaluation_tab(baseline_rows, smart_rows)
+        render_evaluation_tab(baseline_rows, smart_rows, impact_rows)
 
 
 if __name__ == "__main__":

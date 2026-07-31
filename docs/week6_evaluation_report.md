@@ -5,35 +5,35 @@ The synthetic section is the scaled Week 6 benchmark. The real slice is reported
 
 ## Scaled Synthetic Benchmark
 
-Rows: 6000
+Rows: 12000
 
-- Baseline: precision=0.51, recall=0.79, F1=0.62, accuracy=0.50
-- Convention-aware: precision=0.65, recall=0.91, F1=0.76, accuracy=0.70
-- F1 lift: +0.14
+- Baseline: precision=0.52, recall=0.80, F1=0.63, accuracy=0.51
+- Convention-aware: precision=0.70, recall=0.94, F1=0.81, accuracy=0.77
+- F1 lift: +0.18
 
 ### Error Uniformity
 
 | Measure | Baseline | Convention-aware |
 | --- | ---: | ---: |
-| Error-rate range across families | 0.60 | 0.50 |
-| Error-rate stdev across families | 0.17 | 0.17 |
+| Error-rate range across families | 0.65 | 0.45 |
+| Error-rate stdev across families | 0.16 | 0.15 |
 
 ### Per-Family Lift
 
 | Family | Rows | Baseline F1 | Smart F1 | Lift | Baseline error | Smart error |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| arabic_patronymic_chain | 500 | 0.69 | 0.70 | +0.00 | 0.40 | 0.35 |
-| chinese_romanization | 500 | 0.67 | 0.50 | -0.17 | 0.45 | 0.40 |
-| east_asian_family_first | 500 | 0.69 | 0.82 | +0.13 | 0.40 | 0.20 |
-| hyphenated_multiword_surname | 500 | 0.71 | 0.71 | +0.00 | 0.45 | 0.45 |
-| mononym | 500 | 0.58 | 0.58 | +0.00 | 0.50 | 0.50 |
-| nicknames_diminutives | 500 | 0.43 | 0.96 | +0.52 | 0.65 | 0.05 |
-| particles | 500 | 0.67 | 0.67 | +0.00 | 0.50 | 0.50 |
-| slavic_patronymic | 500 | 0.35 | 0.69 | +0.34 | 0.75 | 0.45 |
-| south_indian_initials | 500 | 0.35 | 0.86 | +0.51 | 0.75 | 0.15 |
-| spanish_compound_surnames | 500 | 0.75 | 0.75 | +0.00 | 0.40 | 0.40 |
-| transliteration_variants | 500 | 0.89 | 0.89 | +0.00 | 0.15 | 0.15 |
-| western_given_surname | 500 | 0.48 | 1.00 | +0.52 | 0.65 | 0.00 |
+| arabic_patronymic_chain | 1000 | 0.69 | 0.75 | +0.06 | 0.40 | 0.30 |
+| chinese_romanization | 1000 | 0.62 | 0.80 | +0.18 | 0.50 | 0.20 |
+| east_asian_family_first | 1000 | 0.67 | 0.82 | +0.15 | 0.45 | 0.20 |
+| hyphenated_multiword_surname | 1000 | 0.71 | 0.71 | +0.00 | 0.45 | 0.45 |
+| mononym | 1000 | 0.61 | 0.61 | +0.00 | 0.45 | 0.45 |
+| nicknames_diminutives | 1000 | 0.50 | 0.91 | +0.41 | 0.60 | 0.10 |
+| particles | 1000 | 0.69 | 0.95 | +0.26 | 0.45 | 0.05 |
+| slavic_patronymic | 1000 | 0.35 | 0.71 | +0.37 | 0.75 | 0.40 |
+| south_indian_initials | 1000 | 0.42 | 0.86 | +0.44 | 0.70 | 0.15 |
+| spanish_compound_surnames | 1000 | 0.75 | 0.75 | +0.00 | 0.40 | 0.40 |
+| transliteration_variants | 1000 | 0.92 | 0.92 | +0.00 | 0.10 | 0.10 |
+| western_given_surname | 1000 | 0.50 | 1.00 | +0.50 | 0.60 | 0.00 |
 
 ## Human-Checkable Real/Wikidata Slice
 

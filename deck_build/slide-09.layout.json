@@ -2,13 +2,13 @@
   "schema": "openai.presentation.layout/v4",
   "unit": "px",
   "slide": {
-    "aid": "sl/agtiir",
-    "id": "agtiir",
+    "aid": "sl/7wjqfo",
+    "id": "7wjqfo",
     "slide": 9,
-    "layoutId": "2557e41d-a9de-488b-8d08-23855bffd8b7",
+    "layoutId": "b410e34d-03d3-489b-bedf-2487acefddf1",
     "layoutName": "Title Slide",
     "layoutType": "title",
-    "masterLayoutId": "4912d6dd-c137-4a56-8c56-72ee590e9309",
+    "masterLayoutId": "62a2bbe5-9cf3-4385-94f0-780b39c123b3",
     "masterLayoutName": "Master",
     "backgroundColor": "#FFFFFF",
     "frame": {
@@ -45,15 +45,15 @@
   "inheritedLayers": [
     {
       "scope": "layout",
-      "id": "2557e41d-a9de-488b-8d08-23855bffd8b7",
+      "id": "b410e34d-03d3-489b-bedf-2487acefddf1",
       "name": "Title Slide",
       "type": "title",
-      "parentLayoutId": "4912d6dd-c137-4a56-8c56-72ee590e9309",
+      "parentLayoutId": "62a2bbe5-9cf3-4385-94f0-780b39c123b3",
       "elements": []
     },
     {
       "scope": "master",
-      "id": "4912d6dd-c137-4a56-8c56-72ee590e9309",
+      "id": "62a2bbe5-9cf3-4385-94f0-780b39c123b3",
       "name": "Master",
       "type": "master",
       "elements": []
@@ -62,45 +62,92 @@
   "elements": [
     {
       "order": 1,
-      "kind": "image",
+      "kind": "shape",
       "scope": "slide",
-      "aid": "im/japgnupo",
+      "aid": "sh/eho36lwj",
       "id": "1",
       "bbox": [
-        82,
-        76,
-        58,
-        58
+        86,
+        62,
+        320,
+        8
       ],
-      "alt": "Name-Origin ER logo",
-      "contentType": "image/png",
-      "imageFit": "contain",
-      "asset": {
-        "assetId": "a7f61932-273e-460c-a074-2f8d21a2c02a",
-        "contentType": "image/png",
-        "byteLength": 33666
-      }
+      "geometry": "rect",
+      "fillColor": "#203864",
+      "lineColor": "#203864",
+      "lineWidth": 0
     },
     {
       "order": 2,
       "kind": "shape",
       "scope": "slide",
-      "aid": "sh/twfedgbi",
+      "aid": "sh/14zm10fa",
       "id": "2",
       "bbox": [
-        82,
-        224,
-        760,
-        82
+        416,
+        62,
+        380,
+        8
       ],
       "geometry": "rect",
-      "text": "Thank You",
-      "textPreview": "Thank You",
-      "resolvedFontSize": 68,
+      "fillColor": "#4F9BC4",
+      "lineColor": "#4F9BC4",
+      "lineWidth": 0
+    },
+    {
+      "order": 3,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/0jql8vep",
+      "id": "3",
+      "bbox": [
+        806,
+        62,
+        388,
+        8
+      ],
+      "geometry": "rect",
+      "fillColor": "#9AA4AF",
+      "lineColor": "#9AA4AF",
+      "lineWidth": 0
+    },
+    {
+      "order": 4,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/rexkb6x8",
+      "id": "4",
+      "bbox": [
+        86,
+        76,
+        1108,
+        54
+      ],
+      "geometry": "rect",
+      "fillColor": "#203864",
+      "lineColor": "#203864",
+      "lineWidth": 1
+    },
+    {
+      "order": 5,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/qdo32lgn",
+      "id": "5",
+      "bbox": [
+        110,
+        90,
+        1020,
+        30
+      ],
+      "geometry": "rect",
+      "text": "QUESTIONS",
+      "textPreview": "QUESTIONS",
+      "resolvedFontSize": 26,
       "resolvedTextStyle": {
-        "fontSize": 68,
+        "fontSize": 26,
         "typeface": "+mn-lt",
-        "color": "#0F172A",
+        "color": "#FFFFFF",
         "bold": true,
         "alignment": "left",
         "insets": {
@@ -115,26 +162,26 @@
         "lines": [
           {
             "index": 1,
-            "text": "Thank You"
+            "text": "QUESTIONS"
           }
         ]
       },
       "paragraphs": [
         {
           "index": 1,
-          "text": "Thank You",
+          "text": "QUESTIONS",
           "resolvedTextStyle": {
-            "fontSize": 68,
-            "color": "#0F172A",
+            "fontSize": 26,
+            "color": "#FFFFFF",
             "bold": true,
             "alignment": "left"
           },
           "runs": [
             {
               "index": 1,
-              "text": "Thank You",
-              "fontSize": 68,
-              "color": "#0F172A",
+              "text": "QUESTIONS",
+              "fontSize": 26,
+              "color": "#FFFFFF",
               "bold": true,
               "alignment": "left"
             }
@@ -145,25 +192,169 @@
       "lineWidth": 0
     },
     {
-      "order": 3,
+      "order": 6,
       "kind": "shape",
       "scope": "slide",
-      "aid": "sh/8v6d4bux",
-      "id": "3",
+      "aid": "sh/dgf2xgfy",
+      "id": "6",
       "bbox": [
-        86,
-        326,
-        760,
-        54
+        1172,
+        652,
+        24,
+        18
+      ],
+      "geometry": "rect",
+      "text": "9",
+      "textPreview": "9",
+      "resolvedFontSize": 10,
+      "resolvedTextStyle": {
+        "fontSize": 10,
+        "typeface": "+mn-lt",
+        "color": "#4F9BC4",
+        "alignment": "right",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "9"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "9",
+          "resolvedTextStyle": {
+            "fontSize": 10,
+            "color": "#4F9BC4",
+            "alignment": "right"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "9",
+              "fontSize": 10,
+              "color": "#4F9BC4",
+              "alignment": "right"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 7,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/10jypg3i",
+      "id": "7",
+      "bbox": [
+        104,
+        184,
+        74,
+        74
+      ],
+      "alt": "Name-Origin ER logo",
+      "contentType": "image/png",
+      "imageFit": "contain",
+      "asset": {
+        "assetId": "8b44a1e3-bf75-43c2-b368-f429c7e8dd08",
+        "contentType": "image/png",
+        "byteLength": 33666
+      }
+    },
+    {
+      "order": 8,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/jadk76xw",
+      "id": "8",
+      "bbox": [
+        106,
+        300,
+        780,
+        70
+      ],
+      "geometry": "rect",
+      "text": "THANK YOU",
+      "textPreview": "THANK YOU",
+      "resolvedFontSize": 54,
+      "resolvedTextStyle": {
+        "fontSize": 54,
+        "typeface": "+mn-lt",
+        "color": "#203864",
+        "bold": true,
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "THANK YOU"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "THANK YOU",
+          "resolvedTextStyle": {
+            "fontSize": 54,
+            "color": "#203864",
+            "bold": true,
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "THANK YOU",
+              "fontSize": 54,
+              "color": "#203864",
+              "bold": true,
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 9,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/i943y1gb",
+      "id": "9",
+      "bbox": [
+        110,
+        390,
+        780,
+        44
       ],
       "geometry": "rect",
       "text": "Questions?",
       "textPreview": "Questions?",
-      "resolvedFontSize": 38,
+      "resolvedFontSize": 34,
       "resolvedTextStyle": {
-        "fontSize": 38,
+        "fontSize": 34,
         "typeface": "+mn-lt",
-        "color": "#0369A1",
+        "color": "#4F9BC4",
         "bold": true,
         "alignment": "left",
         "insets": {
@@ -187,8 +378,8 @@
           "index": 1,
           "text": "Questions?",
           "resolvedTextStyle": {
-            "fontSize": 38,
-            "color": "#0369A1",
+            "fontSize": 34,
+            "color": "#4F9BC4",
             "bold": true,
             "alignment": "left"
           },
@@ -196,8 +387,8 @@
             {
               "index": 1,
               "text": "Questions?",
-              "fontSize": 38,
-              "color": "#0369A1",
+              "fontSize": 34,
+              "color": "#4F9BC4",
               "bold": true,
               "alignment": "left"
             }
@@ -208,42 +399,42 @@
       "lineWidth": 0
     },
     {
-      "order": 4,
+      "order": 10,
       "kind": "shape",
       "scope": "slide",
-      "aid": "sh/jqdc76dg",
-      "id": "4",
+      "aid": "sh/43uxgv2d",
+      "id": "10",
       "bbox": [
-        86,
-        424,
-        430,
+        110,
+        468,
+        640,
         4
       ],
       "geometry": "rect",
-      "fillColor": "#0EA5E9",
-      "lineColor": "#0EA5E9",
+      "fillColor": "#4F9BC4",
+      "lineColor": "#4F9BC4",
       "lineWidth": 0
     },
     {
-      "order": 5,
+      "order": 11,
       "kind": "shape",
       "scope": "slide",
-      "aid": "sh/y54vy1cv",
-      "id": "5",
+      "aid": "sh/543yp0jy",
+      "id": "11",
       "bbox": [
-        86,
-        462,
+        112,
+        504,
         520,
-        74
+        58
       ],
       "geometry": "rect",
       "text": "Name Origin Intelligence\nVarun Gullanki",
       "textPreview": "Name Origin Intelligence | Varun Gullanki",
-      "resolvedFontSize": 24,
+      "resolvedFontSize": 22,
       "resolvedTextStyle": {
-        "fontSize": 24,
+        "fontSize": 22,
         "typeface": "+mn-lt",
-        "color": "#334155",
+        "color": "#3F3F46",
         "alignment": "left",
         "insets": {
           "top": 4.8,
@@ -270,16 +461,16 @@
           "index": 1,
           "text": "Name Origin Intelligence",
           "resolvedTextStyle": {
-            "fontSize": 24,
-            "color": "#334155",
+            "fontSize": 22,
+            "color": "#3F3F46",
             "alignment": "left"
           },
           "runs": [
             {
               "index": 1,
               "text": "Name Origin Intelligence",
-              "fontSize": 24,
-              "color": "#334155",
+              "fontSize": 22,
+              "color": "#3F3F46",
               "alignment": "left"
             }
           ],
@@ -289,16 +480,16 @@
           "index": 2,
           "text": "Varun Gullanki",
           "resolvedTextStyle": {
-            "fontSize": 24,
-            "color": "#334155",
+            "fontSize": 22,
+            "color": "#3F3F46",
             "alignment": "left"
           },
           "runs": [
             {
               "index": 1,
               "text": "Varun Gullanki",
-              "fontSize": 24,
-              "color": "#334155",
+              "fontSize": 22,
+              "color": "#3F3F46",
               "alignment": "left"
             }
           ],
@@ -308,42 +499,42 @@
       "lineWidth": 0
     },
     {
-      "order": 6,
+      "order": 12,
       "kind": "shape",
       "scope": "slide",
-      "aid": "sh/lsvu9gbm",
-      "id": "6",
+      "aid": "sh/i1sfelk7",
+      "id": "12",
       "bbox": [
-        788,
-        206,
-        330,
-        238
+        800,
+        282,
+        300,
+        150
       ],
-      "geometry": "roundRect",
-      "fillColor": "#EEF7FF",
-      "lineColor": "#BAE6FD",
+      "geometry": "rect",
+      "fillColor": "#EEF6FB",
+      "lineColor": "#4F9BC4",
       "lineWidth": 1
     },
     {
-      "order": 7,
+      "order": 13,
       "kind": "shape",
       "scope": "slide",
-      "aid": "sh/krmd0bu1",
-      "id": "7",
+      "aid": "sh/321gnqls",
+      "id": "13",
       "bbox": [
-        828,
-        250,
-        250,
-        32
+        832,
+        310,
+        236,
+        20
       ],
       "geometry": "rect",
       "text": "Final takeaway",
       "textPreview": "Final takeaway",
-      "resolvedFontSize": 27,
+      "resolvedFontSize": 16,
       "resolvedTextStyle": {
-        "fontSize": 27,
+        "fontSize": 16,
         "typeface": "+mn-lt",
-        "color": "#0F172A",
+        "color": "#203864",
         "bold": true,
         "alignment": "center",
         "insets": {
@@ -367,8 +558,8 @@
           "index": 1,
           "text": "Final takeaway",
           "resolvedTextStyle": {
-            "fontSize": 27,
-            "color": "#0F172A",
+            "fontSize": 16,
+            "color": "#203864",
             "bold": true,
             "alignment": "center"
           },
@@ -376,8 +567,8 @@
             {
               "index": 1,
               "text": "Final takeaway",
-              "fontSize": 27,
-              "color": "#0F172A",
+              "fontSize": 16,
+              "color": "#203864",
               "bold": true,
               "alignment": "center"
             }
@@ -388,25 +579,25 @@
       "lineWidth": 0
     },
     {
-      "order": 8,
+      "order": 14,
       "kind": "shape",
       "scope": "slide",
-      "aid": "sh/3mhwjqtk",
-      "id": "8",
+      "aid": "sh/gfaxcv21",
+      "id": "14",
       "bbox": [
-        828,
-        318,
-        250,
-        66
+        832,
+        348,
+        236,
+        60
       ],
       "geometry": "rect",
-      "text": "Name matching can be more accurate and easier to explain.",
-      "textPreview": "Name matching can be more accurate and easier to explain.",
-      "resolvedFontSize": 24,
+      "text": "More accurate matching\nwith clearer\nexplanations.",
+      "textPreview": "More accurate matching | with clearer | explanations.",
+      "resolvedFontSize": 17,
       "resolvedTextStyle": {
-        "fontSize": 24,
+        "fontSize": 17,
         "typeface": "+mn-lt",
-        "color": "#0F172A",
+        "color": "#111827",
         "bold": true,
         "alignment": "center",
         "insets": {
@@ -417,42 +608,80 @@
         }
       },
       "textLayout": {
-        "lineCount": 4,
+        "lineCount": 3,
         "lines": [
           {
             "index": 1,
-            "text": "Name matching can"
+            "text": "More accurate matching"
           },
           {
             "index": 2,
-            "text": "be more accurate"
+            "text": "with clearer"
           },
           {
             "index": 3,
-            "text": "and easier to"
-          },
-          {
-            "index": 4,
-            "text": "explain."
+            "text": "explanations."
           }
         ]
       },
       "paragraphs": [
         {
           "index": 1,
-          "text": "Name matching can be more accurate and easier to explain.",
+          "text": "More accurate matching",
           "resolvedTextStyle": {
-            "fontSize": 24,
-            "color": "#0F172A",
+            "fontSize": 17,
+            "color": "#111827",
             "bold": true,
             "alignment": "center"
           },
           "runs": [
             {
               "index": 1,
-              "text": "Name matching can be more accurate and easier to explain.",
-              "fontSize": 24,
-              "color": "#0F172A",
+              "text": "More accurate matching",
+              "fontSize": 17,
+              "color": "#111827",
+              "bold": true,
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 2,
+          "text": "with clearer",
+          "resolvedTextStyle": {
+            "fontSize": 17,
+            "color": "#111827",
+            "bold": true,
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "with clearer",
+              "fontSize": 17,
+              "color": "#111827",
+              "bold": true,
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 3,
+          "text": "explanations.",
+          "resolvedTextStyle": {
+            "fontSize": 17,
+            "color": "#111827",
+            "bold": true,
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "explanations.",
+              "fontSize": 17,
+              "color": "#111827",
               "bold": true,
               "alignment": "center"
             }

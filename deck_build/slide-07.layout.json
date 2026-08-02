@@ -2,15 +2,15 @@
   "schema": "openai.presentation.layout/v4",
   "unit": "px",
   "slide": {
-    "aid": "sl/brtf6f",
-    "id": "brtf6f",
+    "aid": "sl/2wk403",
+    "id": "2wk403",
     "slide": 7,
-    "layoutId": "2557e41d-a9de-488b-8d08-23855bffd8b7",
+    "layoutId": "b410e34d-03d3-489b-bedf-2487acefddf1",
     "layoutName": "Title Slide",
     "layoutType": "title",
-    "masterLayoutId": "4912d6dd-c137-4a56-8c56-72ee590e9309",
+    "masterLayoutId": "62a2bbe5-9cf3-4385-94f0-780b39c123b3",
     "masterLayoutName": "Master",
-    "backgroundColor": "#14213D",
+    "backgroundColor": "#FFFFFF",
     "frame": {
       "left": 0,
       "top": 0,
@@ -45,15 +45,15 @@
   "inheritedLayers": [
     {
       "scope": "layout",
-      "id": "2557e41d-a9de-488b-8d08-23855bffd8b7",
+      "id": "b410e34d-03d3-489b-bedf-2487acefddf1",
       "name": "Title Slide",
       "type": "title",
-      "parentLayoutId": "4912d6dd-c137-4a56-8c56-72ee590e9309",
+      "parentLayoutId": "62a2bbe5-9cf3-4385-94f0-780b39c123b3",
       "elements": []
     },
     {
       "scope": "master",
-      "id": "4912d6dd-c137-4a56-8c56-72ee590e9309",
+      "id": "62a2bbe5-9cf3-4385-94f0-780b39c123b3",
       "name": "Master",
       "type": "master",
       "elements": []
@@ -64,20 +64,88 @@
       "order": 1,
       "kind": "shape",
       "scope": "slide",
-      "aid": "sh/g32d07q1",
+      "aid": "sh/p4nq1cvu",
       "id": "1",
       "bbox": [
-        90,
-        142,
-        820,
-        92
+        86,
+        62,
+        320,
+        8
       ],
       "geometry": "rect",
-      "text": "Live Demo",
-      "textPreview": "Live Demo",
-      "resolvedFontSize": 72,
+      "fillColor": "#203864",
+      "lineColor": "#203864",
+      "lineWidth": 0
+    },
+    {
+      "order": 2,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/21w76xw3",
+      "id": "2",
+      "bbox": [
+        416,
+        62,
+        380,
+        8
+      ],
+      "geometry": "rect",
+      "fillColor": "#4F9BC4",
+      "lineColor": "#4F9BC4",
+      "lineWidth": 0
+    },
+    {
+      "order": 3,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/n25oz2xo",
+      "id": "3",
+      "bbox": [
+        806,
+        62,
+        388,
+        8
+      ],
+      "geometry": "rect",
+      "fillColor": "#9AA4AF",
+      "lineColor": "#9AA4AF",
+      "lineWidth": 0
+    },
+    {
+      "order": 4,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/c7epcrel",
+      "id": "4",
+      "bbox": [
+        86,
+        76,
+        1108,
+        54
+      ],
+      "geometry": "rect",
+      "fillColor": "#203864",
+      "lineColor": "#203864",
+      "lineWidth": 1
+    },
+    {
+      "order": 5,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/xs7q5cvq",
+      "id": "5",
+      "bbox": [
+        110,
+        90,
+        1020,
+        30
+      ],
+      "geometry": "rect",
+      "text": "DEMO TRANSITION",
+      "textPreview": "DEMO TRANSITION",
+      "resolvedFontSize": 26,
       "resolvedTextStyle": {
-        "fontSize": 72,
+        "fontSize": 26,
         "typeface": "+mn-lt",
         "color": "#FFFFFF",
         "bold": true,
@@ -94,16 +162,16 @@
         "lines": [
           {
             "index": 1,
-            "text": "Live Demo"
+            "text": "DEMO TRANSITION"
           }
         ]
       },
       "paragraphs": [
         {
           "index": 1,
-          "text": "Live Demo",
+          "text": "DEMO TRANSITION",
           "resolvedTextStyle": {
-            "fontSize": 72,
+            "fontSize": 26,
             "color": "#FFFFFF",
             "bold": true,
             "alignment": "left"
@@ -111,8 +179,8 @@
           "runs": [
             {
               "index": 1,
-              "text": "Live Demo",
-              "fontSize": 72,
+              "text": "DEMO TRANSITION",
+              "fontSize": 26,
               "color": "#FFFFFF",
               "bold": true,
               "alignment": "left"
@@ -124,25 +192,86 @@
       "lineWidth": 0
     },
     {
-      "order": 2,
+      "order": 6,
       "kind": "shape",
       "scope": "slide",
-      "aid": "sh/f29w72pg",
-      "id": "2",
+      "aid": "sh/a5w7ahwf",
+      "id": "6",
       "bbox": [
-        94,
-        254,
-        820,
-        42
+        1172,
+        652,
+        24,
+        18
       ],
       "geometry": "rect",
-      "text": "Now I’ll switch to the Name Origin Intelligence site.",
-      "textPreview": "Now I’ll switch to the Name Origin Intelligence site.",
-      "resolvedFontSize": 26,
+      "text": "7",
+      "textPreview": "7",
+      "resolvedFontSize": 10,
       "resolvedTextStyle": {
-        "fontSize": 26,
+        "fontSize": 10,
         "typeface": "+mn-lt",
-        "color": "#DBEAFE",
+        "color": "#4F9BC4",
+        "alignment": "right",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "7"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "7",
+          "resolvedTextStyle": {
+            "fontSize": 10,
+            "color": "#4F9BC4",
+            "alignment": "right"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "7",
+              "fontSize": 10,
+              "color": "#4F9BC4",
+              "alignment": "right"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 7,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/b6583md0",
+      "id": "7",
+      "bbox": [
+        110,
+        190,
+        1000,
+        54
+      ],
+      "geometry": "rect",
+      "text": "RESULTS/DEMO",
+      "textPreview": "RESULTS/DEMO",
+      "resolvedFontSize": 44,
+      "resolvedTextStyle": {
+        "fontSize": 44,
+        "typeface": "+mn-lt",
+        "color": "#203864",
+        "bold": true,
         "alignment": "left",
         "insets": {
           "top": 4.8,
@@ -156,25 +285,27 @@
         "lines": [
           {
             "index": 1,
-            "text": "Now I’ll switch to the Name Origin Intelligence site."
+            "text": "RESULTS/DEMO"
           }
         ]
       },
       "paragraphs": [
         {
           "index": 1,
-          "text": "Now I’ll switch to the Name Origin Intelligence site.",
+          "text": "RESULTS/DEMO",
           "resolvedTextStyle": {
-            "fontSize": 26,
-            "color": "#DBEAFE",
+            "fontSize": 44,
+            "color": "#203864",
+            "bold": true,
             "alignment": "left"
           },
           "runs": [
             {
               "index": 1,
-              "text": "Now I’ll switch to the Name Origin Intelligence site.",
-              "fontSize": 26,
-              "color": "#DBEAFE",
+              "text": "RESULTS/DEMO",
+              "fontSize": 44,
+              "color": "#203864",
+              "bold": true,
               "alignment": "left"
             }
           ],
@@ -184,42 +315,102 @@
       "lineWidth": 0
     },
     {
-      "order": 3,
+      "order": 8,
       "kind": "shape",
       "scope": "slide",
-      "aid": "sh/eh0vyx8v",
-      "id": "3",
+      "aid": "sh/sbup0ne1",
+      "id": "8",
       "bbox": [
-        92,
-        382,
-        292,
-        96
+        112,
+        270,
+        940,
+        32
       ],
-      "geometry": "roundRect",
-      "fillColor": "#1D3557",
-      "lineColor": "#4CC9F0",
+      "geometry": "rect",
+      "text": "Now I will switch to the Name Origin Intelligence web demo.",
+      "textPreview": "Now I will switch to the Name Origin Intelligence web demo.",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "color": "#3F3F46",
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Now I will switch to the Name Origin Intelligence web demo."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Now I will switch to the Name Origin Intelligence web demo.",
+          "resolvedTextStyle": {
+            "fontSize": 24,
+            "color": "#3F3F46",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Now I will switch to the Name Origin Intelligence web demo.",
+              "fontSize": 24,
+              "color": "#3F3F46",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 9,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/dw36tsfm",
+      "id": "9",
+      "bbox": [
+        128,
+        386,
+        160,
+        70
+      ],
+      "geometry": "rect",
+      "fillColor": "#EEF6FB",
+      "lineColor": "#4F9BC4",
       "lineWidth": 1
     },
     {
-      "order": 4,
+      "order": 10,
       "kind": "shape",
       "scope": "slide",
-      "aid": "sh/p8bedw7i",
-      "id": "4",
+      "aid": "sh/hw7apgby",
+      "id": "10",
       "bbox": [
-        122,
-        410,
+        140,
+        401,
         30,
-        30
+        26
       ],
       "geometry": "rect",
       "text": "1",
       "textPreview": "1",
-      "resolvedFontSize": 26,
+      "resolvedFontSize": 22,
       "resolvedTextStyle": {
-        "fontSize": 26,
+        "fontSize": 22,
         "typeface": "+mn-lt",
-        "color": "#7DD3FC",
+        "color": "#203864",
         "bold": true,
         "alignment": "left",
         "insets": {
@@ -243,8 +434,8 @@
           "index": 1,
           "text": "1",
           "resolvedTextStyle": {
-            "fontSize": 26,
-            "color": "#7DD3FC",
+            "fontSize": 22,
+            "color": "#203864",
             "bold": true,
             "alignment": "left"
           },
@@ -252,8 +443,8 @@
             {
               "index": 1,
               "text": "1",
-              "fontSize": 26,
-              "color": "#7DD3FC",
+              "fontSize": 22,
+              "color": "#203864",
               "bold": true,
               "alignment": "left"
             }
@@ -264,27 +455,27 @@
       "lineWidth": 0
     },
     {
-      "order": 5,
+      "order": 11,
       "kind": "shape",
       "scope": "slide",
-      "aid": "sh/o72d4rqx",
-      "id": "5",
+      "aid": "sh/gvytwvad",
+      "id": "11",
       "bbox": [
-        164,
-        411,
-        190,
-        26
+        170,
+        403,
+        106,
+        24
       ],
       "geometry": "rect",
-      "text": "Pick a name pair",
-      "textPreview": "Pick a name pair",
-      "resolvedFontSize": 21,
+      "text": "Pick names",
+      "textPreview": "Pick names",
+      "resolvedFontSize": 15,
       "resolvedTextStyle": {
-        "fontSize": 21,
+        "fontSize": 15,
         "typeface": "+mn-lt",
-        "color": "#FFFFFF",
+        "color": "#111827",
         "bold": true,
-        "alignment": "left",
+        "alignment": "center",
         "insets": {
           "top": 4.8,
           "right": 9.6,
@@ -297,28 +488,28 @@
         "lines": [
           {
             "index": 1,
-            "text": "Pick a name pair"
+            "text": "Pick names"
           }
         ]
       },
       "paragraphs": [
         {
           "index": 1,
-          "text": "Pick a name pair",
+          "text": "Pick names",
           "resolvedTextStyle": {
-            "fontSize": 21,
-            "color": "#FFFFFF",
+            "fontSize": 15,
+            "color": "#111827",
             "bold": true,
-            "alignment": "left"
+            "alignment": "center"
           },
           "runs": [
             {
               "index": 1,
-              "text": "Pick a name pair",
-              "fontSize": 21,
-              "color": "#FFFFFF",
+              "text": "Pick names",
+              "fontSize": 15,
+              "color": "#111827",
               "bold": true,
-              "alignment": "left"
+              "alignment": "center"
             }
           ],
           "marginLeft": 0
@@ -327,42 +518,59 @@
       "lineWidth": 0
     },
     {
-      "order": 6,
+      "order": 12,
       "kind": "shape",
       "scope": "slide",
-      "aid": "sh/36twbmpc",
-      "id": "6",
+      "aid": "sh/vupsnqts",
+      "id": "12",
       "bbox": [
-        430,
-        382,
-        292,
-        96
+        298,
+        420,
+        70,
+        3
       ],
-      "geometry": "roundRect",
-      "fillColor": "#1D3557",
-      "lineColor": "#4CC9F0",
+      "geometry": "rect",
+      "fillColor": "#9AA4AF",
+      "lineColor": "#9AA4AF",
+      "lineWidth": 0
+    },
+    {
+      "order": 13,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/utgbuls7",
+      "id": "13",
+      "bbox": [
+        378,
+        386,
+        160,
+        70
+      ],
+      "geometry": "rect",
+      "fillColor": "#EEF6FB",
+      "lineColor": "#4F9BC4",
       "lineWidth": 1
     },
     {
-      "order": 7,
+      "order": 14,
       "kind": "shape",
       "scope": "slide",
-      "aid": "sh/25kv2h8r",
-      "id": "7",
+      "aid": "sh/50rat0bu",
+      "id": "14",
       "bbox": [
-        460,
-        410,
+        390,
+        401,
         30,
-        30
+        26
       ],
       "geometry": "rect",
       "text": "2",
       "textPreview": "2",
-      "resolvedFontSize": 26,
+      "resolvedFontSize": 22,
       "resolvedTextStyle": {
-        "fontSize": 26,
+        "fontSize": 22,
         "typeface": "+mn-lt",
-        "color": "#7DD3FC",
+        "color": "#203864",
         "bold": true,
         "alignment": "left",
         "insets": {
@@ -386,8 +594,8 @@
           "index": 1,
           "text": "2",
           "resolvedTextStyle": {
-            "fontSize": 26,
-            "color": "#7DD3FC",
+            "fontSize": 22,
+            "color": "#203864",
             "bold": true,
             "alignment": "left"
           },
@@ -395,8 +603,8 @@
             {
               "index": 1,
               "text": "2",
-              "fontSize": 26,
-              "color": "#7DD3FC",
+              "fontSize": 22,
+              "color": "#203864",
               "bold": true,
               "alignment": "left"
             }
@@ -407,27 +615,27 @@
       "lineWidth": 0
     },
     {
-      "order": 8,
+      "order": 15,
       "kind": "shape",
       "scope": "slide",
-      "aid": "sh/5cru1sre",
-      "id": "8",
+      "aid": "sh/4zit0va9",
+      "id": "15",
       "bbox": [
-        502,
-        411,
-        190,
-        26
+        420,
+        403,
+        106,
+        24
       ],
       "geometry": "rect",
-      "text": "Compare both models",
-      "textPreview": "Compare both models",
-      "resolvedFontSize": 21,
+      "text": "Run both models",
+      "textPreview": "Run both models",
+      "resolvedFontSize": 15,
       "resolvedTextStyle": {
-        "fontSize": 21,
+        "fontSize": 15,
         "typeface": "+mn-lt",
-        "color": "#FFFFFF",
+        "color": "#111827",
         "bold": true,
-        "alignment": "left",
+        "alignment": "center",
         "insets": {
           "top": 4.8,
           "right": 9.6,
@@ -440,7 +648,7 @@
         "lines": [
           {
             "index": 1,
-            "text": "Compare both"
+            "text": "Run both"
           },
           {
             "index": 2,
@@ -451,21 +659,21 @@
       "paragraphs": [
         {
           "index": 1,
-          "text": "Compare both models",
+          "text": "Run both models",
           "resolvedTextStyle": {
-            "fontSize": 21,
-            "color": "#FFFFFF",
+            "fontSize": 15,
+            "color": "#111827",
             "bold": true,
-            "alignment": "left"
+            "alignment": "center"
           },
           "runs": [
             {
               "index": 1,
-              "text": "Compare both models",
-              "fontSize": 21,
-              "color": "#FFFFFF",
+              "text": "Run both models",
+              "fontSize": 15,
+              "color": "#111827",
               "bold": true,
-              "alignment": "left"
+              "alignment": "center"
             }
           ],
           "marginLeft": 0
@@ -474,42 +682,59 @@
       "lineWidth": 0
     },
     {
-      "order": 9,
+      "order": 16,
       "kind": "shape",
       "scope": "slide",
-      "aid": "sh/4bydsnqt",
-      "id": "9",
+      "aid": "sh/3y9srqt4",
+      "id": "16",
       "bbox": [
-        768,
-        382,
-        340,
-        96
+        548,
+        420,
+        70,
+        3
       ],
-      "geometry": "roundRect",
-      "fillColor": "#1D3557",
-      "lineColor": "#4CC9F0",
+      "geometry": "rect",
+      "fillColor": "#9AA4AF",
+      "lineColor": "#9AA4AF",
+      "lineWidth": 0
+    },
+    {
+      "order": 17,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ix0bylsj",
+      "id": "17",
+      "bbox": [
+        628,
+        386,
+        160,
+        70
+      ],
+      "geometry": "rect",
+      "fillColor": "#EEF6FB",
+      "lineColor": "#4F9BC4",
       "lineWidth": 1
     },
     {
-      "order": 10,
+      "order": 18,
       "kind": "shape",
       "scope": "slide",
-      "aid": "sh/a14nmdgf",
-      "id": "10",
+      "aid": "sh/dorax0b6",
+      "id": "18",
       "bbox": [
-        798,
-        410,
+        640,
+        401,
         30,
-        30
+        26
       ],
       "geometry": "rect",
       "text": "3",
       "textPreview": "3",
-      "resolvedFontSize": 26,
+      "resolvedFontSize": 22,
       "resolvedTextStyle": {
-        "fontSize": 26,
+        "fontSize": 22,
         "typeface": "+mn-lt",
-        "color": "#7DD3FC",
+        "color": "#203864",
         "bold": true,
         "alignment": "left",
         "insets": {
@@ -533,8 +758,8 @@
           "index": 1,
           "text": "3",
           "resolvedTextStyle": {
-            "fontSize": 26,
-            "color": "#7DD3FC",
+            "fontSize": 22,
+            "color": "#203864",
             "bold": true,
             "alignment": "left"
           },
@@ -542,8 +767,8 @@
             {
               "index": 1,
               "text": "3",
-              "fontSize": 26,
-              "color": "#7DD3FC",
+              "fontSize": 22,
+              "color": "#203864",
               "bold": true,
               "alignment": "left"
             }
@@ -554,27 +779,27 @@
       "lineWidth": 0
     },
     {
-      "order": 11,
+      "order": 19,
       "kind": "shape",
       "scope": "slide",
-      "aid": "sh/b2dovix0",
-      "id": "11",
+      "aid": "sh/snit4fal",
+      "id": "19",
       "bbox": [
-        840,
-        411,
-        220,
-        26
+        670,
+        403,
+        106,
+        24
       ],
       "geometry": "rect",
-      "text": "Explain the decision",
-      "textPreview": "Explain the decision",
-      "resolvedFontSize": 21,
+      "text": "Review explanation",
+      "textPreview": "Review explanation",
+      "resolvedFontSize": 15,
       "resolvedTextStyle": {
-        "fontSize": 21,
+        "fontSize": 15,
         "typeface": "+mn-lt",
-        "color": "#FFFFFF",
+        "color": "#111827",
         "bold": true,
-        "alignment": "left",
+        "alignment": "center",
         "insets": {
           "top": 4.8,
           "right": 9.6,
@@ -587,32 +812,259 @@
         "lines": [
           {
             "index": 1,
-            "text": "Explain the"
+            "text": "Review"
           },
           {
             "index": 2,
-            "text": "decision"
+            "text": "explanation"
           }
         ]
       },
       "paragraphs": [
         {
           "index": 1,
-          "text": "Explain the decision",
+          "text": "Review explanation",
           "resolvedTextStyle": {
-            "fontSize": 21,
-            "color": "#FFFFFF",
+            "fontSize": 15,
+            "color": "#111827",
+            "bold": true,
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Review explanation",
+              "fontSize": 15,
+              "color": "#111827",
+              "bold": true,
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 20,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/c7qd0jih",
+      "id": "20",
+      "bbox": [
+        798,
+        420,
+        70,
+        3
+      ],
+      "geometry": "rect",
+      "fillColor": "#9AA4AF",
+      "lineColor": "#9AA4AF",
+      "lineWidth": 0
+    },
+    {
+      "order": 21,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/xszu9oz2",
+      "id": "21",
+      "bbox": [
+        878,
+        386,
+        160,
+        70
+      ],
+      "geometry": "rect",
+      "fillColor": "#EEF6FB",
+      "lineColor": "#4F9BC4",
+      "lineWidth": 1
+    },
+    {
+      "order": 22,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/a58vy90r",
+      "id": "22",
+      "bbox": [
+        890,
+        401,
+        30,
+        26
+      ],
+      "geometry": "rect",
+      "text": "4",
+      "textPreview": "4",
+      "resolvedFontSize": 22,
+      "resolvedTextStyle": {
+        "fontSize": 22,
+        "typeface": "+mn-lt",
+        "color": "#203864",
+        "bold": true,
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "4"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "4",
+          "resolvedTextStyle": {
+            "fontSize": 22,
+            "color": "#203864",
             "bold": true,
             "alignment": "left"
           },
           "runs": [
             {
               "index": 1,
-              "text": "Explain the decision",
-              "fontSize": 21,
-              "color": "#FFFFFF",
+              "text": "4",
+              "fontSize": 22,
+              "color": "#203864",
               "bold": true,
               "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 23,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/b6hc7ehc",
+      "id": "23",
+      "bbox": [
+        920,
+        403,
+        106,
+        24
+      ],
+      "geometry": "rect",
+      "text": "Show evidence",
+      "textPreview": "Show evidence",
+      "resolvedFontSize": 15,
+      "resolvedTextStyle": {
+        "fontSize": 15,
+        "typeface": "+mn-lt",
+        "color": "#111827",
+        "bold": true,
+        "alignment": "center",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Show"
+          },
+          {
+            "index": 2,
+            "text": "evidence"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Show evidence",
+          "resolvedTextStyle": {
+            "fontSize": 15,
+            "color": "#111827",
+            "bold": true,
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Show evidence",
+              "fontSize": 15,
+              "color": "#111827",
+              "bold": true,
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 24,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/kvad4jit",
+      "id": "24",
+      "bbox": [
+        186,
+        560,
+        900,
+        24
+      ],
+      "geometry": "rect",
+      "text": "The demo shows the exact point where name-structure awareness changes the decision.",
+      "textPreview": "The demo shows the exact point where name-structure awareness changes the decision.",
+      "resolvedFontSize": 19,
+      "resolvedTextStyle": {
+        "fontSize": 19,
+        "typeface": "+mn-lt",
+        "color": "#111827",
+        "bold": true,
+        "alignment": "center",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "The demo shows the exact point where name-structure awareness changes the decision."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "The demo shows the exact point where name-structure awareness changes the decision.",
+          "resolvedTextStyle": {
+            "fontSize": 19,
+            "color": "#111827",
+            "bold": true,
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "The demo shows the exact point where name-structure awareness changes the decision.",
+              "fontSize": 19,
+              "color": "#111827",
+              "bold": true,
+              "alignment": "center"
             }
           ],
           "marginLeft": 0

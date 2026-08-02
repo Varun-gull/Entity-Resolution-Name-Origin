@@ -22,21 +22,6 @@ from src.name_origin.name_frequency_priors import describe_prior
 
 
 EXAMPLES = {
-    "Baseline miss: Middle Eastern structure": (
-        "Omar ibn al Khattab",
-        "Umar b. Khattab",
-        "Baseline stays under the match cutoff because the words look different. The origin-aware matcher folds ibn/b. and the al particle, then recovers the match.",
-    ),
-    "Baseline miss: South Indian initials": (
-        "C. V. Raman",
-        "Chandrasekhara Venkata Raman",
-        "Baseline under-scores because two name parts are initials. The origin-aware matcher treats C. and V. as initials for the fuller given-name parts.",
-    ),
-    "Baseline miss: Slavic patronymic initials": (
-        "Sergei Ivanovich Petrov",
-        "S. I. Petrov",
-        "Baseline misses the abbreviated form. The origin-aware matcher aligns the given name, patronymic initial, and surname.",
-    ),
     "Baseline miss: public nickname": (
         "Thomas Alan Moore",
         "Tom Moore",
@@ -46,6 +31,21 @@ EXAMPLES = {
         "Omar Sharif",
         "عمر الشريف",
         "Baseline cannot compare the Latin and Arabic scripts well. The origin-aware matcher checks a transliteration alias and recovers the match.",
+    ),
+    "Baseline miss: Slavic patronymic initials": (
+        "Sergei Ivanovich Petrov",
+        "S. I. Petrov",
+        "Baseline misses the abbreviated form. The origin-aware matcher aligns the given name, patronymic initial, and surname.",
+    ),
+    "Baseline miss: Middle Eastern structure": (
+        "Omar ibn al Khattab",
+        "Umar b. Khattab",
+        "Baseline stays under the match cutoff because the words look different. The origin-aware matcher folds ibn/b. and the al particle, then recovers the match.",
+    ),
+    "Baseline miss: South Indian initials": (
+        "C. V. Raman",
+        "Chandrasekhara Venkata Raman",
+        "Baseline under-scores because two name parts are initials. The origin-aware matcher treats C. and V. as initials for the fuller given-name parts.",
     ),
     "Cultural awareness examples": (
         "Omar ibn al Khattab",
@@ -5134,11 +5134,11 @@ def cached_review_pair(name_a: str, name_b: str):
 
 
 SCENARIO_CHIPS = {
-    "Baseline miss: Middle Eastern structure": "Middle Eastern",
-    "Baseline miss: South Indian initials": "South Indian",
-    "Baseline miss: Slavic patronymic initials": "Slavic",
     "Baseline miss: public nickname": "Nickname",
     "Baseline miss: Arabic cross-script": "Cross-script",
+    "Baseline miss: Slavic patronymic initials": "Slavic",
+    "Baseline miss: Middle Eastern structure": "Middle Eastern",
+    "Baseline miss: South Indian initials": "South Indian",
     "Cultural awareness examples": "Cultural set",
 }
 

@@ -2,13 +2,13 @@
   "schema": "openai.presentation.layout/v4",
   "unit": "px",
   "slide": {
-    "aid": "sl/ryptbi",
-    "id": "ryptbi",
+    "aid": "sl/32828w",
+    "id": "32828w",
     "slide": 2,
-    "layoutId": "1910e992-27a3-472a-9267-1cdd6336b9e2",
+    "layoutId": "2557e41d-a9de-488b-8d08-23855bffd8b7",
     "layoutName": "Title Slide",
     "layoutType": "title",
-    "masterLayoutId": "402a431e-8681-4ee9-98c0-307a804e3239",
+    "masterLayoutId": "4912d6dd-c137-4a56-8c56-72ee590e9309",
     "masterLayoutName": "Master",
     "backgroundColor": "#FFFFFF",
     "frame": {
@@ -45,15 +45,15 @@
   "inheritedLayers": [
     {
       "scope": "layout",
-      "id": "1910e992-27a3-472a-9267-1cdd6336b9e2",
+      "id": "2557e41d-a9de-488b-8d08-23855bffd8b7",
       "name": "Title Slide",
       "type": "title",
-      "parentLayoutId": "402a431e-8681-4ee9-98c0-307a804e3239",
+      "parentLayoutId": "4912d6dd-c137-4a56-8c56-72ee590e9309",
       "elements": []
     },
     {
       "scope": "master",
-      "id": "402a431e-8681-4ee9-98c0-307a804e3239",
+      "id": "4912d6dd-c137-4a56-8c56-72ee590e9309",
       "name": "Master",
       "type": "master",
       "elements": []
@@ -64,155 +64,24 @@
       "order": 1,
       "kind": "shape",
       "scope": "slide",
-      "aid": "sh/ipsfaxk7",
+      "aid": "sh/kfaxc3q9",
       "id": "1",
       "bbox": [
-        64,
-        52,
-        860,
-        92
-      ],
-      "geometry": "rect",
-      "text": "The opportunity: make name matching less brittle",
-      "textPreview": "The opportunity: make name matching less brittle",
-      "resolvedFontSize": 39,
-      "resolvedTextStyle": {
-        "fontSize": 39,
-        "typeface": "+mn-lt",
-        "color": "#0F172A",
-        "bold": true,
-        "alignment": "left",
-        "insets": {
-          "top": 4.8,
-          "right": 9.6,
-          "bottom": 4.8,
-          "left": 9.6
-        }
-      },
-      "textLayout": {
-        "lineCount": 2,
-        "lines": [
-          {
-            "index": 1,
-            "text": "The opportunity: make name matching less"
-          },
-          {
-            "index": 2,
-            "text": "brittle"
-          }
-        ]
-      },
-      "paragraphs": [
-        {
-          "index": 1,
-          "text": "The opportunity: make name matching less brittle",
-          "resolvedTextStyle": {
-            "fontSize": 39,
-            "color": "#0F172A",
-            "bold": true,
-            "alignment": "left"
-          },
-          "runs": [
-            {
-              "index": 1,
-              "text": "The opportunity: make name matching less brittle",
-              "fontSize": 39,
-              "color": "#0F172A",
-              "bold": true,
-              "alignment": "left"
-            }
-          ],
-          "marginLeft": 0
-        }
-      ],
-      "lineWidth": 0
-    },
-    {
-      "order": 2,
-      "kind": "shape",
-      "scope": "slide",
-      "aid": "sh/5sjylcji",
-      "id": "2",
-      "bbox": [
-        66,
-        150,
-        950,
-        48
-      ],
-      "geometry": "rect",
-      "text": "The goal is not to identify a person's origin. It is to understand the structure of a name string so matching is more accurate and explainable.",
-      "textPreview": "The goal is not to identify a person's origin. It is to understand the structure of a name string so matching is more accurate and explai...",
-      "resolvedFontSize": 19,
-      "resolvedTextStyle": {
-        "fontSize": 19,
-        "typeface": "+mn-lt",
-        "color": "#64748B",
-        "alignment": "left",
-        "insets": {
-          "top": 4.8,
-          "right": 9.6,
-          "bottom": 4.8,
-          "left": 9.6
-        }
-      },
-      "textLayout": {
-        "lineCount": 2,
-        "lines": [
-          {
-            "index": 1,
-            "text": "The goal is not to identify a person's origin. It is to understand the structure of a name string so matching is"
-          },
-          {
-            "index": 2,
-            "text": "more accurate and explainable."
-          }
-        ]
-      },
-      "paragraphs": [
-        {
-          "index": 1,
-          "text": "The goal is not to identify a person's origin. It is to understand the structure of a name string so matching is more accurate and explainable.",
-          "resolvedTextStyle": {
-            "fontSize": 19,
-            "color": "#64748B",
-            "alignment": "left"
-          },
-          "runs": [
-            {
-              "index": 1,
-              "text": "The goal is not to identify a person's origin. It is to understand the structure of a name string so matching is more accurate and explainable.",
-              "fontSize": 19,
-              "color": "#64748B",
-              "alignment": "left"
-            }
-          ],
-          "marginLeft": 0
-        }
-      ],
-      "lineWidth": 0
-    },
-    {
-      "order": 3,
-      "kind": "shape",
-      "scope": "slide",
-      "aid": "sh/4raxc72x",
-      "id": "3",
-      "bbox": [
-        980,
-        58,
-        235,
-        28
+        72,
+        48,
+        360,
+        22
       ],
       "geometry": "rect",
       "text": "Name Origin Intelligence",
       "textPreview": "Name Origin Intelligence",
-      "resolvedFontSize": 14,
+      "resolvedFontSize": 13,
       "resolvedTextStyle": {
-        "fontSize": 14,
+        "fontSize": 13,
         "typeface": "+mn-lt",
-        "color": "#94A3B8",
+        "color": "#0369A1",
         "bold": true,
-        "alignment": "right",
+        "alignment": "left",
         "insets": {
           "top": 4.8,
           "right": 9.6,
@@ -234,114 +103,17 @@
           "index": 1,
           "text": "Name Origin Intelligence",
           "resolvedTextStyle": {
-            "fontSize": 14,
-            "color": "#94A3B8",
-            "bold": true,
-            "alignment": "right"
-          },
-          "runs": [
-            {
-              "index": 1,
-              "text": "Name Origin Intelligence",
-              "fontSize": 14,
-              "color": "#94A3B8",
-              "bold": true,
-              "alignment": "right"
-            }
-          ],
-          "marginLeft": 0
-        }
-      ],
-      "lineWidth": 0
-    },
-    {
-      "order": 4,
-      "kind": "shape",
-      "scope": "slide",
-      "aid": "sh/relgnm1o",
-      "id": "4",
-      "bbox": [
-        64,
-        210,
-        1152,
-        1
-      ],
-      "geometry": "rect",
-      "fillColor": "#D8E1EC",
-      "lineColor": "#D8E1EC",
-      "lineWidth": 0
-    },
-    {
-      "order": 5,
-      "kind": "shape",
-      "scope": "slide",
-      "aid": "sh/6dsfehk3",
-      "id": "5",
-      "bbox": [
-        86,
-        260,
-        5,
-        108
-      ],
-      "geometry": "rect",
-      "fillColor": "#B45309",
-      "lineColor": "#B45309",
-      "lineWidth": 0
-    },
-    {
-      "order": 6,
-      "kind": "shape",
-      "scope": "slide",
-      "aid": "sh/tg3ypwju",
-      "id": "6",
-      "bbox": [
-        108,
-        259,
-        308,
-        22
-      ],
-      "geometry": "rect",
-      "text": "WHAT WE ARE SOLVING",
-      "textPreview": "WHAT WE ARE SOLVING",
-      "resolvedFontSize": 12,
-      "resolvedTextStyle": {
-        "fontSize": 12,
-        "typeface": "+mn-lt",
-        "color": "#B45309",
-        "bold": true,
-        "alignment": "left",
-        "insets": {
-          "top": 4.8,
-          "right": 9.6,
-          "bottom": 4.8,
-          "left": 9.6
-        }
-      },
-      "textLayout": {
-        "lineCount": 1,
-        "lines": [
-          {
-            "index": 1,
-            "text": "WHAT WE ARE SOLVING"
-          }
-        ]
-      },
-      "paragraphs": [
-        {
-          "index": 1,
-          "text": "WHAT WE ARE SOLVING",
-          "resolvedTextStyle": {
-            "fontSize": 12,
-            "color": "#B45309",
+            "fontSize": 13,
+            "color": "#0369A1",
             "bold": true,
             "alignment": "left"
           },
           "runs": [
             {
               "index": 1,
-              "text": "WHAT WE ARE SOLVING",
-              "fontSize": 12,
-              "color": "#B45309",
+              "text": "Name Origin Intelligence",
+              "fontSize": 13,
+              "color": "#0369A1",
               "bold": true,
               "alignment": "left"
             }
@@ -352,23 +124,23 @@
       "lineWidth": 0
     },
     {
-      "order": 7,
+      "order": 2,
       "kind": "shape",
       "scope": "slide",
-      "aid": "sh/sfuxgr29",
-      "id": "7",
+      "aid": "sh/je1gjypo",
+      "id": "2",
       "bbox": [
-        108,
-        290,
-        308,
-        74
+        72,
+        82,
+        980,
+        86
       ],
       "geometry": "rect",
-      "text": "Baseline string matching can miss real variants and over-trust shared tokens.",
-      "textPreview": "Baseline string matching can miss real variants and over-trust shared tokens.",
-      "resolvedFontSize": 23,
+      "text": "Project Description & Importance",
+      "textPreview": "Project Description & Importance",
+      "resolvedFontSize": 41,
       "resolvedTextStyle": {
-        "fontSize": 23,
+        "fontSize": 41,
         "typeface": "+mn-lt",
         "color": "#0F172A",
         "bold": true,
@@ -381,28 +153,20 @@
         }
       },
       "textLayout": {
-        "lineCount": 3,
+        "lineCount": 1,
         "lines": [
           {
             "index": 1,
-            "text": "Baseline string matching"
-          },
-          {
-            "index": 2,
-            "text": "can miss real variants and"
-          },
-          {
-            "index": 3,
-            "text": "over-trust shared tokens."
+            "text": "Project Description & Importance"
           }
         ]
       },
       "paragraphs": [
         {
           "index": 1,
-          "text": "Baseline string matching can miss real variants and over-trust shared tokens.",
+          "text": "Project Description & Importance",
           "resolvedTextStyle": {
-            "fontSize": 23,
+            "fontSize": 41,
             "color": "#0F172A",
             "bold": true,
             "alignment": "left"
@@ -410,8 +174,8 @@
           "runs": [
             {
               "index": 1,
-              "text": "Baseline string matching can miss real variants and over-trust shared tokens.",
-              "fontSize": 23,
+              "text": "Project Description & Importance",
+              "fontSize": 41,
               "color": "#0F172A",
               "bold": true,
               "alignment": "left"
@@ -423,42 +187,42 @@
       "lineWidth": 0
     },
     {
-      "order": 8,
+      "order": 3,
       "kind": "shape",
       "scope": "slide",
-      "aid": "sh/7ihwbi1k",
-      "id": "8",
+      "aid": "sh/idsfat83",
+      "id": "3",
       "bbox": [
-        474,
-        260,
-        5,
-        108
+        72,
+        188,
+        1136,
+        1
       ],
       "geometry": "rect",
-      "fillColor": "#0EA5E9",
-      "lineColor": "#0EA5E9",
+      "fillColor": "#D8E1EC",
+      "lineColor": "#D8E1EC",
       "lineWidth": 0
     },
     {
-      "order": 9,
+      "order": 4,
       "kind": "shape",
       "scope": "slide",
-      "aid": "sh/mx8f2dkz",
-      "id": "9",
+      "aid": "sh/xczyho7i",
+      "id": "4",
       "bbox": [
-        496,
-        259,
-        328,
+        92,
+        260,
+        460,
         22
       ],
       "geometry": "rect",
-      "text": "WHAT WE IMPROVE",
-      "textPreview": "WHAT WE IMPROVE",
+      "text": "PROJECT",
+      "textPreview": "PROJECT",
       "resolvedFontSize": 12,
       "resolvedTextStyle": {
         "fontSize": 12,
         "typeface": "+mn-lt",
-        "color": "#0EA5E9",
+        "color": "#0369A1",
         "bold": true,
         "alignment": "left",
         "insets": {
@@ -473,26 +237,26 @@
         "lines": [
           {
             "index": 1,
-            "text": "WHAT WE IMPROVE"
+            "text": "PROJECT"
           }
         ]
       },
       "paragraphs": [
         {
           "index": 1,
-          "text": "WHAT WE IMPROVE",
+          "text": "PROJECT",
           "resolvedTextStyle": {
             "fontSize": 12,
-            "color": "#0EA5E9",
+            "color": "#0369A1",
             "bold": true,
             "alignment": "left"
           },
           "runs": [
             {
               "index": 1,
-              "text": "WHAT WE IMPROVE",
+              "text": "PROJECT",
               "fontSize": 12,
-              "color": "#0EA5E9",
+              "color": "#0369A1",
               "bold": true,
               "alignment": "left"
             }
@@ -503,23 +267,23 @@
       "lineWidth": 0
     },
     {
-      "order": 10,
+      "order": 5,
       "kind": "shape",
       "scope": "slide",
-      "aid": "sh/gf29c7y5",
-      "id": "10",
+      "aid": "sh/wbqx83qx",
+      "id": "5",
       "bbox": [
-        496,
-        290,
-        328,
+        92,
+        294,
+        460,
         74
       ],
       "geometry": "rect",
-      "text": "Add convention-aware signals for initials, particles, patronymics, nicknames, order, and transliteration.",
-      "textPreview": "Add convention-aware signals for initials, particles, patronymics, nicknames, order, and transliteration.",
-      "resolvedFontSize": 23,
+      "text": "A name-matching pipeline that compares a baseline matcher against name-structure-aware rules.",
+      "textPreview": "A name-matching pipeline that compares a baseline matcher against name-structure-aware rules.",
+      "resolvedFontSize": 27,
       "resolvedTextStyle": {
-        "fontSize": 23,
+        "fontSize": 27,
         "typeface": "+mn-lt",
         "color": "#0F172A",
         "bold": true,
@@ -536,28 +300,28 @@
         "lines": [
           {
             "index": 1,
-            "text": "Add convention-aware"
+            "text": "A name-matching pipeline that"
           },
           {
             "index": 2,
-            "text": "signals for initials, particles,"
+            "text": "compares a baseline matcher"
           },
           {
             "index": 3,
-            "text": "patronymics, nicknames,"
+            "text": "against name-structure-aware"
           },
           {
             "index": 4,
-            "text": "order, and transliteration."
+            "text": "rules."
           }
         ]
       },
       "paragraphs": [
         {
           "index": 1,
-          "text": "Add convention-aware signals for initials, particles, patronymics, nicknames, order, and transliteration.",
+          "text": "A name-matching pipeline that compares a baseline matcher against name-structure-aware rules.",
           "resolvedTextStyle": {
-            "fontSize": 23,
+            "fontSize": 27,
             "color": "#0F172A",
             "bold": true,
             "alignment": "left"
@@ -565,8 +329,8 @@
           "runs": [
             {
               "index": 1,
-              "text": "Add convention-aware signals for initials, particles, patronymics, nicknames, order, and transliteration.",
-              "fontSize": 23,
+              "text": "A name-matching pipeline that compares a baseline matcher against name-structure-aware rules.",
+              "fontSize": 27,
               "color": "#0F172A",
               "bold": true,
               "alignment": "left"
@@ -578,37 +342,20 @@
       "lineWidth": 0
     },
     {
-      "order": 11,
+      "order": 6,
       "kind": "shape",
       "scope": "slide",
-      "aid": "sh/1gbalcfq",
-      "id": "11",
+      "aid": "sh/vahwfypc",
+      "id": "6",
       "bbox": [
-        862,
+        692,
         260,
-        5,
-        108
-      ],
-      "geometry": "rect",
-      "fillColor": "#059669",
-      "lineColor": "#059669",
-      "lineWidth": 0
-    },
-    {
-      "order": 12,
-      "kind": "shape",
-      "scope": "slide",
-      "aid": "sh/edkraxgz",
-      "id": "12",
-      "bbox": [
-        884,
-        259,
-        308,
+        430,
         22
       ],
       "geometry": "rect",
-      "text": "WHY CBP CARES",
-      "textPreview": "WHY CBP CARES",
+      "text": "IMPORTANCE",
+      "textPreview": "IMPORTANCE",
       "resolvedFontSize": 12,
       "resolvedTextStyle": {
         "fontSize": 12,
@@ -628,14 +375,14 @@
         "lines": [
           {
             "index": 1,
-            "text": "WHY CBP CARES"
+            "text": "IMPORTANCE"
           }
         ]
       },
       "paragraphs": [
         {
           "index": 1,
-          "text": "WHY CBP CARES",
+          "text": "IMPORTANCE",
           "resolvedTextStyle": {
             "fontSize": 12,
             "color": "#059669",
@@ -645,7 +392,7 @@
           "runs": [
             {
               "index": 1,
-              "text": "WHY CBP CARES",
+              "text": "IMPORTANCE",
               "fontSize": 12,
               "color": "#059669",
               "bold": true,
@@ -658,23 +405,23 @@
       "lineWidth": 0
     },
     {
-      "order": 13,
+      "order": 7,
       "kind": "shape",
       "scope": "slide",
-      "aid": "sh/fetsj2xk",
-      "id": "13",
+      "aid": "sh/ap8f6t8r",
+      "id": "7",
       "bbox": [
-        884,
-        290,
-        308,
+        692,
+        294,
+        430,
         74
       ],
       "geometry": "rect",
-      "text": "Cleaner entity resolution helps preserve signal in high-stakes screening, targeting, and investigation workflows.",
-      "textPreview": "Cleaner entity resolution helps preserve signal in high-stakes screening, targeting, and investigation workflows.",
-      "resolvedFontSize": 23,
+      "text": "Better matches. Fewer missed links. Clearer explanations for every decision.",
+      "textPreview": "Better matches. Fewer missed links. Clearer explanations for every decision.",
+      "resolvedFontSize": 27,
       "resolvedTextStyle": {
-        "fontSize": 23,
+        "fontSize": 27,
         "typeface": "+mn-lt",
         "color": "#0F172A",
         "bold": true,
@@ -687,36 +434,28 @@
         }
       },
       "textLayout": {
-        "lineCount": 5,
+        "lineCount": 3,
         "lines": [
           {
             "index": 1,
-            "text": "Cleaner entity resolution"
+            "text": "Better matches. Fewer missed"
           },
           {
             "index": 2,
-            "text": "helps preserve signal in"
+            "text": "links. Clearer explanations for"
           },
           {
             "index": 3,
-            "text": "high-stakes screening,"
-          },
-          {
-            "index": 4,
-            "text": "targeting, and"
-          },
-          {
-            "index": 5,
-            "text": "investigation workflows."
+            "text": "every decision."
           }
         ]
       },
       "paragraphs": [
         {
           "index": 1,
-          "text": "Cleaner entity resolution helps preserve signal in high-stakes screening, targeting, and investigation workflows.",
+          "text": "Better matches. Fewer missed links. Clearer explanations for every decision.",
           "resolvedTextStyle": {
-            "fontSize": 23,
+            "fontSize": 27,
             "color": "#0F172A",
             "bold": true,
             "alignment": "left"
@@ -724,8 +463,8 @@
           "runs": [
             {
               "index": 1,
-              "text": "Cleaner entity resolution helps preserve signal in high-stakes screening, targeting, and investigation workflows.",
-              "fontSize": 23,
+              "text": "Better matches. Fewer missed links. Clearer explanations for every decision.",
+              "fontSize": 27,
               "color": "#0F172A",
               "bold": true,
               "alignment": "left"
@@ -737,15 +476,15 @@
       "lineWidth": 0
     },
     {
-      "order": 14,
+      "order": 8,
       "kind": "shape",
       "scope": "slide",
-      "aid": "sh/ojm9gre1",
-      "id": "14",
+      "aid": "sh/9ozedo7m",
+      "id": "8",
       "bbox": [
-        130,
-        516,
-        1018,
+        142,
+        520,
+        996,
         58
       ],
       "geometry": "roundRect",
@@ -754,23 +493,23 @@
       "lineWidth": 1
     },
     {
-      "order": 15,
+      "order": 9,
       "kind": "shape",
       "scope": "slide",
-      "aid": "sh/pkvapwfm",
-      "id": "15",
+      "aid": "sh/8nqx4jq1",
+      "id": "9",
       "bbox": [
-        166,
-        532,
-        940,
-        24
+        174,
+        537,
+        930,
+        22
       ],
       "geometry": "rect",
-      "text": "Guardrail: the system describes name structure, not race, ethnicity, nationality, birthplace, or personal identity.",
-      "textPreview": "Guardrail: the system describes name structure, not race, ethnicity, nationality, birthplace, or personal identity.",
-      "resolvedFontSize": 20,
+      "text": "Scope guard: this describes name strings, not race, ethnicity, nationality, birthplace, or identity.",
+      "textPreview": "Scope guard: this describes name strings, not race, ethnicity, nationality, birthplace, or identity.",
+      "resolvedFontSize": 19,
       "resolvedTextStyle": {
-        "fontSize": 20,
+        "fontSize": 19,
         "typeface": "+mn-lt",
         "color": "#0F172A",
         "bold": true,
@@ -783,24 +522,20 @@
         }
       },
       "textLayout": {
-        "lineCount": 2,
+        "lineCount": 1,
         "lines": [
           {
             "index": 1,
-            "text": "Guardrail: the system describes name structure, not race, ethnicity, nationality, birthplace, or"
-          },
-          {
-            "index": 2,
-            "text": "personal identity."
+            "text": "Scope guard: this describes name strings, not race, ethnicity, nationality, birthplace, or identity."
           }
         ]
       },
       "paragraphs": [
         {
           "index": 1,
-          "text": "Guardrail: the system describes name structure, not race, ethnicity, nationality, birthplace, or personal identity.",
+          "text": "Scope guard: this describes name strings, not race, ethnicity, nationality, birthplace, or identity.",
           "resolvedTextStyle": {
-            "fontSize": 20,
+            "fontSize": 19,
             "color": "#0F172A",
             "bold": true,
             "alignment": "center"
@@ -808,8 +543,8 @@
           "runs": [
             {
               "index": 1,
-              "text": "Guardrail: the system describes name structure, not race, ethnicity, nationality, birthplace, or personal identity.",
-              "fontSize": 20,
+              "text": "Scope guard: this describes name strings, not race, ethnicity, nationality, birthplace, or identity.",
+              "fontSize": 19,
               "color": "#0F172A",
               "bold": true,
               "alignment": "center"

@@ -23,9 +23,9 @@ from src.name_origin.name_frequency_priors import describe_prior
 
 EXAMPLES = {
     "Baseline miss: public nickname": (
-        "Thomas Alan Moore",
-        "Tom Moore",
-        "Baseline stays low because Tom and Thomas look different. The origin-aware matcher uses the public nickname table and recovers the match.",
+        "Robert James Smith",
+        "Bob J Smith",
+        "Baseline stays low because Bob and Robert look different and one middle name is abbreviated. The origin-aware matcher uses the public nickname table and initial alignment to recover the match.",
     ),
     "Baseline miss: Arabic cross-script": (
         "Omar Sharif",

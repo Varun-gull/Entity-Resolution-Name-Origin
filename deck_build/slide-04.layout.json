@@ -2,13 +2,13 @@
   "schema": "openai.presentation.layout/v4",
   "unit": "px",
   "slide": {
-    "aid": "sl/w44f58",
-    "id": "w44f58",
+    "aid": "sl/nryzus",
+    "id": "nryzus",
     "slide": 4,
-    "layoutId": "b410e34d-03d3-489b-bedf-2487acefddf1",
+    "layoutId": "653e4628-5013-4278-858e-a9f0c05cddde",
     "layoutName": "Title Slide",
     "layoutType": "title",
-    "masterLayoutId": "62a2bbe5-9cf3-4385-94f0-780b39c123b3",
+    "masterLayoutId": "6cb7ac2a-fd30-447b-831b-aaecc8705cfc",
     "masterLayoutName": "Master",
     "backgroundColor": "#FFFFFF",
     "frame": {
@@ -45,15 +45,15 @@
   "inheritedLayers": [
     {
       "scope": "layout",
-      "id": "b410e34d-03d3-489b-bedf-2487acefddf1",
+      "id": "653e4628-5013-4278-858e-a9f0c05cddde",
       "name": "Title Slide",
       "type": "title",
-      "parentLayoutId": "62a2bbe5-9cf3-4385-94f0-780b39c123b3",
+      "parentLayoutId": "6cb7ac2a-fd30-447b-831b-aaecc8705cfc",
       "elements": []
     },
     {
       "scope": "master",
-      "id": "62a2bbe5-9cf3-4385-94f0-780b39c123b3",
+      "id": "6cb7ac2a-fd30-447b-831b-aaecc8705cfc",
       "name": "Master",
       "type": "master",
       "elements": []
@@ -64,90 +64,56 @@
       "order": 1,
       "kind": "shape",
       "scope": "slide",
-      "aid": "sh/qx8b6lc3",
+      "aid": "sh/7udsz69w",
       "id": "1",
       "bbox": [
-        86,
-        62,
-        320,
-        8
+        72,
+        48,
+        180,
+        5
       ],
       "geometry": "rect",
-      "fillColor": "#203864",
-      "lineColor": "#203864",
+      "fillColor": "#1286C8",
+      "lineColor": "#1286C8",
       "lineWidth": 0
     },
     {
       "order": 2,
       "kind": "shape",
       "scope": "slide",
-      "aid": "sh/dkju1gvu",
+      "aid": "sh/svmt8bqh",
       "id": "2",
       "bbox": [
-        416,
-        62,
-        380,
-        8
+        260,
+        48,
+        360,
+        5
       ],
       "geometry": "rect",
-      "fillColor": "#4F9BC4",
-      "lineColor": "#4F9BC4",
+      "fillColor": "#58BFE8",
+      "lineColor": "#58BFE8",
       "lineWidth": 0
     },
     {
       "order": 3,
       "kind": "shape",
       "scope": "slide",
-      "aid": "sh/czat8vu9",
+      "aid": "sh/twvu1gr2",
       "id": "3",
       "bbox": [
-        806,
-        62,
-        388,
-        8
+        72,
+        68,
+        330,
+        20
       ],
       "geometry": "rect",
-      "fillColor": "#9AA4AF",
-      "lineColor": "#9AA4AF",
-      "lineWidth": 0
-    },
-    {
-      "order": 4,
-      "kind": "shape",
-      "scope": "slide",
-      "aid": "sh/3uhcv6ds",
-      "id": "4",
-      "bbox": [
-        86,
-        76,
-        1108,
-        54
-      ],
-      "geometry": "rect",
-      "fillColor": "#203864",
-      "lineColor": "#203864",
-      "lineWidth": 1
-    },
-    {
-      "order": 5,
-      "kind": "shape",
-      "scope": "slide",
-      "aid": "sh/2t8b21c7",
-      "id": "5",
-      "bbox": [
-        110,
-        90,
-        1020,
-        30
-      ],
-      "geometry": "rect",
-      "text": "BACKGROUND",
-      "textPreview": "BACKGROUND",
-      "resolvedFontSize": 26,
+      "text": "NAME-STRUCTURE INTELLIGENCE",
+      "textPreview": "NAME-STRUCTURE INTELLIGENCE",
+      "resolvedFontSize": 12,
       "resolvedTextStyle": {
-        "fontSize": 26,
+        "fontSize": 12,
         "typeface": "+mn-lt",
-        "color": "#FFFFFF",
+        "color": "#1286C8",
         "bold": true,
         "alignment": "left",
         "insets": {
@@ -162,26 +128,26 @@
         "lines": [
           {
             "index": 1,
-            "text": "BACKGROUND"
+            "text": "NAME-STRUCTURE INTELLIGENCE"
           }
         ]
       },
       "paragraphs": [
         {
           "index": 1,
-          "text": "BACKGROUND",
+          "text": "NAME-STRUCTURE INTELLIGENCE",
           "resolvedTextStyle": {
-            "fontSize": 26,
-            "color": "#FFFFFF",
+            "fontSize": 12,
+            "color": "#1286C8",
             "bold": true,
             "alignment": "left"
           },
           "runs": [
             {
               "index": 1,
-              "text": "BACKGROUND",
-              "fontSize": 26,
-              "color": "#FFFFFF",
+              "text": "NAME-STRUCTURE INTELLIGENCE",
+              "fontSize": 12,
+              "color": "#1286C8",
               "bold": true,
               "alignment": "left"
             }
@@ -192,16 +158,96 @@
       "lineWidth": 0
     },
     {
+      "order": 4,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/i5kb21sf",
+      "id": "4",
+      "bbox": [
+        72,
+        96,
+        1000,
+        52
+      ],
+      "geometry": "rect",
+      "text": "Name conventions handled by the matcher",
+      "textPreview": "Name conventions handled by the matcher",
+      "resolvedFontSize": 35,
+      "resolvedTextStyle": {
+        "fontSize": 35,
+        "typeface": "+mn-lt",
+        "color": "#111827",
+        "bold": true,
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Name conventions handled by the matcher"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Name conventions handled by the matcher",
+          "resolvedTextStyle": {
+            "fontSize": 35,
+            "color": "#111827",
+            "bold": true,
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Name conventions handled by the matcher",
+              "fontSize": 35,
+              "color": "#111827",
+              "bold": true,
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 5,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/j6tsvm90",
+      "id": "5",
+      "bbox": [
+        72,
+        160,
+        1136,
+        1
+      ],
+      "geometry": "rect",
+      "fillColor": "#D7E1EE",
+      "lineColor": "#D7E1EE",
+      "lineWidth": 0
+    },
+    {
       "order": 6,
       "kind": "shape",
       "scope": "slide",
-      "aid": "sh/pwzuxgvi",
+      "aid": "sh/k72t4rql",
       "id": "6",
       "bbox": [
-        1172,
-        652,
-        24,
-        18
+        1160,
+        660,
+        48,
+        16
       ],
       "geometry": "rect",
       "text": "4",
@@ -210,7 +256,7 @@
       "resolvedTextStyle": {
         "fontSize": 10,
         "typeface": "+mn-lt",
-        "color": "#4F9BC4",
+        "color": "#64748B",
         "alignment": "right",
         "insets": {
           "top": 4.8,
@@ -234,7 +280,7 @@
           "text": "4",
           "resolvedTextStyle": {
             "fontSize": 10,
-            "color": "#4F9BC4",
+            "color": "#64748B",
             "alignment": "right"
           },
           "runs": [
@@ -242,7 +288,7 @@
               "index": 1,
               "text": "4",
               "fontSize": 10,
-              "color": "#4F9BC4",
+              "color": "#64748B",
               "alignment": "right"
             }
           ],
@@ -255,20 +301,37 @@
       "order": 7,
       "kind": "shape",
       "scope": "slide",
-      "aid": "sh/ovqt4bux",
+      "aid": "sh/58baxwr6",
       "id": "7",
       "bbox": [
-        110,
-        166,
-        1040,
-        28
+        76,
+        214,
+        246,
+        98
+      ],
+      "geometry": "roundRect",
+      "fillColor": "#F4F8FC",
+      "lineColor": "#1286C8",
+      "lineWidth": 1
+    },
+    {
+      "order": 8,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/21obel8j",
+      "id": "8",
+      "bbox": [
+        92,
+        228,
+        214,
+        22
       ],
       "geometry": "rect",
-      "text": "BLUF:  The baseline matcher only asks whether two strings look or sound similar.",
-      "textPreview": "BLUF:  The baseline matcher only asks whether two strings look or sound similar.",
-      "resolvedFontSize": 21,
+      "text": "Initials",
+      "textPreview": "Initials",
+      "resolvedFontSize": 18,
       "resolvedTextStyle": {
-        "fontSize": 21,
+        "fontSize": 18,
         "typeface": "+mn-lt",
         "color": "#111827",
         "bold": true,
@@ -285,16 +348,16 @@
         "lines": [
           {
             "index": 1,
-            "text": "BLUF:  The baseline matcher only asks whether two strings look or sound similar."
+            "text": "Initials"
           }
         ]
       },
       "paragraphs": [
         {
           "index": 1,
-          "text": "BLUF:  The baseline matcher only asks whether two strings look or sound similar.",
+          "text": "Initials",
           "resolvedTextStyle": {
-            "fontSize": 21,
+            "fontSize": 18,
             "color": "#111827",
             "bold": true,
             "alignment": "left"
@@ -302,8 +365,8 @@
           "runs": [
             {
               "index": 1,
-              "text": "BLUF:  The baseline matcher only asks whether two strings look or sound similar.",
-              "fontSize": 21,
+              "text": "Initials",
+              "fontSize": 18,
               "color": "#111827",
               "bold": true,
               "alignment": "left"
@@ -315,42 +378,25 @@
       "lineWidth": 0
     },
     {
-      "order": 8,
-      "kind": "shape",
-      "scope": "slide",
-      "aid": "sh/fqxsr6dg",
-      "id": "8",
-      "bbox": [
-        154,
-        270,
-        160,
-        70
-      ],
-      "geometry": "rect",
-      "fillColor": "#EEF6FB",
-      "lineColor": "#4F9BC4",
-      "lineWidth": 1
-    },
-    {
       "order": 9,
       "kind": "shape",
       "scope": "slide",
-      "aid": "sh/epoby1cv",
+      "aid": "sh/32xc7q94",
       "id": "9",
       "bbox": [
-        166,
-        285,
-        30,
-        26
+        92,
+        256,
+        214,
+        18
       ],
       "geometry": "rect",
-      "text": "1",
-      "textPreview": "1",
-      "resolvedFontSize": 22,
+      "text": "R. Madhavan",
+      "textPreview": "R. Madhavan",
+      "resolvedFontSize": 14,
       "resolvedTextStyle": {
-        "fontSize": 22,
+        "fontSize": 14,
         "typeface": "+mn-lt",
-        "color": "#203864",
+        "color": "#1286C8",
         "bold": true,
         "alignment": "left",
         "insets": {
@@ -365,26 +411,26 @@
         "lines": [
           {
             "index": 1,
-            "text": "1"
+            "text": "R. Madhavan"
           }
         ]
       },
       "paragraphs": [
         {
           "index": 1,
-          "text": "1",
+          "text": "R. Madhavan",
           "resolvedTextStyle": {
-            "fontSize": 22,
-            "color": "#203864",
+            "fontSize": 14,
+            "color": "#1286C8",
             "bold": true,
             "alignment": "left"
           },
           "runs": [
             {
               "index": 1,
-              "text": "1",
-              "fontSize": 22,
-              "color": "#203864",
+              "text": "R. Madhavan",
+              "fontSize": 14,
+              "color": "#1286C8",
               "bold": true,
               "alignment": "left"
             }
@@ -398,24 +444,23 @@
       "order": 10,
       "kind": "shape",
       "scope": "slide",
-      "aid": "sh/0r69wryd",
+      "aid": "sh/va9oj2dc",
       "id": "10",
       "bbox": [
-        196,
-        287,
-        106,
-        24
+        92,
+        280,
+        214,
+        16
       ],
       "geometry": "rect",
-      "text": "Normalize",
-      "textPreview": "Normalize",
-      "resolvedFontSize": 15,
+      "text": "expands or aligns initial-based names",
+      "textPreview": "expands or aligns initial-based names",
+      "resolvedFontSize": 12,
       "resolvedTextStyle": {
-        "fontSize": 15,
+        "fontSize": 12,
         "typeface": "+mn-lt",
-        "color": "#111827",
-        "bold": true,
-        "alignment": "center",
+        "color": "#334155",
+        "alignment": "left",
         "insets": {
           "top": 4.8,
           "right": 9.6,
@@ -424,32 +469,34 @@
         }
       },
       "textLayout": {
-        "lineCount": 1,
+        "lineCount": 2,
         "lines": [
           {
             "index": 1,
-            "text": "Normalize"
+            "text": "expands or aligns initial-based"
+          },
+          {
+            "index": 2,
+            "text": "names"
           }
         ]
       },
       "paragraphs": [
         {
           "index": 1,
-          "text": "Normalize",
+          "text": "expands or aligns initial-based names",
           "resolvedTextStyle": {
-            "fontSize": 15,
-            "color": "#111827",
-            "bold": true,
-            "alignment": "center"
+            "fontSize": 12,
+            "color": "#334155",
+            "alignment": "left"
           },
           "runs": [
             {
               "index": 1,
-              "text": "Normalize",
-              "fontSize": 15,
-              "color": "#111827",
-              "bold": true,
-              "alignment": "center"
+              "text": "expands or aligns initial-based names",
+              "fontSize": 12,
+              "color": "#334155",
+              "alignment": "left"
             }
           ],
           "marginLeft": 0
@@ -461,56 +508,39 @@
       "order": 11,
       "kind": "shape",
       "scope": "slide",
-      "aid": "sh/1sfq5wfy",
+      "aid": "sh/u90naxcr",
       "id": "11",
       "bbox": [
-        324,
-        304,
-        55,
-        3
+        358,
+        214,
+        246,
+        98
       ],
-      "geometry": "rect",
-      "fillColor": "#9AA4AF",
-      "lineColor": "#9AA4AF",
-      "lineWidth": 0
+      "geometry": "roundRect",
+      "fillColor": "#E7F8EF",
+      "lineColor": "#059669",
+      "lineWidth": 1
     },
     {
       "order": 12,
       "kind": "shape",
       "scope": "slide",
-      "aid": "sh/e54ruhgn",
+      "aid": "sh/hcr6lsvi",
       "id": "12",
       "bbox": [
-        389,
-        270,
-        160,
-        70
+        374,
+        228,
+        214,
+        22
       ],
       "geometry": "rect",
-      "fillColor": "#EEF6FB",
-      "lineColor": "#4F9BC4",
-      "lineWidth": 1
-    },
-    {
-      "order": 13,
-      "kind": "shape",
-      "scope": "slide",
-      "aid": "sh/z6d83mxs",
-      "id": "13",
-      "bbox": [
-        401,
-        285,
-        30,
-        26
-      ],
-      "geometry": "rect",
-      "text": "2",
-      "textPreview": "2",
-      "resolvedFontSize": 22,
+      "text": "Particles",
+      "textPreview": "Particles",
+      "resolvedFontSize": 18,
       "resolvedTextStyle": {
-        "fontSize": 22,
+        "fontSize": 18,
         "typeface": "+mn-lt",
-        "color": "#203864",
+        "color": "#111827",
         "bold": true,
         "alignment": "left",
         "insets": {
@@ -525,26 +555,89 @@
         "lines": [
           {
             "index": 1,
-            "text": "2"
+            "text": "Particles"
           }
         ]
       },
       "paragraphs": [
         {
           "index": 1,
-          "text": "2",
+          "text": "Particles",
           "resolvedTextStyle": {
-            "fontSize": 22,
-            "color": "#203864",
+            "fontSize": 18,
+            "color": "#111827",
             "bold": true,
             "alignment": "left"
           },
           "runs": [
             {
               "index": 1,
-              "text": "2",
-              "fontSize": 22,
-              "color": "#203864",
+              "text": "Particles",
+              "fontSize": 18,
+              "color": "#111827",
+              "bold": true,
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 13,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/gbi5cnux",
+      "id": "13",
+      "bbox": [
+        374,
+        256,
+        214,
+        18
+      ],
+      "geometry": "rect",
+      "text": "Anna van der Berg",
+      "textPreview": "Anna van der Berg",
+      "resolvedFontSize": 14,
+      "resolvedTextStyle": {
+        "fontSize": 14,
+        "typeface": "+mn-lt",
+        "color": "#059669",
+        "bold": true,
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Anna van der Berg"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Anna van der Berg",
+          "resolvedTextStyle": {
+            "fontSize": 14,
+            "color": "#059669",
+            "bold": true,
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Anna van der Berg",
+              "fontSize": 14,
+              "color": "#059669",
               "bold": true,
               "alignment": "left"
             }
@@ -558,24 +651,23 @@
       "order": 14,
       "kind": "shape",
       "scope": "slide",
-      "aid": "sh/c3m9s7yh",
+      "aid": "sh/3eton2do",
       "id": "14",
       "bbox": [
-        431,
-        287,
-        106,
-        24
+        374,
+        280,
+        214,
+        16
       ],
       "geometry": "rect",
-      "text": "Compare",
-      "textPreview": "Compare",
-      "resolvedFontSize": 15,
+      "text": "keeps surname particles together",
+      "textPreview": "keeps surname particles together",
+      "resolvedFontSize": 12,
       "resolvedTextStyle": {
-        "fontSize": 15,
+        "fontSize": 12,
         "typeface": "+mn-lt",
-        "color": "#111827",
-        "bold": true,
-        "alignment": "center",
+        "color": "#334155",
+        "alignment": "left",
         "insets": {
           "top": 4.8,
           "right": 9.6,
@@ -588,28 +680,26 @@
         "lines": [
           {
             "index": 1,
-            "text": "Compare"
+            "text": "keeps surname particles together"
           }
         ]
       },
       "paragraphs": [
         {
           "index": 1,
-          "text": "Compare",
+          "text": "keeps surname particles together",
           "resolvedTextStyle": {
-            "fontSize": 15,
-            "color": "#111827",
-            "bold": true,
-            "alignment": "center"
+            "fontSize": 12,
+            "color": "#334155",
+            "alignment": "left"
           },
           "runs": [
             {
               "index": 1,
-              "text": "Compare",
-              "fontSize": 15,
-              "color": "#111827",
-              "bold": true,
-              "alignment": "center"
+              "text": "keeps surname particles together",
+              "fontSize": 12,
+              "color": "#334155",
+              "alignment": "left"
             }
           ],
           "marginLeft": 0
@@ -621,56 +711,39 @@
       "order": 15,
       "kind": "shape",
       "scope": "slide",
-      "aid": "sh/d4vq1cf2",
+      "aid": "sh/id0nexc3",
       "id": "15",
       "bbox": [
-        559,
-        304,
-        55,
-        3
+        640,
+        214,
+        246,
+        98
       ],
-      "geometry": "rect",
-      "fillColor": "#9AA4AF",
-      "lineColor": "#9AA4AF",
-      "lineWidth": 0
+      "geometry": "roundRect",
+      "fillColor": "#FFF4D6",
+      "lineColor": "#B45309",
+      "lineWidth": 1
     },
     {
       "order": 16,
       "kind": "shape",
       "scope": "slide",
-      "aid": "sh/q14rqhgb",
+      "aid": "sh/pgb6pcve",
       "id": "16",
       "bbox": [
-        624,
-        270,
-        160,
-        70
+        656,
+        228,
+        214,
+        22
       ],
       "geometry": "rect",
-      "fillColor": "#EEF6FB",
-      "lineColor": "#4F9BC4",
-      "lineWidth": 1
-    },
-    {
-      "order": 17,
-      "kind": "shape",
-      "scope": "slide",
-      "aid": "sh/r2d8z2xw",
-      "id": "17",
-      "bbox": [
-        636,
-        285,
-        30,
-        26
-      ],
-      "geometry": "rect",
-      "text": "3",
-      "textPreview": "3",
-      "resolvedFontSize": 22,
+      "text": "Patronymics",
+      "textPreview": "Patronymics",
+      "resolvedFontSize": 18,
       "resolvedTextStyle": {
-        "fontSize": 22,
+        "fontSize": 18,
         "typeface": "+mn-lt",
-        "color": "#203864",
+        "color": "#111827",
         "bold": true,
         "alignment": "left",
         "insets": {
@@ -685,26 +758,89 @@
         "lines": [
           {
             "index": 1,
-            "text": "3"
+            "text": "Patronymics"
           }
         ]
       },
       "paragraphs": [
         {
           "index": 1,
-          "text": "3",
+          "text": "Patronymics",
           "resolvedTextStyle": {
-            "fontSize": 22,
-            "color": "#203864",
+            "fontSize": 18,
+            "color": "#111827",
             "bold": true,
             "alignment": "left"
           },
           "runs": [
             {
               "index": 1,
-              "text": "3",
-              "fontSize": 22,
-              "color": "#203864",
+              "text": "Patronymics",
+              "fontSize": 18,
+              "color": "#111827",
+              "bold": true,
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 17,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/4f25g7u9",
+      "id": "17",
+      "bbox": [
+        656,
+        256,
+        214,
+        18
+      ],
+      "geometry": "rect",
+      "text": "Omar ibn al Khattab",
+      "textPreview": "Omar ibn al Khattab",
+      "resolvedFontSize": 14,
+      "resolvedTextStyle": {
+        "fontSize": 14,
+        "typeface": "+mn-lt",
+        "color": "#B45309",
+        "bold": true,
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Omar ibn al Khattab"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Omar ibn al Khattab",
+          "resolvedTextStyle": {
+            "fontSize": 14,
+            "color": "#B45309",
+            "bold": true,
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Omar ibn al Khattab",
+              "fontSize": 14,
+              "color": "#B45309",
               "bold": true,
               "alignment": "left"
             }
@@ -718,24 +854,23 @@
       "order": 18,
       "kind": "shape",
       "scope": "slide",
-      "aid": "sh/wzq94byl",
+      "aid": "sh/ritormdk",
       "id": "18",
       "bbox": [
-        666,
-        287,
-        106,
-        24
+        656,
+        280,
+        214,
+        16
       ],
       "geometry": "rect",
-      "text": "Threshold",
-      "textPreview": "Threshold",
-      "resolvedFontSize": 15,
+      "text": "folds bin, ibn, bint markers",
+      "textPreview": "folds bin, ibn, bint markers",
+      "resolvedFontSize": 12,
       "resolvedTextStyle": {
-        "fontSize": 15,
+        "fontSize": 12,
         "typeface": "+mn-lt",
-        "color": "#111827",
-        "bold": true,
-        "alignment": "center",
+        "color": "#334155",
+        "alignment": "left",
         "insets": {
           "top": 4.8,
           "right": 9.6,
@@ -748,28 +883,26 @@
         "lines": [
           {
             "index": 1,
-            "text": "Threshold"
+            "text": "folds bin, ibn, bint markers"
           }
         ]
       },
       "paragraphs": [
         {
           "index": 1,
-          "text": "Threshold",
+          "text": "folds bin, ibn, bint markers",
           "resolvedTextStyle": {
-            "fontSize": 15,
-            "color": "#111827",
-            "bold": true,
-            "alignment": "center"
+            "fontSize": 12,
+            "color": "#334155",
+            "alignment": "left"
           },
           "runs": [
             {
               "index": 1,
-              "text": "Threshold",
-              "fontSize": 15,
-              "color": "#111827",
-              "bold": true,
-              "alignment": "center"
+              "text": "folds bin, ibn, bint markers",
+              "fontSize": 12,
+              "color": "#334155",
+              "alignment": "left"
             }
           ],
           "marginLeft": 0
@@ -781,56 +914,39 @@
       "order": 19,
       "kind": "shape",
       "scope": "slide",
-      "aid": "sh/x0zadgf6",
+      "aid": "sh/qhknihcz",
       "id": "19",
       "bbox": [
-        794,
-        304,
-        55,
-        3
+        922,
+        214,
+        246,
+        98
       ],
-      "geometry": "rect",
-      "fillColor": "#9AA4AF",
-      "lineColor": "#9AA4AF",
-      "lineWidth": 0
+      "geometry": "roundRect",
+      "fillColor": "#F0EDFF",
+      "lineColor": "#6D5BD0",
+      "lineWidth": 1
     },
     {
       "order": 20,
       "kind": "shape",
       "scope": "slide",
-      "aid": "sh/l4bi1c3y",
+      "aid": "sh/m9oz650j",
       "id": "20",
       "bbox": [
-        859,
-        270,
-        160,
-        70
+        938,
+        228,
+        214,
+        22
       ],
       "geometry": "rect",
-      "fillColor": "#EEF6FB",
-      "lineColor": "#4F9BC4",
-      "lineWidth": 1
-    },
-    {
-      "order": 21,
-      "kind": "shape",
-      "scope": "slide",
-      "aid": "sh/k32h87md",
-      "id": "21",
-      "bbox": [
-        871,
-        285,
-        30,
-        26
-      ],
-      "geometry": "rect",
-      "text": "4",
-      "textPreview": "4",
-      "resolvedFontSize": 22,
+      "text": "Family-name first",
+      "textPreview": "Family-name first",
+      "resolvedFontSize": 18,
       "resolvedTextStyle": {
-        "fontSize": 22,
+        "fontSize": 18,
         "typeface": "+mn-lt",
-        "color": "#203864",
+        "color": "#111827",
         "bold": true,
         "alignment": "left",
         "insets": {
@@ -845,26 +961,89 @@
         "lines": [
           {
             "index": 1,
-            "text": "4"
+            "text": "Family-name first"
           }
         ]
       },
       "paragraphs": [
         {
           "index": 1,
-          "text": "4",
+          "text": "Family-name first",
           "resolvedTextStyle": {
-            "fontSize": 22,
-            "color": "#203864",
+            "fontSize": 18,
+            "color": "#111827",
             "bold": true,
             "alignment": "left"
           },
           "runs": [
             {
               "index": 1,
-              "text": "4",
-              "fontSize": 22,
-              "color": "#203864",
+              "text": "Family-name first",
+              "fontSize": 18,
+              "color": "#111827",
+              "bold": true,
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 21,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/nax0za14",
+      "id": "21",
+      "bbox": [
+        938,
+        256,
+        214,
+        18
+      ],
+      "geometry": "rect",
+      "text": "Xi Jinping",
+      "textPreview": "Xi Jinping",
+      "resolvedFontSize": 14,
+      "resolvedTextStyle": {
+        "fontSize": 14,
+        "typeface": "+mn-lt",
+        "color": "#6D5BD0",
+        "bold": true,
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Xi Jinping"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Xi Jinping",
+          "resolvedTextStyle": {
+            "fontSize": 14,
+            "color": "#6D5BD0",
+            "bold": true,
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Xi Jinping",
+              "fontSize": 14,
+              "color": "#6D5BD0",
               "bold": true,
               "alignment": "left"
             }
@@ -878,22 +1057,898 @@
       "order": 22,
       "kind": "shape",
       "scope": "slide",
-      "aid": "sh/j2t0z2l8",
+      "aid": "sh/8bqh8fip",
       "id": "22",
       "bbox": [
-        901,
-        287,
-        106,
+        938,
+        280,
+        214,
+        16
+      ],
+      "geometry": "rect",
+      "text": "checks possible order reversal",
+      "textPreview": "checks possible order reversal",
+      "resolvedFontSize": 12,
+      "resolvedTextStyle": {
+        "fontSize": 12,
+        "typeface": "+mn-lt",
+        "color": "#334155",
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "checks possible order reversal"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "checks possible order reversal",
+          "resolvedTextStyle": {
+            "fontSize": 12,
+            "color": "#334155",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "checks possible order reversal",
+              "fontSize": 12,
+              "color": "#334155",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 23,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/9czi1kja",
+      "id": "23",
+      "bbox": [
+        76,
+        364,
+        246,
+        98
+      ],
+      "geometry": "roundRect",
+      "fillColor": "#FFF1F2",
+      "lineColor": "#E11D48",
+      "lineWidth": 1
+    },
+    {
+      "order": 24,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/yloz250n",
+      "id": "24",
+      "bbox": [
+        92,
+        378,
+        214,
+        22
+      ],
+      "geometry": "rect",
+      "text": "Nicknames",
+      "textPreview": "Nicknames",
+      "resolvedFontSize": 18,
+      "resolvedTextStyle": {
+        "fontSize": 18,
+        "typeface": "+mn-lt",
+        "color": "#111827",
+        "bold": true,
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Nicknames"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Nicknames",
+          "resolvedTextStyle": {
+            "fontSize": 18,
+            "color": "#111827",
+            "bold": true,
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Nicknames",
+              "fontSize": 18,
+              "color": "#111827",
+              "bold": true,
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 25,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/zmxgvq1s",
+      "id": "25",
+      "bbox": [
+        92,
+        406,
+        214,
+        18
+      ],
+      "geometry": "rect",
+      "text": "Robert / Bob",
+      "textPreview": "Robert / Bob",
+      "resolvedFontSize": 14,
+      "resolvedTextStyle": {
+        "fontSize": 14,
+        "typeface": "+mn-lt",
+        "color": "#E11D48",
+        "bold": true,
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Robert / Bob"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Robert / Bob",
+          "resolvedTextStyle": {
+            "fontSize": 14,
+            "color": "#E11D48",
+            "bold": true,
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Robert / Bob",
+              "fontSize": 14,
+              "color": "#E11D48",
+              "bold": true,
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 26,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/0n6h4vid",
+      "id": "26",
+      "bbox": [
+        92,
+        430,
+        214,
+        16
+      ],
+      "geometry": "rect",
+      "text": "uses public nickname aliases",
+      "textPreview": "uses public nickname aliases",
+      "resolvedFontSize": 12,
+      "resolvedTextStyle": {
+        "fontSize": 12,
+        "typeface": "+mn-lt",
+        "color": "#334155",
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "uses public nickname aliases"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "uses public nickname aliases",
+          "resolvedTextStyle": {
+            "fontSize": 12,
+            "color": "#334155",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "uses public nickname aliases",
+              "fontSize": 12,
+              "color": "#334155",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 27,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/lofyx0jy",
+      "id": "27",
+      "bbox": [
+        358,
+        364,
+        246,
+        98
+      ],
+      "geometry": "roundRect",
+      "fillColor": "#F4F8FC",
+      "lineColor": "#1286C8",
+      "lineWidth": 1
+    },
+    {
+      "order": 28,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ih8zep0r",
+      "id": "28",
+      "bbox": [
+        374,
+        378,
+        214,
+        22
+      ],
+      "geometry": "rect",
+      "text": "Transliteration",
+      "textPreview": "Transliteration",
+      "resolvedFontSize": 18,
+      "resolvedTextStyle": {
+        "fontSize": 18,
+        "typeface": "+mn-lt",
+        "color": "#111827",
+        "bold": true,
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Transliteration"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Transliteration",
+          "resolvedTextStyle": {
+            "fontSize": 18,
+            "color": "#111827",
+            "bold": true,
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Transliteration",
+              "fontSize": 18,
+              "color": "#111827",
+              "bold": true,
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 29,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ji107u1c",
+      "id": "29",
+      "bbox": [
+        374,
+        406,
+        214,
+        18
+      ],
+      "geometry": "rect",
+      "text": "محمد / Mohammed",
+      "textPreview": "محمد / Mohammed",
+      "resolvedFontSize": 14,
+      "resolvedTextStyle": {
+        "fontSize": 14,
+        "typeface": "+mn-lt",
+        "color": "#1286C8",
+        "bold": true,
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "محمد / Mohammed"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "محمد / Mohammed",
+          "resolvedTextStyle": {
+            "fontSize": 14,
+            "color": "#1286C8",
+            "bold": true,
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "محمد / Mohammed",
+              "fontSize": 14,
+              "color": "#1286C8",
+              "bold": true,
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 30,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/tc32xo3e",
+      "id": "30",
+      "bbox": [
+        374,
+        430,
+        214,
+        16
+      ],
+      "geometry": "rect",
+      "text": "compares conservative aliases",
+      "textPreview": "compares conservative aliases",
+      "resolvedFontSize": 12,
+      "resolvedTextStyle": {
+        "fontSize": 12,
+        "typeface": "+mn-lt",
+        "color": "#334155",
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "compares conservative aliases"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "compares conservative aliases",
+          "resolvedTextStyle": {
+            "fontSize": 12,
+            "color": "#334155",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "compares conservative aliases",
+              "fontSize": 12,
+              "color": "#334155",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 31,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/sbu14j2t",
+      "id": "31",
+      "bbox": [
+        640,
+        364,
+        246,
+        98
+      ],
+      "geometry": "roundRect",
+      "fillColor": "#E7F8EF",
+      "lineColor": "#059669",
+      "lineWidth": 1
+    },
+    {
+      "order": 32,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/7alkvel8",
+      "id": "32",
+      "bbox": [
+        656,
+        378,
+        214,
+        22
+      ],
+      "geometry": "rect",
+      "text": "Compound surnames",
+      "textPreview": "Compound surnames",
+      "resolvedFontSize": 18,
+      "resolvedTextStyle": {
+        "fontSize": 18,
+        "typeface": "+mn-lt",
+        "color": "#111827",
+        "bold": true,
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Compound surnames"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Compound surnames",
+          "resolvedTextStyle": {
+            "fontSize": 18,
+            "color": "#111827",
+            "bold": true,
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Compound surnames",
+              "fontSize": 18,
+              "color": "#111827",
+              "bold": true,
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 33,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/69sj2tk3",
+      "id": "33",
+      "bbox": [
+        656,
+        406,
+        214,
+        18
+      ],
+      "geometry": "rect",
+      "text": "Garcia Marquez",
+      "textPreview": "Garcia Marquez",
+      "resolvedFontSize": 14,
+      "resolvedTextStyle": {
+        "fontSize": 14,
+        "typeface": "+mn-lt",
+        "color": "#059669",
+        "bold": true,
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Garcia Marquez"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Garcia Marquez",
+          "resolvedTextStyle": {
+            "fontSize": 14,
+            "color": "#059669",
+            "bold": true,
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Garcia Marquez",
+              "fontSize": 14,
+              "color": "#059669",
+              "bold": true,
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 34,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/58j2to3i",
+      "id": "34",
+      "bbox": [
+        656,
+        430,
+        214,
+        16
+      ],
+      "geometry": "rect",
+      "text": "protects multi-part surnames",
+      "textPreview": "protects multi-part surnames",
+      "resolvedFontSize": 12,
+      "resolvedTextStyle": {
+        "fontSize": 12,
+        "typeface": "+mn-lt",
+        "color": "#334155",
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "protects multi-part surnames"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "protects multi-part surnames",
+          "resolvedTextStyle": {
+            "fontSize": 12,
+            "color": "#334155",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "protects multi-part surnames",
+              "fontSize": 12,
+              "color": "#334155",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 35,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/k7a10j2x",
+      "id": "35",
+      "bbox": [
+        922,
+        364,
+        246,
+        98
+      ],
+      "geometry": "roundRect",
+      "fillColor": "#FFF1F2",
+      "lineColor": "#E11D48",
+      "lineWidth": 1
+    },
+    {
+      "order": 36,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/j61krelc",
+      "id": "36",
+      "bbox": [
+        938,
+        378,
+        214,
+        22
+      ],
+      "geometry": "rect",
+      "text": "False-positive guard",
+      "textPreview": "False-positive guard",
+      "resolvedFontSize": 18,
+      "resolvedTextStyle": {
+        "fontSize": 18,
+        "typeface": "+mn-lt",
+        "color": "#111827",
+        "bold": true,
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "False-positive guard"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "False-positive guard",
+          "resolvedTextStyle": {
+            "fontSize": 18,
+            "color": "#111827",
+            "bold": true,
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "False-positive guard",
+              "fontSize": 18,
+              "color": "#111827",
+              "bold": true,
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 37,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/i5sjy9kr",
+      "id": "37",
+      "bbox": [
+        938,
+        406,
+        214,
+        18
+      ],
+      "geometry": "rect",
+      "text": "Olivia Smith / Olivia Johnson",
+      "textPreview": "Olivia Smith / Olivia Johnson",
+      "resolvedFontSize": 14,
+      "resolvedTextStyle": {
+        "fontSize": 14,
+        "typeface": "+mn-lt",
+        "color": "#E11D48",
+        "bold": true,
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Olivia Smith / Olivia Johnson"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Olivia Smith / Olivia Johnson",
+          "resolvedTextStyle": {
+            "fontSize": 14,
+            "color": "#E11D48",
+            "bold": true,
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Olivia Smith / Olivia Johnson",
+              "fontSize": 14,
+              "color": "#E11D48",
+              "bold": true,
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 38,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/p4n2583m",
+      "id": "38",
+      "bbox": [
+        938,
+        430,
+        214,
+        16
+      ],
+      "geometry": "rect",
+      "text": "does not reward shared given names blindly",
+      "textPreview": "does not reward shared given names blindly",
+      "resolvedFontSize": 12,
+      "resolvedTextStyle": {
+        "fontSize": 12,
+        "typeface": "+mn-lt",
+        "color": "#334155",
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "does not reward shared given"
+          },
+          {
+            "index": 2,
+            "text": "names blindly"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "does not reward shared given names blindly",
+          "resolvedTextStyle": {
+            "fontSize": 12,
+            "color": "#334155",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "does not reward shared given names blindly",
+              "fontSize": 12,
+              "color": "#334155",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 39,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/43elc321",
+      "id": "39",
+      "bbox": [
+        224,
+        570,
+        830,
         24
       ],
       "geometry": "rect",
-      "text": "Decide",
-      "textPreview": "Decide",
-      "resolvedFontSize": 15,
+      "text": "Important: these are structural name patterns, not demographic labels.",
+      "textPreview": "Important: these are structural name patterns, not demographic labels.",
+      "resolvedFontSize": 19,
       "resolvedTextStyle": {
-        "fontSize": 15,
+        "fontSize": 19,
         "typeface": "+mn-lt",
-        "color": "#111827",
+        "color": "#172554",
         "bold": true,
         "alignment": "center",
         "insets": {
@@ -908,796 +1963,28 @@
         "lines": [
           {
             "index": 1,
-            "text": "Decide"
+            "text": "Important: these are structural name patterns, not demographic labels."
           }
         ]
       },
       "paragraphs": [
         {
           "index": 1,
-          "text": "Decide",
+          "text": "Important: these are structural name patterns, not demographic labels.",
           "resolvedTextStyle": {
-            "fontSize": 15,
-            "color": "#111827",
+            "fontSize": 19,
+            "color": "#172554",
             "bold": true,
             "alignment": "center"
           },
           "runs": [
             {
               "index": 1,
-              "text": "Decide",
-              "fontSize": 15,
-              "color": "#111827",
+              "text": "Important: these are structural name patterns, not demographic labels.",
+              "fontSize": 19,
+              "color": "#172554",
               "bold": true,
               "alignment": "center"
-            }
-          ],
-          "marginLeft": 0
-        }
-      ],
-      "lineWidth": 0
-    },
-    {
-      "order": 23,
-      "kind": "shape",
-      "scope": "slide",
-      "aid": "sh/y1kz6x4n",
-      "id": "23",
-      "bbox": [
-        120,
-        428,
-        11,
-        11
-      ],
-      "geometry": "rect",
-      "fillColor": "#4F9BC4",
-      "lineColor": "#4F9BC4",
-      "lineWidth": 1
-    },
-    {
-      "order": 24,
-      "kind": "shape",
-      "scope": "slide",
-      "aid": "sh/x0rixc32",
-      "id": "24",
-      "bbox": [
-        150,
-        420,
-        470,
-        34
-      ],
-      "geometry": "rect",
-      "text": "Baseline signals used",
-      "textPreview": "Baseline signals used",
-      "resolvedFontSize": 23,
-      "resolvedTextStyle": {
-        "fontSize": 23,
-        "typeface": "+mn-lt",
-        "color": "#3F3F46",
-        "bold": true,
-        "alignment": "left",
-        "insets": {
-          "top": 4.8,
-          "right": 9.6,
-          "bottom": 4.8,
-          "left": 9.6
-        }
-      },
-      "textLayout": {
-        "lineCount": 1,
-        "lines": [
-          {
-            "index": 1,
-            "text": "Baseline signals used"
-          }
-        ]
-      },
-      "paragraphs": [
-        {
-          "index": 1,
-          "text": "Baseline signals used",
-          "resolvedTextStyle": {
-            "fontSize": 23,
-            "color": "#3F3F46",
-            "bold": true,
-            "alignment": "left"
-          },
-          "runs": [
-            {
-              "index": 1,
-              "text": "Baseline signals used",
-              "fontSize": 23,
-              "color": "#3F3F46",
-              "bold": true,
-              "alignment": "left"
-            }
-          ],
-          "marginLeft": 0
-        }
-      ],
-      "lineWidth": 0
-    },
-    {
-      "order": 25,
-      "kind": "shape",
-      "scope": "slide",
-      "aid": "sh/wfih47mh",
-      "id": "25",
-      "bbox": [
-        154,
-        463,
-        18,
-        20
-      ],
-      "geometry": "rect",
-      "text": "o",
-      "textPreview": "o",
-      "resolvedFontSize": 17,
-      "resolvedTextStyle": {
-        "fontSize": 17,
-        "typeface": "+mn-lt",
-        "color": "#4F9BC4",
-        "alignment": "left",
-        "insets": {
-          "top": 4.8,
-          "right": 9.6,
-          "bottom": 4.8,
-          "left": 9.6
-        }
-      },
-      "textLayout": {
-        "lineCount": 1,
-        "lines": [
-          {
-            "index": 1,
-            "text": "o"
-          }
-        ]
-      },
-      "paragraphs": [
-        {
-          "index": 1,
-          "text": "o",
-          "resolvedTextStyle": {
-            "fontSize": 17,
-            "color": "#4F9BC4",
-            "alignment": "left"
-          },
-          "runs": [
-            {
-              "index": 1,
-              "text": "o",
-              "fontSize": 17,
-              "color": "#4F9BC4",
-              "alignment": "left"
-            }
-          ],
-          "marginLeft": 0
-        }
-      ],
-      "lineWidth": 0
-    },
-    {
-      "order": 26,
-      "kind": "shape",
-      "scope": "slide",
-      "aid": "sh/be90v2lw",
-      "id": "26",
-      "bbox": [
-        184,
-        462,
-        436,
-        32
-      ],
-      "geometry": "rect",
-      "text": "Spelling similarity",
-      "textPreview": "Spelling similarity",
-      "resolvedFontSize": 17,
-      "resolvedTextStyle": {
-        "fontSize": 17,
-        "typeface": "+mn-lt",
-        "color": "#3F3F46",
-        "alignment": "left",
-        "insets": {
-          "top": 4.8,
-          "right": 9.6,
-          "bottom": 4.8,
-          "left": 9.6
-        }
-      },
-      "textLayout": {
-        "lineCount": 1,
-        "lines": [
-          {
-            "index": 1,
-            "text": "Spelling similarity"
-          }
-        ]
-      },
-      "paragraphs": [
-        {
-          "index": 1,
-          "text": "Spelling similarity",
-          "resolvedTextStyle": {
-            "fontSize": 17,
-            "color": "#3F3F46",
-            "alignment": "left"
-          },
-          "runs": [
-            {
-              "index": 1,
-              "text": "Spelling similarity",
-              "fontSize": 17,
-              "color": "#3F3F46",
-              "alignment": "left"
-            }
-          ],
-          "marginLeft": 0
-        }
-      ],
-      "lineWidth": 0
-    },
-    {
-      "order": 27,
-      "kind": "shape",
-      "scope": "slide",
-      "aid": "sh/ad0z2x4b",
-      "id": "27",
-      "bbox": [
-        154,
-        501,
-        18,
-        20
-      ],
-      "geometry": "rect",
-      "text": "o",
-      "textPreview": "o",
-      "resolvedFontSize": 17,
-      "resolvedTextStyle": {
-        "fontSize": 17,
-        "typeface": "+mn-lt",
-        "color": "#4F9BC4",
-        "alignment": "left",
-        "insets": {
-          "top": 4.8,
-          "right": 9.6,
-          "bottom": 4.8,
-          "left": 9.6
-        }
-      },
-      "textLayout": {
-        "lineCount": 1,
-        "lines": [
-          {
-            "index": 1,
-            "text": "o"
-          }
-        ]
-      },
-      "paragraphs": [
-        {
-          "index": 1,
-          "text": "o",
-          "resolvedTextStyle": {
-            "fontSize": 17,
-            "color": "#4F9BC4",
-            "alignment": "left"
-          },
-          "runs": [
-            {
-              "index": 1,
-              "text": "o",
-              "fontSize": 17,
-              "color": "#4F9BC4",
-              "alignment": "left"
-            }
-          ],
-          "marginLeft": 0
-        }
-      ],
-      "lineWidth": 0
-    },
-    {
-      "order": 28,
-      "kind": "shape",
-      "scope": "slide",
-      "aid": "sh/9crits3q",
-      "id": "28",
-      "bbox": [
-        184,
-        500,
-        436,
-        32
-      ],
-      "geometry": "rect",
-      "text": "Token overlap and token order",
-      "textPreview": "Token overlap and token order",
-      "resolvedFontSize": 17,
-      "resolvedTextStyle": {
-        "fontSize": 17,
-        "typeface": "+mn-lt",
-        "color": "#3F3F46",
-        "alignment": "left",
-        "insets": {
-          "top": 4.8,
-          "right": 9.6,
-          "bottom": 4.8,
-          "left": 9.6
-        }
-      },
-      "textLayout": {
-        "lineCount": 1,
-        "lines": [
-          {
-            "index": 1,
-            "text": "Token overlap and token order"
-          }
-        ]
-      },
-      "paragraphs": [
-        {
-          "index": 1,
-          "text": "Token overlap and token order",
-          "resolvedTextStyle": {
-            "fontSize": 17,
-            "color": "#3F3F46",
-            "alignment": "left"
-          },
-          "runs": [
-            {
-              "index": 1,
-              "text": "Token overlap and token order",
-              "fontSize": 17,
-              "color": "#3F3F46",
-              "alignment": "left"
-            }
-          ],
-          "marginLeft": 0
-        }
-      ],
-      "lineWidth": 0
-    },
-    {
-      "order": 29,
-      "kind": "shape",
-      "scope": "slide",
-      "aid": "sh/obih0nml",
-      "id": "29",
-      "bbox": [
-        154,
-        539,
-        18,
-        20
-      ],
-      "geometry": "rect",
-      "text": "o",
-      "textPreview": "o",
-      "resolvedFontSize": 17,
-      "resolvedTextStyle": {
-        "fontSize": 17,
-        "typeface": "+mn-lt",
-        "color": "#4F9BC4",
-        "alignment": "left",
-        "insets": {
-          "top": 4.8,
-          "right": 9.6,
-          "bottom": 4.8,
-          "left": 9.6
-        }
-      },
-      "textLayout": {
-        "lineCount": 1,
-        "lines": [
-          {
-            "index": 1,
-            "text": "o"
-          }
-        ]
-      },
-      "paragraphs": [
-        {
-          "index": 1,
-          "text": "o",
-          "resolvedTextStyle": {
-            "fontSize": 17,
-            "color": "#4F9BC4",
-            "alignment": "left"
-          },
-          "runs": [
-            {
-              "index": 1,
-              "text": "o",
-              "fontSize": 17,
-              "color": "#4F9BC4",
-              "alignment": "left"
-            }
-          ],
-          "marginLeft": 0
-        }
-      ],
-      "lineWidth": 0
-    },
-    {
-      "order": 30,
-      "kind": "shape",
-      "scope": "slide",
-      "aid": "sh/ehgfatk3",
-      "id": "30",
-      "bbox": [
-        184,
-        538,
-        436,
-        32
-      ],
-      "geometry": "rect",
-      "text": "Jaro-Winkler and phonetic similarity",
-      "textPreview": "Jaro-Winkler and phonetic similarity",
-      "resolvedFontSize": 17,
-      "resolvedTextStyle": {
-        "fontSize": 17,
-        "typeface": "+mn-lt",
-        "color": "#3F3F46",
-        "alignment": "left",
-        "insets": {
-          "top": 4.8,
-          "right": 9.6,
-          "bottom": 4.8,
-          "left": 9.6
-        }
-      },
-      "textLayout": {
-        "lineCount": 1,
-        "lines": [
-          {
-            "index": 1,
-            "text": "Jaro-Winkler and phonetic similarity"
-          }
-        ]
-      },
-      "paragraphs": [
-        {
-          "index": 1,
-          "text": "Jaro-Winkler and phonetic similarity",
-          "resolvedTextStyle": {
-            "fontSize": 17,
-            "color": "#3F3F46",
-            "alignment": "left"
-          },
-          "runs": [
-            {
-              "index": 1,
-              "text": "Jaro-Winkler and phonetic similarity",
-              "fontSize": 17,
-              "color": "#3F3F46",
-              "alignment": "left"
-            }
-          ],
-          "marginLeft": 0
-        }
-      ],
-      "lineWidth": 0
-    },
-    {
-      "order": 31,
-      "kind": "shape",
-      "scope": "slide",
-      "aid": "sh/zipw3y1o",
-      "id": "31",
-      "bbox": [
-        680,
-        428,
-        11,
-        11
-      ],
-      "geometry": "rect",
-      "fillColor": "#4F9BC4",
-      "lineColor": "#4F9BC4",
-      "lineWidth": 1
-    },
-    {
-      "order": 32,
-      "kind": "shape",
-      "scope": "slide",
-      "aid": "sh/0jyxc329",
-      "id": "32",
-      "bbox": [
-        710,
-        420,
-        470,
-        34
-      ],
-      "geometry": "rect",
-      "text": "Main limitation",
-      "textPreview": "Main limitation",
-      "resolvedFontSize": 23,
-      "resolvedTextStyle": {
-        "fontSize": 23,
-        "typeface": "+mn-lt",
-        "color": "#3F3F46",
-        "bold": true,
-        "alignment": "left",
-        "insets": {
-          "top": 4.8,
-          "right": 9.6,
-          "bottom": 4.8,
-          "left": 9.6
-        }
-      },
-      "textLayout": {
-        "lineCount": 1,
-        "lines": [
-          {
-            "index": 1,
-            "text": "Main limitation"
-          }
-        ]
-      },
-      "paragraphs": [
-        {
-          "index": 1,
-          "text": "Main limitation",
-          "resolvedTextStyle": {
-            "fontSize": 23,
-            "color": "#3F3F46",
-            "bold": true,
-            "alignment": "left"
-          },
-          "runs": [
-            {
-              "index": 1,
-              "text": "Main limitation",
-              "fontSize": 23,
-              "color": "#3F3F46",
-              "bold": true,
-              "alignment": "left"
-            }
-          ],
-          "marginLeft": 0
-        }
-      ],
-      "lineWidth": 0
-    },
-    {
-      "order": 33,
-      "kind": "shape",
-      "scope": "slide",
-      "aid": "sh/1k7e58ju",
-      "id": "33",
-      "bbox": [
-        714,
-        463,
-        18,
-        20
-      ],
-      "geometry": "rect",
-      "text": "o",
-      "textPreview": "o",
-      "resolvedFontSize": 17,
-      "resolvedTextStyle": {
-        "fontSize": 17,
-        "typeface": "+mn-lt",
-        "color": "#4F9BC4",
-        "alignment": "left",
-        "insets": {
-          "top": 4.8,
-          "right": 9.6,
-          "bottom": 4.8,
-          "left": 9.6
-        }
-      },
-      "textLayout": {
-        "lineCount": 1,
-        "lines": [
-          {
-            "index": 1,
-            "text": "o"
-          }
-        ]
-      },
-      "paragraphs": [
-        {
-          "index": 1,
-          "text": "o",
-          "resolvedTextStyle": {
-            "fontSize": 17,
-            "color": "#4F9BC4",
-            "alignment": "left"
-          },
-          "runs": [
-            {
-              "index": 1,
-              "text": "o",
-              "fontSize": 17,
-              "color": "#4F9BC4",
-              "alignment": "left"
-            }
-          ],
-          "marginLeft": 0
-        }
-      ],
-      "lineWidth": 0
-    },
-    {
-      "order": 34,
-      "kind": "shape",
-      "scope": "slide",
-      "aid": "sh/qdwf69k7",
-      "id": "34",
-      "bbox": [
-        744,
-        462,
-        436,
-        32
-      ],
-      "geometry": "rect",
-      "text": "It does not know whether al, ibn, bint, van, der, or an initial is structural",
-      "textPreview": "It does not know whether al, ibn, bint, van, der, or an initial is structural",
-      "resolvedFontSize": 17,
-      "resolvedTextStyle": {
-        "fontSize": 17,
-        "typeface": "+mn-lt",
-        "color": "#3F3F46",
-        "alignment": "left",
-        "insets": {
-          "top": 4.8,
-          "right": 9.6,
-          "bottom": 4.8,
-          "left": 9.6
-        }
-      },
-      "textLayout": {
-        "lineCount": 2,
-        "lines": [
-          {
-            "index": 1,
-            "text": "It does not know whether al, ibn, bint, van, der, or an"
-          },
-          {
-            "index": 2,
-            "text": "initial is structural"
-          }
-        ]
-      },
-      "paragraphs": [
-        {
-          "index": 1,
-          "text": "It does not know whether al, ibn, bint, van, der, or an initial is structural",
-          "resolvedTextStyle": {
-            "fontSize": 17,
-            "color": "#3F3F46",
-            "alignment": "left"
-          },
-          "runs": [
-            {
-              "index": 1,
-              "text": "It does not know whether al, ibn, bint, van, der, or an initial is structural",
-              "fontSize": 17,
-              "color": "#3F3F46",
-              "alignment": "left"
-            }
-          ],
-          "marginLeft": 0
-        }
-      ],
-      "lineWidth": 0
-    },
-    {
-      "order": 35,
-      "kind": "shape",
-      "scope": "slide",
-      "aid": "sh/re5wze1s",
-      "id": "35",
-      "bbox": [
-        714,
-        501,
-        18,
-        20
-      ],
-      "geometry": "rect",
-      "text": "o",
-      "textPreview": "o",
-      "resolvedFontSize": 17,
-      "resolvedTextStyle": {
-        "fontSize": 17,
-        "typeface": "+mn-lt",
-        "color": "#4F9BC4",
-        "alignment": "left",
-        "insets": {
-          "top": 4.8,
-          "right": 9.6,
-          "bottom": 4.8,
-          "left": 9.6
-        }
-      },
-      "textLayout": {
-        "lineCount": 1,
-        "lines": [
-          {
-            "index": 1,
-            "text": "o"
-          }
-        ]
-      },
-      "paragraphs": [
-        {
-          "index": 1,
-          "text": "o",
-          "resolvedTextStyle": {
-            "fontSize": 17,
-            "color": "#4F9BC4",
-            "alignment": "left"
-          },
-          "runs": [
-            {
-              "index": 1,
-              "text": "o",
-              "fontSize": 17,
-              "color": "#4F9BC4",
-              "alignment": "left"
-            }
-          ],
-          "marginLeft": 0
-        }
-      ],
-      "lineWidth": 0
-    },
-    {
-      "order": 36,
-      "kind": "shape",
-      "scope": "slide",
-      "aid": "sh/cfex8j2d",
-      "id": "36",
-      "bbox": [
-        744,
-        500,
-        436,
-        32
-      ],
-      "geometry": "rect",
-      "text": "One global threshold can be too simple for names with different conventions",
-      "textPreview": "One global threshold can be too simple for names with different conventions",
-      "resolvedFontSize": 17,
-      "resolvedTextStyle": {
-        "fontSize": 17,
-        "typeface": "+mn-lt",
-        "color": "#3F3F46",
-        "alignment": "left",
-        "insets": {
-          "top": 4.8,
-          "right": 9.6,
-          "bottom": 4.8,
-          "left": 9.6
-        }
-      },
-      "textLayout": {
-        "lineCount": 2,
-        "lines": [
-          {
-            "index": 1,
-            "text": "One global threshold can be too simple for names with"
-          },
-          {
-            "index": 2,
-            "text": "different conventions"
-          }
-        ]
-      },
-      "paragraphs": [
-        {
-          "index": 1,
-          "text": "One global threshold can be too simple for names with different conventions",
-          "resolvedTextStyle": {
-            "fontSize": 17,
-            "color": "#3F3F46",
-            "alignment": "left"
-          },
-          "runs": [
-            {
-              "index": 1,
-              "text": "One global threshold can be too simple for names with different conventions",
-              "fontSize": 17,
-              "color": "#3F3F46",
-              "alignment": "left"
             }
           ],
           "marginLeft": 0

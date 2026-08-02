@@ -9,20 +9,24 @@ const LOGO = `${ROOT}/assets/logo.png`;
 const W = 1280;
 const H = 720;
 const C = {
-  navy: "#203864",
-  navy2: "#172b4d",
-  blue: "#4f9bc4",
-  gray: "#9aa4af",
   ink: "#111827",
-  body: "#3f3f46",
-  muted: "#6b7280",
-  line: "#cfd8e3",
-  light: "#eef6fb",
-  green: "#8cc63f",
-  greenDark: "#4f8f1f",
-  amber: "#f4c542",
-  red: "#c00000",
-  white: "#ffffff",
+  text: "#334155",
+  muted: "#64748b",
+  line: "#d7e1ee",
+  paper: "#ffffff",
+  wash: "#f4f8fc",
+  blue: "#1286c8",
+  blue2: "#58bfe8",
+  navy: "#172554",
+  navy2: "#0f172a",
+  green: "#059669",
+  greenSoft: "#e7f8ef",
+  amber: "#b45309",
+  amberSoft: "#fff4d6",
+  purple: "#6d5bd0",
+  purpleSoft: "#f0edff",
+  rose: "#e11d48",
+  roseSoft: "#fff1f2",
 };
 
 function addText(slide, text, x, y, w, h, style = {}) {
@@ -34,74 +38,32 @@ function addText(slide, text, x, y, w, h, style = {}) {
   });
   shape.text = text;
   shape.text.style = {
-    fontSize: style.size ?? 20,
+    fontSize: style.size ?? 18,
     bold: style.bold ?? false,
     italic: style.italic ?? false,
-    color: style.color ?? C.body,
+    color: style.color ?? C.text,
     alignment: style.align ?? "left",
   };
   return shape;
 }
 
-function addRect(slide, x, y, w, h, fill, line = fill) {
+function addRect(slide, x, y, w, h, fill = C.paper, line = C.line, radius = "rounded-lg") {
   return slide.shapes.add({
-    geometry: "rect",
+    geometry: "roundRect",
     position: { left: x, top: y, width: w, height: h },
     fill,
     line: { style: "solid", fill: line, width: 1 },
+    borderRadius: radius,
   });
 }
 
-function addLine(slide, x, y, w, h = 2, fill = C.line) {
+function addRule(slide, x, y, w, h = 2, fill = C.line) {
   return slide.shapes.add({
     geometry: "rect",
     position: { left: x, top: y, width: w, height: h },
     fill,
     line: { style: "solid", fill, width: 0 },
   });
-}
-
-function addDeckHeader(slide, title, page) {
-  addLine(slide, 86, 62, 320, 8, C.navy);
-  addLine(slide, 416, 62, 380, 8, C.blue);
-  addLine(slide, 806, 62, 388, 8, C.gray);
-  addRect(slide, 86, 76, 1108, 54, C.navy, C.navy);
-  addText(slide, title.toUpperCase(), 110, 90, 1020, 30, {
-    size: 26,
-    bold: true,
-    color: C.white,
-  });
-  addText(slide, String(page), 1172, 652, 24, 18, {
-    size: 10,
-    color: C.blue,
-    align: "right",
-  });
-}
-
-function slideNotes(slide, sources) {
-  slide.speakerNotes.textFrame.setText(["[Sources]", ...sources.map((source) => `- ${source}`)]);
-  slide.speakerNotes.setVisible(true);
-}
-
-function addBullet(slide, text, x, y, w, opts = {}) {
-  const color = opts.color ?? C.blue;
-  const fontSize = opts.size ?? 22;
-  addRect(slide, x, y + 8, 11, 11, color, color);
-  addText(slide, text, x + 30, y, w - 30, opts.height ?? 34, {
-    size: fontSize,
-    bold: opts.bold ?? false,
-    color: opts.textColor ?? C.body,
-  });
-}
-
-function addSubBullet(slide, text, x, y, w) {
-  addText(slide, "o", x, y + 1, 18, 20, { size: 17, color: C.blue });
-  addText(slide, text, x + 30, y, w - 30, 32, { size: 17, color: C.body });
-}
-
-function addSectionBlock(slide, title, bullets, x, y, w) {
-  addBullet(slide, title, x, y, w, { size: 23, bold: true });
-  bullets.forEach((item, index) => addSubBullet(slide, item, x + 34, y + 42 + index * 38, w - 34));
 }
 
 async function addLogo(slide, x, y, size) {
@@ -115,94 +77,102 @@ async function addLogo(slide, x, y, size) {
   });
 }
 
-function addMetricCell(slide, label, value, x, y, w, h, fill = C.white) {
-  addRect(slide, x, y, w, h, fill, "#798899");
-  addText(slide, label, x + 12, y + 10, w - 24, 20, {
-    size: 13,
+function slideNotes(slide, sources) {
+  slide.speakerNotes.textFrame.setText(["[Sources]", ...sources.map((source) => `- ${source}`)]);
+  slide.speakerNotes.setVisible(true);
+}
+
+function addHeader(slide, title, section, page) {
+  addRule(slide, 72, 48, 180, 5, C.blue);
+  addRule(slide, 260, 48, 360, 5, C.blue2);
+  addText(slide, section.toUpperCase(), 72, 68, 330, 20, { size: 12, bold: true, color: C.blue });
+  addText(slide, title, 72, 96, 1000, 52, { size: 35, bold: true, color: C.ink });
+  addRule(slide, 72, 160, 1136, 1, C.line);
+  addText(slide, String(page), 1160, 660, 48, 16, { size: 10, color: C.muted, align: "right" });
+}
+
+function addBullet(slide, text, x, y, w, tone = C.blue, bold = false) {
+  addRect(slide, x, y + 7, 10, 10, tone, tone, "rounded-full");
+  addText(slide, text, x + 24, y, w - 24, 40, { size: 17, bold, color: C.text });
+}
+
+function addBigBullet(slide, title, body, x, y, w, tone = C.blue) {
+  addRect(slide, x, y + 4, 13, 13, tone, tone, "rounded-full");
+  addText(slide, title, x + 28, y - 2, w - 28, 25, { size: 20, bold: true, color: C.ink });
+  addText(slide, body, x + 28, y + 29, w - 28, 44, { size: 15, color: C.text });
+}
+
+function addStat(slide, label, value, detail, x, y, w, fill, accent) {
+  addRect(slide, x, y, w, 112, fill, accent);
+  addText(slide, label.toUpperCase(), x + 20, y + 16, w - 40, 18, { size: 11, bold: true, color: C.muted });
+  addText(slide, value, x + 20, y + 42, w - 40, 32, { size: 29, bold: true, color: C.ink });
+  addText(slide, detail, x + 20, y + 78, w - 40, 18, { size: 13, bold: true, color: accent });
+}
+
+function addFlowNode(slide, label, detail, x, y, w, color = C.blue) {
+  addRect(slide, x, y, w, 96, C.paper, color);
+  addText(slide, label, x + 18, y + 16, w - 36, 34, { size: 18, bold: true, color: C.ink, align: "center" });
+  addText(slide, detail, x + 18, y + 58, w - 36, 24, { size: 13, color: C.text, align: "center" });
+}
+
+function addArrow(slide, x1, y1, x2, y2, color = C.line) {
+  addRule(slide, x1, y1, x2 - x1, 3, color);
+  slide.shapes.add({
+    geometry: "triangle",
+    position: { left: x2 - 8, top: y2 - 6, width: 14, height: 14 },
+    fill: color,
+    line: { style: "solid", fill: color, width: 0 },
+    rotation: 90,
+  });
+}
+
+function addLane(slide, name, score, decision, body, x, y, w, tone, fill) {
+  addRect(slide, x, y, w, 162, fill, tone);
+  addText(slide, name.toUpperCase(), x + 18, y + 18, w - 36, 18, { size: 11, bold: true, color: tone });
+  addText(slide, decision, x + 18, y + 45, 220, 32, { size: 25, bold: true, color: C.ink });
+  addText(slide, score, x + w - 94, y + 47, 72, 28, { size: 23, bold: true, color: tone, align: "right" });
+  addText(slide, body, x + 18, y + 92, w - 36, 48, { size: 14, color: C.text });
+}
+
+function addConvention(slide, title, example, body, x, y, w, tone, fill) {
+  addRect(slide, x, y, w, 98, fill, tone);
+  addText(slide, title, x + 16, y + 14, w - 32, 22, { size: 18, bold: true, color: C.ink });
+  addText(slide, example, x + 16, y + 42, w - 32, 18, { size: 14, bold: true, color: tone });
+  addText(slide, body, x + 16, y + 66, w - 32, 16, { size: 12, color: C.text });
+}
+
+function addMiniBar(slide, label, before, after, x, y, w) {
+  addText(slide, label, x, y, 270, 26, { size: 17, bold: true, color: C.ink });
+  addText(slide, `${Math.round(before * 100)}% -> ${Math.round(after * 100)}%`, x + w - 140, y, 140, 24, {
+    size: 15,
     bold: true,
-    color: C.body,
-    align: "center",
+    color: C.green,
+    align: "right",
   });
-  addText(slide, value, x + 12, y + 36, w - 24, 28, {
-    size: 19,
-    bold: true,
-    color: C.ink,
-    align: "center",
-  });
+  addRect(slide, x, y + 34, w, 12, "#e8eef6", "#e8eef6", "rounded-full");
+  addRect(slide, x, y + 34, w * before, 12, "#94a3b8", "#94a3b8", "rounded-full");
+  addRect(slide, x, y + 56, w, 12, "#e8eef6", "#e8eef6", "rounded-full");
+  addRect(slide, x, y + 56, w * after, 12, C.green, C.green, "rounded-full");
 }
 
-function addScoreCircle(slide, x, y, filledPct, label) {
-  addRect(slide, x, y, 28, 28, "#f8fafc", "#1f2937");
-  addRect(slide, x + 2, y + 2, Math.max(3, 24 * filledPct), 24, C.green, C.green);
-  addRect(slide, x, y, 28, 28, "none", "#1f2937");
-  addText(slide, label, x - 8, y + 37, 48, 15, { size: 9, color: C.body, align: "center" });
-}
-
-function addMiniMatrix(slide, x, y) {
-  const cols = ["Rules", "Data", "Demo", "Explain", "Eval"];
-  const rows = ["Baseline", "Detector", "Aware", "LLM", "Demo"];
-  addText(slide, "Capability fit", x + 90, y - 34, 360, 24, { size: 18, bold: true, color: C.body, align: "center" });
-  cols.forEach((col, i) => addText(slide, col, x + 118 + i * 76, y, 65, 28, { size: 10, color: C.body, align: "center" }));
-  rows.forEach((row, r) => {
-    addText(slide, row, x, y + 38 + r * 44, 90, 18, { size: 11, color: C.body, align: "right" });
-    cols.forEach((_, c) => {
-      const score = [
-        [0.9, 0.55, 0.2, 0.25, 0.6],
-        [0.85, 0.8, 0.35, 0.55, 0.85],
-        [0.95, 0.9, 0.7, 0.85, 0.9],
-        [0.45, 0.45, 0.55, 0.9, 0.6],
-        [0.75, 0.75, 0.95, 0.9, 0.8],
-      ][r][c];
-      addLine(slide, x + 105 + c * 76, y + 62 + r * 44, 58, 1, C.blue);
-      addScoreCircle(slide, x + 120 + c * 76, y + 42 + r * 44, score, "");
-    });
-  });
-}
-
-function addSimpleFlow(slide, steps, x, y, gap) {
-  steps.forEach((step, i) => {
-    const bx = x + i * gap;
-    addRect(slide, bx, y, 160, 70, C.light, C.blue);
-    addText(slide, String(i + 1), bx + 12, y + 15, 30, 26, { size: 22, bold: true, color: C.navy });
-    addText(slide, step, bx + 42, y + 17, 106, 24, { size: 15, bold: true, color: C.ink, align: "center" });
-    if (i < steps.length - 1) {
-      addLine(slide, bx + 170, y + 34, gap - 180, 3, C.gray);
-    }
-  });
-}
-
-function addResultTable(slide, x, y) {
-  const headers = ["Metric", "Baseline", "Aware", "Lift"];
-  const rows = [
-    ["F1 score", "63%", "81%", "+18 pts"],
-    ["Accuracy", "51%", "77%", "+25 pts"],
-    ["Baseline misses recovered", "-", "900", "recovered"],
-    ["False matches caught", "-", "2,150", "corrected"],
-  ];
-  const widths = [192, 132, 132, 132];
-  const lefts = widths.reduce((acc, width, index) => {
-    acc.push(index === 0 ? x : acc[index - 1] + widths[index - 1]);
-    return acc;
-  }, []);
+function addTable(slide, headers, rows, x, y, widths, rowH = 44) {
+  let left = x;
   headers.forEach((header, i) => {
-    addRect(slide, lefts[i], y, widths[i], 42, "#d9e2f3", "#798899");
-    addText(slide, header, lefts[i] + 8, y + 12, widths[i] - 16, 18, {
-      size: 13,
-      bold: true,
-      color: C.body,
-      align: "center",
-    });
+    addRect(slide, left, y, widths[i], 38, "#eaf3fb", C.line, "rounded-none");
+    addText(slide, header, left + 8, y + 10, widths[i] - 16, 16, { size: 12, bold: true, color: C.navy, align: "center" });
+    left += widths[i];
   });
   rows.forEach((row, r) => {
+    left = x;
     row.forEach((cell, c) => {
-      const fill = r === 1 && c > 0 ? "#e2f0d9" : C.white;
-      addRect(slide, lefts[c], y + 42 + r * 52, widths[c], 52, fill, "#798899");
-      addText(slide, cell, lefts[c] + 8, y + 58 + r * 52, widths[c] - 16, 18, {
-        size: c === 0 ? 13 : 18,
-        bold: true,
-        color: c === 3 ? C.greenDark : C.ink,
+      addRect(slide, left, y + 38 + r * rowH, widths[c], rowH, r % 2 === 0 ? C.paper : C.wash, C.line, "rounded-none");
+      addText(slide, cell, left + 8, y + 50 + r * rowH, widths[c] - 16, 16, {
+        size: c === 0 ? 12 : 13,
+        bold: c > 0,
+        color: c === row.length - 1 ? C.green : C.ink,
         align: c === 0 ? "left" : "center",
       });
+      left += widths[c];
     });
   });
 }
@@ -218,7 +188,7 @@ async function cleanGeneratedPreviews() {
           .map((file) => fs.rm(`${dir}/${file}`, { force: true })),
       );
     } catch {
-      // The render output directory may not exist yet.
+      // Output folders may not exist yet.
     }
   }
 }
@@ -230,209 +200,210 @@ async function main() {
 
   {
     const slide = presentation.slides.add();
-    slide.background.fill = C.white;
-    addLine(slide, 86, 72, 320, 8, C.navy);
-    addLine(slide, 416, 72, 380, 8, C.blue);
-    addLine(slide, 806, 72, 388, 8, C.gray);
-    await addLogo(slide, 90, 118, 70);
-    addText(slide, "NAME ORIGIN INTELLIGENCE", 90, 232, 1000, 66, { size: 46, bold: true, color: C.navy });
-    addLine(slide, 90, 322, 760, 4, C.blue);
-    addText(slide, "Explainable entity resolution for personal names", 92, 356, 920, 34, { size: 24, color: C.body });
-    addText(slide, "Varun Gullanki", 92, 470, 460, 36, { size: 28, bold: true, color: C.ink });
-    addText(slide, "Summer Research Project", 92, 512, 460, 28, { size: 19, color: C.muted });
-    addRect(slide, 820, 410, 310, 120, C.light, C.blue);
-    addText(slide, "Core idea", 848, 436, 250, 20, { size: 15, bold: true, color: C.navy, align: "center" });
-    addText(slide, "compare name structure,\nnot only spelling", 848, 464, 250, 48, { size: 18, bold: true, color: C.ink, align: "center" });
-    addText(slide, "1", 1172, 652, 24, 18, { size: 10, color: C.blue, align: "right" });
-    slideNotes(slide, ["README.md: project name, goal, and scope."]);
-  }
-
-  {
-    const slide = presentation.slides.add();
-    slide.background.fill = C.white;
-    addDeckHeader(slide, "Project Description & Its Importance", 2);
-    addSectionBlock(slide, "Project objective", [
-      "Compare an origin-blind baseline with a convention-aware matcher",
-      "Detect initials, particles, patronymics, name order, nicknames, and transliteration",
-      "Return a match decision with a plain-English explanation",
-    ], 110, 178, 1020);
-    addSectionBlock(slide, "Why it matters", [
-      "Personal names vary by structure, not just spelling",
-      "Surface similarity can create missed matches and false matches",
-      "Analysts need an explainable reason for score changes",
-    ], 110, 352, 1020);
-    addRect(slide, 110, 584, 980, 40, "#f9fafb", C.line);
-    addText(slide, "Scope: name-string structure only. The system does not infer race, ethnicity, nationality, birthplace, or identity.", 128, 594, 940, 18, {
-      size: 15,
+    slide.background.fill = C.paper;
+    addRule(slide, 0, 0, W, 14, C.navy);
+    await addLogo(slide, 80, 70, 68);
+    addText(slide, "Name Origin\nIntelligence", 78, 192, 750, 136, { size: 62, bold: true, color: C.ink });
+    addText(slide, "Explainable entity resolution for personal names", 82, 348, 760, 34, { size: 24, color: C.text });
+    addRule(slide, 82, 410, 460, 4, C.blue);
+    addText(slide, "Varun Gullanki", 82, 464, 430, 32, { size: 25, bold: true, color: C.ink });
+    addText(slide, "Summer Research Project", 82, 502, 430, 24, { size: 17, color: C.muted });
+    addRect(slide, 786, 184, 338, 280, C.wash, C.line);
+    addText(slide, "Project thesis", 822, 224, 270, 24, { size: 20, bold: true, color: C.blue, align: "center" });
+    addText(slide, "Name matching improves when the system understands structural patterns, not just spelling similarity.", 826, 270, 262, 116, {
+      size: 24,
       bold: true,
-      color: C.body,
+      color: C.ink,
       align: "center",
     });
-    slideNotes(slide, [
-      "README.md: Goal section and explicit scope guard.",
-      "docs/naming_convention_taxonomy.md: convention families and safety framing.",
-    ]);
+    slideNotes(slide, ["README.md: project goal, current phase, and scope."]);
   }
 
   {
     const slide = presentation.slides.add();
-    slide.background.fill = C.white;
-    addDeckHeader(slide, "Opportunity Area", 3);
-    addText(slide, "BLUF:  Standard name matching is useful, but it can confuse name structure with identity evidence.", 110, 170, 1020, 32, {
-      size: 21,
+    slide.background.fill = C.paper;
+    addHeader(slide, "The Problem: names are structured data, not plain strings", "Project context", 2);
+    addBigBullet(slide, "String similarity is useful but incomplete", "Two names can look different because of initials, particles, name order, transliteration, or omitted name parts.", 104, 220, 520, C.blue);
+    addBigBullet(slide, "False confidence is a real risk", "A shared first name or surname can look like a match even when the name roles point to different people.", 104, 330, 520, C.rose);
+    addBigBullet(slide, "The output needs to be explainable", "A useful matcher should say which name pattern changed the score and why the final call changed.", 104, 440, 520, C.green);
+    addRect(slide, 720, 226, 360, 234, C.roseSoft, "#fecdd3");
+    addText(slide, "Scope guard", 752, 264, 296, 28, { size: 26, bold: true, color: C.ink, align: "center" });
+    addText(slide, "This project describes name-string structure only. It does not infer race, ethnicity, nationality, birthplace, or identity.", 762, 320, 276, 86, {
+      size: 18,
       bold: true,
       color: C.ink,
-    });
-    addSectionBlock(slide, "Baseline risks", [
-      "May miss valid variants when markers are abbreviated or reordered",
-      "May over-trust shared first names or surnames",
-      "Often gives a score without a structural explanation",
-    ], 110, 242, 520);
-    addMiniMatrix(slide, 686, 268);
-    addText(slide, "This comparison frames where an origin-aware layer adds value over raw string similarity.", 232, 610, 820, 22, {
-      size: 17,
-      italic: true,
-      color: C.body,
       align: "center",
     });
-    slideNotes(slide, [
-      "README.md: project goal and convention-aware matcher summary.",
-      "docs/week6_evaluation_report.md: baseline vs convention-aware evaluation.",
-    ]);
+    slideNotes(slide, ["README.md: Goal and scope guard.", "docs/naming_convention_taxonomy.md: design principle and out-of-scope signals."]);
   }
 
   {
     const slide = presentation.slides.add();
-    slide.background.fill = C.white;
-    addDeckHeader(slide, "Background", 4);
-    addText(slide, "BLUF:  The baseline matcher only asks whether two strings look or sound similar.", 110, 166, 1040, 28, {
-      size: 21,
-      bold: true,
-      color: C.ink,
-    });
-    addSimpleFlow(slide, ["Normalize", "Compare", "Threshold", "Decide"], 154, 270, 235);
-    addSectionBlock(slide, "Baseline signals used", [
-      "Spelling similarity",
-      "Token overlap and token order",
-      "Jaro-Winkler and phonetic similarity",
-    ], 120, 420, 500);
-    addSectionBlock(slide, "Main limitation", [
-      "It does not know whether al, ibn, bint, van, der, or an initial is structural",
-      "One global threshold can be too simple for names with different conventions",
-    ], 680, 420, 500);
-    slideNotes(slide, [
-      "src/name_origin/baseline_matcher.py: origin-blind baseline scorer.",
-      "README.md: Week 2 baseline matcher details.",
-    ]);
-  }
-
-  {
-    const slide = presentation.slides.add();
-    slide.background.fill = C.white;
-    addDeckHeader(slide, "Background Continued", 5);
-    addText(slide, "BLUF:  The convention-aware layer identifies name roles before adjusting the score.", 110, 166, 1040, 28, {
-      size: 21,
-      bold: true,
-      color: C.ink,
-    });
-    const items = [
-      ["Initials", "C. V. Raman"],
-      ["Particles", "al, van, der"],
-      ["Patronymics", "bin, ibn, bint"],
-      ["Name order", "family-name first"],
-      ["Nicknames", "Robert / Bob"],
-      ["Transliteration", "cross-script aliases"],
+    slide.background.fill = C.paper;
+    addHeader(slide, "End-to-end convention-aware matching pipeline", "System overview", 3);
+    const nodes = [
+      ["Input pair", "two name records"],
+      ["Normalize", "text, accents, scripts"],
+      ["Detect structure", "signals and roles"],
+      ["Score", "baseline + rules"],
+      ["Explain", "decision trace"],
     ];
-    items.forEach(([title, body], i) => {
-      const x = 124 + (i % 3) * 360;
-      const y = 242 + Math.floor(i / 3) * 120;
-      addRect(slide, x, y, 274, 74, i % 2 === 0 ? "#f8fafc" : C.white, C.line);
-      addText(slide, title, x + 18, y + 12, 240, 22, { size: 19, bold: true, color: C.navy });
-      addText(slide, body, x + 18, y + 42, 240, 18, { size: 15, color: C.body });
+    nodes.forEach(([label, detail], i) => {
+      const x = 82 + i * 226;
+      addFlowNode(slide, label, detail, x, 244, 160, i === 2 ? C.green : C.blue);
+      if (i < nodes.length - 1) addArrow(slide, x + 170, 292, x + 214, 292);
     });
-    addText(slide, "Key change: compare name roles, not just raw words.", 244, 548, 790, 28, {
-      size: 24,
-      bold: true,
-      color: C.navy,
-      align: "center",
-    });
-    slideNotes(slide, [
-      "docs/naming_convention_taxonomy.md: naming-convention families.",
-      "src/name_origin/convention_detector.py: structural pattern detection.",
-      "src/name_origin/convention_aware_matcher.py: matching rules.",
-    ]);
+    addRect(slide, 130, 438, 1018, 102, C.wash, C.line);
+    addText(slide, "Current implementation", 164, 462, 300, 24, { size: 20, bold: true, color: C.ink });
+    addText(slide, "Python matching library + deterministic evaluation scripts + Streamlit demo + local Ollama gray-zone tiebreaker with fallback.", 164, 496, 920, 46, { size: 18, color: C.text });
+    slideNotes(slide, ["README.md: Current phase, demo features, and run commands.", "app.py: Streamlit demo.", "src/name_origin/llm_tiebreaker.py: gray-zone tiebreaker."]);
   }
 
   {
     const slide = presentation.slides.add();
-    slide.background.fill = C.white;
-    addDeckHeader(slide, "Data", 6);
-    addSectionBlock(slide, "Data used", [
-      "12,000 scaled synthetic benchmark pairs",
-      "1,200 holdout pairs for validation",
-      "52 real-name Wikidata / cross-script slice",
-      "Public nickname and frequency-prior sources",
-    ], 110, 176, 560);
-    addSectionBlock(slide, "Why these sources", [
-      "Synthetic pairs isolate specific name-convention edge cases",
-      "Public and real-name slices keep examples reviewable",
-      "Holdout data checks that rules generalize beyond hand-picked demos",
-    ], 110, 392, 560);
-    addRect(slide, 770, 194, 310, 70, "#d9e2f3", "#798899");
-    addText(slide, "Rows Evaluated", 800, 212, 250, 18, { size: 15, bold: true, color: C.body, align: "center" });
-    addText(slide, "12,000", 800, 236, 250, 26, { size: 26, bold: true, color: C.ink, align: "center" });
-    addResultTable(slide, 650, 304);
-    slideNotes(slide, [
-      "README.md: Week 6 benchmark, holdout dataset, Wikidata/cross-script slice, and public data plan.",
-      "docs/week6_evaluation_report.md: 12,000-row benchmark and 52-row real/Wikidata slice.",
-      "docs/public_data_source_plan.md: public nickname and frequency-prior data.",
-    ]);
-  }
-
-  {
-    const slide = presentation.slides.add();
-    slide.background.fill = C.white;
-    addDeckHeader(slide, "Demo Transition", 7);
-    addText(slide, "RESULTS/DEMO", 110, 190, 1000, 54, { size: 44, bold: true, color: C.navy });
-    addText(slide, "Now I will switch to the Name Origin Intelligence web demo.", 112, 270, 940, 32, {
-      size: 24,
-      color: C.body,
+    slide.background.fill = C.paper;
+    addHeader(slide, "Name conventions handled by the matcher", "Name-structure intelligence", 4);
+    const conventions = [
+      ["Initials", "R. Madhavan", "expands or aligns initial-based names", C.blue, C.wash],
+      ["Particles", "Anna van der Berg", "keeps surname particles together", C.green, C.greenSoft],
+      ["Patronymics", "Omar ibn al Khattab", "folds bin, ibn, bint markers", C.amber, C.amberSoft],
+      ["Family-name first", "Xi Jinping", "checks possible order reversal", C.purple, C.purpleSoft],
+      ["Nicknames", "Robert / Bob", "uses public nickname aliases", C.rose, C.roseSoft],
+      ["Transliteration", "محمد / Mohammed", "compares conservative aliases", C.blue, C.wash],
+      ["Compound surnames", "Garcia Marquez", "protects multi-part surnames", C.green, C.greenSoft],
+      ["False-positive guard", "Olivia Smith / Olivia Johnson", "does not reward shared given names blindly", C.rose, C.roseSoft],
+    ];
+    conventions.forEach(([title, example, body, tone, fill], i) => {
+      const x = 76 + (i % 4) * 282;
+      const y = 214 + Math.floor(i / 4) * 150;
+      addConvention(slide, title, example, body, x, y, 246, tone, fill);
     });
-    addSimpleFlow(slide, ["Pick names", "Run both models", "Review explanation", "Show evidence"], 128, 386, 250);
-    addText(slide, "The demo shows the exact point where name-structure awareness changes the decision.", 186, 560, 900, 24, {
+    addText(slide, "Important: these are structural name patterns, not demographic labels.", 224, 570, 830, 24, {
       size: 19,
       bold: true,
-      color: C.ink,
+      color: C.navy,
       align: "center",
     });
-    slideNotes(slide, ["app.py: live demo route and matcher views."]);
+    slideNotes(slide, ["docs/naming_convention_taxonomy.md: convention families.", "src/name_origin/convention_detector.py: detected structural signals.", "README.md: Current demo features."]);
   }
 
   {
     const slide = presentation.slides.add();
-    slide.background.fill = C.white;
-    addDeckHeader(slide, "Why It Matters to CBP", 8);
-    addText(slide, "BLUF:  Better name matching can reduce missed links and reduce false analyst leads.", 110, 166, 1040, 28, {
-      size: 21,
+    slide.background.fill = C.paper;
+    addHeader(slide, "How the baseline and convention-aware matcher differ", "Model behavior", 5);
+    addLane(slide, "Origin-blind baseline", "0.82", "No match", "Normalizes text and compares spelling, token overlap, word order, Jaro-Winkler, and phonetic similarity against one global threshold.", 92, 226, 492, C.blue, C.wash);
+    addLane(slide, "Convention-aware matcher", "0.91", "Match", "Starts with the same baseline, then checks whether a structural rule explains the difference: patronymics, particles, initials, name order, aliases, or guards.", 696, 226, 492, C.green, C.greenSoft);
+    addText(slide, "Example: Omar ibn al Khattab vs Umar b. Khattab", 180, 438, 920, 28, {
+      size: 25,
       bold: true,
       color: C.ink,
-    });
-    addMetricCell(slide, "F1 score", "63% -> 81%", 130, 244, 250, 92, "#e2f0d9");
-    addMetricCell(slide, "Accuracy", "51% -> 77%", 416, 244, 250, 92, "#e2f0d9");
-    addMetricCell(slide, "Errors reduced", "3,050", 702, 244, 250, 92, "#fff2cc");
-    addSectionBlock(slide, "Operational value", [
-      "Fewer missed links in screening and investigative workflows",
-      "Fewer false matches for analysts to chase",
-      "Clear explanation trail for customer review",
-    ], 130, 404, 940);
-    addText(slide, "Every match counts when entity resolution supports national security and counter-narcotics work.", 168, 596, 910, 24, {
-      size: 20,
-      bold: true,
-      color: C.navy,
       align: "center",
     });
+    addText(slide, "The baseline sees spelling differences and abbreviation. The convention-aware matcher recognizes ibn/b. as patronymic markers and aligns the family-name token.", 184, 486, 912, 52, {
+      size: 18,
+      color: C.text,
+      align: "center",
+    });
+    slideNotes(slide, ["src/name_origin/baseline_matcher.py: baseline scorer.", "src/name_origin/convention_aware_matcher.py: convention-aware rules.", "README.md: matcher examples and features."]);
+  }
+
+  {
+    const slide = presentation.slides.add();
+    slide.background.fill = C.paper;
+    addHeader(slide, "Data used to build and validate the system", "Data foundation", 6);
+    addStat(slide, "Scaled benchmark", "12,000", "1,000 rows per convention family", 82, 214, 250, C.wash, C.blue);
+    addStat(slide, "Holdout set", "1,200", "balanced match/non-match split", 360, 214, 250, C.purpleSoft, C.purple);
+    addStat(slide, "Real-name slice", "52", "Wikidata/cross-script examples", 638, 214, 250, C.amberSoft, C.amber);
+    addStat(slide, "Public priors", "2 files", "nicknames + name frequencies", 916, 214, 250, C.greenSoft, C.green);
+    addBigBullet(slide, "Synthetic data", "Creates controlled edge cases for particles, initials, name order, nicknames, transliteration, mononyms, and false positives.", 110, 396, 500, C.blue);
+    addBigBullet(slide, "Public/real data", "Keeps the examples grounded while preserving the project rule: public data supports name-structure matching only.", 680, 396, 470, C.green);
+    slideNotes(slide, ["README.md: Week 6, holdout, and public data sections.", "docs/week6_evaluation_report.md: benchmark sizes.", "docs/public_data_source_plan.md: public source plan."]);
+  }
+
+  {
+    const slide = presentation.slides.add();
+    slide.background.fill = C.paper;
+    addHeader(slide, "Evaluation shows clear matching lift", "Results", 7);
+    addMiniBar(slide, "Scaled synthetic F1", 0.63, 0.81, 110, 232, 480);
+    addMiniBar(slide, "Scaled synthetic accuracy", 0.51, 0.77, 110, 334, 480);
+    addMiniBar(slide, "Real/Wikidata slice F1", 0.77, 0.95, 110, 436, 480);
+    addTable(
+      slide,
+      ["Pattern family", "Baseline F1", "Aware F1", "Lift"],
+      [
+        ["Western given/surname", "0.50", "1.00", "+0.50"],
+        ["South Indian initials", "0.42", "0.86", "+0.44"],
+        ["Nicknames", "0.50", "0.91", "+0.41"],
+        ["Slavic patronymic", "0.35", "0.71", "+0.37"],
+        ["Particles", "0.69", "0.95", "+0.26"],
+      ],
+      680,
+      222,
+      [220, 110, 110, 90],
+      46,
+    );
+    addText(slide, "Largest gains happen where raw text similarity misses the name role.", 690, 548, 480, 22, { size: 16, bold: true, color: C.navy, align: "center" });
+    slideNotes(slide, ["docs/week6_evaluation_report.md: scaled synthetic and real/Wikidata slice results."]);
+  }
+
+  {
+    const slide = presentation.slides.add();
+    slide.background.fill = C.paper;
+    addHeader(slide, "What the system explains for each decision", "Explainability", 8);
+    addFlowNode(slide, "1. Baseline score", "what surface similarity says", 100, 234, 210, C.blue);
+    addFlowNode(slide, "2. Detected pattern", "what name structure exists", 390, 234, 210, C.green);
+    addFlowNode(slide, "3. Rule adjustment", "why the score moves", 680, 234, 210, C.amber);
+    addFlowNode(slide, "4. Final call", "match / no match + reason", 970, 234, 210, C.purple);
+    addArrow(slide, 320, 282, 378, 282);
+    addArrow(slide, 610, 282, 668, 282);
+    addArrow(slide, 900, 282, 958, 282);
+    addRect(slide, 170, 418, 940, 112, C.wash, C.line);
+    addText(slide, "Example explanation", 204, 444, 230, 22, { size: 20, bold: true, color: C.ink });
+    addText(slide, "The matcher recognized a patronymic marker and surname particle, so it compared the role of each token instead of treating every word as general text overlap.", 204, 482, 860, 30, { size: 17, color: C.text });
+    slideNotes(slide, ["README.md: Current demo features and explanation behavior.", "src/name_origin/convention_aware_matcher.py: rule explanations."]);
+  }
+
+  {
+    const slide = presentation.slides.add();
+    slide.background.fill = C.paper;
+    addHeader(slide, "Gray-zone review adds a second layer for ambiguous cases", "LLM tiebreaker", 9);
+    addStat(slide, "Escalation band", "0.74-0.88", "ambiguous score range", 108, 214, 270, C.wash, C.blue);
+    addStat(slide, "Rows evaluated", "6,000", "Week 7 review set", 408, 214, 270, C.purpleSoft, C.purple);
+    addStat(slide, "Escalated", "625", "10.4% of rows", 708, 214, 270, C.amberSoft, C.amber);
+    addBigBullet(slide, "Local Ollama path", "If Ollama is available, the tiebreaker can review gray-zone cases locally with no external API cost.", 130, 392, 480, C.green);
+    addBigBullet(slide, "Deterministic fallback", "If Ollama is offline or returns an invalid response, the pipeline still produces a reproducible review and log entry.", 690, 392, 480, C.blue);
+    addText(slide, "Each escalation logs the pair, scores, applied rule, explanation, latency, and estimated cost.", 204, 560, 870, 24, { size: 18, bold: true, color: C.navy, align: "center" });
+    slideNotes(slide, ["docs/week7_llm_tiebreaker_report.md: gray-zone band, escalation count, and logging fields.", "src/name_origin/llm_tiebreaker.py: local Ollama and fallback behavior."]);
+  }
+
+  {
+    const slide = presentation.slides.add();
+    slide.background.fill = C.paper;
+    addHeader(slide, "Live demo: how to present the project", "Demo flow", 10);
+    addFlowNode(slide, "Overview", "show headline lift", 106, 232, 190, C.blue);
+    addFlowNode(slide, "How It Works", "step through both models", 326, 232, 190, C.green);
+    addFlowNode(slide, "Matcher", "test custom pairs", 546, 232, 190, C.amber);
+    addFlowNode(slide, "Origins", "browse conventions", 766, 232, 190, C.purple);
+    addFlowNode(slide, "Evaluation", "show benchmark evidence", 986, 232, 190, C.blue);
+    for (const x of [306, 526, 746, 966]) addArrow(slide, x, 280, x + 18, 280);
+    addRect(slide, 208, 430, 864, 92, C.greenSoft, "#a7f3d0");
+    addText(slide, "Recommended demo example", 244, 454, 320, 22, { size: 20, bold: true, color: C.ink });
+    addText(slide, "Use a Middle Eastern patronymic pair to show how structure changes the call, then use custom testing to prove the app is interactive.", 244, 490, 790, 24, { size: 17, color: C.text });
+    slideNotes(slide, ["README.md: current demo navigation and features.", "app.py: Streamlit app."]);
+  }
+
+  {
+    const slide = presentation.slides.add();
+    slide.background.fill = C.paper;
+    addHeader(slide, "Why this matters and where it goes next", "Impact", 11);
+    addBigBullet(slide, "For CBP-style entity resolution", "Better name matching can reduce missed links, reduce false analyst leads, and make screening decisions easier to explain.", 112, 214, 520, C.blue);
+    addBigBullet(slide, "For customer trust", "The output is not just a score. It identifies which name pattern changed the result and keeps the scope limited to name strings.", 112, 342, 520, C.green);
+    addBigBullet(slide, "Next technical steps", "Expand public data coverage, stress-test more real-world name pairs, improve gray-zone review quality, and package the demo for presentation.", 112, 470, 560, C.purple);
+    addRect(slide, 768, 254, 330, 266, C.wash, C.line);
+    addText(slide, "Bottom line", 808, 302, 250, 30, { size: 28, bold: true, color: C.ink, align: "center" });
+    addText(slide, "Turns black-box name scores into explainable entity-resolution decisions.", 812, 374, 244, 82, { size: 23, bold: true, color: C.navy, align: "center" });
     slideNotes(slide, [
-      "docs/week6_evaluation_report.md: F1 and accuracy lift.",
+      "README.md: current capabilities and next areas.",
       "U.S. Customs and Border Protection, About CBP: https://www.cbp.gov/about",
       "U.S. Customs and Border Protection, Frontline Against Fentanyl: https://www.cbp.gov/border-security/international-initiatives/frontline-against-fentanyl",
       "U.S. Customs and Border Protection, Drug Seizure Statistics: https://www.cbp.gov/newsroom/stats/drug-seizure-statistics",
@@ -441,21 +412,16 @@ async function main() {
 
   {
     const slide = presentation.slides.add();
-    slide.background.fill = C.white;
-    addDeckHeader(slide, "Questions", 9);
-    await addLogo(slide, 104, 184, 74);
-    addText(slide, "THANK YOU", 106, 300, 780, 70, { size: 54, bold: true, color: C.navy });
-    addText(slide, "Questions?", 110, 390, 780, 44, { size: 34, bold: true, color: C.blue });
-    addLine(slide, 110, 468, 640, 4, C.blue);
-    addText(slide, "Name Origin Intelligence\nVarun Gullanki", 112, 504, 520, 58, { size: 22, color: C.body });
-    addRect(slide, 800, 282, 300, 150, C.light, C.blue);
-    addText(slide, "Final takeaway", 832, 310, 236, 20, { size: 16, bold: true, color: C.navy, align: "center" });
-    addText(slide, "More accurate matching\nwith clearer\nexplanations.", 832, 348, 236, 60, {
-      size: 17,
-      bold: true,
-      color: C.ink,
-      align: "center",
-    });
+    slide.background.fill = C.paper;
+    addRule(slide, 0, 0, W, 14, C.navy);
+    await addLogo(slide, 82, 92, 62);
+    addText(slide, "Thank You", 82, 240, 680, 72, { size: 62, bold: true, color: C.ink });
+    addText(slide, "Questions?", 86, 328, 600, 46, { size: 38, bold: true, color: C.blue });
+    addRule(slide, 86, 420, 520, 4, C.blue2);
+    addText(slide, "Name Origin Intelligence\nVarun Gullanki", 86, 462, 480, 70, { size: 24, color: C.text });
+    addRect(slide, 770, 240, 350, 210, C.wash, C.line);
+    addText(slide, "Final takeaway", 812, 284, 266, 24, { size: 20, bold: true, color: C.ink, align: "center" });
+    addText(slide, "More accurate matching\nwith clearer\nexplanations.", 812, 334, 266, 86, { size: 20, bold: true, color: C.navy, align: "center" });
     slideNotes(slide, ["No external claims on this slide."]);
   }
 
@@ -463,10 +429,12 @@ async function main() {
     "README.md",
     "docs/naming_convention_taxonomy.md",
     "docs/week6_evaluation_report.md",
+    "docs/week7_llm_tiebreaker_report.md",
     "docs/public_data_source_plan.md",
     "src/name_origin/baseline_matcher.py",
     "src/name_origin/convention_detector.py",
     "src/name_origin/convention_aware_matcher.py",
+    "src/name_origin/llm_tiebreaker.py",
     "app.py",
     "U.S. Customs and Border Protection About CBP: https://www.cbp.gov/about",
     "U.S. Customs and Border Protection Frontline Against Fentanyl: https://www.cbp.gov/border-security/international-initiatives/frontline-against-fentanyl",

@@ -1,402 +1,356 @@
-{"kind":"deck","id":"pr/e5da87","name":"Deck"}
-{"kind":"layout","layoutId":"62a2bbe5-9cf3-4385-94f0-780b39c123b3","name":"Master","type":"master"}
-{"kind":"layout","layoutId":"b410e34d-03d3-489b-bedf-2487acefddf1","name":"Title Slide","type":"title"}
-{"kind":"slide","id":"sl/7thxpe","slide":1,"title":"NAME ORIGIN INTELLIGENCE","textShapes":7}
-{"kind":"shape","id":"sh/6pkb6pc3","slide":1,"bbox":[86,72,320,8]}
-{"kind":"shape","id":"sh/tsba1kve","slide":1,"bbox":[416,72,380,8]}
-{"kind":"shape","id":"sh/8r2t8fut","slide":1,"bbox":[806,72,388,8]}
-{"kind":"textbox","id":"sh/y10r25cr","slide":1,"text":"NAME ORIGIN INTELLIGENCE","textPreview":"NAME ORIGIN INTELLIGENCE","textChars":24,"textLines":1,"bbox":[90,232,1000,66]}
-{"kind":"shape","id":"sh/l4baxkvi","slide":1,"bbox":[90,322,760,4]}
-{"kind":"textbox","id":"sh/k3it4fux","slide":1,"text":"Explainable entity resolution for personal names","textPreview":"Explainable entity resolution for personal names","textChars":48,"textLines":1,"bbox":[92,356,920,34]}
-{"kind":"textbox","id":"sh/3yds7etg","slide":1,"text":"Varun Gullanki","textPreview":"Varun Gullanki","textChars":14,"textLines":1,"bbox":[92,470,460,36]}
-{"kind":"textbox","id":"sh/2x4be9cv","slide":1,"text":"Summer Research Project","textPreview":"Summer Research Project","textChars":23,"textLines":1,"bbox":[92,512,460,28]}
-{"kind":"shape","id":"sh/gzedo7mh","slide":1,"bbox":[820,410,310,120]}
-{"kind":"textbox","id":"sh/10nuxcn2","slide":1,"text":"Core idea","textPreview":"Core idea","textChars":9,"textLines":1,"bbox":[848,436,250,20]}
-{"kind":"textbox","id":"sh/edwvmx4b","slide":1,"text":"compare name structure,\nnot only spelling","textPreview":"compare name structure, | not only spelling","textChars":41,"textLines":2,"bbox":[848,464,250,48]}
-{"kind":"textbox","id":"sh/fy5cv25w","slide":1,"text":"1","textPreview":"1","textChars":1,"textLines":1,"bbox":[1172,652,24,18]}
-{"kind":"image","id":"im/qxkb29cf","slide":1,"name":"","alt":"Name-Origin ER logo","bbox":[90,118,70,70]}
-{"kind":"notes","id":"nt/7thxpe","slide":1,"text":"[Sources]\n- README.md: project name, goal, and scope."}
-{"kind":"slide","id":"sl/v9fdm1","slide":2,"title":"PROJECT DESCRIPTION & ITS IMPORTANCE","textShapes":17}
-{"kind":"shape","id":"sh/5cn21ob6","slide":2,"bbox":[86,62,320,8]}
-{"kind":"shape","id":"sh/ipcj6tcf","slide":2,"bbox":[416,62,380,8]}
-{"kind":"shape","id":"sh/3qlkzet0","slide":2,"bbox":[806,62,388,8]}
-{"kind":"shape","id":"sh/gnu14ju9","slide":2,"bbox":[86,76,1108,54]}
-{"kind":"textbox","id":"sh/ho32xobu","slide":2,"text":"PROJECT DESCRIPTION & ITS IMPORTANCE","textPreview":"PROJECT DESCRIPTION & ITS IMPORTANCE","textChars":36,"textLines":1,"bbox":[110,90,1020,30]}
-{"kind":"textbox","id":"sh/ulcj29cj","slide":2,"text":"2","textPreview":"2","textChars":1,"textLines":1,"bbox":[1172,652,24,18]}
-{"kind":"shape","id":"sh/vmlkvet4","slide":2,"bbox":[110,186,11,11]}
-{"kind":"textbox","id":"sh/0jylg3at","slide":2,"text":"Project objective","textPreview":"Project objective","textChars":17,"textLines":1,"bbox":[140,178,990,34]}
-{"kind":"textbox","id":"sh/1k7298be","slide":2,"text":"o","textPreview":"o","textChars":1,"textLines":1,"bbox":[144,221,18,20]}
-{"kind":"textbox","id":"sh/54ju9oby","slide":2,"text":"Compare an origin-blind baseline with a convention-aware matcher","textPreview":"Compare an origin-blind baseline with a convention-aware matcher","textChars":64,"textLines":1,"bbox":[174,220,956,32]}
-{"kind":"textbox","id":"sh/43adgjad","slide":2,"text":"o","textPreview":"o","textChars":1,"textLines":1,"bbox":[144,259,18,20]}
-{"kind":"textbox","id":"sh/321c7ets","slide":2,"text":"Detect initials, particles, patronymics, name order, nicknames, and transliteration","textPreview":"Detect initials, particles, patronymics, name order, nicknames, and transliteration","textChars":83,"textLines":1,"bbox":[174,258,956,32]}
-{"kind":"textbox","id":"sh/ihsve9s7","slide":2,"text":"o","textPreview":"o","textChars":1,"textLines":1,"bbox":[144,297,18,20]}
-{"kind":"textbox","id":"sh/hgzu54bm","slide":2,"text":"Return a match decision with a plain-English explanation","textPreview":"Return a match decision with a plain-English explanation","textChars":56,"textLines":1,"bbox":[174,296,956,32]}
-{"kind":"shape","id":"sh/gfqdcza1","slide":2,"bbox":[110,360,11,11]}
-{"kind":"textbox","id":"sh/vehc3etw","slide":2,"text":"Why it matters","textPreview":"Why it matters","textChars":14,"textLines":1,"bbox":[140,352,990,34]}
-{"kind":"textbox","id":"sh/ud8va9cb","slide":2,"text":"o","textPreview":"o","textChars":1,"textLines":1,"bbox":[144,395,18,20]}
-{"kind":"textbox","id":"sh/1c3eh8b6","slide":2,"text":"Personal names vary by structure, not just spelling","textPreview":"Personal names vary by structure, not just spelling","textChars":51,"textLines":1,"bbox":[174,394,956,32]}
-{"kind":"textbox","id":"sh/0budo3al","slide":2,"text":"o","textPreview":"o","textChars":1,"textLines":1,"bbox":[144,433,18,20]}
-{"kind":"textbox","id":"sh/krmp0bmt","slide":2,"text":"Surface similarity can create missed matches and false matches","textPreview":"Surface similarity can create missed matches and false matches","textChars":62,"textLines":1,"bbox":[174,432,956,32]}
-{"kind":"textbox","id":"sh/lsv69gne","slide":2,"text":"o","textPreview":"o","textChars":1,"textLines":1,"bbox":[144,471,18,20]}
-{"kind":"textbox","id":"sh/ypk7y14n","slide":2,"text":"Analysts need an explainable reason for score changes","textPreview":"Analysts need an explainable reason for score changes","textChars":53,"textLines":1,"bbox":[174,470,956,32]}
-{"kind":"shape","id":"sh/jqdo7658","slide":2,"bbox":[110,584,980,40]}
-{"kind":"textbox","id":"sh/wn25wrmx","slide":2,"text":"Scope: name-string structure only. The system does not infer race, ethnicity, nationality, birthplace, or identity.","textPreview":"Scope: name-string structure only. The system does not infer race, ethnicity, nationality, birthplace, or identity.","textChars":115,"textLines":1,"bbox":[128,594,940,18]}
-{"kind":"notes","id":"nt/v9fdm1","slide":2,"text":"[Sources]\n- README.md: Goal section and explicit scope guard.\n- docs/naming_convention_taxonomy.md: convention families and safety framing."}
-{"kind":"slide","id":"sl/vxbn8h","slide":3,"title":"OPPORTUNITY AREA","textShapes":22}
-{"kind":"shape","id":"sh/cne5kfm9","slide":3,"bbox":[86,62,320,8]}
-{"kind":"shape","id":"sh/bm5obal4","slide":3,"bbox":[416,62,380,8]}
-{"kind":"shape","id":"sh/qlwni54j","slide":3,"bbox":[806,62,388,8]}
-{"kind":"shape","id":"sh/lsn6h436","slide":3,"bbox":[86,76,1108,54]}
-{"kind":"textbox","id":"sh/0repoz2l","slide":3,"text":"OPPORTUNITY AREA","textPreview":"OPPORTUNITY AREA","textChars":16,"textLines":1,"bbox":[110,90,1020,30]}
-{"kind":"textbox","id":"sh/zq5oful0","slide":3,"text":"3","textPreview":"3","textChars":1,"textLines":1,"bbox":[1172,652,24,18]}
-{"kind":"textbox","id":"sh/ypw7mpkf","slide":3,"text":"BLUF:  Standard name matching is useful, but it can confuse name structure with identity evidence.","textPreview":"BLUF:  Standard name matching is useful, but it can confuse name structure with identity evidence.","textChars":98,"textLines":1,"bbox":[110,170,1020,32]}
-{"kind":"shape","id":"sh/9w76l432","slide":3,"bbox":[110,250,11,11]}
-{"kind":"textbox","id":"sh/8vypsz2h","slide":3,"text":"Baseline risks","textPreview":"Baseline risks","textChars":14,"textLines":1,"bbox":[140,242,490,34]}
-{"kind":"textbox","id":"sh/ahsra10f","slide":3,"text":"o","textPreview":"o","textChars":1,"textLines":1,"bbox":[144,285,18,20]}
-{"kind":"textbox","id":"sh/vi18j610","slide":3,"text":"May miss valid variants when markers are abbreviated or reordered","textPreview":"May miss valid variants when markers are abbreviated or reordered","textChars":65,"textLines":1,"bbox":[174,284,456,32]}
-{"kind":"textbox","id":"sh/wja9cbil","slide":3,"text":"o","textPreview":"o","textChars":1,"textLines":1,"bbox":[144,323,18,20]}
-{"kind":"textbox","id":"sh/xkjalgj6","slide":3,"text":"May over-trust shared first names or surnames","textPreview":"May over-trust shared first names or surnames","textChars":45,"textLines":1,"bbox":[174,322,456,32]}
-{"kind":"textbox","id":"sh/ilsrel0b","slide":3,"text":"o","textPreview":"o","textChars":1,"textLines":1,"bbox":[144,361,18,20]}
-{"kind":"textbox","id":"sh/jmlsnq1w","slide":3,"text":"Often gives a score without a structural explanation","textPreview":"Often gives a score without a structural explanation","textChars":52,"textLines":1,"bbox":[174,360,456,32]}
-{"kind":"textbox","id":"sh/k7u9gbih","slide":3,"text":"Capability fit","textPreview":"Capability fit","textChars":14,"textLines":1,"bbox":[776,234,360,24]}
-{"kind":"textbox","id":"sh/583apgj2","slide":3,"text":"Rules","textPreview":"Rules","textChars":5,"textLines":1,"bbox":[804,268,65,28]}
-{"kind":"textbox","id":"sh/yp8r2h07","slide":3,"text":"Data","textPreview":"Data","textChars":4,"textLines":1,"bbox":[880,268,65,28]}
-{"kind":"textbox","id":"sh/zqh8bm1s","slide":3,"text":"Demo","textPreview":"Demo","textChars":4,"textLines":1,"bbox":[956,268,65,28]}
-{"kind":"textbox","id":"sh/3udo3ihk","slide":3,"text":"Explain","textPreview":"Explain","textChars":7,"textLines":1,"bbox":[1032,268,65,28]}
-{"kind":"textbox","id":"sh/2t4nadgz","slide":3,"text":"Eval","textPreview":"Eval","textChars":4,"textLines":1,"bbox":[1108,268,65,28]}
-{"kind":"textbox","id":"sh/pwf65szq","slide":3,"text":"Baseline","textPreview":"Baseline","textChars":8,"textLines":1,"bbox":[686,306,90,18]}
-{"kind":"shape","id":"sh/ovm5cny5","slide":3,"bbox":[791,330,58,1]}
-{"kind":"shape","id":"sh/fqdoziho","slide":3,"bbox":[806,310,28,28]}
-{"kind":"shape","id":"sh/up4n6dg3","slide":3,"bbox":[808,312,21.6,24]}
-{"kind":"shape","id":"sh/hsv618ze","slide":3,"bbox":[806,310,28,28]}
-{"kind":"shape","id":"sh/grm58nyt","slide":3,"bbox":[798,347,48,15]}
-{"kind":"shape","id":"sh/zmxob2hs","slide":3,"bbox":[867,330,58,1]}
-{"kind":"shape","id":"sh/ylo7ixg7","slide":3,"bbox":[882,310,28,28]}
-{"kind":"shape","id":"sh/wvytgfad","slide":3,"bbox":[884,312,13.2,24]}
-{"kind":"shape","id":"sh/xg7up0by","slide":3,"bbox":[882,310,28,28]}
-{"kind":"shape","id":"sh/atgbe5s7","slide":3,"bbox":[874,347,48,15]}
-{"kind":"shape","id":"sh/bupcnats","slide":3,"bbox":[943,330,58,1]}
-{"kind":"shape","id":"sh/kjidkfap","slide":3,"bbox":[958,310,28,28]}
-{"kind":"shape","id":"sh/lkrutkba","slide":3,"bbox":[960,312,4.8,24]}
-{"kind":"shape","id":"sh/yhgvi5sj","slide":3,"bbox":[958,310,28,28]}
-{"kind":"shape","id":"sh/jipcrat4","slide":3,"bbox":[950,347,48,15]}
-{"kind":"shape","id":"sh/8nidozal","slide":3,"bbox":[1019,330,58,1]}
-{"kind":"shape","id":"sh/toruxkb6","slide":3,"bbox":[1034,310,28,28]}
-{"kind":"shape","id":"sh/twjudkf6","slide":3,"bbox":[1036,312,6,24]}
-{"kind":"shape","id":"sh/svad4fe1","slide":3,"bbox":[1034,310,28,28]}
-{"kind":"shape","id":"sh/ru1cbaxg","slide":3,"bbox":[1026,347,48,15]}
-{"kind":"shape","id":"sh/6tsv25wv","slide":3,"bbox":[1095,330,58,1]}
-{"kind":"shape","id":"sh/5szu90fa","slide":3,"bbox":[1110,310,28,28]}
-{"kind":"shape","id":"sh/4rqd0fep","slide":3,"bbox":[1112,312,14.4,24]}
-{"kind":"shape","id":"sh/jqhc7ax4","slide":3,"bbox":[1110,310,28,28]}
-{"kind":"shape","id":"sh/ip8vy5gj","slide":3,"bbox":[1102,347,48,15]}
-{"kind":"textbox","id":"sh/po3el4fe","slide":3,"text":"Detector","textPreview":"Detector","textChars":8,"textLines":1,"bbox":[686,350,90,18]}
-{"kind":"shape","id":"sh/onudczet","slide":3,"bbox":[791,374,58,1]}
-{"kind":"shape","id":"sh/m94r61cb","slide":3,"bbox":[806,354,28,28]}
-{"kind":"shape","id":"sh/7uxsf6dw","slide":3,"bbox":[808,356,20.4,24]}
-{"kind":"shape","id":"sh/8v698buh","slide":3,"bbox":[806,354,28,28]}
-{"kind":"shape","id":"sh/9wfahwv2","slide":3,"bbox":[798,391,48,15]}
-{"kind":"shape","id":"sh/y54r2hwf","slide":3,"bbox":[867,374,58,1]}
-{"kind":"shape","id":"sh/z6dsbmd0","slide":3,"bbox":[882,354,28,28]}
-{"kind":"shape","id":"sh/k7m94rel","slide":3,"bbox":[884,356,19.2,24]}
-{"kind":"shape","id":"sh/l8vadwv6","slide":3,"bbox":[882,354,28,28]}
-{"kind":"shape","id":"sh/i1obelcj","slide":3,"bbox":[874,391,48,15]}
-{"kind":"shape","id":"sh/j2hsnqd4","slide":3,"bbox":[943,374,58,1]}
-{"kind":"shape","id":"sh/fupgjepk","slide":3,"bbox":[958,354,28,28]}
-{"kind":"shape","id":"sh/utgfq98z","slide":3,"bbox":[960,356,8.4,24]}
-{"kind":"shape","id":"sh/hw7ylo7a","slide":3,"bbox":[958,354,28,28]}
-{"kind":"shape","id":"sh/gvyxsjqp","slide":3,"bbox":[950,391,48,15]}
-{"kind":"shape","id":"sh/3y9gnypg","slide":3,"bbox":[1019,374,58,1]}
-{"kind":"shape","id":"sh/2xgfutov","slide":3,"bbox":[1034,354,28,28]}
-{"kind":"shape","id":"sh/p0ryp87m","slide":3,"bbox":[1036,356,13.2,24]}
-{"kind":"shape","id":"sh/4zixw361","slide":3,"bbox":[1034,354,28,28]}
-{"kind":"shape","id":"sh/r29grypc","slide":3,"bbox":[1026,391,48,15]}
-{"kind":"shape","id":"sh/q10zyto7","slide":3,"bbox":[1095,374,58,1]}
-{"kind":"shape","id":"sh/8r2x83m5","slide":3,"bbox":[1110,354,28,28]}
-{"kind":"shape","id":"sh/9sbeh8nq","slide":3,"bbox":[1112,356,20.4,24]}
-{"kind":"shape","id":"sh/m5kf6d4z","slide":3,"bbox":[1110,354,28,28]}
-{"kind":"shape","id":"sh/nqtwfy5k","slide":3,"bbox":[1102,391,48,15]}
-{"kind":"textbox","id":"sh/03ix43m9","slide":3,"text":"Aware","textPreview":"Aware","textChars":5,"textLines":1,"bbox":[686,394,90,18]}
-{"kind":"shape","id":"sh/l4red8nu","slide":3,"bbox":[791,418,58,1]}
-{"kind":"shape","id":"sh/e10f2t43","slide":3,"bbox":[806,398,28,28]}
-{"kind":"shape","id":"sh/z29wby5o","slide":3,"bbox":[808,400,22.8,24]}
-{"kind":"shape","id":"sh/czix0jmx","slide":3,"bbox":[806,398,28,28]}
-{"kind":"shape","id":"sh/d0re9oni","slide":3,"bbox":[798,435,48,15]}
-{"kind":"shape","id":"sh/58ve9kri","slide":3,"bbox":[867,418,58,1]}
-{"kind":"shape","id":"sh/47md0fax","slide":3,"bbox":[882,398,28,28]}
-{"kind":"shape","id":"sh/36dw7a9c","slide":3,"bbox":[884,400,21.6,24]}
-{"kind":"shape","id":"sh/il4vy5sr","slide":3,"bbox":[882,398,28,28]}
-{"kind":"shape","id":"sh/dcfedkre","slide":3,"bbox":[874,435,48,15]}
-{"kind":"shape","id":"sh/sb6d4fat","slide":3,"bbox":[943,418,58,1]}
-{"kind":"shape","id":"sh/raxwba98","slide":3,"bbox":[958,398,28,28]}
-{"kind":"shape","id":"sh/q9ov25s3","slide":3,"bbox":[960,400,16.8,24]}
-{"kind":"shape","id":"sh/1gzeh4rq","slide":3,"bbox":[958,398,28,28]}
-{"kind":"shape","id":"sh/0f6d8za5","slide":3,"bbox":[950,435,48,15]}
-{"kind":"shape","id":"sh/y9gjmx4b","slide":3,"bbox":[1019,418,58,1]}
-{"kind":"shape","id":"sh/zapkf2lw","slide":3,"bbox":[1034,398,28,28]}
-{"kind":"shape","id":"sh/kby1o7mh","slide":3,"bbox":[1036,400,20.4,24]}
-{"kind":"shape","id":"sh/lcr2hc32","slide":3,"bbox":[1034,398,28,28]}
-{"kind":"shape","id":"sh/md0jqx47","slide":3,"bbox":[1026,435,48,15]}
-{"kind":"shape","id":"sh/7e9kj2ls","slide":3,"bbox":[1095,418,58,1]}
-{"kind":"shape","id":"sh/8fi1s7md","slide":3,"bbox":[1110,398,28,28]}
-{"kind":"shape","id":"sh/9gr2lc3y","slide":3,"bbox":[1112,400,21.6,24]}
-{"kind":"shape","id":"sh/u10juh4j","slide":3,"bbox":[1110,398,28,28]}
-{"kind":"shape","id":"sh/v29knml4","slide":3,"bbox":[1102,435,48,15]}
-{"kind":"textbox","id":"sh/k36psjut","slide":3,"text":"LLM","textPreview":"LLM","textChars":3,"textLines":1,"bbox":[686,438,90,18]}
-{"kind":"shape","id":"sh/54f6lobe","slide":3,"bbox":[791,462,58,1]}
-{"kind":"shape","id":"sh/i14nqtcn","slide":3,"bbox":[806,442,28,28]}
-{"kind":"shape","id":"sh/j2dojyt8","slide":3,"bbox":[808,444,10.8,24]}
-{"kind":"shape","id":"sh/s76pw3ap","slide":3,"bbox":[806,442,28,28]}
-{"kind":"shape","id":"sh/t8f6p8ba","slide":3,"bbox":[798,479,48,15]}
-{"kind":"shape","id":"sh/65o7utcj","slide":3,"bbox":[867,462,58,1]}
-{"kind":"shape","id":"sh/76xonyt4","slide":3,"bbox":[882,442,28,28]}
-{"kind":"shape","id":"sh/8b25kzul","slide":3,"bbox":[884,444,10.8,24]}
-{"kind":"shape","id":"sh/9cv6d4b6","slide":3,"bbox":[882,442,28,28]}
-{"kind":"shape","id":"sh/rq1sj2do","slide":3,"bbox":[874,479,48,15]}
-{"kind":"shape","id":"sh/qpsrqhc3","slide":3,"bbox":[943,462,58,1]}
-{"kind":"shape","id":"sh/dsjalcve","slide":3,"bbox":[958,442,28,28]}
-{"kind":"shape","id":"sh/cra9s7u9","slide":3,"bbox":[960,444,13.2,24]}
-{"kind":"shape","id":"sh/32h8f2dc","slide":3,"bbox":[958,442,28,28]}
-{"kind":"shape","id":"sh/218rmxwr","slide":3,"bbox":[950,479,48,15]}
-{"kind":"shape","id":"sh/pojqhcvi","slide":3,"bbox":[1019,462,58,1]}
-{"kind":"shape","id":"sh/43a9o7ex","slide":3,"bbox":[1034,442,28,28]}
-{"kind":"shape","id":"sh/fyh8bidg","slide":3,"bbox":[1036,444,21.6,24]}
-{"kind":"shape","id":"sh/ux8rixwv","slide":3,"bbox":[1034,442,28,28]}
-{"kind":"shape","id":"sh/itorudgn","slide":3,"bbox":[1026,479,48,15]}
-{"kind":"shape","id":"sh/juxs3ix8","slide":3,"bbox":[1095,462,58,1]}
-{"kind":"shape","id":"sh/kvq9wnyt","slide":3,"bbox":[1110,442,28,28]}
-{"kind":"shape","id":"sh/5wza5sfe","slide":3,"bbox":[1112,444,14.4,24]}
-{"kind":"shape","id":"sh/6x8byxgz","slide":3,"bbox":[1110,442,28,28]}
-{"kind":"shape","id":"sh/7yhs72xk","slide":3,"bbox":[1102,479,48,15]}
-{"kind":"textbox","id":"sh/szqt07yp","slide":3,"text":"Demo","textPreview":"Demo","textChars":4,"textLines":1,"bbox":[686,482,90,18]}
-{"kind":"shape","id":"sh/t0za9cfa","slide":3,"bbox":[791,506,58,1]}
-{"kind":"shape","id":"sh/u18b2xgv","slide":3,"bbox":[806,486,28,28]}
-{"kind":"shape","id":"sh/fmhsb2xg","slide":3,"bbox":[808,488,18,24]}
-{"kind":"shape","id":"sh/pg3u1wzi","slide":3,"bbox":[806,486,28,28]}
-{"kind":"shape","id":"sh/4vudsbix","slide":3,"bbox":[798,523,48,15]}
-{"kind":"shape","id":"sh/3u1cz6hs","slide":3,"bbox":[867,506,58,1]}
-{"kind":"shape","id":"sh/2tsvq107","slide":3,"bbox":[882,486,28,28]}
-{"kind":"shape","id":"sh/dk3e5gzu","slide":3,"bbox":[884,488,18,24]}
-{"kind":"shape","id":"sh/cjudwbi9","slide":3,"bbox":[882,486,28,28]}
-{"kind":"shape","id":"sh/rilc36ho","slide":3,"bbox":[874,523,48,15]}
-{"kind":"shape","id":"sh/qhcvu103","slide":3,"bbox":[943,506,58,1]}
-{"kind":"shape","id":"sh/lone90zq","slide":3,"bbox":[958,486,28,28]}
-{"kind":"shape","id":"sh/0ned0vi5","slide":3,"bbox":[960,488,22.8,24]}
-{"kind":"shape","id":"sh/wjyxsz2d","slide":3,"bbox":[958,486,28,28]}
-{"kind":"shape","id":"sh/xk7y1kjy","slide":3,"bbox":[950,523,48,15]}
-{"kind":"shape","id":"sh/ahgfqpkn","slide":3,"bbox":[1019,506,58,1]}
-{"kind":"shape","id":"sh/vipgzu1s","slide":3,"bbox":[1034,486,28,28]}
-{"kind":"shape","id":"sh/8fyxof2h","slide":3,"bbox":[1036,488,21.6,24]}
-{"kind":"shape","id":"sh/9g7yxkj2","slide":3,"bbox":[1034,486,28,28]}
-{"kind":"shape","id":"sh/mdwfm5kb","slide":3,"bbox":[1026,523,48,15]}
-{"kind":"shape","id":"sh/nepgva1w","slide":3,"bbox":[1095,506,58,1]}
-{"kind":"shape","id":"sh/sbih0j2l","slide":3,"bbox":[1110,486,28,28]}
-{"kind":"shape","id":"sh/tcry94j6","slide":3,"bbox":[1112,488,19.2,24]}
-{"kind":"shape","id":"sh/3ixsf2pk","slide":3,"bbox":[1110,486,28,28]}
-{"kind":"shape","id":"sh/2h4rmx8z","slide":3,"bbox":[1102,523,48,15]}
-{"kind":"textbox","id":"sh/pkfahc7q","slide":3,"text":"This comparison frames where an origin-aware layer adds value over raw string similarity.","textPreview":"This comparison frames where an origin-aware layer adds value over raw string similarity.","textChars":89,"textLines":1,"bbox":[232,610,820,22]}
-{"kind":"notes","id":"nt/vxbn8h","slide":3,"text":"[Sources]\n- README.md: project goal and convention-aware matcher summary.\n- docs/week6_evaluation_report.md: baseline vs convention-aware evaluation."}
-{"kind":"slide","id":"sl/w44f58","slide":4,"title":"BACKGROUND","textShapes":23}
-{"kind":"shape","id":"sh/qx8b6lc3","slide":4,"bbox":[86,62,320,8]}
-{"kind":"shape","id":"sh/dkju1gvu","slide":4,"bbox":[416,62,380,8]}
-{"kind":"shape","id":"sh/czat8vu9","slide":4,"bbox":[806,62,388,8]}
-{"kind":"shape","id":"sh/3uhcv6ds","slide":4,"bbox":[86,76,1108,54]}
-{"kind":"textbox","id":"sh/2t8b21c7","slide":4,"text":"BACKGROUND","textPreview":"BACKGROUND","textChars":10,"textLines":1,"bbox":[110,90,1020,30]}
-{"kind":"textbox","id":"sh/pwzuxgvi","slide":4,"text":"4","textPreview":"4","textChars":1,"textLines":1,"bbox":[1172,652,24,18]}
-{"kind":"textbox","id":"sh/ovqt4bux","slide":4,"text":"BLUF:  The baseline matcher only asks whether two strings look or sound similar.","textPreview":"BLUF:  The baseline matcher only asks whether two strings look or sound similar.","textChars":80,"textLines":1,"bbox":[110,166,1040,28]}
-{"kind":"shape","id":"sh/fqxsr6dg","slide":4,"bbox":[154,270,160,70]}
-{"kind":"textbox","id":"sh/epoby1cv","slide":4,"text":"1","textPreview":"1","textChars":1,"textLines":1,"bbox":[166,285,30,26]}
-{"kind":"textbox","id":"sh/0r69wryd","slide":4,"text":"Normalize","textPreview":"Normalize","textChars":9,"textLines":1,"bbox":[196,287,106,24]}
-{"kind":"shape","id":"sh/1sfq5wfy","slide":4,"bbox":[324,304,55,3]}
-{"kind":"shape","id":"sh/e54ruhgn","slide":4,"bbox":[389,270,160,70]}
-{"kind":"textbox","id":"sh/z6d83mxs","slide":4,"text":"2","textPreview":"2","textChars":1,"textLines":1,"bbox":[401,285,30,26]}
-{"kind":"textbox","id":"sh/c3m9s7yh","slide":4,"text":"Compare","textPreview":"Compare","textChars":7,"textLines":1,"bbox":[431,287,106,24]}
-{"kind":"shape","id":"sh/d4vq1cf2","slide":4,"bbox":[559,304,55,3]}
-{"kind":"shape","id":"sh/q14rqhgb","slide":4,"bbox":[624,270,160,70]}
-{"kind":"textbox","id":"sh/r2d8z2xw","slide":4,"text":"3","textPreview":"3","textChars":1,"textLines":1,"bbox":[636,285,30,26]}
-{"kind":"textbox","id":"sh/wzq94byl","slide":4,"text":"Threshold","textPreview":"Threshold","textChars":9,"textLines":1,"bbox":[666,287,106,24]}
-{"kind":"shape","id":"sh/x0zadgf6","slide":4,"bbox":[794,304,55,3]}
-{"kind":"shape","id":"sh/l4bi1c3y","slide":4,"bbox":[859,270,160,70]}
-{"kind":"textbox","id":"sh/k32h87md","slide":4,"text":"4","textPreview":"4","textChars":1,"textLines":1,"bbox":[871,285,30,26]}
-{"kind":"textbox","id":"sh/j2t0z2l8","slide":4,"text":"Decide","textPreview":"Decide","textChars":6,"textLines":1,"bbox":[901,287,106,24]}
-{"kind":"shape","id":"sh/y1kz6x4n","slide":4,"bbox":[120,428,11,11]}
-{"kind":"textbox","id":"sh/x0rixc32","slide":4,"text":"Baseline signals used","textPreview":"Baseline signals used","textChars":21,"textLines":1,"bbox":[150,420,470,34]}
-{"kind":"textbox","id":"sh/wfih47mh","slide":4,"text":"o","textPreview":"o","textChars":1,"textLines":1,"bbox":[154,463,18,20]}
-{"kind":"textbox","id":"sh/be90v2lw","slide":4,"text":"Spelling similarity","textPreview":"Spelling similarity","textChars":19,"textLines":1,"bbox":[184,462,436,32]}
-{"kind":"textbox","id":"sh/ad0z2x4b","slide":4,"text":"o","textPreview":"o","textChars":1,"textLines":1,"bbox":[154,501,18,20]}
-{"kind":"textbox","id":"sh/9crits3q","slide":4,"text":"Token overlap and token order","textPreview":"Token overlap and token order","textChars":29,"textLines":1,"bbox":[184,500,436,32]}
-{"kind":"textbox","id":"sh/obih0nml","slide":4,"text":"o","textPreview":"o","textChars":1,"textLines":1,"bbox":[154,539,18,20]}
-{"kind":"textbox","id":"sh/ehgfatk3","slide":4,"text":"Jaro-Winkler and phonetic similarity","textPreview":"Jaro-Winkler and phonetic similarity","textChars":36,"textLines":1,"bbox":[184,538,436,32]}
-{"kind":"shape","id":"sh/zipw3y1o","slide":4,"bbox":[680,428,11,11]}
-{"kind":"textbox","id":"sh/0jyxc329","slide":4,"text":"Main limitation","textPreview":"Main limitation","textChars":15,"textLines":1,"bbox":[710,420,470,34]}
-{"kind":"textbox","id":"sh/1k7e58ju","slide":4,"text":"o","textPreview":"o","textChars":1,"textLines":1,"bbox":[714,463,18,20]}
-{"kind":"textbox","id":"sh/qdwf69k7","slide":4,"text":"It does not know whether al, ibn, bint, van, der, or an initial is structural","textPreview":"It does not know whether al, ibn, bint, van, der, or an initial is structural","textChars":77,"textLines":1,"bbox":[744,462,436,32]}
-{"kind":"textbox","id":"sh/re5wze1s","slide":4,"text":"o","textPreview":"o","textChars":1,"textLines":1,"bbox":[714,501,18,20]}
-{"kind":"textbox","id":"sh/cfex8j2d","slide":4,"text":"One global threshold can be too simple for names with different conventions","textPreview":"One global threshold can be too simple for names with different conventions","textChars":75,"textLines":1,"bbox":[744,500,436,32]}
-{"kind":"notes","id":"nt/w44f58","slide":4,"text":"[Sources]\n- src/name_origin/baseline_matcher.py: origin-blind baseline scorer.\n- README.md: Week 2 baseline matcher details."}
-{"kind":"slide","id":"sl/mdejzz","slide":5,"title":"BACKGROUND CONTINUED","textShapes":16}
-{"kind":"shape","id":"sh/orytkny1","slide":5,"bbox":[86,62,320,8]}
-{"kind":"shape","id":"sh/3qpcrixg","slide":5,"bbox":[416,62,380,8]}
-{"kind":"shape","id":"sh/25gbidgv","slide":5,"bbox":[806,62,388,8]}
-{"kind":"shape","id":"sh/dwruxsfi","slide":5,"bbox":[86,76,1108,54]}
-{"kind":"textbox","id":"sh/cvitonyx","slide":5,"text":"BACKGROUND CONTINUED","textPreview":"BACKGROUND CONTINUED","textChars":20,"textLines":1,"bbox":[110,90,1020,30]}
-{"kind":"textbox","id":"sh/bupcvixc","slide":5,"text":"5","textPreview":"5","textChars":1,"textLines":1,"bbox":[1172,652,24,18]}
-{"kind":"textbox","id":"sh/qtgbmdg7","slide":5,"text":"BLUF:  The convention-aware layer identifies name roles before adjusting the score.","textPreview":"BLUF:  The convention-aware layer identifies name roles before adjusting the score.","textChars":83,"textLines":1,"bbox":[110,166,1040,28]}
-{"kind":"shape","id":"sh/t0naloze","slide":5,"bbox":[124,242,274,74]}
-{"kind":"textbox","id":"sh/szetc3yt","slide":5,"text":"Initials","textPreview":"Initials","textChars":8,"textLines":1,"bbox":[142,254,240,22]}
-{"kind":"textbox","id":"sh/6lcb2tcr","slide":5,"text":"C. V. Raman","textPreview":"C. V. Raman","textChars":11,"textLines":1,"bbox":[142,284,240,18]}
-{"kind":"shape","id":"sh/rmlsvydc","slide":5,"bbox":[484,242,274,74]}
-{"kind":"textbox","id":"sh/snut43ux","slide":5,"text":"Particles","textPreview":"Particles","textChars":9,"textLines":1,"bbox":[502,254,240,22]}
-{"kind":"textbox","id":"sh/to3ax8v2","slide":5,"text":"al, van, der","textPreview":"al, van, der","textChars":12,"textLines":1,"bbox":[502,284,240,18]}
-{"kind":"shape","id":"sh/e9cb6dcn","slide":5,"bbox":[844,242,274,74]}
-{"kind":"textbox","id":"sh/falszid8","slide":5,"text":"Patronymics","textPreview":"Patronymics","textChars":11,"textLines":1,"bbox":[862,254,240,22]}
-{"kind":"textbox","id":"sh/gbut8nut","slide":5,"text":"bin, ibn, bint","textPreview":"bin, ibn, bint","textChars":14,"textLines":1,"bbox":[862,284,240,18]}
-{"kind":"shape","id":"sh/1c3a18ve","slide":5,"bbox":[124,362,274,74]}
-{"kind":"textbox","id":"sh/2dwbadcz","slide":5,"text":"Name order","textPreview":"Name order","textChars":10,"textLines":1,"bbox":[142,374,240,22]}
-{"kind":"textbox","id":"sh/3e5s3idk","slide":5,"text":"family-name first","textPreview":"family-name first","textChars":17,"textLines":1,"bbox":[142,404,240,18]}
-{"kind":"shape","id":"sh/zi5sri9c","slide":5,"bbox":[484,362,274,74]}
-{"kind":"textbox","id":"sh/yhwryxsr","slide":5,"text":"Nicknames","textPreview":"Nicknames","textChars":9,"textLines":1,"bbox":[502,374,240,22]}
-{"kind":"textbox","id":"sh/lk7atsri","slide":5,"text":"Robert / Bob","textPreview":"Robert / Bob","textChars":12,"textLines":1,"bbox":[502,404,240,18]}
-{"kind":"shape","id":"sh/0je90nax","slide":5,"bbox":[844,362,274,74]}
-{"kind":"textbox","id":"sh/be5snitg","slide":5,"text":"Transliteration","textPreview":"Transliteration","textChars":15,"textLines":1,"bbox":[862,374,240,22]}
-{"kind":"textbox","id":"sh/qdwrudsv","slide":5,"text":"cross-script aliases","textPreview":"cross-script aliases","textChars":20,"textLines":1,"bbox":[862,404,240,18]}
-{"kind":"textbox","id":"sh/dgnapsbm","slide":5,"text":"Key change: compare name roles, not just raw words.","textPreview":"Key change: compare name roles, not just raw words.","textChars":51,"textLines":1,"bbox":[244,548,790,28]}
-{"kind":"notes","id":"nt/mdejzz","slide":5,"text":"[Sources]\n- docs/naming_convention_taxonomy.md: naming-convention families.\n- src/name_origin/convention_detector.py: structural pattern detection.\n- src/name_origin/convention_aware_matcher.py: matching rules."}
-{"kind":"slide","id":"sl/0rzgar","slide":6,"title":"DATA","textShapes":40}
-{"kind":"shape","id":"sh/8nihoz29","slide":6,"bbox":[86,62,320,8]}
-{"kind":"shape","id":"sh/7m9gfu1o","slide":6,"bbox":[416,62,380,8]}
-{"kind":"shape","id":"sh/ml0zmpk3","slide":6,"bbox":[806,62,388,8]}
-{"kind":"shape","id":"sh/hsbil4jq","slide":6,"bbox":[86,76,1108,54]}
-{"kind":"textbox","id":"sh/wr2hsz25","slide":6,"text":"DATA","textPreview":"DATA","textChars":4,"textLines":1,"bbox":[110,90,1020,30]}
-{"kind":"textbox","id":"sh/vqt0ju1k","slide":6,"text":"6","textPreview":"6","textChars":1,"textLines":1,"bbox":[1172,652,24,18]}
-{"kind":"shape","id":"sh/upkzq9kf","slide":6,"bbox":[110,184,11,11]}
-{"kind":"textbox","id":"sh/xw7y9kjm","slide":6,"text":"Data used","textPreview":"Data used","textChars":9,"textLines":1,"bbox":[140,176,530,34]}
-{"kind":"textbox","id":"sh/cvyhgf21","slide":6,"text":"o","textPreview":"o","textChars":1,"textLines":1,"bbox":[144,219,18,20]}
-{"kind":"textbox","id":"sh/y587i9c3","slide":6,"text":"12,000 scaled synthetic benchmark pairs","textPreview":"12,000 scaled synthetic benchmark pairs","textChars":39,"textLines":1,"bbox":[174,218,496,32]}
-{"kind":"textbox","id":"sh/z6horeto","slide":6,"text":"o","textPreview":"o","textChars":1,"textLines":1,"bbox":[144,257,18,20]}
-{"kind":"textbox","id":"sh/07qpkju9","slide":6,"text":"1,200 holdout pairs for validation","textPreview":"1,200 holdout pairs for validation","textChars":34,"textLines":1,"bbox":[174,256,496,32]}
-{"kind":"textbox","id":"sh/l8j6tobu","slide":6,"text":"o","textPreview":"o","textChars":1,"textLines":1,"bbox":[144,295,18,20]}
-{"kind":"textbox","id":"sh/m9s7mtcf","slide":6,"text":"52 real-name Wikidata / cross-script slice","textPreview":"52 real-name Wikidata / cross-script slice","textChars":42,"textLines":1,"bbox":[174,294,496,32]}
-{"kind":"textbox","id":"sh/na1ovytk","slide":6,"text":"o","textPreview":"o","textChars":1,"textLines":1,"bbox":[144,333,18,20]}
-{"kind":"textbox","id":"sh/8vapo3a5","slide":6,"text":"Public nickname and frequency-prior sources","textPreview":"Public nickname and frequency-prior sources","textChars":43,"textLines":1,"bbox":[174,332,496,32]}
-{"kind":"shape","id":"sh/9wj6xobq","slide":6,"bbox":[110,400,11,11]}
-{"kind":"textbox","id":"sh/axs7qtsb","slide":6,"text":"Why these sources","textPreview":"Why these sources","textChars":17,"textLines":1,"bbox":[140,392,530,34]}
-{"kind":"textbox","id":"sh/vy1ozytw","slide":6,"text":"o","textPreview":"o","textChars":1,"textLines":1,"bbox":[144,435,18,20]}
-{"kind":"textbox","id":"sh/72lony94","slide":6,"text":"Synthetic pairs isolate specific name-convention edge cases","textPreview":"Synthetic pairs isolate specific name-convention edge cases","textChars":59,"textLines":1,"bbox":[174,434,496,32]}
-{"kind":"textbox","id":"sh/61cned8j","slide":6,"text":"o","textPreview":"o","textChars":1,"textLines":1,"bbox":[144,473,18,20]}
-{"kind":"textbox","id":"sh/t436p8ru","slide":6,"text":"Public and real-name slices keep examples reviewable","textPreview":"Public and real-name slices keep examples reviewable","textChars":52,"textLines":1,"bbox":[174,472,496,32]}
-{"kind":"textbox","id":"sh/s3u5g3q9","slide":6,"text":"o","textPreview":"o","textChars":1,"textLines":1,"bbox":[144,511,18,20]}
-{"kind":"textbox","id":"sh/jy14jy9s","slide":6,"text":"Holdout data checks that rules generalize beyond hand-picked demos","textPreview":"Holdout data checks that rules generalize beyond hand-picked demos","textChars":66,"textLines":1,"bbox":[174,510,496,32]}
-{"kind":"shape","id":"sh/ixsnat87","slide":6,"bbox":[770,194,310,70]}
-{"kind":"textbox","id":"sh/5036l8ry","slide":6,"text":"Rows Evaluated","textPreview":"Rows Evaluated","textChars":14,"textLines":1,"bbox":[800,212,250,18]}
-{"kind":"textbox","id":"sh/kza5c3qd","slide":6,"text":"12,000","textPreview":"12,000","textChars":6,"textLines":1,"bbox":[800,236,250,26]}
-{"kind":"shape","id":"sh/va14fe9w","slide":6,"bbox":[650,304,192,42]}
-{"kind":"textbox","id":"sh/a9sn698b","slide":6,"text":"Metric","textPreview":"Metric","textChars":6,"textLines":1,"bbox":[658,316,176,18]}
-{"kind":"shape","id":"sh/036t0v2x","slide":6,"bbox":[842,304,132,42]}
-{"kind":"textbox","id":"sh/14fut03i","slide":6,"text":"Baseline","textPreview":"Baseline","textChars":8,"textLines":1,"bbox":[850,316,116,18]}
-{"kind":"shape","id":"sh/e14bylkr","slide":6,"bbox":[974,304,132,42]}
-{"kind":"textbox","id":"sh/z2dcrqlc","slide":6,"text":"Aware","textPreview":"Aware","textChars":5,"textLines":1,"bbox":[982,316,116,18]}
-{"kind":"shape","id":"sh/o76t4v2t","slide":6,"bbox":[1106,304,132,42]}
-{"kind":"textbox","id":"sh/9sfux03e","slide":6,"text":"Lift","textPreview":"Lift","textChars":4,"textLines":1,"bbox":[1114,316,116,18]}
-{"kind":"shape","id":"sh/m5ob25k3","slide":6,"bbox":[650,346,192,52]}
-{"kind":"textbox","id":"sh/n6xcvql8","slide":6,"text":"F1 score","textPreview":"F1 score","textChars":8,"textLines":1,"bbox":[658,362,176,18]}
-{"kind":"shape","id":"sh/4b2tsb2p","slide":6,"bbox":[842,346,132,52]}
-{"kind":"textbox","id":"sh/pwvalg3a","slide":6,"text":"63%","textPreview":"63%","textChars":3,"textLines":1,"bbox":[850,362,116,18]}
-{"kind":"shape","id":"sh/h47uh07q","slide":6,"bbox":[974,346,132,52]}
-{"kind":"textbox","id":"sh/w3yt8v65","slide":6,"text":"81%","textPreview":"81%","textChars":3,"textLines":1,"bbox":[982,362,116,18]}
-{"kind":"shape","id":"sh/v2pcfqpk","slide":6,"bbox":[1106,346,132,52]}
-{"kind":"textbox","id":"sh/u1gb65oz","slide":6,"text":"+18 pts","textPreview":"+18 pts","textChars":7,"textLines":1,"bbox":[1114,362,116,18]}
-{"kind":"shape","id":"sh/907ud07u","slide":6,"bbox":[650,398,192,52]}
-{"kind":"textbox","id":"sh/8zyt4v69","slide":6,"text":"Accuracy","textPreview":"Accuracy","textChars":8,"textLines":1,"bbox":[658,414,176,18]}
-{"kind":"shape","id":"sh/7epcbqpo","slide":6,"bbox":[842,398,132,52]}
-{"kind":"textbox","id":"sh/mdgb2lo3","slide":6,"text":"51%","textPreview":"51%","textChars":3,"textLines":1,"bbox":[850,414,116,18]}
-{"kind":"shape","id":"sh/lcnu9g7i","slide":6,"bbox":[974,398,132,52]}
-{"kind":"textbox","id":"sh/kbet0b6x","slide":6,"text":"77%","textPreview":"77%","textChars":3,"textLines":1,"bbox":[982,414,116,18]}
-{"kind":"shape","id":"sh/ahcrah4v","slide":6,"bbox":[1106,398,132,52]}
-{"kind":"textbox","id":"sh/bilsjm5g","slide":6,"text":"+25 pts","textPreview":"+25 pts","textChars":7,"textLines":1,"bbox":[1114,414,116,18]}
-{"kind":"shape","id":"sh/cju9crm1","slide":6,"bbox":[650,450,192,52]}
-{"kind":"textbox","id":"sh/xk3alwnm","slide":6,"text":"Baseline misses recovered","textPreview":"Baseline misses recovered","textChars":25,"textLines":1,"bbox":[658,466,176,18]}
-{"kind":"shape","id":"sh/2dsr6h4z","slide":6,"bbox":[842,450,132,52]}
-{"kind":"textbox","id":"sh/nel8f254","slide":6,"text":"-","textPreview":"-","textChars":1,"textLines":1,"bbox":[850,466,116,18]}
-{"kind":"shape","id":"sh/ofu987mp","slide":6,"bbox":[974,450,132,52]}
-{"kind":"textbox","id":"sh/pg3qhcna","slide":6,"text":"900","textPreview":"900","textChars":3,"textLines":1,"bbox":[982,466,116,18]}
-{"kind":"shape","id":"sh/epsr2x4n","slide":6,"bbox":[1106,450,132,52]}
-{"kind":"textbox","id":"sh/fa18b258","slide":6,"text":"recovered","textPreview":"recovered","textChars":9,"textLines":1,"bbox":[1114,466,116,18]}
-{"kind":"shape","id":"sh/jixwnuho","slide":6,"bbox":[650,502,192,52]}
-{"kind":"textbox","id":"sh/ih4fu9g3","slide":6,"text":"False matches caught","textPreview":"False matches caught","textChars":20,"textLines":1,"bbox":[658,518,176,18]}
-{"kind":"shape","id":"sh/54fyp4zu","slide":6,"bbox":[842,502,132,52]}
-{"kind":"textbox","id":"sh/kj6xwzy9","slide":6,"text":"-","textPreview":"-","textChars":1,"textLines":1,"bbox":[850,518,116,18]}
-{"kind":"shape","id":"sh/76xgreh0","slide":6,"bbox":[974,502,132,52]}
-{"kind":"textbox","id":"sh/65ofy9gf","slide":6,"text":"2,150","textPreview":"2,150","textChars":5,"textLines":1,"bbox":[982,518,116,18]}
-{"kind":"shape","id":"sh/t8fytozq","slide":6,"bbox":[1106,502,132,52]}
-{"kind":"textbox","id":"sh/s76x0jyl","slide":6,"text":"corrected","textPreview":"corrected","textChars":9,"textLines":1,"bbox":[1114,518,116,18]}
-{"kind":"notes","id":"nt/0rzgar","slide":6,"text":"[Sources]\n- README.md: Week 6 benchmark, holdout dataset, Wikidata/cross-script slice, and public data plan.\n- docs/week6_evaluation_report.md: 12,000-row benchmark and 52-row real/Wikidata slice.\n- docs/public_data_source_plan.md: public nickname and frequency-prior data."}
-{"kind":"slide","id":"sl/2wk403","slide":7,"title":"DEMO TRANSITION","textShapes":13}
-{"kind":"shape","id":"sh/p4nq1cvu","slide":7,"bbox":[86,62,320,8]}
-{"kind":"shape","id":"sh/21w76xw3","slide":7,"bbox":[416,62,380,8]}
-{"kind":"shape","id":"sh/n25oz2xo","slide":7,"bbox":[806,62,388,8]}
-{"kind":"shape","id":"sh/c7epcrel","slide":7,"bbox":[86,76,1108,54]}
-{"kind":"textbox","id":"sh/xs7q5cvq","slide":7,"text":"DEMO TRANSITION","textPreview":"DEMO TRANSITION","textChars":15,"textLines":1,"bbox":[110,90,1020,30]}
-{"kind":"textbox","id":"sh/a5w7ahwf","slide":7,"text":"7","textPreview":"7","textChars":1,"textLines":1,"bbox":[1172,652,24,18]}
-{"kind":"textbox","id":"sh/b6583md0","slide":7,"text":"RESULTS/DEMO","textPreview":"RESULTS/DEMO","textChars":12,"textLines":1,"bbox":[110,190,1000,54]}
-{"kind":"textbox","id":"sh/sbup0ne1","slide":7,"text":"Now I will switch to the Name Origin Intelligence web demo.","textPreview":"Now I will switch to the Name Origin Intelligence web demo.","textChars":59,"textLines":1,"bbox":[112,270,940,32]}
-{"kind":"shape","id":"sh/dw36tsfm","slide":7,"bbox":[128,386,160,70]}
-{"kind":"textbox","id":"sh/hw7apgby","slide":7,"text":"1","textPreview":"1","textChars":1,"textLines":1,"bbox":[140,401,30,26]}
-{"kind":"textbox","id":"sh/gvytwvad","slide":7,"text":"Pick names","textPreview":"Pick names","textChars":10,"textLines":1,"bbox":[170,403,106,24]}
-{"kind":"shape","id":"sh/vupsnqts","slide":7,"bbox":[298,420,70,3]}
-{"kind":"shape","id":"sh/utgbuls7","slide":7,"bbox":[378,386,160,70]}
-{"kind":"textbox","id":"sh/50rat0bu","slide":7,"text":"2","textPreview":"2","textChars":1,"textLines":1,"bbox":[390,401,30,26]}
-{"kind":"textbox","id":"sh/4zit0va9","slide":7,"text":"Run both models","textPreview":"Run both models","textChars":15,"textLines":1,"bbox":[420,403,106,24]}
-{"kind":"shape","id":"sh/3y9srqt4","slide":7,"bbox":[548,420,70,3]}
-{"kind":"shape","id":"sh/ix0bylsj","slide":7,"bbox":[628,386,160,70]}
-{"kind":"textbox","id":"sh/dorax0b6","slide":7,"text":"3","textPreview":"3","textChars":1,"textLines":1,"bbox":[640,401,30,26]}
-{"kind":"textbox","id":"sh/snit4fal","slide":7,"text":"Review explanation","textPreview":"Review explanation","textChars":18,"textLines":1,"bbox":[670,403,106,24]}
-{"kind":"shape","id":"sh/c7qd0jih","slide":7,"bbox":[798,420,70,3]}
-{"kind":"shape","id":"sh/xszu9oz2","slide":7,"bbox":[878,386,160,70]}
-{"kind":"textbox","id":"sh/a58vy90r","slide":7,"text":"4","textPreview":"4","textChars":1,"textLines":1,"bbox":[890,401,30,26]}
-{"kind":"textbox","id":"sh/b6hc7ehc","slide":7,"text":"Show evidence","textPreview":"Show evidence","textChars":13,"textLines":1,"bbox":[920,403,106,24]}
-{"kind":"textbox","id":"sh/kvad4jit","slide":7,"text":"The demo shows the exact point where name-structure awareness changes the decision.","textPreview":"The demo shows the exact point where name-structure awareness changes the decision.","textChars":83,"textLines":1,"bbox":[186,560,900,24]}
-{"kind":"notes","id":"nt/2wk403","slide":7,"text":"[Sources]\n- app.py: live demo route and matcher views."}
-{"kind":"slide","id":"sl/zflt8e","slide":8,"title":"WHY IT MATTERS TO CBP","textShapes":17}
-{"kind":"shape","id":"sh/nydwfqpg","slide":8,"bbox":[86,62,320,8]}
-{"kind":"shape","id":"sh/8zmx8vq1","slide":8,"bbox":[416,62,380,8]}
-{"kind":"shape","id":"sh/90veh07m","slide":8,"bbox":[806,62,388,8]}
-{"kind":"shape","id":"sh/a14fa5o7","slide":8,"bbox":[86,76,1108,54]}
-{"kind":"textbox","id":"sh/v2dwjaps","slide":8,"text":"WHY IT MATTERS TO CBP","textPreview":"WHY IT MATTERS TO CBP","textChars":21,"textLines":1,"bbox":[110,90,1020,30]}
-{"kind":"textbox","id":"sh/w3mxcf6d","slide":8,"text":"8","textPreview":"8","textChars":1,"textLines":1,"bbox":[1172,652,24,18]}
-{"kind":"textbox","id":"sh/x4fyl07i","slide":8,"text":"BLUF:  Better name matching can reduce missed links and reduce false analyst leads.","textPreview":"BLUF:  Better name matching can reduce missed links and reduce false analyst leads.","textChars":83,"textLines":1,"bbox":[110,166,1040,28]}
-{"kind":"shape","id":"sh/i5ofe5o3","slide":8,"bbox":[130,244,250,92]}
-{"kind":"textbox","id":"sh/j6xgnapo","slide":8,"text":"F1 score","textPreview":"F1 score","textChars":8,"textLines":1,"bbox":[142,254,226,20]}
-{"kind":"textbox","id":"sh/3at8vyhs","slide":8,"text":"63% -> 81%","textPreview":"63% -> 81%","textChars":10,"textLines":1,"bbox":[142,280,226,28]}
-{"kind":"shape","id":"sh/i9072tg7","slide":8,"bbox":[416,244,250,92]}
-{"kind":"textbox","id":"sh/5wbqx8zy","slide":8,"text":"Accuracy","textPreview":"Accuracy","textChars":8,"textLines":1,"bbox":[428,254,226,20]}
-{"kind":"textbox","id":"sh/4v2p43yd","slide":8,"text":"51% -> 77%","textPreview":"51% -> 77%","textChars":10,"textLines":1,"bbox":[428,280,226,28]}
-{"kind":"shape","id":"sh/v69oryhw","slide":8,"bbox":[702,244,250,92]}
-{"kind":"textbox","id":"sh/u507ytgb","slide":8,"text":"Errors reduced","textPreview":"Errors reduced","textChars":14,"textLines":1,"bbox":[714,254,226,20]}
-{"kind":"textbox","id":"sh/h8r6t8zm","slide":8,"text":"3,050","textPreview":"3,050","textChars":5,"textLines":1,"bbox":[714,280,226,28]}
-{"kind":"shape","id":"sh/g7ip03yh","slide":8,"bbox":[130,412,11,11]}
-{"kind":"textbox","id":"sh/f2d83ih0","slide":8,"text":"Operational value","textPreview":"Operational value","textChars":17,"textLines":1,"bbox":[160,404,910,34]}
-{"kind":"textbox","id":"sh/e1k7adgf","slide":8,"text":"o","textPreview":"o","textChars":1,"textLines":1,"bbox":[164,447,18,20]}
-{"kind":"textbox","id":"sh/axob2h0n","slide":8,"text":"Fewer missed links in screening and investigative workflows","textPreview":"Fewer missed links in screening and investigative workflows","textChars":59,"textLines":1,"bbox":[194,446,876,32]}
-{"kind":"textbox","id":"sh/byxsbm18","slide":8,"text":"o","textPreview":"o","textChars":1,"textLines":1,"bbox":[164,485,18,20]}
-{"kind":"textbox","id":"sh/cz6t4rit","slide":8,"text":"Fewer false matches for analysts to chase","textPreview":"Fewer false matches for analysts to chase","textChars":41,"textLines":1,"bbox":[194,484,876,32]}
-{"kind":"textbox","id":"sh/xkfadwje","slide":8,"text":"o","textPreview":"o","textChars":1,"textLines":1,"bbox":[164,523,18,20]}
-{"kind":"textbox","id":"sh/yl8b610z","slide":8,"text":"Clear explanation trail for customer review","textPreview":"Clear explanation trail for customer review","textChars":43,"textLines":1,"bbox":[194,522,876,32]}
-{"kind":"textbox","id":"sh/zmhsf61k","slide":8,"text":"Every match counts when entity resolution supports national security and counter-narcotics work.","textPreview":"Every match counts when entity resolution supports national security and counter-narcotics work.","textChars":96,"textLines":1,"bbox":[168,596,910,24]}
-{"kind":"notes","id":"nt/zflt8e","slide":8,"text":"[Sources]\n- docs/week6_evaluation_report.md: F1 and accuracy lift.\n- U.S. Customs and Border Protection, About CBP: https://www.cbp.gov/about\n- U.S. Customs and Border Protection, Frontline Against Fentanyl: https://www.cbp.gov/border-security/international-initiatives/frontline-against-fentanyl\n- U.S. Customs and Border Protection, Drug Seizure Statistics: https://www.cbp.gov/newsroom/stats/drug-seizure-statistics"}
-{"kind":"slide","id":"sl/7wjqfo","slide":9,"title":"QUESTIONS","textShapes":7}
-{"kind":"shape","id":"sh/eho36lwj","slide":9,"bbox":[86,62,320,8]}
-{"kind":"shape","id":"sh/14zm10fa","slide":9,"bbox":[416,62,380,8]}
-{"kind":"shape","id":"sh/0jql8vep","slide":9,"bbox":[806,62,388,8]}
-{"kind":"shape","id":"sh/rexkb6x8","slide":9,"bbox":[86,76,1108,54]}
-{"kind":"textbox","id":"sh/qdo32lgn","slide":9,"text":"QUESTIONS","textPreview":"QUESTIONS","textChars":9,"textLines":1,"bbox":[110,90,1020,30]}
-{"kind":"textbox","id":"sh/dgf2xgfy","slide":9,"text":"9","textPreview":"9","textChars":1,"textLines":1,"bbox":[1172,652,24,18]}
-{"kind":"textbox","id":"sh/jadk76xw","slide":9,"text":"THANK YOU","textPreview":"THANK YOU","textChars":9,"textLines":1,"bbox":[106,300,780,70]}
-{"kind":"textbox","id":"sh/i943y1gb","slide":9,"text":"Questions?","textPreview":"Questions?","textChars":10,"textLines":1,"bbox":[110,390,780,44]}
-{"kind":"shape","id":"sh/43uxgv2d","slide":9,"bbox":[110,468,640,4]}
-{"kind":"textbox","id":"sh/543yp0jy","slide":9,"text":"Name Origin Intelligence\nVarun Gullanki","textPreview":"Name Origin Intelligence | Varun Gullanki","textChars":39,"textLines":2,"bbox":[112,504,520,58]}
-{"kind":"shape","id":"sh/i1sfelk7","slide":9,"bbox":[800,282,300,150]}
-{"kind":"textbox","id":"sh/321gnqls","slide":9,"text":"Final takeaway","textPreview":"Final takeaway","textChars":14,"textLines":1,"bbox":[832,310,236,20]}
-{"kind":"textbox","id":"sh/gfaxcv21","slide":9,"text":"More accurate matching\nwith clearer\nexplanations.","textPreview":"More accurate matching | with clearer | explanations.","textChars":49,"textLines":3,"bbox":[832,348,236,60]}
-{"kind":"image","id":"im/10jypg3i","slide":9,"name":"","alt":"Name-Origin ER logo","bbox":[104,184,74,74]}
-{"kind":"notes","id":"nt/7wjqfo","slide":9,"text":"[Sources]\n- No external claims on this slide."}
+{"kind":"deck","id":"pr/mj07k9","name":"Deck"}
+{"kind":"layout","layoutId":"6cb7ac2a-fd30-447b-831b-aaecc8705cfc","name":"Master","type":"master"}
+{"kind":"layout","layoutId":"653e4628-5013-4278-858e-a9f0c05cddde","name":"Title Slide","type":"title"}
+{"kind":"slide","id":"sl/mh6017","slide":1,"title":"Name Origin","textShapes":6}
+{"kind":"shape","id":"sh/ful4n25c","slide":1,"bbox":[0,0,1280,14]}
+{"kind":"textbox","id":"sh/1wnmpcni","slide":1,"text":"Name Origin\nIntelligence","textPreview":"Name Origin | Intelligence","textChars":24,"textLines":2,"bbox":[78,192,750,136]}
+{"kind":"textbox","id":"sh/6pc3axov","slide":1,"text":"Explainable entity resolution for personal names","textPreview":"Explainable entity resolution for personal names","textChars":48,"textLines":1,"bbox":[82,348,760,34]}
+{"kind":"shape","id":"sh/rqlkji5g","slide":1,"bbox":[82,410,460,4]}
+{"kind":"textbox","id":"sh/srulcn61","slide":1,"text":"Varun Gullanki","textPreview":"Varun Gullanki","textChars":14,"textLines":1,"bbox":[82,464,430,32]}
+{"kind":"textbox","id":"sh/ts32lsn6","slide":1,"text":"Summer Research Project","textPreview":"Summer Research Project","textChars":23,"textLines":1,"bbox":[82,502,430,24]}
+{"kind":"shape","id":"sh/qlw3mhoz","slide":1,"bbox":[786,184,338,280]}
+{"kind":"textbox","id":"sh/bm54vm5k","slide":1,"text":"Project thesis","textPreview":"Project thesis","textChars":14,"textLines":1,"bbox":[822,224,270,24]}
+{"kind":"textbox","id":"sh/fq5wrahc","slide":1,"text":"Name matching improves when the system understands structural patterns, not just spelling similarity.","textPreview":"Name matching improves when the system understands structural patterns, not just spelling similarity.","textChars":101,"textLines":1,"bbox":[826,270,262,116]}
+{"kind":"image","id":"im/1c3edwv6","slide":1,"name":"","alt":"Name-Origin ER logo","bbox":[80,70,68,68]}
+{"kind":"notes","id":"nt/mh6017","slide":1,"text":"[Sources]\n- README.md: project goal, current phase, and scope."}
+{"kind":"slide","id":"sl/0ea27j","slide":2,"title":"PROJECT CONTEXT","textShapes":11}
+{"kind":"shape","id":"sh/58ji5gjq","slide":2,"bbox":[72,48,180,5]}
+{"kind":"shape","id":"sh/y58za1kf","slide":2,"bbox":[260,48,360,5]}
+{"kind":"textbox","id":"sh/j6hg3610","slide":2,"text":"PROJECT CONTEXT","textPreview":"PROJECT CONTEXT","textChars":15,"textLines":1,"bbox":[72,68,330,20]}
+{"kind":"textbox","id":"sh/sbahgv2h","slide":2,"text":"The Problem: names are structured data, not plain strings","textPreview":"The Problem: names are structured data, not plain strings","textChars":57,"textLines":1,"bbox":[72,96,1000,52]}
+{"kind":"shape","id":"sh/tcji90j2","slide":2,"bbox":[72,160,1136,1]}
+{"kind":"textbox","id":"sh/69szelkb","slide":2,"text":"2","textPreview":"2","textChars":1,"textLines":1,"bbox":[1160,660,48,16]}
+{"kind":"shape","id":"sh/7a107q1w","slide":2,"bbox":[104,224,13,13]}
+{"kind":"textbox","id":"sh/gzuhkv2d","slide":2,"text":"String similarity is useful but incomplete","textPreview":"String similarity is useful but incomplete","textChars":42,"textLines":1,"bbox":[132,218,492,25]}
+{"kind":"textbox","id":"sh/h03id0jy","slide":2,"text":"Two names can look different because of initials, particles, name order, transliteration, or omitted name parts.","textPreview":"Two names can look different because of initials, particles, name order, transliteration, or omitted name parts.","textChars":112,"textLines":1,"bbox":[132,249,492,44]}
+{"kind":"shape","id":"sh/dcfydcnu","slide":2,"bbox":[104,334,13,13]}
+{"kind":"textbox","id":"sh/sb6x47m9","slide":2,"text":"False confidence is a real risk","textPreview":"False confidence is a real risk","textChars":31,"textLines":1,"bbox":[132,328,492,25]}
+{"kind":"textbox","id":"sh/radgbm5o","slide":2,"text":"A shared first name or surname can look like a match even when the name roles point to different people.","textPreview":"A shared first name or surname can look like a match even when the name roles point to different people.","textChars":104,"textLines":1,"bbox":[132,359,492,44]}
+{"kind":"shape","id":"sh/694f2h4j","slide":2,"bbox":[104,444,13,13]}
+{"kind":"textbox","id":"sh/1gfyhwn6","slide":2,"text":"The output needs to be explainable","textPreview":"The output needs to be explainable","textChars":34,"textLines":1,"bbox":[132,438,492,25]}
+{"kind":"textbox","id":"sh/0f6x8rml","slide":2,"text":"A useful matcher should say which name pattern changed the score and why the final call changed.","textPreview":"A useful matcher should say which name pattern changed the score and why the final call changed.","textChars":96,"textLines":1,"bbox":[132,469,492,44]}
+{"kind":"shape","id":"sh/fexgfm50","slide":2,"bbox":[720,226,360,234]}
+{"kind":"textbox","id":"sh/edof6h4f","slide":2,"text":"Scope guard","textPreview":"Scope guard","textChars":11,"textLines":1,"bbox":[752,264,296,28]}
+{"kind":"textbox","id":"sh/hkve5snm","slide":2,"text":"This project describes name-string structure only. It does not infer race, ethnicity, nationality, birthplace, or identity.","textPreview":"This project describes name-string structure only. It does not infer race, ethnicity, nationality, birthplace, or identity.","textChars":123,"textLines":1,"bbox":[762,320,276,86]}
+{"kind":"notes","id":"nt/0ea27j","slide":2,"text":"[Sources]\n- README.md: Goal and scope guard.\n- docs/naming_convention_taxonomy.md: design principle and out-of-scope signals."}
+{"kind":"slide","id":"sl/1qd68u","slide":3,"title":"SYSTEM OVERVIEW","textShapes":15}
+{"kind":"shape","id":"sh/b21ob6lg","slide":3,"bbox":[72,48,180,5]}
+{"kind":"shape","id":"sh/c3a5kbm1","slide":3,"bbox":[260,48,360,5]}
+{"kind":"textbox","id":"sh/x436dg3m","slide":3,"text":"SYSTEM OVERVIEW","textPreview":"SYSTEM OVERVIEW","textChars":15,"textLines":1,"bbox":[72,68,330,20]}
+{"kind":"textbox","id":"sh/y5c7m147","slide":3,"text":"End-to-end convention-aware matching pipeline","textPreview":"End-to-end convention-aware matching pipeline","textChars":45,"textLines":1,"bbox":[72,96,1000,52]}
+{"kind":"shape","id":"sh/j6lof6lc","slide":3,"bbox":[72,160,1136,1]}
+{"kind":"textbox","id":"sh/k7upobmx","slide":3,"text":"3","textPreview":"3","textChars":1,"textLines":1,"bbox":[1160,660,48,16]}
+{"kind":"shape","id":"sh/ls36hg3i","slide":3,"bbox":[82,244,160,96]}
+{"kind":"textbox","id":"sh/6tc7qlk3","slide":3,"text":"Input pair","textPreview":"Input pair","textChars":10,"textLines":1,"bbox":[100,260,124,34]}
+{"kind":"textbox","id":"sh/7ulojqlo","slide":3,"text":"two name records","textPreview":"two name records","textChars":16,"textLines":1,"bbox":[100,302,124,24]}
+{"kind":"shape","id":"sh/z69sj6lk","slide":3,"bbox":[252,292,44,3]}
+{"kind":"shape","id":"sh/e50rq14z","slide":3,"bbox":[288,286,14,14]}
+{"kind":"shape","id":"sh/18ralg3a","slide":3,"bbox":[308,244,160,96]}
+{"kind":"textbox","id":"sh/07i9sbm5","slide":3,"text":"Normalize","textPreview":"Normalize","textChars":9,"textLines":1,"bbox":[326,260,124,34]}
+{"kind":"textbox","id":"sh/ri98fml8","slide":3,"text":"text, accents, scripts","textPreview":"text, accents, scripts","textChars":22,"textLines":1,"bbox":[326,302,124,24]}
+{"kind":"shape","id":"sh/qhgrm14n","slide":3,"bbox":[478,292,44,3]}
+{"kind":"shape","id":"sh/d4rqhw3e","slide":3,"bbox":[514,286,14,14]}
+{"kind":"shape","id":"sh/c3i9ormt","slide":3,"bbox":[534,244,160,96]}
+{"kind":"textbox","id":"sh/bytsrqls","slide":3,"text":"Detect structure","textPreview":"Detect structure","textChars":16,"textLines":1,"bbox":[552,260,124,34]}
+{"kind":"textbox","id":"sh/adkrylk7","slide":3,"text":"signals and roles","textPreview":"signals and roles","textChars":17,"textLines":1,"bbox":[552,302,124,24]}
+{"kind":"shape","id":"sh/6tovqp4f","slide":3,"bbox":[704,292,44,3]}
+{"kind":"shape","id":"sh/7uxcju50","slide":3,"bbox":[740,286,14,14]}
+{"kind":"shape","id":"sh/8v6dszm5","slide":3,"bbox":[760,244,160,96]}
+{"kind":"textbox","id":"sh/twful4nq","slide":3,"text":"Score","textPreview":"Score","textChars":5,"textLines":1,"bbox":[778,260,124,34]}
+{"kind":"textbox","id":"sh/uxovup4b","slide":3,"text":"baseline + rules","textPreview":"baseline + rules","textChars":16,"textLines":1,"bbox":[778,302,124,24]}
+{"kind":"shape","id":"sh/vyxcnu5w","slide":3,"bbox":[930,292,44,3]}
+{"kind":"shape","id":"sh/gz6dwzmh","slide":3,"bbox":[966,286,14,14]}
+{"kind":"shape","id":"sh/h0zup4n2","slide":3,"bbox":[986,244,160,96]}
+{"kind":"textbox","id":"sh/a1kbi5o7","slide":3,"text":"Explain","textPreview":"Explain","textChars":7,"textLines":1,"bbox":[1004,260,124,34]}
+{"kind":"textbox","id":"sh/b2dcba5s","slide":3,"text":"decision trace","textPreview":"decision trace","textChars":14,"textLines":1,"bbox":[1004,302,124,24]}
+{"kind":"shape","id":"sh/dwjex87a","slide":3,"bbox":[130,438,1018,102]}
+{"kind":"textbox","id":"sh/cvaxo36p","slide":3,"text":"Current implementation","textPreview":"Current implementation","textChars":22,"textLines":1,"bbox":[164,462,300,24]}
+{"kind":"textbox","id":"sh/ru1wvyp4","slide":3,"text":"Python matching library + deterministic evaluation scripts + Streamlit demo + local Ollama gray-zone tiebreaker with fallback.","textPreview":"Python matching library + deterministic evaluation scripts + Streamlit demo + local Ollama gray-zone tiebreaker with fallback.","textChars":126,"textLines":1,"bbox":[164,496,920,46]}
+{"kind":"notes","id":"nt/1qd68u","slide":3,"text":"[Sources]\n- README.md: Current phase, demo features, and run commands.\n- app.py: Streamlit demo.\n- src/name_origin/llm_tiebreaker.py: gray-zone tiebreaker."}
+{"kind":"slide","id":"sl/nryzus","slide":4,"title":"NAME-STRUCTURE INTELLIGENCE","textShapes":28}
+{"kind":"shape","id":"sh/7udsz69w","slide":4,"bbox":[72,48,180,5]}
+{"kind":"shape","id":"sh/svmt8bqh","slide":4,"bbox":[260,48,360,5]}
+{"kind":"textbox","id":"sh/twvu1gr2","slide":4,"text":"NAME-STRUCTURE INTELLIGENCE","textPreview":"NAME-STRUCTURE INTELLIGENCE","textChars":27,"textLines":1,"bbox":[72,68,330,20]}
+{"kind":"textbox","id":"sh/i5kb21sf","slide":4,"text":"Name conventions handled by the matcher","textPreview":"Name conventions handled by the matcher","textChars":39,"textLines":1,"bbox":[72,96,1000,52]}
+{"kind":"shape","id":"sh/j6tsvm90","slide":4,"bbox":[72,160,1136,1]}
+{"kind":"textbox","id":"sh/k72t4rql","slide":4,"text":"4","textPreview":"4","textChars":1,"textLines":1,"bbox":[1160,660,48,16]}
+{"kind":"shape","id":"sh/58baxwr6","slide":4,"bbox":[76,214,246,98]}
+{"kind":"textbox","id":"sh/21obel8j","slide":4,"text":"Initials","textPreview":"Initials","textChars":8,"textLines":1,"bbox":[92,228,214,22]}
+{"kind":"textbox","id":"sh/32xc7q94","slide":4,"text":"R. Madhavan","textPreview":"R. Madhavan","textChars":11,"textLines":1,"bbox":[92,256,214,18]}
+{"kind":"textbox","id":"sh/va9oj2dc","slide":4,"text":"expands or aligns initial-based names","textPreview":"expands or aligns initial-based names","textChars":37,"textLines":1,"bbox":[92,280,214,16]}
+{"kind":"shape","id":"sh/u90naxcr","slide":4,"bbox":[358,214,246,98]}
+{"kind":"textbox","id":"sh/hcr6lsvi","slide":4,"text":"Particles","textPreview":"Particles","textChars":9,"textLines":1,"bbox":[374,228,214,22]}
+{"kind":"textbox","id":"sh/gbi5cnux","slide":4,"text":"Anna van der Berg","textPreview":"Anna van der Berg","textChars":17,"textLines":1,"bbox":[374,256,214,18]}
+{"kind":"textbox","id":"sh/3eton2do","slide":4,"text":"keeps surname particles together","textPreview":"keeps surname particles together","textChars":32,"textLines":1,"bbox":[374,280,214,16]}
+{"kind":"shape","id":"sh/id0nexc3","slide":4,"bbox":[640,214,246,98]}
+{"kind":"textbox","id":"sh/pgb6pcve","slide":4,"text":"Patronymics","textPreview":"Patronymics","textChars":11,"textLines":1,"bbox":[656,228,214,22]}
+{"kind":"textbox","id":"sh/4f25g7u9","slide":4,"text":"Omar ibn al Khattab","textPreview":"Omar ibn al Khattab","textChars":19,"textLines":1,"bbox":[656,256,214,18]}
+{"kind":"textbox","id":"sh/ritormdk","slide":4,"text":"folds bin, ibn, bint markers","textPreview":"folds bin, ibn, bint markers","textChars":28,"textLines":1,"bbox":[656,280,214,16]}
+{"kind":"shape","id":"sh/qhknihcz","slide":4,"bbox":[922,214,246,98]}
+{"kind":"textbox","id":"sh/m9oz650j","slide":4,"text":"Family-name first","textPreview":"Family-name first","textChars":17,"textLines":1,"bbox":[938,228,214,22]}
+{"kind":"textbox","id":"sh/nax0za14","slide":4,"text":"Xi Jinping","textPreview":"Xi Jinping","textChars":10,"textLines":1,"bbox":[938,256,214,18]}
+{"kind":"textbox","id":"sh/8bqh8fip","slide":4,"text":"checks possible order reversal","textPreview":"checks possible order reversal","textChars":30,"textLines":1,"bbox":[938,280,214,16]}
+{"kind":"shape","id":"sh/9czi1kja","slide":4,"bbox":[76,364,246,98]}
+{"kind":"textbox","id":"sh/yloz250n","slide":4,"text":"Nicknames","textPreview":"Nicknames","textChars":9,"textLines":1,"bbox":[92,378,214,22]}
+{"kind":"textbox","id":"sh/zmxgvq1s","slide":4,"text":"Robert / Bob","textPreview":"Robert / Bob","textChars":12,"textLines":1,"bbox":[92,406,214,18]}
+{"kind":"textbox","id":"sh/0n6h4vid","slide":4,"text":"uses public nickname aliases","textPreview":"uses public nickname aliases","textChars":28,"textLines":1,"bbox":[92,430,214,16]}
+{"kind":"shape","id":"sh/lofyx0jy","slide":4,"bbox":[358,364,246,98]}
+{"kind":"textbox","id":"sh/ih8zep0r","slide":4,"text":"Transliteration","textPreview":"Transliteration","textChars":15,"textLines":1,"bbox":[374,378,214,22]}
+{"kind":"textbox","id":"sh/ji107u1c","slide":4,"text":"محمد / Mohammed","textPreview":"محمد / Mohammed","textChars":15,"textLines":1,"bbox":[374,406,214,18]}
+{"kind":"textbox","id":"sh/tc32xo3e","slide":4,"text":"compares conservative aliases","textPreview":"compares conservative aliases","textChars":29,"textLines":1,"bbox":[374,430,214,16]}
+{"kind":"shape","id":"sh/sbu14j2t","slide":4,"bbox":[640,364,246,98]}
+{"kind":"textbox","id":"sh/7alkvel8","slide":4,"text":"Compound surnames","textPreview":"Compound surnames","textChars":17,"textLines":1,"bbox":[656,378,214,22]}
+{"kind":"textbox","id":"sh/69sj2tk3","slide":4,"text":"Garcia Marquez","textPreview":"Garcia Marquez","textChars":14,"textLines":1,"bbox":[656,406,214,18]}
+{"kind":"textbox","id":"sh/58j2to3i","slide":4,"text":"protects multi-part surnames","textPreview":"protects multi-part surnames","textChars":28,"textLines":1,"bbox":[656,430,214,16]}
+{"kind":"shape","id":"sh/k7a10j2x","slide":4,"bbox":[922,364,246,98]}
+{"kind":"textbox","id":"sh/j61krelc","slide":4,"text":"False-positive guard","textPreview":"False-positive guard","textChars":20,"textLines":1,"bbox":[938,378,214,22]}
+{"kind":"textbox","id":"sh/i5sjy9kr","slide":4,"text":"Olivia Smith / Olivia Johnson","textPreview":"Olivia Smith / Olivia Johnson","textChars":29,"textLines":1,"bbox":[938,406,214,18]}
+{"kind":"textbox","id":"sh/p4n2583m","slide":4,"text":"does not reward shared given names blindly","textPreview":"does not reward shared given names blindly","textChars":42,"textLines":1,"bbox":[938,430,214,16]}
+{"kind":"textbox","id":"sh/43elc321","slide":4,"text":"Important: these are structural name patterns, not demographic labels.","textPreview":"Important: these are structural name patterns, not demographic labels.","textChars":70,"textLines":1,"bbox":[224,570,830,24]}
+{"kind":"notes","id":"nt/nryzus","slide":4,"text":"[Sources]\n- docs/naming_convention_taxonomy.md: convention families.\n- src/name_origin/convention_detector.py: detected structural signals.\n- README.md: Current demo features."}
+{"kind":"slide","id":"sl/cy02tt","slide":5,"title":"MODEL BEHAVIOR","textShapes":13}
+{"kind":"shape","id":"sh/4ju5gbmx","slide":5,"bbox":[72,48,180,5]}
+{"kind":"shape","id":"sh/3ilon6lc","slide":5,"bbox":[260,48,360,5]}
+{"kind":"textbox","id":"sh/ihsne147","slide":5,"text":"MODEL BEHAVIOR","textPreview":"MODEL BEHAVIOR","textChars":14,"textLines":1,"bbox":[72,68,330,20]}
+{"kind":"textbox","id":"sh/do36tg3u","slide":5,"text":"How the baseline and convention-aware matcher differ","textPreview":"How the baseline and convention-aware matcher differ","textChars":52,"textLines":1,"bbox":[72,96,1000,52]}
+{"kind":"shape","id":"sh/snu5kbm9","slide":5,"bbox":[72,160,1136,1]}
+{"kind":"textbox","id":"sh/rmlor6lo","slide":5,"text":"5","textPreview":"5","textChars":1,"textLines":1,"bbox":[1160,660,48,16]}
+{"kind":"shape","id":"sh/qlcnil43","slide":5,"bbox":[92,226,492,162]}
+{"kind":"textbox","id":"sh/9sjmhw3a","slide":5,"text":"ORIGIN-BLIND BASELINE","textPreview":"ORIGIN-BLIND BASELINE","textChars":21,"textLines":1,"bbox":[110,244,456,18]}
+{"kind":"textbox","id":"sh/8ra58rmp","slide":5,"text":"No match","textPreview":"No match","textChars":8,"textLines":1,"bbox":[110,271,220,32]}
+{"kind":"textbox","id":"sh/a5w7elg3","slide":5,"text":"0.82","textPreview":"0.82","textChars":4,"textLines":1,"bbox":[490,273,72,28]}
+{"kind":"textbox","id":"sh/b658nqho","slide":5,"text":"Normalizes text and compares spelling, token overlap, word order, Jaro-Winkler, and phonetic similarity against one global threshold.","textPreview":"Normalizes text and compares spelling, token overlap, word order, Jaro-Winkler, and phonetic similarity against one global threshold.","textChars":133,"textLines":1,"bbox":[110,318,456,48]}
+{"kind":"shape","id":"sh/w7epgby9","slide":5,"bbox":[696,226,492,162]}
+{"kind":"textbox","id":"sh/x8nqpgfu","slide":5,"text":"CONVENTION-AWARE MATCHER","textPreview":"CONVENTION-AWARE MATCHER","textChars":24,"textLines":1,"bbox":[714,244,456,18]}
+{"kind":"textbox","id":"sh/y9g7ilgf","slide":5,"text":"Match","textPreview":"Match","textChars":5,"textLines":1,"bbox":[714,271,220,32]}
+{"kind":"textbox","id":"sh/jap8rqx0","slide":5,"text":"0.91","textPreview":"0.91","textChars":4,"textLines":1,"bbox":[1094,273,72,28]}
+{"kind":"textbox","id":"sh/kbypkvyl","slide":5,"text":"Starts with the same baseline, then checks whether a structural rule explains the difference: patronymics, particles, initials, name order, aliases, or guards.","textPreview":"Starts with the same baseline, then checks whether a structural rule explains the difference: patronymics, particles, initials, name orde...","textChars":159,"textLines":1,"bbox":[714,318,456,48]}
+{"kind":"textbox","id":"sh/lc7qt0fq","slide":5,"text":"Example: Omar ibn al Khattab vs Umar b. Khattab","textPreview":"Example: Omar ibn al Khattab vs Umar b. Khattab","textChars":47,"textLines":1,"bbox":[180,438,920,28]}
+{"kind":"textbox","id":"sh/6dgrm5gb","slide":5,"text":"The baseline sees spelling differences and abbreviation. The convention-aware matcher recognizes ibn/b. as patronymic markers and aligns the family-name token.","textPreview":"The baseline sees spelling differences and abbreviation. The convention-aware matcher recognizes ibn/b. as patronymic markers and aligns ...","textChars":159,"textLines":1,"bbox":[184,486,912,52]}
+{"kind":"notes","id":"nt/cy02tt","slide":5,"text":"[Sources]\n- src/name_origin/baseline_matcher.py: baseline scorer.\n- src/name_origin/convention_aware_matcher.py: convention-aware rules.\n- README.md: matcher examples and features."}
+{"kind":"slide","id":"sl/edl379","slide":6,"title":"DATA FOUNDATION","textShapes":19}
+{"kind":"shape","id":"sh/ixg7q9gj","slide":6,"bbox":[72,48,180,5]}
+{"kind":"shape","id":"sh/5k7q14fu","slide":6,"bbox":[260,48,360,5]}
+{"kind":"textbox","id":"sh/4jypsjy9","slide":6,"text":"DATA FOUNDATION","textPreview":"DATA FOUNDATION","textChars":15,"textLines":1,"bbox":[72,68,330,20]}
+{"kind":"textbox","id":"sh/rmp83ex0","slide":6,"text":"Data used to build and validate the system","textPreview":"Data used to build and validate the system","textChars":42,"textLines":1,"bbox":[72,96,1000,52]}
+{"kind":"shape","id":"sh/qlg7u9gf","slide":6,"bbox":[72,160,1136,1]}
+{"kind":"textbox","id":"sh/dorq5of6","slide":6,"text":"6","textPreview":"6","textChars":1,"textLines":1,"bbox":[1160,660,48,16]}
+{"kind":"shape","id":"sh/snypwjyl","slide":6,"bbox":[82,214,250,112]}
+{"kind":"textbox","id":"sh/fq987yxw","slide":6,"text":"SCALED BENCHMARK","textPreview":"SCALED BENCHMARK","textChars":16,"textLines":1,"bbox":[102,230,210,18]}
+{"kind":"textbox","id":"sh/ep07ytgr","slide":6,"text":"12,000","textPreview":"12,000","textChars":6,"textLines":1,"bbox":[102,256,210,32]}
+{"kind":"textbox","id":"sh/g3mxs7et","slide":6,"text":"1,000 rows per convention family","textPreview":"1,000 rows per convention family","textChars":32,"textLines":1,"bbox":[102,292,210,18]}
+{"kind":"shape","id":"sh/h4velcve","slide":6,"bbox":[360,214,250,112]}
+{"kind":"textbox","id":"sh/uh4vqxwn","slide":6,"text":"HOLDOUT SET","textPreview":"HOLDOUT SET","textChars":11,"textLines":1,"bbox":[380,230,210,18]}
+{"kind":"textbox","id":"sh/fidwj2d8","slide":6,"text":"1,200","textPreview":"1,200","textChars":5,"textLines":1,"bbox":[380,256,210,32]}
+{"kind":"textbox","id":"sh/o7mxwrep","slide":6,"text":"balanced match/non-match split","textPreview":"balanced match/non-match split","textChars":30,"textLines":1,"bbox":[380,292,210,18]}
+{"kind":"shape","id":"sh/p8fepcva","slide":6,"bbox":[638,214,250,112]}
+{"kind":"textbox","id":"sh/254fuhwz","slide":6,"text":"REAL-NAME SLICE","textPreview":"REAL-NAME SLICE","textChars":15,"textLines":1,"bbox":[658,230,210,18]}
+{"kind":"textbox","id":"sh/36dwnmdk","slide":6,"text":"52","textPreview":"52","textChars":2,"textLines":1,"bbox":[658,256,210,32]}
+{"kind":"textbox","id":"sh/cb6x0re1","slide":6,"text":"Wikidata/cross-script examples","textPreview":"Wikidata/cross-script examples","textChars":30,"textLines":1,"bbox":[658,292,210,18]}
+{"kind":"shape","id":"sh/dcfetwvm","slide":6,"bbox":[916,214,250,112]}
+{"kind":"textbox","id":"sh/lgrmxsje","slide":6,"text":"PUBLIC PRIORS","textPreview":"PUBLIC PRIORS","textChars":13,"textLines":1,"bbox":[936,230,210,18]}
+{"kind":"textbox","id":"sh/0fi5onit","slide":6,"text":"2 files","textPreview":"2 files","textChars":7,"textLines":1,"bbox":[936,256,210,32]}
+{"kind":"textbox","id":"sh/ze94vi18","slide":6,"text":"nicknames + name frequencies","textPreview":"nicknames + name frequencies","textChars":28,"textLines":1,"bbox":[936,292,210,18]}
+{"kind":"shape","id":"sh/ed0nmx03","slide":6,"bbox":[110,400,13,13]}
+{"kind":"textbox","id":"sh/9kb61cjq","slide":6,"text":"Synthetic data","textPreview":"Synthetic data","textChars":14,"textLines":1,"bbox":[138,394,472,25]}
+{"kind":"textbox","id":"sh/8j25s7i5","slide":6,"text":"Creates controlled edge cases for particles, initials, name order, nicknames, transliteration, mononyms, and false positives.","textPreview":"Creates controlled edge cases for particles, initials, name order, nicknames, transliteration, mononyms, and false positives.","textChars":125,"textLines":1,"bbox":[138,425,472,44]}
+{"kind":"shape","id":"sh/nitoz21k","slide":6,"bbox":[680,400,13,13]}
+{"kind":"textbox","id":"sh/mhknqx0z","slide":6,"text":"Public/real data","textPreview":"Public/real data","textChars":16,"textLines":1,"bbox":[708,394,442,25]}
+{"kind":"textbox","id":"sh/po7mp8j6","slide":6,"text":"Keeps the examples grounded while preserving the project rule: public data supports name-structure matching only.","textPreview":"Keeps the examples grounded while preserving the project rule: public data supports name-structure matching only.","textChars":113,"textLines":1,"bbox":[708,425,442,44]}
+{"kind":"notes","id":"nt/edl379","slide":6,"text":"[Sources]\n- README.md: Week 6, holdout, and public data sections.\n- docs/week6_evaluation_report.md: benchmark sizes.\n- docs/public_data_source_plan.md: public source plan."}
+{"kind":"slide","id":"sl/rtq2xi","slide":7,"title":"RESULTS","textShapes":34}
+{"kind":"shape","id":"sh/gj2t8zqp","slide":7,"bbox":[72,48,180,5]}
+{"kind":"shape","id":"sh/fitsfup4","slide":7,"bbox":[260,48,360,5]}
+{"kind":"textbox","id":"sh/uhkr6p8j","slide":7,"text":"RESULTS","textPreview":"RESULTS","textChars":7,"textLines":1,"bbox":[72,68,330,20]}
+{"kind":"textbox","id":"sh/tgbadk7y","slide":7,"text":"Evaluation shows clear matching lift","textPreview":"Evaluation shows clear matching lift","textChars":36,"textLines":1,"bbox":[72,96,1000,52]}
+{"kind":"shape","id":"sh/sfi94fqd","slide":7,"bbox":[72,160,1136,1]}
+{"kind":"textbox","id":"sh/7e9sbup8","slide":7,"text":"7","textPreview":"7","textChars":1,"textLines":1,"bbox":[1160,660,48,16]}
+{"kind":"textbox","id":"sh/6d0r2p8n","slide":7,"text":"Scaled synthetic F1","textPreview":"Scaled synthetic F1","textChars":19,"textLines":1,"bbox":[110,232,270,26]}
+{"kind":"textbox","id":"sh/5cra9k72","slide":7,"text":"63% -> 81%","textPreview":"63% -> 81%","textChars":10,"textLines":1,"bbox":[450,232,140,24]}
+{"kind":"shape","id":"sh/kbi90fqh","slide":7,"bbox":[110,266,480,12]}
+{"kind":"shape","id":"sh/61orqdwv","slide":7,"bbox":[110,266,302.4,12]}
+{"kind":"shape","id":"sh/72x8zixg","slide":7,"bbox":[110,288,480,12]}
+{"kind":"shape","id":"sh/8369sne1","slide":7,"bbox":[110,288,388.8,12]}
+{"kind":"textbox","id":"sh/t4fq1sf6","slide":7,"text":"Scaled synthetic accuracy","textPreview":"Scaled synthetic accuracy","textChars":25,"textLines":1,"bbox":[110,334,270,26]}
+{"kind":"textbox","id":"sh/yd4rmdwj","slide":7,"text":"51% -> 77%","textPreview":"51% -> 77%","textChars":10,"textLines":1,"bbox":[450,334,140,24]}
+{"kind":"shape","id":"sh/jex8vyx4","slide":7,"bbox":[110,368,480,12]}
+{"kind":"shape","id":"sh/kf69o3ep","slide":7,"bbox":[110,368,244.8,12]}
+{"kind":"shape","id":"sh/l0fqx8fa","slide":7,"bbox":[110,390,480,12]}
+{"kind":"shape","id":"sh/a947itwn","slide":7,"bbox":[110,390,369.6,12]}
+{"kind":"textbox","id":"sh/bad8ryx8","slide":7,"text":"Real/Wikidata slice F1","textPreview":"Real/Wikidata slice F1","textChars":22,"textLines":1,"bbox":[110,436,270,26]}
+{"kind":"textbox","id":"sh/fe9ozud0","slide":7,"text":"77% -> 95%","textPreview":"77% -> 95%","textChars":10,"textLines":1,"bbox":[450,436,140,24]}
+{"kind":"shape","id":"sh/ed0nqpcf","slide":7,"bbox":[110,470,480,12]}
+{"kind":"shape","id":"sh/1gb614vq","slide":7,"bbox":[110,470,369.6,12]}
+{"kind":"shape","id":"sh/0f25szul","slide":7,"bbox":[110,492,480,12]}
+{"kind":"shape","id":"sh/nito3udw","slide":7,"bbox":[110,492,456,12]}
+{"kind":"shape","id":"sh/2hknu9cb","slide":7,"bbox":[680,222,220,38]}
+{"kind":"textbox","id":"sh/pkb654v2","slide":7,"text":"Pattern family","textPreview":"Pattern family","textChars":14,"textLines":1,"bbox":[688,232,204,16]}
+{"kind":"shape","id":"sh/oj25wzuh","slide":7,"bbox":[900,222,110,38]}
+{"kind":"textbox","id":"sh/3mp4rads","slide":7,"text":"Baseline F1","textPreview":"Baseline F1","textChars":11,"textLines":1,"bbox":[908,232,94,16]}
+{"kind":"shape","id":"sh/ilgni5c7","slide":7,"bbox":[1010,222,110,38]}
+{"kind":"textbox","id":"sh/8futc76t","slide":7,"text":"Aware F1","textPreview":"Aware F1","textChars":8,"textLines":1,"bbox":[1018,232,94,16]}
+{"kind":"shape","id":"sh/9g3u5c7e","slide":7,"bbox":[1120,222,90,38]}
+{"kind":"textbox","id":"sh/mdcbahon","slide":7,"text":"Lift","textPreview":"Lift","textChars":4,"textLines":1,"bbox":[1128,232,74,16]}
+{"kind":"shape","id":"sh/7elc32p8","slide":7,"bbox":[680,260,220,46]}
+{"kind":"textbox","id":"sh/kbut876x","slide":7,"text":"Western given/surname","textPreview":"Western given/surname","textChars":21,"textLines":1,"bbox":[688,272,204,16]}
+{"kind":"shape","id":"sh/lc3u1c72","slide":7,"bbox":[900,260,110,46]}
+{"kind":"textbox","id":"sh/ypsb6xor","slide":7,"text":"0.50","textPreview":"0.50","textChars":4,"textLines":1,"bbox":[908,272,94,16]}
+{"kind":"shape","id":"sh/za1cz2pc","slide":7,"bbox":[1010,260,110,46]}
+{"kind":"textbox","id":"sh/47edkr61","slide":7,"text":"1.00","textPreview":"1.00","textChars":4,"textLines":1,"bbox":[1018,272,94,16]}
+{"kind":"shape","id":"sh/58nudw7m","slide":7,"bbox":[1120,260,90,46]}
+{"kind":"textbox","id":"sh/1szq5ony","slide":7,"text":"+0.50","textPreview":"+0.50","textChars":5,"textLines":1,"bbox":[1128,272,74,16]}
+{"kind":"shape","id":"sh/gr69cjmd","slide":7,"bbox":[680,306,220,46]}
+{"kind":"textbox","id":"sh/fqx83y5s","slide":7,"text":"South Indian initials","textPreview":"South Indian initials","textChars":21,"textLines":1,"bbox":[688,318,204,16]}
+{"kind":"shape","id":"sh/eporat47","slide":7,"bbox":[900,306,110,46]}
+{"kind":"textbox","id":"sh/pgzq98nu","slide":7,"text":"0.42","textPreview":"0.42","textChars":4,"textLines":1,"bbox":[908,318,94,16]}
+{"kind":"shape","id":"sh/ovq9g3mp","slide":7,"bbox":[1010,306,110,46]}
+{"kind":"textbox","id":"sh/3uh87y54","slide":7,"text":"0.86","textPreview":"0.86","textChars":4,"textLines":1,"bbox":[1018,318,94,16]}
+{"kind":"shape","id":"sh/2t8ret4j","slide":7,"bbox":[1120,306,90,46]}
+{"kind":"textbox","id":"sh/xkjad8n6","slide":7,"text":"+0.44","textPreview":"+0.44","textChars":5,"textLines":1,"bbox":[1128,318,74,16]}
+{"kind":"shape","id":"sh/cja9k3ml","slide":7,"bbox":[680,352,220,46]}
+{"kind":"textbox","id":"sh/u5kne543","slide":7,"text":"Nicknames","textPreview":"Nicknames","textChars":9,"textLines":1,"bbox":[688,364,204,16]}
+{"kind":"shape","id":"sh/vqto7alo","slide":7,"bbox":[900,352,110,46]}
+{"kind":"textbox","id":"sh/wr250f29","slide":7,"text":"0.50","textPreview":"0.50","textChars":4,"textLines":1,"bbox":[908,364,94,16]}
+{"kind":"shape","id":"sh/hsb69k3e","slide":7,"bbox":[1010,352,110,46]}
+{"kind":"textbox","id":"sh/it4n2pkz","slide":7,"text":"0.91","textPreview":"0.91","textChars":4,"textLines":1,"bbox":[1018,364,94,16]}
+{"kind":"shape","id":"sh/judobulk","slide":7,"bbox":[1120,352,90,46]}
+{"kind":"textbox","id":"sh/4vm54z25","slide":7,"text":"+0.41","textPreview":"+0.41","textChars":5,"textLines":1,"bbox":[1128,364,74,16]}
+{"kind":"shape","id":"sh/5wv6dk3q","slide":7,"bbox":[680,398,220,46]}
+{"kind":"textbox","id":"sh/6x476pkb","slide":7,"text":"Slavic patronymic","textPreview":"Slavic patronymic","textChars":17,"textLines":1,"bbox":[688,410,204,16]}
+{"kind":"shape","id":"sh/rydofulw","slide":7,"bbox":[900,398,110,46]}
+{"kind":"textbox","id":"sh/32x43u1o","slide":7,"text":"0.35","textPreview":"0.35","textChars":4,"textLines":1,"bbox":[908,410,94,16]}
+{"kind":"shape","id":"sh/21onup0j","slide":7,"bbox":[1010,398,110,46]}
+{"kind":"textbox","id":"sh/pofm54ju","slide":7,"text":"0.71","textPreview":"0.71","textChars":4,"textLines":1,"bbox":[1018,410,94,16]}
+{"kind":"shape","id":"sh/on65wzi9","slide":7,"bbox":[1120,398,90,46]}
+{"kind":"textbox","id":"sh/fyd4zu1s","slide":7,"text":"+0.37","textPreview":"+0.37","textChars":5,"textLines":1,"bbox":[1128,410,74,16]}
+{"kind":"shape","id":"sh/ex4nqp07","slide":7,"bbox":[680,444,220,46]}
+{"kind":"textbox","id":"sh/10fm14jy","slide":7,"text":"Particles","textPreview":"Particles","textChars":9,"textLines":1,"bbox":[688,456,204,16]}
+{"kind":"shape","id":"sh/gzm5szid","slide":7,"bbox":[900,444,110,46]}
+{"kind":"textbox","id":"sh/rud4va1w","slide":7,"text":"0.69","textPreview":"0.69","textChars":4,"textLines":1,"bbox":[908,456,94,16]}
+{"kind":"shape","id":"sh/6t4nm50b","slide":7,"bbox":[1010,444,110,46]}
+{"kind":"textbox","id":"sh/wzi1wbyt","slide":7,"text":"0.95","textPreview":"0.95","textChars":4,"textLines":1,"bbox":[1018,456,94,16]}
+{"kind":"shape","id":"sh/h0r25gze","slide":7,"bbox":[1120,444,90,46]}
+{"kind":"textbox","id":"sh/ud0julg3","slide":7,"text":"+0.26","textPreview":"+0.26","textChars":5,"textLines":1,"bbox":[1128,456,74,16]}
+{"kind":"textbox","id":"sh/vy9k36ho","slide":7,"text":"Largest gains happen where raw text similarity misses the name role.","textPreview":"Largest gains happen where raw text similarity misses the name role.","textChars":68,"textLines":1,"bbox":[690,548,480,22]}
+{"kind":"notes","id":"nt/rtq2xi","slide":7,"text":"[Sources]\n- docs/week6_evaluation_report.md: scaled synthetic and real/Wikidata slice results."}
+{"kind":"slide","id":"sl/hesygy","slide":8,"title":"EXPLAINABILITY","textShapes":13}
+{"kind":"shape","id":"sh/ba5sf2x0","slide":8,"bbox":[72,48,180,5]}
+{"kind":"shape","id":"sh/cbeto7yl","slide":8,"bbox":[260,48,360,5]}
+{"kind":"textbox","id":"sh/xcnuhcf6","slide":8,"text":"EXPLAINABILITY","textPreview":"EXPLAINABILITY","textChars":14,"textLines":1,"bbox":[72,68,330,20]}
+{"kind":"textbox","id":"sh/2lcbixgj","slide":8,"text":"What the system explains for each decision","textPreview":"What the system explains for each decision","textChars":42,"textLines":1,"bbox":[72,96,1000,52]}
+{"kind":"shape","id":"sh/nmlsb2h4","slide":8,"bbox":[72,160,1136,1]}
+{"kind":"textbox","id":"sh/onutk7yp","slide":8,"text":"8","textPreview":"8","textChars":1,"textLines":1,"bbox":[1160,660,48,16]}
+{"kind":"shape","id":"sh/po3adcza","slide":8,"bbox":[100,234,210,96]}
+{"kind":"textbox","id":"sh/ehsbedgn","slide":8,"text":"1. Baseline score","textPreview":"1. Baseline score","textChars":17,"textLines":1,"bbox":[118,250,174,34]}
+{"kind":"textbox","id":"sh/fils7ihs","slide":8,"text":"what surface similarity says","textPreview":"what surface similarity says","textChars":28,"textLines":1,"bbox":[118,292,174,24]}
+{"kind":"shape","id":"sh/nih4ja5o","slide":8,"bbox":[390,234,210,96]}
+{"kind":"textbox","id":"sh/mhonq5o3","slide":8,"text":"2. Detected pattern","textPreview":"2. Detected pattern","textChars":19,"textLines":1,"bbox":[408,250,174,34]}
+{"kind":"textbox","id":"sh/9kzmlkne","slide":8,"text":"what name structure exists","textPreview":"what name structure exists","textChars":26,"textLines":1,"bbox":[408,292,174,24]}
+{"kind":"shape","id":"sh/ojq5sf69","slide":8,"bbox":[680,234,210,96]}
+{"kind":"textbox","id":"sh/bmh4nu5k","slide":8,"text":"3. Rule adjustment","textPreview":"3. Rule adjustment","textChars":18,"textLines":1,"bbox":[698,250,174,34]}
+{"kind":"textbox","id":"sh/al8nupoz","slide":8,"text":"why the score moves","textPreview":"why the score moves","textChars":19,"textLines":1,"bbox":[698,292,174,24]}
+{"kind":"shape","id":"sh/x8z6pknq","slide":8,"bbox":[970,234,210,96]}
+{"kind":"textbox","id":"sh/wnq5wf65","slide":8,"text":"4. Final call","textPreview":"4. Final call","textChars":13,"textLines":1,"bbox":[988,250,174,34]}
+{"kind":"textbox","id":"sh/rqd4bq5g","slide":8,"text":"match / no match + reason","textPreview":"match / no match + reason","textChars":25,"textLines":1,"bbox":[988,292,174,24]}
+{"kind":"shape","id":"sh/qp4nilov","slide":8,"bbox":[320,282,58,3]}
+{"kind":"shape","id":"sh/u5c7qt8j","slide":8,"bbox":[370,276,14,14]}
+{"kind":"shape","id":"sh/v6l8jyp4","slide":8,"bbox":[610,282,58,3]}
+{"kind":"shape","id":"sh/g7ups3qp","slide":8,"bbox":[660,276,14,14]}
+{"kind":"shape","id":"sh/h83ql87u","slide":8,"bbox":[900,282,58,3]}
+{"kind":"shape","id":"sh/6hc7mt87","slide":8,"bbox":[950,276,14,14]}
+{"kind":"shape","id":"sh/72l8feps","slide":8,"bbox":[170,418,940,112]}
+{"kind":"textbox","id":"sh/83upojqd","slide":8,"text":"Example explanation","textPreview":"Example explanation","textChars":19,"textLines":1,"bbox":[204,444,230,22]}
+{"kind":"textbox","id":"sh/t43qho7y","slide":8,"text":"The matcher recognized a patronymic marker and surname particle, so it compared the role of each token instead of treating every word as general text overlap.","textPreview":"The matcher recognized a patronymic marker and surname particle, so it compared the role of each token instead of treating every word as ...","textChars":158,"textLines":1,"bbox":[204,482,860,30]}
+{"kind":"notes","id":"nt/hesygy","slide":8,"text":"[Sources]\n- README.md: Current demo features and explanation behavior.\n- src/name_origin/convention_aware_matcher.py: rule explanations."}
+{"kind":"slide","id":"sl/17x07v","slide":9,"title":"LLM TIEBREAKER","textShapes":17}
+{"kind":"shape","id":"sh/98ret8vm","slide":9,"bbox":[72,48,180,5]}
+{"kind":"shape","id":"sh/m5gfitwv","slide":9,"bbox":[260,48,360,5]}
+{"kind":"textbox","id":"sh/n6pwrydg","slide":9,"text":"LLM TIEBREAKER","textPreview":"LLM TIEBREAKER","textChars":14,"textLines":1,"bbox":[72,68,330,20]}
+{"kind":"textbox","id":"sh/wbixo3ex","slide":9,"text":"Gray-zone review adds a second layer for ambiguous cases","textPreview":"Gray-zone review adds a second layer for ambiguous cases","textChars":56,"textLines":1,"bbox":[72,96,1000,52]}
+{"kind":"shape","id":"sh/xcryx8vi","slide":9,"bbox":[72,160,1136,1]}
+{"kind":"textbox","id":"sh/a90fmdw7","slide":9,"text":"9","textPreview":"9","textChars":1,"textLines":1,"bbox":[1160,660,48,16]}
+{"kind":"shape","id":"sh/va9wvids","slide":9,"bbox":[108,214,270,112]}
+{"kind":"textbox","id":"sh/kz2xsne9","slide":9,"text":"ESCALATION BAND","textPreview":"ESCALATION BAND","textChars":15,"textLines":1,"bbox":[128,230,230,18]}
+{"kind":"textbox","id":"sh/50by1svu","slide":9,"text":"0.74-0.88","textPreview":"0.74-0.88","textChars":9,"textLines":1,"bbox":[128,256,230,32]}
+{"kind":"textbox","id":"sh/90jilsb6","slide":9,"text":"ambiguous score range","textPreview":"ambiguous score range","textChars":21,"textLines":1,"bbox":[128,292,230,18]}
+{"kind":"shape","id":"sh/ozahsnu1","slide":9,"bbox":[408,214,270,112]}
+{"kind":"textbox","id":"sh/ny10jitg","slide":9,"text":"ROWS EVALUATED","textPreview":"ROWS EVALUATED","textChars":14,"textLines":1,"bbox":[428,230,230,18]}
+{"kind":"textbox","id":"sh/mxszqdcv","slide":9,"text":"6,000","textPreview":"6,000","textChars":5,"textLines":1,"bbox":[428,256,230,32]}
+{"kind":"textbox","id":"sh/xo3ipsbi","slide":9,"text":"Week 7 review set","textPreview":"Week 7 review set","textChars":17,"textLines":1,"bbox":[428,292,230,18]}
+{"kind":"shape","id":"sh/w3uhw7ux","slide":9,"bbox":[708,214,270,112]}
+{"kind":"textbox","id":"sh/b2l0n2tc","slide":9,"text":"ESCALATED","textPreview":"ESCALATED","textChars":9,"textLines":1,"bbox":[728,230,230,18]}
+{"kind":"textbox","id":"sh/a1czuxcr","slide":9,"text":"625","textPreview":"625","textChars":3,"textLines":1,"bbox":[728,256,230,32]}
+{"kind":"textbox","id":"sh/dszyd8be","slide":9,"text":"10.4% of rows","textPreview":"10.4% of rows","textChars":13,"textLines":1,"bbox":[728,292,230,18]}
+{"kind":"shape","id":"sh/c7qhk3ut","slide":9,"bbox":[130,396,13,13]}
+{"kind":"textbox","id":"sh/4buh032p","slide":9,"text":"Local Ollama path","textPreview":"Local Ollama path","textChars":17,"textLines":1,"bbox":[158,390,452,25]}
+{"kind":"textbox","id":"sh/5c3it8ju","slide":9,"text":"If Ollama is available, the tiebreaker can review gray-zone cases locally with no external API cost.","textPreview":"If Ollama is available, the tiebreaker can review gray-zone cases locally with no external API cost.","textChars":100,"textLines":1,"bbox":[158,421,452,44]}
+{"kind":"shape","id":"sh/i9czytkj","slide":9,"bbox":[690,396,13,13]}
+{"kind":"textbox","id":"sh/3al0ry14","slide":9,"text":"Deterministic fallback","textPreview":"Deterministic fallback","textChars":22,"textLines":1,"bbox":[718,390,452,25]}
+{"kind":"textbox","id":"sh/sfeh4n2l","slide":9,"text":"If Ollama is offline or returns an invalid response, the pipeline still produces a reproducible review and log entry.","textPreview":"If Ollama is offline or returns an invalid response, the pipeline still produces a reproducible review and log entry.","textChars":117,"textLines":1,"bbox":[718,421,452,44]}
+{"kind":"textbox","id":"sh/dgnixsj6","slide":9,"text":"Each escalation logs the pair, scores, applied rule, explanation, latency, and estimated cost.","textPreview":"Each escalation logs the pair, scores, applied rule, explanation, latency, and estimated cost.","textChars":94,"textLines":1,"bbox":[204,560,870,24]}
+{"kind":"notes","id":"nt/17x07v","slide":9,"text":"[Sources]\n- docs/week7_llm_tiebreaker_report.md: gray-zone band, escalation count, and logging fields.\n- src/name_origin/llm_tiebreaker.py: local Ollama and fallback behavior."}
+{"kind":"slide","id":"sl/jk588g","slide":10,"title":"DEMO FLOW","textShapes":15}
+{"kind":"shape","id":"sh/fuhkf2ps","slide":10,"bbox":[72,48,180,5]}
+{"kind":"shape","id":"sh/gvq1o76d","slide":10,"bbox":[260,48,360,5]}
+{"kind":"textbox","id":"sh/hgz2hcny","slide":10,"text":"DEMO FLOW","textPreview":"DEMO FLOW","textChars":9,"textLines":1,"bbox":[72,68,330,20]}
+{"kind":"textbox","id":"sh/6pojixob","slide":10,"text":"Live demo: how to present the project","textPreview":"Live demo: how to present the project","textChars":37,"textLines":1,"bbox":[72,96,1000,52]}
+{"kind":"shape","id":"sh/7qhkbipw","slide":10,"bbox":[72,160,1136,1]}
+{"kind":"textbox","id":"sh/srq1kn6h","slide":10,"text":"10","textPreview":"10","textChars":2,"textLines":1,"bbox":[1160,660,48,16]}
+{"kind":"shape","id":"sh/tsz2ds72","slide":10,"bbox":[106,232,190,96]}
+{"kind":"textbox","id":"sh/qlsjuhof","slide":10,"text":"Overview","textPreview":"Overview","textChars":8,"textLines":1,"bbox":[124,248,154,34]}
+{"kind":"textbox","id":"sh/rm1knm50","slide":10,"text":"show headline lift","textPreview":"show headline lift","textChars":18,"textLines":1,"bbox":[124,290,154,24]}
+{"kind":"shape","id":"sh/re5gzaxk","slide":10,"bbox":[326,232,190,96]}
+{"kind":"textbox","id":"sh/qdwf65gz","slide":10,"text":"How It Works","textPreview":"How It Works","textChars":12,"textLines":1,"bbox":[344,248,154,34]}
+{"kind":"textbox","id":"sh/dgny1kfq","slide":10,"text":"step through both models","textPreview":"step through both models","textChars":24,"textLines":1,"bbox":[344,290,154,24]}
+{"kind":"shape","id":"sh/sfex8fy5","slide":10,"bbox":[546,232,190,96]}
+{"kind":"textbox","id":"sh/fi5g3uxg","slide":10,"text":"Matcher","textPreview":"Matcher","textChars":7,"textLines":1,"bbox":[564,248,154,34]}
+{"kind":"textbox","id":"sh/ehwfapgv","slide":10,"text":"test custom pairs","textPreview":"test custom pairs","textChars":17,"textLines":1,"bbox":[564,290,154,24]}
+{"kind":"shape","id":"sh/1k7y54fm","slide":10,"bbox":[766,232,190,96]}
+{"kind":"textbox","id":"sh/0jyxczy1","slide":10,"text":"Origins","textPreview":"Origins","textChars":7,"textLines":1,"bbox":[784,248,154,34]}
+{"kind":"textbox","id":"sh/n6pg7uxs","slide":10,"text":"browse conventions","textPreview":"browse conventions","textChars":18,"textLines":1,"bbox":[784,290,154,24]}
+{"kind":"shape","id":"sh/2lgzepg7","slide":10,"bbox":[986,232,190,96]}
+{"kind":"textbox","id":"sh/y10j6t0f","slide":10,"text":"Evaluation","textPreview":"Evaluation","textChars":10,"textLines":1,"bbox":[1004,248,154,34]}
+{"kind":"textbox","id":"sh/z290fyh0","slide":10,"text":"show benchmark evidence","textPreview":"show benchmark evidence","textChars":23,"textLines":1,"bbox":[1004,290,154,24]}
+{"kind":"shape","id":"sh/k32183il","slide":10,"bbox":[306,280,18,3]}
+{"kind":"shape","id":"sh/l4bih8zq","slide":10,"bbox":[316,274,14,14]}
+{"kind":"shape","id":"sh/ad0j2t03","slide":10,"bbox":[526,280,18,3]}
+{"kind":"shape","id":"sh/be90byho","slide":10,"bbox":[536,274,14,14]}
+{"kind":"shape","id":"sh/cfi143i9","slide":10,"bbox":[746,280,18,3]}
+{"kind":"shape","id":"sh/x0ridozu","slide":10,"bbox":[756,274,14,14]}
+{"kind":"shape","id":"sh/u9kjed0n","slide":10,"bbox":[966,280,18,3]}
+{"kind":"shape","id":"sh/vadknih8","slide":10,"bbox":[976,274,14,14]}
+{"kind":"shape","id":"sh/54fmdcja","slide":10,"bbox":[208,430,864,92]}
+{"kind":"textbox","id":"sh/436l4r2p","slide":10,"text":"Recommended demo example","textPreview":"Recommended demo example","textChars":24,"textLines":1,"bbox":[244,454,320,22]}
+{"kind":"textbox","id":"sh/32x4bm14","slide":10,"text":"Use a Middle Eastern patronymic pair to show how structure changes the call, then use custom testing to prove the app is interactive.","textPreview":"Use a Middle Eastern patronymic pair to show how structure changes the call, then use custom testing to prove the app is interactive.","textChars":133,"textLines":1,"bbox":[244,490,790,24]}
+{"kind":"notes","id":"nt/jk588g","slide":10,"text":"[Sources]\n- README.md: current demo navigation and features.\n- app.py: Streamlit app."}
+{"kind":"slide","id":"sl/h6k23s","slide":11,"title":"IMPACT","textShapes":11}
+{"kind":"shape","id":"sh/l836dszm","slide":11,"bbox":[72,48,180,5]}
+{"kind":"shape","id":"sh/y5sn2d0b","slide":11,"bbox":[260,48,360,5]}
+{"kind":"textbox","id":"sh/z61obihw","slide":11,"text":"IMPACT","textPreview":"IMPACT","textChars":6,"textLines":1,"bbox":[72,68,330,20]}
+{"kind":"textbox","id":"sh/c3a503i5","slide":11,"text":"Why this matters and where it goes next","textPreview":"Why this matters and where it goes next","textChars":39,"textLines":1,"bbox":[72,96,1000,52]}
+{"kind":"shape","id":"sh/x4jm98zq","slide":11,"bbox":[72,160,1136,1]}
+{"kind":"textbox","id":"sh/a1snyd0z","slide":11,"text":"11","textPreview":"11","textChars":2,"textLines":1,"bbox":[1160,660,48,16]}
+{"kind":"shape","id":"sh/b2147ihk","slide":11,"bbox":[112,218,13,13]}
+{"kind":"textbox","id":"sh/gze5c7i9","slide":11,"text":"For CBP-style entity resolution","textPreview":"For CBP-style entity resolution","textChars":31,"textLines":1,"bbox":[140,212,492,25]}
+{"kind":"textbox","id":"sh/h0n6lczu","slide":11,"text":"Better name matching can reduce missed links, reduce false analyst leads, and make screening decisions easier to explain.","textPreview":"Better name matching can reduce missed links, reduce false analyst leads, and make screening decisions easier to explain.","textChars":121,"textLines":1,"bbox":[140,243,492,44]}
+{"kind":"shape","id":"sh/l0ni5gr2","slide":11,"bbox":[112,346,13,13]}
+{"kind":"textbox","id":"sh/kzuhwbqh","slide":11,"text":"For customer trust","textPreview":"For customer trust","textChars":18,"textLines":1,"bbox":[140,340,492,25]}
+{"kind":"textbox","id":"sh/jyl0369w","slide":11,"text":"The output is not just a score. It identifies which name pattern changed the result and keeps the scope limited to name strings.","textPreview":"The output is not just a score. It identifies which name pattern changed the result and keeps the scope limited to name strings.","textChars":128,"textLines":1,"bbox":[140,371,492,44]}
+{"kind":"shape","id":"sh/yxczu18b","slide":11,"bbox":[112,474,13,13]}
+{"kind":"textbox","id":"sh/xw3i1wr6","slide":11,"text":"Next technical steps","textPreview":"Next technical steps","textChars":20,"textLines":1,"bbox":[140,468,532,25]}
+{"kind":"textbox","id":"sh/wbuhsrql","slide":11,"text":"Expand public data coverage, stress-test more real-world name pairs, improve gray-zone review quality, and package the demo for presentation.","textPreview":"Expand public data coverage, stress-test more real-world name pairs, improve gray-zone review quality, and package the demo for presentat...","textChars":141,"textLines":1,"bbox":[140,499,532,44]}
+{"kind":"shape","id":"sh/balgzm90","slide":11,"bbox":[768,254,330,266]}
+{"kind":"textbox","id":"sh/a9czq18f","slide":11,"text":"Bottom line","textPreview":"Bottom line","textChars":11,"textLines":1,"bbox":[808,302,250,30]}
+{"kind":"textbox","id":"sh/hs7id0ra","slide":11,"text":"Turns black-box name scores into explainable entity-resolution decisions.","textPreview":"Turns black-box name scores into explainable entity-resolution decisions.","textChars":73,"textLines":1,"bbox":[812,374,244,82]}
+{"kind":"notes","id":"nt/h6k23s","slide":11,"text":"[Sources]\n- README.md: current capabilities and next areas.\n- U.S. Customs and Border Protection, About CBP: https://www.cbp.gov/about\n- U.S. Customs and Border Protection, Frontline Against Fentanyl: https://www.cbp.gov/border-security/international-initiatives/frontline-against-fentanyl\n- U.S. Customs and Border Protection, Drug Seizure Statistics: https://www.cbp.gov/newsroom/stats/drug-seizure-statistics"}
+{"kind":"slide","id":"sl/30tawb","slide":12,"title":"Thank You","textShapes":5}
+{"kind":"shape","id":"sh/hkzih0zy","slide":12,"bbox":[0,0,1280,14]}
+{"kind":"textbox","id":"sh/vih0fqhs","slide":12,"text":"Thank You","textPreview":"Thank You","textChars":9,"textLines":1,"bbox":[82,240,680,72]}
+{"kind":"textbox","id":"sh/8f61kvih","slide":12,"text":"Questions?","textPreview":"Questions?","textChars":10,"textLines":1,"bbox":[86,328,600,46]}
+{"kind":"shape","id":"sh/9gfidgz2","slide":12,"bbox":[86,420,520,4]}
+{"kind":"textbox","id":"sh/mdojil0b","slide":12,"text":"Name Origin Intelligence\nVarun Gullanki","textPreview":"Name Origin Intelligence | Varun Gullanki","textChars":39,"textLines":2,"bbox":[86,462,480,70]}
+{"kind":"shape","id":"sh/7ex0bqhw","slide":12,"bbox":[770,240,350,210]}
+{"kind":"textbox","id":"sh/sba1wfyl","slide":12,"text":"Final takeaway","textPreview":"Final takeaway","textChars":14,"textLines":1,"bbox":[812,284,266,24]}
+{"kind":"textbox","id":"sh/dcj2pkz6","slide":12,"text":"More accurate matching\nwith clearer\nexplanations.","textPreview":"More accurate matching | with clearer | explanations.","textChars":49,"textLines":3,"bbox":[812,334,266,86]}
+{"kind":"image","id":"im/ra1sjy90","slide":12,"name":"","alt":"Name-Origin ER logo","bbox":[82,92,62,62]}
+{"kind":"notes","id":"nt/30tawb","slide":12,"text":"[Sources]\n- No external claims on this slide."}

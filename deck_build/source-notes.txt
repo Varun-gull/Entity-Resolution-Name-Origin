@@ -9,5 +9,3 @@ src/name_origin/convention_aware_matcher.py
 src/name_origin/llm_tiebreaker.py
 app.py
 U.S. Customs and Border Protection About CBP: https://www.cbp.gov/about
-U.S. Customs and Border Protection Frontline Against Fentanyl: https://www.cbp.gov/border-security/international-initiatives/frontline-against-fentanyl
-U.S. Customs and Border Protection Drug Seizure Statistics: https://www.cbp.gov/newsroom/stats/drug-seizure-statistics

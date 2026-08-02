@@ -4,5 +4,10 @@ docs/week6_evaluation_report.md
 docs/week7_llm_tiebreaker_report.md
 docs/public_data_source_plan.md
 docs/holdout_evaluation_report.md
-src/name_origin/*.py files inspected from the current worktree
-Local Streamlit screenshots captured from http://localhost:8701
+src/name_origin/baseline_matcher.py
+src/name_origin/convention_detector.py
+src/name_origin/convention_aware_matcher.py
+src/name_origin/llm_tiebreaker.py
+U.S. Customs and Border Protection About CBP: https://www.cbp.gov/about
+U.S. Customs and Border Protection Frontline Against Fentanyl: https://www.cbp.gov/border-security/international-initiatives/frontline-against-fentanyl
+U.S. Customs and Border Protection Drug Seizure Statistics: https://www.cbp.gov/newsroom/stats/drug-seizure-statistics

@@ -1,256 +1,116 @@
-{"kind":"deck","id":"pr/lrguzf","name":"Deck"}
-{"kind":"layout","layoutId":"913835ee-0a79-42ed-96a5-fe3dbe94b94f","name":"Master","type":"master"}
-{"kind":"layout","layoutId":"f40c321e-7ab6-4273-aaba-955dadbaa08f","name":"Title Slide","type":"title"}
-{"kind":"slide","id":"sl/vkc0e6","slide":1,"title":"Name Origin","textShapes":9}
-{"kind":"textbox","id":"sh/8n6pov2l","slide":1,"text":"Name Origin\nIntelligence","textPreview":"Name Origin | Intelligence","textChars":24,"textLines":2,"bbox":[64,182,760,148]}
-{"kind":"textbox","id":"sh/9of6h036","slide":1,"text":"Explainable entity resolution for personal names","textPreview":"Explainable entity resolution for personal names","textChars":48,"textLines":1,"bbox":[68,344,760,38]}
-{"kind":"shape","id":"sh/yh47ilkj","slide":1,"bbox":[68,416,460,4]}
-{"kind":"textbox","id":"sh/zidobql4","slide":1,"text":"Varun Gullanki","textPreview":"Varun Gullanki","textChars":14,"textLines":1,"bbox":[68,454,420,34]}
-{"kind":"textbox","id":"sh/kjmpkv2p","slide":1,"text":"Summer research project","textPreview":"Summer research project","textChars":23,"textLines":1,"bbox":[68,488,420,30]}
-{"kind":"shape","id":"sh/lkf6d03u","slide":1,"bbox":[805,140,360,360]}
-{"kind":"textbox","id":"sh/id87upkn","slide":1,"text":"Baseline","textPreview":"Baseline","textChars":8,"textLines":1,"bbox":[850,205,270,32]}
-{"kind":"textbox","id":"sh/jehonul8","slide":1,"text":"string similarity","textPreview":"string similarity","textChars":17,"textLines":1,"bbox":[850,242,270,28]}
-{"kind":"shape","id":"sh/fep8zuxc","slide":1,"bbox":[920,306,150,4]}
-{"kind":"textbox","id":"sh/edg76pw7","slide":1,"text":"+","textPreview":"+","textChars":1,"textLines":1,"bbox":[953,286,85,56]}
-{"kind":"textbox","id":"sh/1g7q14fi","slide":1,"text":"Origin-aware","textPreview":"Origin-aware","textChars":12,"textLines":1,"bbox":[850,374,270,32]}
-{"kind":"textbox","id":"sh/0fyp8zex","slide":1,"text":"name structure","textPreview":"name structure","textChars":14,"textLines":1,"bbox":[850,411,270,28]}
-{"kind":"image","id":"im/y94b214v","slide":1,"name":"","alt":"Name-Origin ER logo","bbox":[66,58,58,58]}
-{"kind":"notes","id":"nt/vkc0e6","slide":1,"text":"[Sources]\n- README.md: project name, goal, current demo state."}
-{"kind":"slide","id":"sl/q0nf6e","slide":2,"title":"The project makes name matching explainable","textShapes":14}
-{"kind":"textbox","id":"sh/y5c3e10j","slide":2,"text":"The project makes name matching explainable","textPreview":"The project makes name matching explainable","textChars":43,"textLines":1,"bbox":[64,54,880,92]}
-{"kind":"textbox","id":"sh/l8n2pgja","slide":2,"text":"It compares a normal string matcher with a convention-aware matcher that understands name structure.","textPreview":"It compares a normal string matcher with a convention-aware matcher that understands name structure.","textChars":100,"textLines":1,"bbox":[66,152,920,44]}
-{"kind":"textbox","id":"sh/k7elgbip","slide":2,"text":"Name Origin Intelligence","textPreview":"Name Origin Intelligence","textChars":24,"textLines":1,"bbox":[1010,58,205,28]}
-{"kind":"shape","id":"sh/7a5krq10","slide":2,"bbox":[64,206,1152,1]}
-{"kind":"shape","id":"sh/69w3il0f","slide":2,"bbox":[80,221,36,36]}
-{"kind":"textbox","id":"sh/tcn2t0j6","slide":2,"text":"1","textPreview":"1","textChars":1,"textLines":1,"bbox":[80,227,36,24]}
-{"kind":"textbox","id":"sh/8belkvil","slide":2,"text":"Problem","textPreview":"Problem","textChars":7,"textLines":1,"bbox":[134,220,566,28]}
-{"kind":"textbox","id":"sh/vy5kvq1c","slide":2,"text":"Standard name matching treats all words mostly the same, so it can miss true variants or over-trust shared tokens.","textPreview":"Standard name matching treats all words mostly the same, so it can miss true variants or over-trust shared tokens.","textChars":114,"textLines":1,"bbox":[134,251,566,52]}
-{"kind":"shape","id":"sh/uxw3ml0r","slide":2,"bbox":[80,321,36,36]}
-{"kind":"textbox","id":"sh/gr2lcz21","slide":2,"text":"2","textPreview":"2","textChars":1,"textLines":1,"bbox":[80,327,36,24]}
-{"kind":"textbox","id":"sh/hsv254jm","slide":2,"text":"Solution","textPreview":"Solution","textChars":8,"textLines":1,"bbox":[134,320,566,28]}
-{"kind":"textbox","id":"sh/upk3a9kv","slide":2,"text":"Detect structural patterns such as initials, particles, patronymics, token order, nicknames, and transliteration.","textPreview":"Detect structural patterns such as initials, particles, patronymics, token order, nicknames, and transliteration.","textChars":113,"textLines":1,"bbox":[134,351,566,52]}
-{"kind":"shape","id":"sh/fqtk3e1g","slide":2,"bbox":[80,421,36,36]}
-{"kind":"textbox","id":"sh/4vmlgj2x","slide":2,"text":"3","textPreview":"3","textChars":1,"textLines":1,"bbox":[80,427,36,24]}
-{"kind":"textbox","id":"sh/pwvm9oji","slide":2,"text":"Importance","textPreview":"Importance","textChars":10,"textLines":1,"bbox":[134,420,566,28]}
-{"kind":"textbox","id":"sh/2t43e9kr","slide":2,"text":"Entity resolution needs decisions that are accurate, auditable, and easy to explain to users or customers.","textPreview":"Entity resolution needs decisions that are accurate, auditable, and easy to explain to users or customers.","textChars":106,"textLines":1,"bbox":[134,451,566,52]}
-{"kind":"shape","id":"sh/3ud47e1c","slide":2,"bbox":[790,220,350,250]}
-{"kind":"textbox","id":"sh/cz6lkj29","slide":2,"text":"Scope guard","textPreview":"Scope guard","textChars":11,"textLines":1,"bbox":[828,254,275,34]}
-{"kind":"textbox","id":"sh/d0fmdoje","slide":2,"text":"The model describes name strings, not people. It does not infer race, ethnicity, nationality, birthplace, or identity.","textPreview":"The model describes name strings, not people. It does not infer race, ethnicity, nationality, birthplace, or identity.","textChars":118,"textLines":1,"bbox":[828,318,275,100]}
-{"kind":"notes","id":"nt/q0nf6e","slide":2,"text":"[Sources]\n- README.md: Goal section and data policy.\n- docs/naming_convention_taxonomy.md: design principle and out-of-scope signals."}
-{"kind":"slide","id":"sl/vffy6x","slide":3,"title":"The hard part is knowing when similarity is misleading","textShapes":17}
-{"kind":"textbox","id":"sh/balwba50","slide":3,"text":"The hard part is knowing when similarity is misleading","textPreview":"The hard part is knowing when similarity is misleading","textChars":54,"textLines":1,"bbox":[64,54,880,92]}
-{"kind":"textbox","id":"sh/wbud4fml","slide":3,"text":"Names can look different for structural reasons, or look similar for the wrong reason.","textPreview":"Names can look different for structural reasons, or look similar for the wrong reason.","textChars":86,"textLines":1,"bbox":[66,152,920,44]}
-{"kind":"textbox","id":"sh/xc3edkn6","slide":3,"text":"Name Origin Intelligence","textPreview":"Name Origin Intelligence","textChars":24,"textLines":1,"bbox":[1010,58,205,28]}
-{"kind":"shape","id":"sh/mlsvy5oj","slide":3,"bbox":[64,206,1152,1]}
-{"kind":"shape","id":"sh/nm1w7a54","slide":3,"bbox":[70,220,270,120]}
-{"kind":"shape","id":"sh/onud0f6p","slide":3,"bbox":[70,220,270,6]}
-{"kind":"textbox","id":"sh/983e90na","slide":3,"text":"FALSE NEGATIVES","textPreview":"FALSE NEGATIVES","textChars":15,"textLines":1,"bbox":[88,240,234,20]}
-{"kind":"textbox","id":"sh/ehsvulon","slide":3,"text":"variants missed","textPreview":"variants missed","textChars":15,"textLines":1,"bbox":[88,267,234,34]}
-{"kind":"textbox","id":"sh/zi1c3q5s","slide":3,"text":"transliteration, initials, particles","textPreview":"transliteration, initials, particles","textChars":36,"textLines":1,"bbox":[88,306,234,28]}
-{"kind":"shape","id":"sh/z25wjyx0","slide":3,"bbox":[370,220,270,120]}
-{"kind":"shape","id":"sh/yhwfqtgf","slide":3,"bbox":[370,220,270,6]}
-{"kind":"textbox","id":"sh/l47el8f6","slide":3,"text":"FALSE POSITIVES","textPreview":"FALSE POSITIVES","textChars":15,"textLines":1,"bbox":[388,240,234,20]}
-{"kind":"textbox","id":"sh/03yxs3yl","slide":3,"text":"shared tokens","textPreview":"shared tokens","textChars":13,"textLines":1,"bbox":[388,267,234,34]}
-{"kind":"textbox","id":"sh/n6pwnixw","slide":3,"text":"same surname or same given name","textPreview":"same surname or same given name","textChars":31,"textLines":1,"bbox":[388,306,234,28]}
-{"kind":"shape","id":"sh/m5gfudgb","slide":3,"bbox":[670,220,270,120]}
-{"kind":"shape","id":"sh/987epsf2","slide":3,"bbox":[670,220,270,6]}
-{"kind":"textbox","id":"sh/87yxwnyh","slide":3,"text":"EXPLAINABILITY","textPreview":"EXPLAINABILITY","textChars":14,"textLines":1,"bbox":[688,240,234,20]}
-{"kind":"textbox","id":"sh/3alwbexs","slide":3,"text":"why?","textPreview":"why?","textChars":4,"textLines":1,"bbox":[688,267,234,34]}
-{"kind":"textbox","id":"sh/29cvi9g7","slide":3,"text":"customers need the rule behind the call","textPreview":"customers need the rule behind the call","textChars":39,"textLines":1,"bbox":[688,306,234,28]}
-{"kind":"shape","id":"sh/qh4r6l47","slide":3,"bbox":[970,220,240,120]}
-{"kind":"shape","id":"sh/rid8fqls","slide":3,"bbox":[970,220,240,6]}
-{"kind":"textbox","id":"sh/s3m98vmx","slide":3,"text":"SAFETY","textPreview":"SAFETY","textChars":6,"textLines":1,"bbox":[988,240,204,20]}
-{"kind":"textbox","id":"sh/d4vqhg3i","slide":3,"text":"no identity inference","textPreview":"no identity inference","textChars":21,"textLines":1,"bbox":[988,267,204,34]}
-{"kind":"textbox","id":"sh/idkr214v","slide":3,"text":"structure only, not demographics","textPreview":"structure only, not demographics","textChars":32,"textLines":1,"bbox":[988,306,204,28]}
-{"kind":"shape","id":"sh/3et8b6lg","slide":3,"bbox":[160,410,960,100]}
-{"kind":"textbox","id":"sh/4fm94bm1","slide":3,"text":"Example tension","textPreview":"Example tension","textChars":15,"textLines":1,"bbox":[190,438,170,28]}
-{"kind":"textbox","id":"sh/5gvqdg3m","slide":3,"text":"Omar ibn al Khattab vs Umar b. Khattab should not fail just because one record abbreviates the patronymic marker.","textPreview":"Omar ibn al Khattab vs Umar b. Khattab should not fail just because one record abbreviates the patronymic marker.","textChars":113,"textLines":1,"bbox":[380,432,680,50]}
-{"kind":"notes","id":"nt/vffy6x","slide":3,"text":"[Sources]\n- README.md: project goal and current demo examples.\n- docs/naming_convention_taxonomy.md: matching signals in scope."}
-{"kind":"slide","id":"sl/a1her0","slide":4,"title":"Background: baseline matching is useful but origin-blind","textShapes":15}
-{"kind":"textbox","id":"sh/3i5kfaxc","slide":4,"text":"Background: baseline matching is useful but origin-blind","textPreview":"Background: baseline matching is useful but origin-blind","textChars":56,"textLines":1,"bbox":[64,54,880,92]}
-{"kind":"textbox","id":"sh/ojelovyx","slide":4,"text":"The baseline uses strong general-purpose similarity tools, but it does not understand the role of each token.","textPreview":"The baseline uses strong general-purpose similarity tools, but it does not understand the role of each token.","textChars":109,"textLines":1,"bbox":[66,152,920,44]}
-{"kind":"textbox","id":"sh/pk72h0f2","slide":4,"text":"Name Origin Intelligence","textPreview":"Name Origin Intelligence","textChars":24,"textLines":1,"bbox":[1010,58,205,28]}
-{"kind":"shape","id":"sh/qlg3q5gn","slide":4,"bbox":[64,206,1152,1]}
-{"kind":"shape","id":"sh/bmpkjax8","slide":4,"bbox":[80,225,460,280]}
-{"kind":"textbox","id":"sh/cnylsfet","slide":4,"text":"Origin-blind baseline","textPreview":"Origin-blind baseline","textChars":21,"textLines":1,"bbox":[112,260,390,34]}
-{"kind":"shape","id":"sh/do72lkfe","slide":4,"bbox":[112,331,36,36]}
-{"kind":"textbox","id":"sh/ypg3upwz","slide":4,"text":"1","textPreview":"1","textChars":1,"textLines":1,"bbox":[112,337,36,24]}
-{"kind":"textbox","id":"sh/zapknuxk","slide":4,"text":"String similarity","textPreview":"String similarity","textChars":17,"textLines":1,"bbox":[166,330,326,28]}
-{"kind":"textbox","id":"sh/3m50bu58","slide":4,"text":"spelling and edit distance","textPreview":"spelling and edit distance","textChars":26,"textLines":1,"bbox":[166,361,326,30]}
-{"kind":"shape","id":"sh/ilwz2pon","slide":4,"bbox":[112,395,36,36]}
-{"kind":"textbox","id":"sh/5o7id4ne","slide":4,"text":"2","textPreview":"2","textChars":1,"textLines":1,"bbox":[112,401,36,24]}
-{"kind":"textbox","id":"sh/4neh4z6t","slide":4,"text":"Token overlap","textPreview":"Token overlap","textChars":13,"textLines":1,"bbox":[166,394,326,28]}
-{"kind":"textbox","id":"sh/vi507a5w","slide":4,"text":"shared words and sorted tokens","textPreview":"shared words and sorted tokens","textChars":30,"textLines":1,"bbox":[166,425,326,30]}
-{"kind":"shape","id":"sh/uhwzy5ob","slide":4,"bbox":[112,459,36,36]}
-{"kind":"textbox","id":"sh/hkni9kn2","slide":4,"text":"3","textPreview":"3","textChars":1,"textLines":1,"bbox":[112,465,36,24]}
-{"kind":"textbox","id":"sh/gjeh0f6h","slide":4,"text":"Phonetic similarity","textPreview":"Phonetic similarity","textChars":19,"textLines":1,"bbox":[166,458,326,28]}
-{"kind":"textbox","id":"sh/fep0je5g","slide":4,"text":"sound-like encoders","textPreview":"sound-like encoders","textChars":19,"textLines":1,"bbox":[166,489,326,30]}
-{"kind":"shape","id":"sh/edgja94v","slide":4,"bbox":[700,225,460,280]}
-{"kind":"textbox","id":"sh/a9k32do3","slide":4,"text":"Where it struggles","textPreview":"Where it struggles","textChars":18,"textLines":1,"bbox":[732,260,390,34]}
-{"kind":"textbox","id":"sh/batkbipo","slide":4,"text":"It can treat bin, ibn, b., al, van, der, initials, and family-name order as ordinary text instead of structural evidence.","textPreview":"It can treat bin, ibn, b., al, van, der, initials, and family-name order as ordinary text instead of structural evidence.","textChars":121,"textLines":1,"bbox":[740,342,360,96]}
-{"kind":"notes","id":"nt/a1her0","slide":4,"text":"[Sources]\n- README.md: Week 2 baseline matcher using RapidFuzz, Jellyfish, and Unidecode.\n- src/name_origin/baseline_matcher.py: baseline scoring implementation."}
-{"kind":"slide","id":"sl/lrio65","slide":5,"title":"Background: naming conventions are structural patterns","textShapes":20}
-{"kind":"textbox","id":"sh/bmhs729k","slide":5,"text":"Background: naming conventions are structural patterns","textPreview":"Background: naming conventions are structural patterns","textChars":54,"textLines":1,"bbox":[64,54,880,92]}
-{"kind":"textbox","id":"sh/cnqtg7qp","slide":5,"text":"The matcher looks for patterns in the name string, then selects the matching rule that fits.","textPreview":"The matcher looks for patterns in the name string, then selects the matching rule that fits.","textChars":92,"textLines":1,"bbox":[66,152,920,44]}
-{"kind":"textbox","id":"sh/doja9cra","slide":5,"text":"Name Origin Intelligence","textPreview":"Name Origin Intelligence","textChars":24,"textLines":1,"bbox":[1010,58,205,28]}
-{"kind":"shape","id":"sh/2x8rad8n","slide":5,"bbox":[64,206,1152,1]}
-{"kind":"shape","id":"sh/3yhs3i98","slide":5,"bbox":[70,230,250,108]}
-{"kind":"textbox","id":"sh/ozq9cnqt","slide":5,"text":"Initials","textPreview":"Initials","textChars":8,"textLines":1,"bbox":[88,248,214,28]}
-{"kind":"textbox","id":"sh/pkza5sre","slide":5,"text":"R. Madhavan -> Ranganathan Madhavan","textPreview":"R. Madhavan -> Ranganathan Madhavan","textChars":35,"textLines":1,"bbox":[88,284,214,38]}
-{"kind":"shape","id":"sh/etor6d8r","slide":5,"bbox":[368,230,250,108]}
-{"kind":"textbox","id":"sh/fuxszi9c","slide":5,"text":"Particles","textPreview":"Particles","textChars":9,"textLines":1,"bbox":[386,248,214,28]}
-{"kind":"textbox","id":"sh/nip0jah8","slide":5,"text":"van der Berg -> Vanderberg","textPreview":"van der Berg -> Vanderberg","textChars":26,"textLines":1,"bbox":[386,284,214,38]}
-{"kind":"shape","id":"sh/mhwzq50n","slide":5,"bbox":[666,230,250,108]}
-{"kind":"textbox","id":"sh/9k7ilkze","slide":5,"text":"Patronymics","textPreview":"Patronymics","textChars":11,"textLines":1,"bbox":[684,248,214,28]}
-{"kind":"textbox","id":"sh/ojyhsfit","slide":5,"text":"ibn / bin / bint / bt","textPreview":"ibn / bin / bint / bt","textChars":21,"textLines":1,"bbox":[684,284,214,38]}
-{"kind":"shape","id":"sh/b6p0nuhk","slide":5,"bbox":[964,230,250,108]}
-{"kind":"textbox","id":"sh/a5gzup0z","slide":5,"text":"Name order","textPreview":"Name order","textChars":10,"textLines":1,"bbox":[982,248,214,28]}
-{"kind":"textbox","id":"sh/x87ipkza","slide":5,"text":"Xi Jinping -> Jinping Xi","textPreview":"Xi Jinping -> Jinping Xi","textChars":24,"textLines":1,"bbox":[982,284,214,38]}
-{"kind":"shape","id":"sh/w7y1wfip","slide":5,"bbox":[70,380,250,108]}
-{"kind":"textbox","id":"sh/ral0bq10","slide":5,"text":"Nicknames","textPreview":"Nicknames","textChars":9,"textLines":1,"bbox":[88,398,214,28]}
-{"kind":"textbox","id":"sh/q9czil0f","slide":5,"text":"Robert -> Bob","textPreview":"Robert -> Bob","textChars":13,"textLines":1,"bbox":[88,434,214,38]}
-{"kind":"shape","id":"sh/uh4b6xof","slide":5,"bbox":[368,380,250,108]}
-{"kind":"textbox","id":"sh/fidcfi50","slide":5,"text":"Transliteration","textPreview":"Transliteration","textChars":15,"textLines":1,"bbox":[386,398,214,28]}
-{"kind":"textbox","id":"sh/gjmt8n6l","slide":5,"text":"Cyrillic or romanized aliases","textPreview":"Cyrillic or romanized aliases","textChars":29,"textLines":1,"bbox":[386,434,214,38]}
-{"kind":"shape","id":"sh/hkvuhsn6","slide":5,"bbox":[666,380,250,108]}
-{"kind":"textbox","id":"sh/6dkb2doj","slide":5,"text":"Compound surnames","textPreview":"Compound surnames","textChars":17,"textLines":1,"bbox":[684,398,214,28]}
-{"kind":"textbox","id":"sh/7etcbi5o","slide":5,"text":"Garcia Marquez -> Garcia","textPreview":"Garcia Marquez -> Garcia","textChars":24,"textLines":1,"bbox":[684,434,214,38]}
-{"kind":"shape","id":"sh/sfmt4n69","slide":5,"bbox":[964,380,250,108]}
-{"kind":"textbox","id":"sh/tgvudsnu","slide":5,"text":"Mononyms","textPreview":"Mononyms","textChars":8,"textLines":1,"bbox":[982,398,214,28]}
-{"kind":"textbox","id":"sh/ipkbydo7","slide":5,"text":"single-token names","textPreview":"single-token names","textChars":18,"textLines":1,"bbox":[982,434,214,38]}
-{"kind":"textbox","id":"sh/jatc7yps","slide":5,"text":"Key point: these are name-structure conventions, not demographic labels.","textPreview":"Key point: these are name-structure conventions, not demographic labels.","textChars":72,"textLines":1,"bbox":[64,678,900,24]}
-{"kind":"notes","id":"nt/lrio65","slide":5,"text":"[Sources]\n- docs/naming_convention_taxonomy.md: taxonomy of 12 naming-convention families.\n- README.md: Week 3 and Week 4 progress."}
-{"kind":"slide","id":"sl/5ez68c","slide":6,"title":"The data covers controlled tests, real-name sanity checks, and public priors","textShapes":17}
-{"kind":"textbox","id":"sh/rytkfypw","slide":6,"text":"The data covers controlled tests, real-name sanity checks, and public priors","textPreview":"The data covers controlled tests, real-name sanity checks, and public priors","textChars":76,"textLines":1,"bbox":[64,54,880,92]}
-{"kind":"textbox","id":"sh/sj21836h","slide":6,"text":"Synthetic data gives controlled labels; public and real slices keep the examples grounded.","textPreview":"Synthetic data gives controlled labels; public and real slices keep the examples grounded.","textChars":90,"textLines":1,"bbox":[66,152,920,44]}
-{"kind":"textbox","id":"sh/dkb2h872","slide":6,"text":"Name Origin Intelligence","textPreview":"Name Origin Intelligence","textChars":24,"textLines":1,"bbox":[1010,58,205,28]}
-{"kind":"shape","id":"sh/it0j2t8f","slide":6,"bbox":[64,206,1152,1]}
-{"kind":"shape","id":"sh/3u9kbyp0","slide":6,"bbox":[72,222,230,120]}
-{"kind":"shape","id":"sh/4v2143ql","slide":6,"bbox":[72,222,230,6]}
-{"kind":"textbox","id":"sh/5wb2d87q","slide":6,"text":"WEEK 2 SEED","textPreview":"WEEK 2 SEED","textChars":11,"textLines":1,"bbox":[90,242,194,20]}
-{"kind":"textbox","id":"sh/2p43exoj","slide":6,"text":"240","textPreview":"240","textChars":3,"textLines":1,"bbox":[90,269,194,34]}
-{"kind":"textbox","id":"sh/nqdknip4","slide":6,"text":"20 pairs per family","textPreview":"20 pairs per family","textChars":19,"textLines":1,"bbox":[90,308,194,28]}
-{"kind":"shape","id":"sh/zqh0bu9c","slide":6,"bbox":[322,222,250,120]}
-{"kind":"shape","id":"sh/yp8zip8r","slide":6,"bbox":[322,222,250,6]}
-{"kind":"textbox","id":"sh/lsjid4ri","slide":6,"text":"WEEK 6 BENCHMARK","textPreview":"WEEK 6 BENCHMARK","textChars":16,"textLines":1,"bbox":[340,242,214,20]}
-{"kind":"textbox","id":"sh/krahkzqx","slide":6,"text":"12,000","textPreview":"12,000","textChars":6,"textLines":1,"bbox":[340,269,214,34]}
-{"kind":"textbox","id":"sh/7u10fe9o","slide":6,"text":"1,000 pairs per family","textPreview":"1,000 pairs per family","textChars":22,"textLines":1,"bbox":[340,308,214,28]}
-{"kind":"shape","id":"sh/mtsjm983","slide":6,"bbox":[592,222,230,120]}
-{"kind":"shape","id":"sh/9gjih4re","slide":6,"bbox":[592,222,230,6]}
-{"kind":"textbox","id":"sh/8fa1ojq9","slide":6,"text":"HOLDOUT","textPreview":"HOLDOUT","textChars":7,"textLines":1,"bbox":[610,242,194,20]}
-{"kind":"textbox","id":"sh/vil0je9k","slide":6,"text":"1,200","textPreview":"1,200","textChars":5,"textLines":1,"bbox":[610,269,194,34]}
-{"kind":"textbox","id":"sh/uhsjq98z","slide":6,"text":"separate validation set","textPreview":"separate validation set","textChars":23,"textLines":1,"bbox":[610,308,194,28]}
-{"kind":"shape","id":"sh/6dw3ids7","slide":6,"bbox":[842,222,250,120]}
-{"kind":"shape","id":"sh/re5kbits","slide":6,"bbox":[842,222,250,6]}
-{"kind":"textbox","id":"sh/sfelknad","slide":6,"text":"REAL SLICE","textPreview":"REAL SLICE","textChars":10,"textLines":1,"bbox":[860,242,214,20]}
-{"kind":"textbox","id":"sh/tgnmdsby","slide":6,"text":"52","textPreview":"52","textChars":2,"textLines":1,"bbox":[860,269,214,34]}
-{"kind":"textbox","id":"sh/i9c3edsb","slide":6,"text":"Wikidata + cross-script","textPreview":"Wikidata + cross-script","textChars":23,"textLines":1,"bbox":[860,308,214,28]}
-{"kind":"shape","id":"sh/ja5k7itw","slide":6,"bbox":[120,410,1040,115]}
-{"kind":"textbox","id":"sh/4belgnah","slide":6,"text":"Public data added","textPreview":"Public data added","textChars":17,"textLines":1,"bbox":[154,440,250,28]}
-{"kind":"textbox","id":"sh/5cn298bm","slide":6,"text":"Nickname/diminutive aliases from a public nickname subset, plus public frequency priors seeded from US Census surnames and SSA given-name rankings.","textPreview":"Nickname/diminutive aliases from a public nickname subset, plus public frequency priors seeded from US Census surnames and SSA given-name...","textChars":147,"textLines":1,"bbox":[420,430,660,58]}
-{"kind":"notes","id":"nt/5ez68c","slide":6,"text":"[Sources]\n- README.md: Week 2, Week 6, Holdout Evaluation Dataset, and Public Data Source Plan sections.\n- docs/week6_evaluation_report.md: rows and real/Wikidata slice.\n- docs/public_data_source_plan.md: planned and added public data sources."}
-{"kind":"slide","id":"sl/mgvvm8","slide":7,"title":"The workflow compares two decisions side by side","textShapes":17}
-{"kind":"textbox","id":"sh/l8rqh0nm","slide":7,"text":"The workflow compares two decisions side by side","textPreview":"The workflow compares two decisions side by side","textChars":48,"textLines":1,"bbox":[64,54,880,92]}
-{"kind":"textbox","id":"sh/y5grml4v","slide":7,"text":"Every pair is scored by the baseline, then re-scored with detected name structure and explainable rules.","textPreview":"Every pair is scored by the baseline, then re-scored with detected name structure and explainable rules.","textChars":104,"textLines":1,"bbox":[66,152,920,44]}
-{"kind":"textbox","id":"sh/z6p8fq5g","slide":7,"text":"Name Origin Intelligence","textPreview":"Name Origin Intelligence","textChars":24,"textLines":1,"bbox":[1010,58,205,28]}
-{"kind":"shape","id":"sh/c3y9kbm5","slide":7,"bbox":[64,206,1152,1]}
-{"kind":"shape","id":"sh/d47qdgna","slide":7,"bbox":[76,272,160,100]}
-{"kind":"shape","id":"sh/q1griloz","slide":7,"bbox":[76,272,160,6]}
-{"kind":"textbox","id":"sh/b2p8b65k","slide":7,"text":"Input","textPreview":"Input","textChars":5,"textLines":1,"bbox":[92,290,128,28]}
-{"kind":"textbox","id":"sh/ozy9gb6t","slide":7,"text":"two name records","textPreview":"two name records","textChars":16,"textLines":1,"bbox":[90,322,132,38]}
-{"kind":"shape","id":"sh/p07q9gne","slide":7,"bbox":[236,322,28,3]}
-{"kind":"shape","id":"sh/d4ru98nq","slide":7,"bbox":[260,317,13,13]}
-{"kind":"shape","id":"sh/c3itg3m5","slide":7,"bbox":[272,272,160,100]}
-{"kind":"shape","id":"sh/r29c7y5k","slide":7,"bbox":[272,272,160,6]}
-{"kind":"textbox","id":"sh/q10bed4f","slide":7,"text":"Normalize","textPreview":"Normalize","textChars":9,"textLines":1,"bbox":[288,290,128,28]}
-{"kind":"textbox","id":"sh/p0rul8nu","slide":7,"text":"case, accents, script","textPreview":"case, accents, script","textChars":21,"textLines":1,"bbox":[286,322,132,38]}
-{"kind":"shape","id":"sh/4zytc3m9","slide":7,"bbox":[432,322,28,3]}
-{"kind":"shape","id":"sh/3ypcjy5o","slide":7,"bbox":[456,317,13,13]}
-{"kind":"shape","id":"sh/2xgbato3","slide":7,"bbox":[468,272,160,100]}
-{"kind":"shape","id":"sh/hw7ahoni","slide":7,"bbox":[468,272,160,6]}
-{"kind":"textbox","id":"sh/gbyt8j6x","slide":7,"text":"Detect","textPreview":"Detect","textChars":6,"textLines":1,"bbox":[484,290,128,28]}
-{"kind":"textbox","id":"sh/8f2to3et","slide":7,"text":"name patterns","textPreview":"name patterns","textChars":13,"textLines":1,"bbox":[482,322,132,38]}
-{"kind":"shape","id":"sh/tgbuxove","slide":7,"bbox":[628,322,28,3]}
-{"kind":"shape","id":"sh/6d0bmtw3","slide":7,"bbox":[652,317,13,13]}
-{"kind":"shape","id":"sh/7etcvyd8","slide":7,"bbox":[664,272,160,100]}
-{"kind":"shape","id":"sh/kbitkjex","slide":7,"bbox":[664,272,160,6]}
-{"kind":"textbox","id":"sh/lcrutovi","slide":7,"text":"Score","textPreview":"Score","textChars":5,"textLines":1,"bbox":[680,290,128,28]}
-{"kind":"textbox","id":"sh/yp0bi9wr","slide":7,"text":"baseline + rules","textPreview":"baseline + rules","textChars":16,"textLines":1,"bbox":[678,322,132,38]}
-{"kind":"shape","id":"sh/jq9credc","slide":7,"bbox":[824,322,28,3]}
-{"kind":"shape","id":"sh/47mdwnu1","slide":7,"bbox":[848,317,13,13]}
-{"kind":"shape","id":"sh/58vu58vm","slide":7,"bbox":[860,272,160,100]}
-{"kind":"shape","id":"sh/z2xwvmxo","slide":7,"bbox":[860,272,160,6]}
-{"kind":"textbox","id":"sh/e1ofmhg3","slide":7,"text":"Review","textPreview":"Review","textChars":6,"textLines":1,"bbox":[876,290,128,28]}
-{"kind":"textbox","id":"sh/14fexcfu","slide":7,"text":"gray-zone tiebreak","textPreview":"gray-zone tiebreak","textChars":18,"textLines":1,"bbox":[874,322,132,38]}
-{"kind":"shape","id":"sh/036xo7y9","slide":7,"bbox":[1020,322,28,3]}
-{"kind":"shape","id":"sh/n6hwzmx0","slide":7,"bbox":[1044,317,13,13]}
-{"kind":"shape","id":"sh/m58fqhwf","slide":7,"bbox":[1056,272,160,100]}
-{"kind":"shape","id":"sh/98ze1wf6","slide":7,"bbox":[1056,272,160,6]}
-{"kind":"textbox","id":"sh/o7qxsrel","slide":7,"text":"Explain","textPreview":"Explain","textChars":7,"textLines":1,"bbox":[1072,290,128,28]}
-{"kind":"textbox","id":"sh/3adwn2xg","slide":7,"text":"plain-English reason","textPreview":"plain-English reason","textChars":20,"textLines":1,"bbox":[1070,322,132,38]}
-{"kind":"shape","id":"sh/i94vexgb","slide":7,"bbox":[210,474,860,74]}
-{"kind":"textbox","id":"sh/u5snqhs3","slide":7,"text":"Output","textPreview":"Output","textChars":6,"textLines":1,"bbox":[250,498,120,28]}
-{"kind":"textbox","id":"sh/v61ojm9o","slide":7,"text":"match/no-match decision, score movement, applied rule, evidence reviewed, and explanation","textPreview":"match/no-match decision, score movement, applied rule, evidence reviewed, and explanation","textChars":89,"textLines":1,"bbox":[385,495,640,34]}
-{"kind":"notes","id":"nt/mgvvm8","slide":7,"text":"[Sources]\n- README.md: Current Demo Features.\n- src/name_origin/convention_detector.py, convention_aware_matcher.py, and llm_tiebreaker.py: pipeline stages."}
-{"kind":"slide","id":"sl/u22n3n","slide":8,"title":"Results: convention-aware rules lift F1 by 18 points","textShapes":9}
-{"kind":"textbox","id":"sh/83e58r6x","slide":8,"text":"Results: convention-aware rules lift F1 by 18 points","textPreview":"Results: convention-aware rules lift F1 by 18 points","textChars":52,"textLines":1,"bbox":[64,54,880,92]}
-{"kind":"textbox","id":"sh/7254fmpc","slide":8,"text":"The demo now shows the score movement, corrected errors, and dataset-level evidence.","textPreview":"The demo now shows the score movement, corrected errors, and dataset-level evidence.","textChars":84,"textLines":1,"bbox":[66,152,920,44]}
-{"kind":"textbox","id":"sh/m1wn6hor","slide":8,"text":"Name Origin Intelligence","textPreview":"Name Origin Intelligence","textChars":24,"textLines":1,"bbox":[1010,58,205,28]}
-{"kind":"shape","id":"sh/l0nmdc7m","slide":8,"bbox":[64,206,1152,1]}
-{"kind":"shape","id":"sh/kze54761","slide":8,"bbox":[760,226,360,260]}
-{"kind":"textbox","id":"sh/zy54b2pg","slide":8,"text":"Full benchmark","textPreview":"Full benchmark","textChars":14,"textLines":1,"bbox":[790,256,300,30]}
-{"kind":"textbox","id":"sh/ydwn2hov","slide":8,"text":"F1","textPreview":"F1","textChars":2,"textLines":1,"bbox":[790,318,210,24]}
-{"kind":"textbox","id":"sh/xc3m9c7a","slide":8,"text":"63% -> 81%","textPreview":"63% -> 81%","textChars":10,"textLines":1,"bbox":[930,318,130,24]}
-{"kind":"shape","id":"sh/cbul076p","slide":8,"bbox":[790,352,270,12]}
-{"kind":"shape","id":"sh/2lsn65k3","slide":8,"bbox":[790,352,170.1,12]}
-{"kind":"shape","id":"sh/3m1oza1o","slide":8,"bbox":[790,372,270,12]}
-{"kind":"shape","id":"sh/4na58f29","slide":8,"bbox":[790,372,218.7,12]}
-{"kind":"textbox","id":"sh/poj61kju","slide":8,"text":"Accuracy","textPreview":"Accuracy","textChars":8,"textLines":1,"bbox":[790,404,210,24]}
-{"kind":"textbox","id":"sh/uhsn25k7","slide":8,"text":"51% -> 77%","textPreview":"51% -> 77%","textChars":10,"textLines":1,"bbox":[930,404,130,24]}
-{"kind":"shape","id":"sh/fi14va1s","slide":8,"bbox":[790,438,270,12]}
-{"kind":"shape","id":"sh/gja54v2d","slide":8,"bbox":[790,438,137.7,12]}
-{"kind":"shape","id":"sh/hkj6x0jy","slide":8,"bbox":[790,458,270,12]}
-{"kind":"shape","id":"sh/6t8nylkb","slide":8,"bbox":[790,458,207.9,12]}
-{"kind":"textbox","id":"sh/7uh4rq1g","slide":8,"text":"12,000 evaluated pairs\n900 baseline misses recovered\n2,150 false matches caught\n3,050 fewer wrong calls","textPreview":"12,000 evaluated pairs | 900 baseline misses recovered | 2,150 false matches caught | 3,050 fewer wrong calls","textChars":103,"textLines":4,"bbox":[790,514,320,100]}
-{"kind":"image","id":"im/ofihg7e1","slide":8,"name":"","geometry":"roundRect","alt":"Evaluation page screenshot with benchmark results","bbox":[64,226,660,360]}
-{"kind":"notes","id":"nt/u22n3n","slide":8,"text":"[Sources]\n- docs/week6_evaluation_report.md: scaled synthetic benchmark metrics.\n- app.py and local Streamlit screenshot: Evaluation page demo."}
-{"kind":"slide","id":"sl/wxgjsd","slide":9,"title":"The prototype proves the core idea and is ready for harder validation","textShapes":14}
-{"kind":"textbox","id":"sh/l8ni5kvi","slide":9,"text":"The prototype proves the core idea and is ready for harder validation","textPreview":"The prototype proves the core idea and is ready for harder validation","textChars":69,"textLines":1,"bbox":[64,54,880,92]}
-{"kind":"textbox","id":"sh/y5cjapw7","slide":9,"text":"Name-structure awareness improves match quality while keeping decisions explainable and scoped.","textPreview":"Name-structure awareness improves match quality while keeping decisions explainable and scoped.","textChars":95,"textLines":1,"bbox":[66,152,920,44]}
-{"kind":"textbox","id":"sh/z6l03uds","slide":9,"text":"Name Origin Intelligence","textPreview":"Name Origin Intelligence","textChars":24,"textLines":1,"bbox":[1010,58,205,28]}
-{"kind":"shape","id":"sh/c3u18fe1","slide":9,"bbox":[64,206,1152,1]}
-{"kind":"shape","id":"sh/d43i1kvm","slide":9,"bbox":[86,221,36,36]}
-{"kind":"textbox","id":"sh/qhcj65wv","slide":9,"text":"1","textPreview":"1","textChars":1,"textLines":1,"bbox":[86,227,36,24]}
-{"kind":"textbox","id":"sh/b2l0zadg","slide":9,"text":"Conclusion","textPreview":"Conclusion","textChars":10,"textLines":1,"bbox":[140,220,666,28]}
-{"kind":"textbox","id":"sh/wzy1kje5","slide":9,"text":"The system now has a working baseline, convention detector, convention-aware matcher, evaluation pipeline, and demo.","textPreview":"The system now has a working baseline, convention detector, convention-aware matcher, evaluation pipeline, and demo.","textChars":116,"textLines":1,"bbox":[140,251,666,58]}
-{"kind":"shape","id":"sh/x072d4vq","slide":9,"bbox":[86,325,36,36]}
-{"kind":"textbox","id":"sh/lgvu14fq","slide":9,"text":"2","textPreview":"2","textChars":1,"textLines":1,"bbox":[86,331,36,24]}
-{"kind":"textbox","id":"sh/kf2t8jy5","slide":9,"text":"Next validation","textPreview":"Next validation","textChars":15,"textLines":1,"bbox":[140,324,666,28]}
-{"kind":"textbox","id":"sh/zetczexk","slide":9,"text":"Expand human-verified real-world pairs and measure performance beyond synthetic benchmarks.","textPreview":"Expand human-verified real-world pairs and measure performance beyond synthetic benchmarks.","textChars":91,"textLines":1,"bbox":[140,355,666,58]}
-{"kind":"shape","id":"sh/ydkb69gf","slide":9,"bbox":[86,429,36,36]}
-{"kind":"textbox","id":"sh/xcbax4fu","slide":9,"text":"3","textPreview":"3","textChars":1,"textLines":1,"bbox":[86,435,36,24]}
-{"kind":"textbox","id":"sh/cb2t4zy9","slide":9,"text":"Next product step","textPreview":"Next product step","textChars":17,"textLines":1,"bbox":[140,428,666,28]}
-{"kind":"textbox","id":"sh/batsvuxo","slide":9,"text":"Turn the explanation layer into customer-facing audit evidence for each match decision.","textPreview":"Turn the explanation layer into customer-facing audit evidence for each match decision.","textChars":87,"textLines":1,"bbox":[140,459,666,58]}
-{"kind":"shape","id":"sh/a9kb2pg3","slide":9,"bbox":[880,230,260,260]}
-{"kind":"textbox","id":"sh/h8fu9ofy","slide":9,"text":"Most important next step","textPreview":"Most important next step","textChars":24,"textLines":1,"bbox":[920,274,180,70]}
-{"kind":"textbox","id":"sh/g7mtg3ed","slide":9,"text":"more real, labeled data","textPreview":"more real, labeled data","textChars":23,"textLines":1,"bbox":[920,376,180,62]}
-{"kind":"notes","id":"nt/wxgjsd","slide":9,"text":"[Sources]\n- README.md: current phase, holdout dataset, and public data source plan.\n- docs/holdout_evaluation_report.md: independent holdout evaluation context."}
-{"kind":"slide","id":"sl/gu2fk2","slide":10,"title":"Questions","textShapes":3}
-{"kind":"textbox","id":"sh/98b2hwb2","slide":10,"text":"Questions","textPreview":"Questions","textChars":9,"textLines":1,"bbox":[76,260,820,88]}
-{"kind":"textbox","id":"sh/m50jmhsb","slide":10,"text":"Name Origin Intelligence\nVarun Gullanki","textPreview":"Name Origin Intelligence | Varun Gullanki","textChars":39,"textLines":2,"bbox":[82,380,480,70]}
-{"kind":"shape","id":"sh/7690fmtw","slide":10,"bbox":[865,190,260,260]}
-{"kind":"textbox","id":"sh/kji1k7al","slide":10,"text":"Q&A","textPreview":"Q&A","textChars":3,"textLines":1,"bbox":[920,275,150,58]}
-{"kind":"notes","id":"nt/gu2fk2","slide":10,"text":"[Sources]\n- No source claims on this slide."}
-{"kind":"slide","id":"sl/n0dldz","slide":11,"title":"Appendix: implementation reference","textShapes":8}
-{"kind":"textbox","id":"sh/qpov650f","slide":11,"text":"Appendix: implementation reference","textPreview":"Appendix: implementation reference","textChars":34,"textLines":1,"bbox":[64,54,880,92]}
-{"kind":"textbox","id":"sh/dsfe1kz6","slide":11,"text":"This slide is not intended for presentation; it is here for follow-up questions.","textPreview":"This slide is not intended for presentation; it is here for follow-up questions.","textChars":80,"textLines":1,"bbox":[66,152,920,44]}
-{"kind":"textbox","id":"sh/sr6x8fil","slide":11,"text":"Name Origin Intelligence","textPreview":"Name Origin Intelligence","textChars":24,"textLines":1,"bbox":[1010,58,205,28]}
-{"kind":"shape","id":"sh/32dwvq1o","slide":11,"bbox":[64,206,1152,1]}
-{"kind":"shape","id":"sh/i14v250j","slide":11,"bbox":[78,220,514,320]}
-{"kind":"textbox","id":"sh/5ovex0ju","slide":11,"text":"Core files","textPreview":"Core files","textChars":10,"textLines":1,"bbox":[108,250,420,30]}
-{"kind":"textbox","id":"sh/4nmd4vi9","slide":11,"text":"src/name_origin/baseline_matcher.py\nsrc/name_origin/convention_detector.py\nsrc/name_origin/convention_aware_matcher.py\nsrc/name_origin/llm_tiebreaker.py\napp.py","textPreview":"src/name_origin/baseline_matcher.py | src/name_origin/convention_detector.py | src/name_origin/convention_aware_matcher.py | src/name_ori...","textChars":159,"textLines":5,"bbox":[108,300,430,155]}
-{"kind":"shape","id":"sh/nihw7uh8","slide":11,"bbox":[660,220,514,320]}
-{"kind":"textbox","id":"sh/2x8fep0n","slide":11,"text":"Useful commands","textPreview":"Useful commands","textChars":15,"textLines":1,"bbox":[690,250,420,30]}
-{"kind":"textbox","id":"sh/8jut8r2p","slide":11,"text":"python3 -m src.name_origin.evaluate_week6\npython3 -m src.name_origin.evaluate_holdout\npython3 -m src.name_origin.evaluate_week7\npython3 -m unittest discover tests\npython3 -m streamlit run app.py --server.port 8701","textPreview":"python3 -m src.name_origin.evaluate_week6 | python3 -m src.name_origin.evaluate_holdout | python3 -m src.name_origin.evaluate_week7 | pyt...","textChars":213,"textLines":5,"bbox":[690,300,430,175]}
-{"kind":"textbox","id":"sh/9k3u1w3a","slide":11,"text":"Exact metrics: Week 6 synthetic F1 0.63 -> 0.81; real slice F1 0.77 -> 0.95.","textPreview":"Exact metrics: Week 6 synthetic F1 0.63 -> 0.81; real slice F1 0.77 -> 0.95.","textChars":76,"textLines":1,"bbox":[82,590,950,32]}
-{"kind":"notes","id":"nt/n0dldz","slide":11,"text":"[Sources]\n- README.md: run commands and current progress.\n- docs/week6_evaluation_report.md: exact benchmark metrics.\n- Project file tree inspected from current worktree."}
+{"kind":"deck","id":"pr/i4ovmx","name":"Deck"}
+{"kind":"layout","layoutId":"402a431e-8681-4ee9-98c0-307a804e3239","name":"Master","type":"master"}
+{"kind":"layout","layoutId":"1910e992-27a3-472a-9267-1cdd6336b9e2","name":"Title Slide","type":"title"}
+{"kind":"slide","id":"sl/w8ru2f","slide":1,"title":"Name Origin","textShapes":7}
+{"kind":"textbox","id":"sh/3yxs3uxw","slide":1,"text":"Name Origin\nIntelligence","textPreview":"Name Origin | Intelligence","textChars":24,"textLines":2,"bbox":[64,168,720,150]}
+{"kind":"textbox","id":"sh/ixorupgr","slide":1,"text":"Explainable entity resolution for personal names","textPreview":"Explainable entity resolution for personal names","textChars":48,"textLines":1,"bbox":[68,332,760,38]}
+{"kind":"shape","id":"sh/doza94fe","slide":1,"bbox":[68,402,440,4]}
+{"kind":"textbox","id":"sh/s3q90jet","slide":1,"text":"Varun Gullanki","textPreview":"Varun Gullanki","textChars":14,"textLines":1,"bbox":[68,444,420,34]}
+{"kind":"textbox","id":"sh/r2hs7ex8","slide":1,"text":"Summer research project","textPreview":"Summer research project","textChars":23,"textLines":1,"bbox":[68,478,420,30]}
+{"kind":"shape","id":"sh/q18ry9gn","slide":1,"bbox":[760,146,390,340]}
+{"kind":"textbox","id":"sh/1sjadofa","slide":1,"text":"Why I chose this","textPreview":"Why I chose this","textChars":16,"textLines":1,"bbox":[805,196,300,36]}
+{"kind":"textbox","id":"sh/0ra94jep","slide":1,"text":"Names are a common point of failure in entity resolution. Small differences can hide true connections or create false matches.","textPreview":"Names are a common point of failure in entity resolution. Small differences can hide true connections or create false matches.","textChars":126,"textLines":1,"bbox":[814,272,280,112]}
+{"kind":"shape","id":"sh/q54bq547","slide":1,"bbox":[808,426,294,38]}
+{"kind":"textbox","id":"sh/r6dszqls","slide":1,"text":"Intro -> demo -> impact","textPreview":"Intro -> demo -> impact","textChars":23,"textLines":1,"bbox":[820,435,270,18]}
+{"kind":"image","id":"im/p4ra1kvy","slide":1,"name":"","alt":"Name-Origin ER logo","bbox":[66,56,62,62]}
+{"kind":"notes","id":"nt/w8ru2f","slide":1,"text":"[Sources]\n- README.md: project name and goal.\n- Project scope: name-structure matching only; no demographic inference."}
+{"kind":"slide","id":"sl/ryptbi","slide":2,"title":"The opportunity: make name matching less brittle","textShapes":10}
+{"kind":"textbox","id":"sh/ipsfaxk7","slide":2,"text":"The opportunity: make name matching less brittle","textPreview":"The opportunity: make name matching less brittle","textChars":48,"textLines":1,"bbox":[64,52,860,92]}
+{"kind":"textbox","id":"sh/5sjylcji","slide":2,"text":"The goal is not to identify a person's origin. It is to understand the structure of a name string so matching is more accurate and explainable.","textPreview":"The goal is not to identify a person's origin. It is to understand the structure of a name string so matching is more accurate and explai...","textChars":143,"textLines":1,"bbox":[66,150,950,48]}
+{"kind":"textbox","id":"sh/4raxc72x","slide":2,"text":"Name Origin Intelligence","textPreview":"Name Origin Intelligence","textChars":24,"textLines":1,"bbox":[980,58,235,28]}
+{"kind":"shape","id":"sh/relgnm1o","slide":2,"bbox":[64,210,1152,1]}
+{"kind":"shape","id":"sh/6dsfehk3","slide":2,"bbox":[86,260,5,108]}
+{"kind":"textbox","id":"sh/tg3ypwju","slide":2,"text":"WHAT WE ARE SOLVING","textPreview":"WHAT WE ARE SOLVING","textChars":19,"textLines":1,"bbox":[108,259,308,22]}
+{"kind":"textbox","id":"sh/sfuxgr29","slide":2,"text":"Baseline string matching can miss real variants and over-trust shared tokens.","textPreview":"Baseline string matching can miss real variants and over-trust shared tokens.","textChars":77,"textLines":1,"bbox":[108,290,308,74]}
+{"kind":"shape","id":"sh/7ihwbi1k","slide":2,"bbox":[474,260,5,108]}
+{"kind":"textbox","id":"sh/mx8f2dkz","slide":2,"text":"WHAT WE IMPROVE","textPreview":"WHAT WE IMPROVE","textChars":15,"textLines":1,"bbox":[496,259,328,22]}
+{"kind":"textbox","id":"sh/gf29c7y5","slide":2,"text":"Add convention-aware signals for initials, particles, patronymics, nicknames, order, and transliteration.","textPreview":"Add convention-aware signals for initials, particles, patronymics, nicknames, order, and transliteration.","textChars":105,"textLines":1,"bbox":[496,290,328,74]}
+{"kind":"shape","id":"sh/1gbalcfq","slide":2,"bbox":[862,260,5,108]}
+{"kind":"textbox","id":"sh/edkraxgz","slide":2,"text":"WHY CBP CARES","textPreview":"WHY CBP CARES","textChars":13,"textLines":1,"bbox":[884,259,308,22]}
+{"kind":"textbox","id":"sh/fetsj2xk","slide":2,"text":"Cleaner entity resolution helps preserve signal in high-stakes screening, targeting, and investigation workflows.","textPreview":"Cleaner entity resolution helps preserve signal in high-stakes screening, targeting, and investigation workflows.","textChars":113,"textLines":1,"bbox":[884,290,308,74]}
+{"kind":"shape","id":"sh/ojm9gre1","slide":2,"bbox":[130,516,1018,58]}
+{"kind":"textbox","id":"sh/pkvapwfm","slide":2,"text":"Guardrail: the system describes name structure, not race, ethnicity, nationality, birthplace, or personal identity.","textPreview":"Guardrail: the system describes name structure, not race, ethnicity, nationality, birthplace, or personal identity.","textChars":115,"textLines":1,"bbox":[166,532,940,24]}
+{"kind":"notes","id":"nt/ryptbi","slide":2,"text":"[Sources]\n- README.md: Goal and project scope.\n- U.S. Customs and Border Protection, About CBP: https://www.cbp.gov/about\n- U.S. Customs and Border Protection, Frontline Against Fentanyl: https://www.cbp.gov/border-security/international-initiatives/frontline-against-fentanyl"}
+{"kind":"slide","id":"sl/4iw0b8","slide":3,"title":"I attacked the problem with a baseline-plus-rules design","textShapes":19}
+{"kind":"textbox","id":"sh/obql8nmp","slide":3,"text":"I attacked the problem with a baseline-plus-rules design","textPreview":"I attacked the problem with a baseline-plus-rules design","textChars":56,"textLines":1,"bbox":[64,52,860,92]}
+{"kind":"textbox","id":"sh/nahkfi54","slide":3,"text":"The baseline stays visible, then the convention-aware layer explains exactly why a score should move.","textPreview":"The baseline stays visible, then the convention-aware layer explains exactly why a score should move.","textChars":101,"textLines":1,"bbox":[66,150,950,48]}
+{"kind":"textbox","id":"sh/m9836x4j","slide":3,"text":"Name Origin Intelligence","textPreview":"Name Origin Intelligence","textChars":24,"textLines":1,"bbox":[980,58,235,28]}
+{"kind":"shape","id":"sh/18z2dsny","slide":3,"bbox":[64,210,1152,1]}
+{"kind":"shape","id":"sh/07ql4nmt","slide":3,"bbox":[74,268,269.5,112]}
+{"kind":"textbox","id":"sh/z6hkbi58","slide":3,"text":"1","textPreview":"1","textChars":1,"textLines":1,"bbox":[92,286,32,32]}
+{"kind":"textbox","id":"sh/e5832d4n","slide":3,"text":"Baseline","textPreview":"Baseline","textChars":8,"textLines":1,"bbox":[134,288,191.5,28]}
+{"kind":"textbox","id":"sh/d4f298n2","slide":3,"text":"Compare spelling, token overlap, word order, and sound.","textPreview":"Compare spelling, token overlap, word order, and sound.","textChars":55,"textLines":1,"bbox":[94,326,229.5,36]}
+{"kind":"shape","id":"sh/c36l03mh","slide":3,"bbox":[347.5,324,10,3]}
+{"kind":"shape","id":"sh/a90ri1wr","slide":3,"bbox":[361.5,268,269.5,112]}
+{"kind":"textbox","id":"sh/batsb6dc","slide":3,"text":"2","textPreview":"2","textChars":1,"textLines":1,"bbox":[379.5,286,32,32]}
+{"kind":"textbox","id":"sh/wb29kbeh","slide":3,"text":"Detect","textPreview":"Detect","textChars":6,"textLines":1,"bbox":[421.5,288,191.5,28]}
+{"kind":"textbox","id":"sh/xcbadgv2","slide":3,"text":"Find structural signals in each name string.","textPreview":"Find structural signals in each name string.","textChars":44,"textLines":1,"bbox":[381.5,326,229.5,36]}
+{"kind":"shape","id":"sh/ml0re1wf","slide":3,"bbox":[635,324,10,3]}
+{"kind":"shape","id":"sh/nm9s76d0","slide":3,"bbox":[649,268,269.5,112]}
+{"kind":"textbox","id":"sh/o7i9grel","slide":3,"text":"3","textPreview":"3","textChars":1,"textLines":1,"bbox":[667,286,32,32]}
+{"kind":"textbox","id":"sh/98ra9wv6","slide":3,"text":"Apply rules","textPreview":"Apply rules","textChars":11,"textLines":1,"bbox":[709,288,191.5,28]}
+{"kind":"textbox","id":"sh/ehgrahwj","slide":3,"text":"Use the rule that fits the detected pattern.","textPreview":"Use the rule that fits the detected pattern.","textChars":44,"textLines":1,"bbox":[669,326,229.5,36]}
+{"kind":"shape","id":"sh/zip83md4","slide":3,"bbox":[922.5,324,10,3]}
+{"kind":"shape","id":"sh/3algvypk","slide":3,"bbox":[936.5,268,269.5,112]}
+{"kind":"textbox","id":"sh/i9cfmt8z","slide":3,"text":"4","textPreview":"4","textChars":1,"textLines":1,"bbox":[954.5,286,32,32]}
+{"kind":"textbox","id":"sh/5c3yxo7q","slide":3,"text":"Explain","textPreview":"Explain","textChars":7,"textLines":1,"bbox":[996.5,288,191.5,28]}
+{"kind":"textbox","id":"sh/4buxo3q5","slide":3,"text":"Return the score movement and plain-English reason.","textPreview":"Return the score movement and plain-English reason.","textChars":51,"textLines":1,"bbox":[956.5,326,229.5,36]}
+{"kind":"shape","id":"sh/re5gzypg","slide":3,"bbox":[108,470,14,14]}
+{"kind":"textbox","id":"sh/qdcfqt8v","slide":3,"text":"Design choice","textPreview":"Design choice","textChars":13,"textLines":1,"bbox":[138,465,440,28]}
+{"kind":"textbox","id":"sh/dgny187m","slide":3,"text":"Keep the normal matcher as the starting point so every improvement can be compared directly.","textPreview":"Keep the normal matcher as the starting point so every improvement can be compared directly.","textChars":92,"textLines":1,"bbox":[138,499,440,48]}
+{"kind":"shape","id":"sh/sfexs3q1","slide":3,"bbox":[672,470,14,14]}
+{"kind":"textbox","id":"sh/7i1wnepc","slide":3,"text":"Demo handoff","textPreview":"Demo handoff","textChars":12,"textLines":1,"bbox":[702,465,440,28]}
+{"kind":"textbox","id":"sh/6hsfe98r","slide":3,"text":"This is where I will show the live site: baseline vs origin-aware on real examples.","textPreview":"This is where I will show the live site: baseline vs origin-aware on real examples.","textChars":83,"textLines":1,"bbox":[702,499,440,48]}
+{"kind":"notes","id":"nt/4iw0b8","slide":3,"text":"[Sources]\n- src/name_origin/baseline_matcher.py: baseline scoring.\n- src/name_origin/convention_detector.py: structural signal detection.\n- src/name_origin/convention_aware_matcher.py: convention-aware scoring rules.\n- app.py: live demo interface."}
+{"kind":"slide","id":"sl/cf8ta1","slide":4,"title":"The data was built to mirror the edge cases that break matching","textShapes":17}
+{"kind":"textbox","id":"sh/7ehgve54","slide":4,"text":"The data was built to mirror the edge cases that break matching","textPreview":"The data was built to mirror the edge cases that break matching","textChars":63,"textLines":1,"bbox":[64,52,860,92]}
+{"kind":"textbox","id":"sh/8fqx4jmp","slide":4,"text":"Synthetic labels give control; public and real-name slices keep the work grounded.","textPreview":"Synthetic labels give control; public and real-name slices keep the work grounded.","textChars":82,"textLines":1,"bbox":[66,150,950,48]}
+{"kind":"textbox","id":"sh/tgzyx4na","slide":4,"text":"Name Origin Intelligence","textPreview":"Name Origin Intelligence","textChars":24,"textLines":1,"bbox":[980,58,235,28]}
+{"kind":"shape","id":"sh/ypofyp4n","slide":4,"bbox":[64,210,1152,1]}
+{"kind":"shape","id":"sh/jaxgru58","slide":4,"bbox":[78,250,240,124]}
+{"kind":"textbox","id":"sh/kbqx0zmd","slide":4,"text":"12,000","textPreview":"12,000","textChars":6,"textLines":1,"bbox":[98,268,200,38]}
+{"kind":"textbox","id":"sh/lczyt4ny","slide":4,"text":"benchmark pairs","textPreview":"benchmark pairs","textChars":15,"textLines":1,"bbox":[98,308,200,24]}
+{"kind":"textbox","id":"sh/alofupob","slide":4,"text":"1,000 per convention family","textPreview":"1,000 per convention family","textChars":27,"textLines":1,"bbox":[98,338,200,24]}
+{"kind":"shape","id":"sh/bmxgnu5w","slide":4,"bbox":[348,250,240,124]}
+{"kind":"textbox","id":"sh/vud0n2pw","slide":4,"text":"1,200","textPreview":"1,200","textChars":5,"textLines":1,"bbox":[368,268,200,38]}
+{"kind":"textbox","id":"sh/ut4zex8r","slide":4,"text":"holdout pairs","textPreview":"holdout pairs","textChars":13,"textLines":1,"bbox":[368,308,200,24]}
+{"kind":"textbox","id":"sh/hwvipc72","slide":4,"text":"separate validation set","textPreview":"separate validation set","textChars":23,"textLines":1,"bbox":[368,338,200,24]}
+{"kind":"shape","id":"sh/gvmhg7qh","slide":4,"bbox":[618,250,240,124]}
+{"kind":"textbox","id":"sh/3yx0rmp8","slide":4,"text":"52","textPreview":"52","textChars":2,"textLines":1,"bbox":[638,268,200,38]}
+{"kind":"textbox","id":"sh/ixozih8n","slide":4,"text":"real-name slice","textPreview":"real-name slice","textChars":15,"textLines":1,"bbox":[638,308,200,24]}
+{"kind":"textbox","id":"sh/50fitw7e","slide":4,"text":"Wikidata + cross-script","textPreview":"Wikidata + cross-script","textChars":23,"textLines":1,"bbox":[638,338,200,24]}
+{"kind":"shape","id":"sh/4z6hkrqt","slide":4,"bbox":[888,250,240,124]}
+{"kind":"textbox","id":"sh/j2tgfi94","slide":4,"text":"public","textPreview":"public","textChars":6,"textLines":1,"bbox":[908,268,200,38]}
+{"kind":"textbox","id":"sh/y1kz6d8j","slide":4,"text":"name priors","textPreview":"name priors","textChars":11,"textLines":1,"bbox":[908,308,200,24]}
+{"kind":"textbox","id":"sh/mhs3ulsr","slide":4,"text":"nicknames and frequency seeds","textPreview":"nicknames and frequency seeds","textChars":29,"textLines":1,"bbox":[908,338,200,24]}
+{"kind":"shape","id":"sh/ni1knq9c","slide":4,"bbox":[132,460,1016,86]}
+{"kind":"textbox","id":"sh/ojalwvax","slide":4,"text":"What I hoped to find","textPreview":"What I hoped to find","textChars":20,"textLines":1,"bbox":[172,486,240,28]}
+{"kind":"textbox","id":"sh/9kj2p0ri","slide":4,"text":"Whether adding name-structure rules could recover missed matches without making the system harder to explain or audit.","textPreview":"Whether adding name-structure rules could recover missed matches without making the system harder to explain or audit.","textChars":118,"textLines":1,"bbox":[430,484,650,34]}
+{"kind":"notes","id":"nt/cf8ta1","slide":4,"text":"[Sources]\n- README.md: Week 2, Week 6, Holdout Evaluation Dataset, and Public Data Source Plan sections.\n- docs/week6_evaluation_report.md: benchmark and real/Wikidata slice row counts.\n- docs/public_data_source_plan.md: public nickname and frequency-prior data."}
+{"kind":"slide","id":"sl/bg7c1w","slide":5,"title":"Why it matters: every match decision changes what an analyst sees","textShapes":13}
+{"kind":"textbox","id":"sh/9sbmx4fe","slide":5,"text":"Why it matters: every match decision changes what an analyst sees","textPreview":"Why it matters: every match decision changes what an analyst sees","textChars":65,"textLines":1,"bbox":[64,52,860,92]}
+{"kind":"textbox","id":"sh/mp032pgn","slide":5,"text":"The prototype showed measurable lift while keeping the decision trail readable.","textPreview":"The prototype showed measurable lift while keeping the decision trail readable.","textChars":79,"textLines":1,"bbox":[66,150,950,48]}
+{"kind":"textbox","id":"sh/nqt4vux8","slide":5,"text":"Name Origin Intelligence","textPreview":"Name Origin Intelligence","textChars":24,"textLines":1,"bbox":[980,58,235,28]}
+{"kind":"shape","id":"sh/0nil0zyh","slide":5,"bbox":[64,210,1152,1]}
+{"kind":"textbox","id":"sh/lormtkf2","slide":5,"text":"F1 score","textPreview":"F1 score","textChars":8,"textLines":1,"bbox":[86,254,170,26]}
+{"kind":"textbox","id":"sh/yl03ypgr","slide":5,"text":"63% -> 81%","textPreview":"63% -> 81%","textChars":10,"textLines":1,"bbox":[441,254,145,26]}
+{"kind":"shape","id":"sh/zm94ruxc","slide":5,"bbox":[86,292,500,14]}
+{"kind":"shape","id":"sh/4jm5cjy1","slide":5,"bbox":[86,292,315,14]}
+{"kind":"shape","id":"sh/5kvm5ofm","slide":5,"bbox":[86,316,500,14]}
+{"kind":"shape","id":"sh/hw32pwvy","slide":5,"bbox":[86,316,405,14]}
+{"kind":"textbox","id":"sh/gvu1gred","slide":5,"text":"Accuracy","textPreview":"Accuracy","textChars":8,"textLines":1,"bbox":[86,372,170,26]}
+{"kind":"textbox","id":"sh/vul0nmds","slide":5,"text":"51% -> 77%","textPreview":"51% -> 77%","textChars":10,"textLines":1,"bbox":[441,372,145,26]}
+{"kind":"shape","id":"sh/utsjehw7","slide":5,"bbox":[86,410,500,14]}
+{"kind":"shape","id":"sh/tsjilwv2","slide":5,"bbox":[86,410,255,14]}
+{"kind":"shape","id":"sh/8ra1creh","slide":5,"bbox":[86,434,500,14]}
+{"kind":"shape","id":"sh/7q10jmdw","slide":5,"bbox":[86,434,385,14]}
+{"kind":"shape","id":"sh/6psjahwb","slide":5,"bbox":[690,246,420,248]}
+{"kind":"textbox","id":"sh/don2xgv6","slide":5,"text":"CBP impact","textPreview":"CBP impact","textChars":10,"textLines":1,"bbox":[728,278,340,34]}
+{"kind":"textbox","id":"sh/sne1obul","slide":5,"text":"Reducing false negatives helps surface connections that might otherwise be missed. Reducing false positives helps analysts spend attention on better leads.","textPreview":"Reducing false negatives helps surface connections that might otherwise be missed. Reducing false positives helps analysts spend attentio...","textChars":155,"textLines":1,"bbox":[728,334,330,112]}
+{"kind":"shape","id":"sh/w36dgj6t","slide":5,"bbox":[112,528,14,14]}
+{"kind":"textbox","id":"sh/x4fu9o7e","slide":5,"text":"Next steps","textPreview":"Next steps","textChars":10,"textLines":1,"bbox":[142,523,480,28]}
+{"kind":"textbox","id":"sh/ah4ve9o3","slide":5,"text":"Validate on more human-reviewed operational-style data, then share reusable datasets and rules with the team.","textPreview":"Validate on more human-reviewed operational-style data, then share reusable datasets and rules with the team.","textChars":109,"textLines":1,"bbox":[142,557,480,48]}
+{"kind":"shape","id":"sh/bixc7epo","slide":5,"bbox":[674,528,14,14]}
+{"kind":"textbox","id":"sh/ofmdcz6x","slide":5,"text":"Bottom line","textPreview":"Bottom line","textChars":11,"textLines":1,"bbox":[704,523,470,28]}
+{"kind":"textbox","id":"sh/9gvu547i","slide":5,"text":"This turns name matching from a black-box score into evidence the contract team can inspect, tune, and reuse.","textPreview":"This turns name matching from a black-box score into evidence the contract team can inspect, tune, and reuse.","textChars":109,"textLines":1,"bbox":[704,557,470,48]}
+{"kind":"notes","id":"nt/bg7c1w","slide":5,"text":"[Sources]\n- docs/week6_evaluation_report.md: scaled synthetic benchmark F1 0.63 to 0.81 and accuracy 0.51 to 0.77.\n- README.md: holdout evaluation and public data source plan.\n- U.S. Customs and Border Protection, About CBP: https://www.cbp.gov/about\n- U.S. Customs and Border Protection, Drug Seizure Statistics: https://www.cbp.gov/newsroom/stats/drug-seizure-statistics"}

@@ -1,171 +1,169 @@
-# Entity-Resolution-Name-Origin
+# Name Origin Intelligence
 
-This project explores naming convention structures that affect entity resolution, including token order, particles, patronymics, multi surname patterns, transliteration, and script detection.
+Name Origin Intelligence is an explainable entity-resolution prototype for personal-name matching. It compares a standard origin-blind baseline against a convention-aware matcher that detects name-structure patterns before making a match decision.
 
-## Goal
+The project is complete and was delivered with a live Streamlit demo, evaluation reports, public-data-backed priors, and automated tests.
 
-Create a convention-aware name matching pipeline that can compare an origin-blind baseline against name-structure-aware matching rules. The project describes naming conventions, not people: it does not infer race, ethnicity, nationality, identity, or birthplace.
+## What It Does
 
-## Current Phase
+Traditional name matchers often treat every token the same way. This project adds a name-structure layer that asks which parts of a name should matter most before applying the final score.
 
-Week 7+: interactive demo polish, scaled evaluation, holdout testing, and gray-zone local LLM review.
+The matcher handles patterns such as:
 
-## Week 1 Progress
+- Initials and initial expansion
+- Surname particles such as `al`, `de`, `van`, and `der`
+- Patronymic markers such as `bin`, `ibn`, `bint`, and abbreviated forms
+- Family-name-first ordering
+- Nickname and diminutive variants
+- Romanization and transliteration variants
+- Compound and multi-token surnames
+- Mononyms and cross-script name pairs
+- False-positive guards for misleading shared given names or surnames
 
-- Created the project repository and Python environment outline.
-- Drafted a taxonomy of 12 naming-convention families in `docs/naming_convention_taxonomy.md`.
-- Surveyed starting references and libraries in `docs/week1_library_survey.md`.
-- Added a small Unicode script detector for non-Latin names in `src/name_origin/script_detection.py`.
-- Added unit tests for Latin, Arabic, Han, Cyrillic, and mixed-script names.
+The system analyzes name strings and naming structures only. It does not infer race, ethnicity, nationality, identity, birthplace, religion, or personal background.
 
-## Week 2 Progress
+## Final Results
 
-- Added an origin-blind baseline matcher using RapidFuzz, Jellyfish, and Unidecode.
-- Added a deterministic synthetic test-data builder.
-- Committed a 240-row convention-grouped test set in `data/week2_name_pairs.csv`.
-- Added a supplemental 32-row Wikidata label/alias sample in `data/wikidata_name_pairs.csv`.
-- Added baseline evaluation by convention family.
-- Added a combined baseline report in `docs/week2_baseline_report.md`.
+### Scaled Synthetic Benchmark
 
-## Week 3 Progress
+The main benchmark contains 12,000 name pairs across 12 naming-convention families.
 
-- Added a rules-first convention detector in `src/name_origin/convention_detector.py`.
-- Detects structural signals such as initials, particles, patronymic markers, hyphenated tokens, mononyms, comma-order names, family-name-first candidates, and script/transliteration needs.
-- Added a labeled detector validation set and per-family accuracy report.
-- Added tests for detector signals, detector evaluation, and guardrails against nationality/culture claims.
+| Metric | Baseline | Convention-Aware |
+| --- | ---: | ---: |
+| Precision | 0.52 | 0.70 |
+| Recall | 0.80 | 0.94 |
+| F1 | 0.63 | 0.81 |
+| Accuracy | 0.51 | 0.77 |
 
-## Week 4 Progress
+F1 improved by `+0.18`, and accuracy improved by `+0.26`.
 
-- Added a convention-aware matcher in `src/name_origin/convention_aware_matcher.py`.
-- Added a baseline-vs-smart comparison evaluator in `src/name_origin/evaluate_convention_aware.py`.
-- Added rules for initials, nicknames, family-name order, particles, patronymic markers, compound surnames, and token-role false-positive guards.
-- Improved the early synthetic benchmark F1 from `0.62` to `0.73`.
-- Added a conservative transliteration alias layer for cross-script Wikidata labels.
-- Improved supplemental Wikidata F1 from `0.68` to `0.93`.
-- Added a broader 20-row cross-script evaluation set in `data/cross_script_name_pairs.csv`.
-- Added generic Cyrillic romanization and reusable normalization variants for cross-script matching.
+### Independent Holdout Dataset
 
-## Week 5 Progress
+The holdout set contains 1,200 separate name pairs that were not part of the main benchmark.
 
-- Added an end-to-end Streamlit demo in `app.py`.
-- Added preset examples plus a custom name testing mode for trying arbitrary name pairs.
-- Wired the page through the full flow: two names in, structure detection, baseline score, convention-aware score, final decision, and plain-English explanation.
-- Added example-specific explanations for initials, surname particles, family-name order, nicknames, transliteration, and false-positive surname/given-name overlap.
-- Polished the demo into a light, modern interface called Name Origin Intelligence.
-- Added the current navigation views: Overview, How It Works, Matcher, Origins, and Evaluation.
-- Added an interactive How It Works model map that steps both the baseline and origin-aware matcher through the same name pair.
-- Added matcher scenario chips, custom pair testing, structure chips, score movement rail, gray-zone review details, and cultural-awareness example cards.
+| Metric | Baseline | Convention-Aware |
+| --- | ---: | ---: |
+| Precision | 0.61 | 0.76 |
+| Recall | 0.86 | 0.92 |
+| F1 | 0.72 | 0.83 |
+| Accuracy | 0.66 | 0.81 |
 
-## Week 6 Progress
+F1 improved by `+0.11`, and accuracy improved by `+0.15`.
 
-- Added `data/week6_name_pairs.csv`, a 12,000-row scaled synthetic evaluation set with 1,000 rows per convention family.
-- Added `src/name_origin/build_week6_pairs.py` to regenerate the scaled benchmark deterministically.
-- Added `src/name_origin/evaluate_week6.py` to report overall lift, per-family lift, error-rate range, and error-rate standard deviation.
-- Added `docs/week6_evaluation_report.md` with separate sections for the scaled synthetic benchmark and human-checkable Wikidata/cross-script slice.
-- Updated the Streamlit app to show the Week 6 scaled synthetic benchmark in the dataset-level results.
-- Current scaled synthetic result: baseline F1 `0.63` to convention-aware F1 `0.81`, with accuracy moving from `0.51` to `0.77`.
-- Current human-checkable Wikidata/cross-script slice result: baseline F1 `0.77` to convention-aware F1 `0.95`.
+### Human-Checkable Public/Real-Style Slice
 
-## Week 7 Progress
+The smaller Wikidata/cross-script slice is used as a human-checkable supplement to the synthetic benchmark.
 
-- Added `src/name_origin/llm_tiebreaker.py`, a gray-zone tiebreaker that can use a local Ollama model for ambiguous pairs.
-- Kept a deterministic fallback so the app, reports, and tests still run even when Ollama is not available.
-- Defined the initial gray-zone band as scores from `0.74` to `0.88`.
-- Added escalation logging to JSONL with pair, scores, rule, explanation, latency, and estimated cost fields.
-- Added `src/name_origin/evaluate_week7.py` to generate a Week 7 tiebreaker report.
-- Added `docs/week7_llm_tiebreaker_report.md` with sample explanations for escalated decisions.
-- Added tests for gray-zone detection, local-LLM routing, fallback behavior, escalation logging, and report generation.
+| Metric | Baseline | Convention-Aware |
+| --- | ---: | ---: |
+| Precision | 1.00 | 1.00 |
+| Recall | 0.63 | 0.91 |
+| F1 | 0.77 | 0.95 |
+| Accuracy | 0.69 | 0.92 |
 
-## Holdout Evaluation Dataset
+F1 improved by `+0.18`.
 
-- Added `data/holdout_name_pairs.csv`, a separate 1,200-row holdout dataset with the same schema as the main name-pair evaluation files.
-- Balanced the holdout set across 12 convention families with 100 rows per family and a 600/600 match-vs-non-match split.
-- Added `src/name_origin/build_holdout_pairs.py` to regenerate the independent holdout set deterministically.
-- Added `src/name_origin/evaluate_holdout.py` to evaluate the current baseline and convention-aware matcher on this independent test set.
-- Added `docs/holdout_evaluation_report.md`, including overall metrics, per-family lift, and current misses to investigate for future rule improvements.
+## Architecture
 
-## Public Data Source Plan
+The pipeline has five main steps:
 
-- Added `docs/public_data_source_plan.md` to map public sources to the name-convention signals they can support.
-- Planned public-source expansion around Wikidata labels/aliases, Unicode CLDR person-name rules, public surname frequency priors, public given-name frequency priors, and W3C naming references.
-- Added `data/public_nicknames.csv`, a focused Apache-2.0 nickname/diminutive subset from `carltonnorthern/nicknames`, loaded by `src/name_origin/nickname_aliases.py`.
-- Added `data/public_name_frequencies.csv`, a focused public frequency-prior seed for common surname and given-name tokens, loaded by `src/name_origin/name_frequency_priors.py`.
-- Kept the data policy explicit: public data should support name-structure matching, not demographic or identity inference.
+1. Normalize the input names.
+2. Score the pair with an origin-blind baseline.
+3. Detect visible name-structure signals.
+4. Apply convention-aware rules that raise, lower, or preserve the score.
+5. Return the final decision with a plain-English explanation.
 
-## Current Demo Features
+The baseline uses standard text and phonetic similarity signals. The convention-aware layer then adapts token sensitivity based on the role of each token. Structural or common tokens receive less standalone weight, while more distinctive or conventionally equivalent tokens receive more weight.
 
-- Overview dashboard with headline lift metrics and dataset impact.
-- How It Works walkthrough showing the same Middle Eastern name pair through two lanes: origin-blind baseline and origin-aware matcher.
-- Matcher page with prepared scenarios, a custom two-name test box, detected structure chips, baseline vs origin-aware score movement, and gray-zone tiebreaker explanation.
-- Origins page with clickable convention examples for initials, particles, family-name order, patronymics, transliteration, compound surnames, mononyms, romanization variants, Slavic patronymics, nicknames, and false-positive guards.
-- Evaluation page with dataset-level metric cards and raw metric tables.
+## Demo
 
-## Run The Trial Utility
+The Streamlit demo is the main presentation surface for the project. It includes:
+
+- Overview dashboard with headline lift metrics
+- Interactive "How It Works" walkthrough
+- Matcher page with prepared examples and custom name-pair testing
+- Origins page explaining supported name-structure patterns
+- Evaluation page with dataset-level results
+- Gray-zone review details for ambiguous cases
+
+Run the demo locally:
 
 ```bash
-python3 -m src.name_origin.script_detection
-python3 -m unittest tests/test_script_detection.py
+python3 -m streamlit run app.py --server.port 8701 --server.address localhost
 ```
 
-## Run The Week 2 Pipeline
+Then open:
 
-```bash
-python3 -m src.name_origin.baseline_matcher "Mohammed bin Salman" "Mohamed b. Salman"
-python3 -m src.name_origin.build_week2_pairs
-python3 -m src.name_origin.build_wikidata_pairs
-python3 -m src.name_origin.evaluate_baseline
-python3 -m src.name_origin.evaluate_baseline data/wikidata_name_pairs.csv
-python3 -m src.name_origin.convention_detector
-python3 -m src.name_origin.convention_detector "Anna van der Berg" "Mohammed bin Salman" "R. Madhavan" "习近平"
-python3 -m src.name_origin.evaluate_convention_detector
-python3 -m src.name_origin.convention_aware_matcher "R. Madhavan" "Ranganathan Madhavan"
-python3 -m src.name_origin.convention_aware_matcher "John Smith" "Jane Smith"
-python3 -m src.name_origin.convention_aware_matcher "Michael Jackson" "Майкл Джексон"
-python3 -m src.name_origin.evaluate_convention_aware
-python3 -m src.name_origin.evaluate_convention_aware data/wikidata_name_pairs.csv
-python3 -m src.name_origin.evaluate_convention_aware data/cross_script_name_pairs.csv
-python3 -m unittest discover tests
+```text
+http://localhost:8701
 ```
 
-## Run The Week 6 Evaluation
-
-```bash
-python3 -m src.name_origin.build_week6_pairs
-python3 -m src.name_origin.evaluate_week6
-python3 -m unittest tests/test_week6_evaluation.py
-```
-
-## Run The Holdout Evaluation
-
-```bash
-python3 -m src.name_origin.build_holdout_pairs
-python3 -m src.name_origin.evaluate_holdout
-python3 -m src.name_origin.evaluate_convention_aware data/holdout_name_pairs.csv
-python3 -m unittest tests/test_holdout_dataset.py
-```
-
-## Run The Week 7 Tiebreaker
-
-```bash
-# Optional for live local LLM review:
-# ollama pull qwen2.5-coder:7b
-python3 -m src.name_origin.llm_tiebreaker "Rebecca Hall" "Rachel Hall"
-python3 -m src.name_origin.evaluate_week7
-python3 -m unittest tests/test_llm_tiebreaker.py
-```
-
-The live tiebreaker uses `OLLAMA_TIEBREAKER_MODEL` when set, otherwise `qwen2.5-coder:7b`.
-If Ollama is offline or returns an invalid response, the code automatically falls back to the deterministic local review.
-
-## Run The Demo App
+The app can also run on Streamlit's default port:
 
 ```bash
 streamlit run app.py
 ```
 
-Open the local URL Streamlit prints, usually `http://localhost:8501`.
-For the current local demo sessions in this project, we have also been using port `8701`:
+## Key Files
+
+- `app.py` - Streamlit demo frontend
+- `src/name_origin/baseline_matcher.py` - origin-blind baseline matcher
+- `src/name_origin/convention_detector.py` - structure detector
+- `src/name_origin/convention_aware_matcher.py` - convention-aware scoring rules
+- `src/name_origin/llm_tiebreaker.py` - optional local gray-zone review
+- `data/week6_name_pairs.csv` - 12,000-pair scaled benchmark
+- `data/holdout_name_pairs.csv` - 1,200-pair independent holdout set
+- `data/wikidata_name_pairs.csv` - supplemental public/real-style alias pairs
+- `data/cross_script_name_pairs.csv` - cross-script evaluation pairs
+- `data/public_nicknames.csv` - public nickname/diminutive subset
+- `data/public_name_frequencies.csv` - public name-frequency priors
+- `docs/week6_evaluation_report.md` - main benchmark report
+- `docs/holdout_evaluation_report.md` - holdout report
+- `docs/week7_llm_tiebreaker_report.md` - gray-zone review report
+
+## Run Evaluations
+
+Run the complete test suite:
 
 ```bash
-python3 -m streamlit run app.py --server.port 8701 --server.headless true
+python3 -m unittest discover tests
 ```
+
+Run the main benchmark:
+
+```bash
+python3 -m src.name_origin.evaluate_week6
+```
+
+Run the holdout evaluation:
+
+```bash
+python3 -m src.name_origin.evaluate_holdout
+```
+
+Run the convention-aware matcher on a single pair:
+
+```bash
+python3 -m src.name_origin.convention_aware_matcher "Omar ibn al Khattab" "Umar b. Khattab"
+```
+
+Run cross-script evaluation:
+
+```bash
+python3 -m src.name_origin.evaluate_convention_aware data/cross_script_name_pairs.csv
+```
+
+## Optional Local LLM Review
+
+Gray-zone cases can be reviewed by a local Ollama model when available. The pipeline also includes a deterministic fallback, so tests and reports still work without Ollama.
+
+```bash
+python3 -m src.name_origin.llm_tiebreaker "Rebecca Hall" "Rachel Hall"
+python3 -m src.name_origin.evaluate_week7
+```
+
+The default local model name is `qwen2.5-coder:7b`, unless `OLLAMA_TIEBREAKER_MODEL` is set.
+
+## Project Summary
+
+Name Origin Intelligence demonstrates that name matching improves when the system understands structure instead of treating every token as equal. The convention-aware matcher improved F1 and accuracy across the main benchmark, holdout data, and public/real-style evaluation slices while keeping every decision explainable.

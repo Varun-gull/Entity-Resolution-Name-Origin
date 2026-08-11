@@ -1,0 +1,57 @@
+{"kind":"deck","id":"pr/r6qtqr","name":"Deck"}
+{"kind":"layout","layoutId":"7237a317-2267-4a3e-8faa-7c6aa58ded17","name":"Master","type":"master"}
+{"kind":"layout","layoutId":"595e2bad-7bc8-4259-b02a-f704915c91b2","name":"Title Slide","type":"title"}
+{"kind":"slide","id":"sl/7eegwv","slide":1,"title":"SUMMER RESEARCH","textShapes":10}
+{"kind":"shape","id":"sh/5ob2xgfa","slide":1,"bbox":[0,0,512,720]}
+{"kind":"textbox","id":"sh/jm9kv6x4","slide":1,"text":"SUMMER RESEARCH\nPROJECT · MANTECH","textPreview":"SUMMER RESEARCH | PROJECT · MANTECH","textChars":33,"textLines":2,"bbox":[64,168,400,60]}
+{"kind":"textbox","id":"sh/wjilkret","slide":1,"text":"12,000","textPreview":"12,000","textChars":6,"textLines":1,"bbox":[64,292,380,52]}
+{"kind":"textbox","id":"sh/hkr2twfe","slide":1,"text":"PAIRS BENCHMARKED","textPreview":"PAIRS BENCHMARKED","textChars":17,"textLines":1,"bbox":[64,346,380,22]}
+{"kind":"textbox","id":"sh/uh03i1wn","slide":1,"text":"+0.18","textPreview":"+0.18","textChars":5,"textLines":1,"bbox":[64,408,380,52]}
+{"kind":"textbox","id":"sh/vi9kr6x8","slide":1,"text":"F1 LIFT OVER BASELINE","textPreview":"F1 LIFT OVER BASELINE","textChars":21,"textLines":1,"bbox":[64,462,380,22]}
+{"kind":"textbox","id":"sh/gfmlwvex","slide":1,"text":"70%","textPreview":"70%","textChars":3,"textLines":1,"bbox":[64,524,380,52]}
+{"kind":"textbox","id":"sh/1gvm50fi","slide":1,"text":"FEWER MISSED MATCHES","textPreview":"FEWER MISSED MATCHES","textChars":20,"textLines":1,"bbox":[64,578,380,22]}
+{"kind":"textbox","id":"sh/p032h0vu","slide":1,"text":"Name Origin\nIntelligence","textPreview":"Name Origin | Intelligence","textChars":24,"textLines":2,"bbox":[576,196,660,210]}
+{"kind":"shape","id":"sh/ozu18vu9","slide":1,"bbox":[576,428,96,5]}
+{"kind":"textbox","id":"sh/3ylkfqdo","slide":1,"text":"Convention-aware entity resolution\nfor personal names","textPreview":"Convention-aware entity resolution | for personal names","textChars":53,"textLines":2,"bbox":[576,458,620,70]}
+{"kind":"textbox","id":"sh/2dcj6lc3","slide":1,"text":"Varun Gullanki","textPreview":"Varun Gullanki","textChars":14,"textLines":1,"bbox":[576,552,500,32]}
+{"kind":"image","id":"im/f6d8zqhs","slide":1,"name":"","alt":"ManTech","bbox":[64,56,48,48]}
+{"kind":"notes","id":"nt/7eegwv","slide":1,"text":""}
+{"kind":"slide","id":"sl/588m5i","slide":2,"title":"RESULTS","textShapes":23}
+{"kind":"shape","id":"sh/m9gja1or","slide":2,"bbox":[0,0,1280,148]}
+{"kind":"textbox","id":"sh/9cr2lg72","slide":2,"text":"RESULTS","textPreview":"RESULTS","textChars":7,"textLines":1,"bbox":[64,44,400,22]}
+{"kind":"textbox","id":"sh/obi1cb6h","slide":2,"text":"Baseline vs convention-aware","textPreview":"Baseline vs convention-aware","textChars":28,"textLines":1,"bbox":[64,70,900,52]}
+{"kind":"textbox","id":"sh/ve9knq58","slide":2,"text":"Scaled synthetic · F1","textPreview":"Scaled synthetic · F1","textChars":21,"textLines":1,"bbox":[64,200,400,24]}
+{"kind":"textbox","id":"sh/ad0jelon","slide":2,"text":"63 → 81","textPreview":"63 → 81","textChars":7,"textLines":1,"bbox":[420,200,200,24]}
+{"kind":"shape","id":"sh/xgr2p0ne","slide":2,"bbox":[64,234,556,12]}
+{"kind":"shape","id":"sh/wfi1gv6t","slide":2,"bbox":[64,234,350.28,12]}
+{"kind":"shape","id":"sh/ri50bmpo","slide":2,"bbox":[414.28,234,100.08,12]}
+{"kind":"textbox","id":"sh/qhwj2hoj","slide":2,"text":"Scaled synthetic · recall","textPreview":"Scaled synthetic · recall","textChars":25,"textLines":1,"bbox":[64,296,400,24]}
+{"kind":"textbox","id":"sh/gne9cb2d","slide":2,"text":"80 → 94","textPreview":"80 → 94","textChars":7,"textLines":1,"bbox":[420,296,200,24]}
+{"kind":"shape","id":"sh/honq5gjy","slide":2,"bbox":[64,330,556,12]}
+{"kind":"shape","id":"sh/ulwralk7","slide":2,"bbox":[64,330,444.8,12]}
+{"kind":"shape","id":"sh/vm58361s","slide":2,"bbox":[508.8,330,77.84,12]}
+{"kind":"textbox","id":"sh/4by9gv29","slide":2,"text":"Independent holdout · F1","textPreview":"Independent holdout · F1","textChars":24,"textLines":1,"bbox":[64,392,400,24]}
+{"kind":"textbox","id":"sh/5c7q90ju","slide":2,"text":"72 → 83","textPreview":"72 → 83","textChars":7,"textLines":1,"bbox":[420,392,200,24]}
+{"kind":"shape","id":"sh/ipwrelkj","slide":2,"bbox":[64,426,556,12]}
+{"kind":"shape","id":"sh/3ap87q14","slide":2,"bbox":[64,426,400.32,12]}
+{"kind":"shape","id":"sh/kfu94r25","slide":2,"bbox":[464.32,426,61.16,12]}
+{"kind":"textbox","id":"sh/lg3qxwjq","slide":2,"text":"Real Wikidata slice · F1","textPreview":"Real Wikidata slice · F1","textChars":24,"textLines":1,"bbox":[64,488,400,24]}
+{"kind":"textbox","id":"sh/10bylo7i","slide":2,"text":"77 → 95","textPreview":"77 → 95","textChars":7,"textLines":1,"bbox":[420,488,200,24]}
+{"kind":"shape","id":"sh/0z2xc3qx","slide":2,"bbox":[64,522,556,12]}
+{"kind":"shape","id":"sh/zytgjypc","slide":2,"bbox":[64,522,428.12,12]}
+{"kind":"shape","id":"sh/exkfat8r","slide":2,"bbox":[492.12,522,100.08,12]}
+{"kind":"shape","id":"sh/94vyp87e","slide":2,"bbox":[668,196,548,396]}
+{"kind":"textbox","id":"sh/o3mxg3qt","slide":2,"text":"TOP PER-FAMILY LIFT","textPreview":"TOP PER-FAMILY LIFT","textChars":19,"textLines":1,"bbox":[708,228,400,20]}
+{"kind":"textbox","id":"sh/n2dgnyp8","slide":2,"text":"Western given + surname","textPreview":"Western given + surname","textChars":23,"textLines":1,"bbox":[708,274,300,24]}
+{"kind":"textbox","id":"sh/m14fet8n","slide":2,"text":"+0.50","textPreview":"+0.50","textChars":5,"textLines":1,"bbox":[1040,274,136,24]}
+{"kind":"textbox","id":"sh/xsvyt87a","slide":2,"text":"South Indian initials","textPreview":"South Indian initials","textChars":21,"textLines":1,"bbox":[708,326,300,24]}
+{"kind":"textbox","id":"sh/w7mxknq5","slide":2,"text":"+0.44","textPreview":"+0.44","textChars":5,"textLines":1,"bbox":[1040,326,136,24]}
+{"kind":"textbox","id":"sh/udgve5on","slide":2,"text":"Nicknames & diminutives","textPreview":"Nicknames & diminutives","textChars":23,"textLines":1,"bbox":[708,378,300,24]}
+{"kind":"textbox","id":"sh/vepcna5s","slide":2,"text":"+0.41","textPreview":"+0.41","textChars":5,"textLines":1,"bbox":[1040,378,136,24]}
+{"kind":"textbox","id":"sh/gfydgf6d","slide":2,"text":"Slavic patronymic","textPreview":"Slavic patronymic","textChars":17,"textLines":1,"bbox":[708,430,300,24]}
+{"kind":"textbox","id":"sh/hg7upkny","slide":2,"text":"+0.37","textPreview":"+0.37","textChars":5,"textLines":1,"bbox":[1040,430,136,24]}
+{"kind":"textbox","id":"sh/ihgvipoj","slide":2,"text":"Particles","textPreview":"Particles","textChars":9,"textLines":1,"bbox":[708,482,300,24]}
+{"kind":"textbox","id":"sh/329cru54","slide":2,"text":"+0.26","textPreview":"+0.26","textChars":5,"textLines":1,"bbox":[1040,482,136,24]}
+{"kind":"textbox","id":"sh/43idkz6p","slide":2,"text":"Chinese romanization","textPreview":"Chinese romanization","textChars":20,"textLines":1,"bbox":[708,534,300,24]}
+{"kind":"textbox","id":"sh/p4rutkna","slide":2,"text":"+0.18","textPreview":"+0.18","textChars":5,"textLines":1,"bbox":[1040,534,136,24]}
+{"kind":"notes","id":"nt/588m5i","slide":2,"text":""}

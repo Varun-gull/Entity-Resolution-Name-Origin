@@ -5,6 +5,8 @@ from __future__ import annotations
 import base64
 import re
 from collections import defaultdict
+
+import jellyfish
 from html import escape
 from pathlib import Path
 from textwrap import dedent
@@ -13,7 +15,11 @@ from urllib.parse import quote
 import streamlit as st
 
 from src.name_origin.baseline_matcher import normalize_name, score_pair
-from src.name_origin.convention_aware_matcher import NICKNAMES, score_pair_convention_aware
+from src.name_origin.convention_aware_matcher import (
+    NICKNAMES,
+    explain_score_stages,
+    score_pair_convention_aware,
+)
 from src.name_origin.convention_detector import detect_convention
 from src.name_origin.evaluate_baseline import compute_metrics, read_name_pairs
 from src.name_origin.evaluate_convention_aware import evaluate_rows as evaluate_smart_rows
@@ -1959,7 +1965,7 @@ def apply_theme() -> None:
 
         /* ── canvas ─────────────────────────────────────────────────── */
         .gw-canvas {
-            height: 680px;
+            height: 820px;
             position: relative;
         }
         .gw-wires {
@@ -2076,6 +2082,18 @@ def apply_theme() -> None:
             font-size: 0.78rem;
             font-weight: 700;
             letter-spacing: -0.01em;
+            overflow-wrap: break-word;
+            word-break: normal;
+        }
+        /* Long name parts have to shrink to stay inside their circle. */
+        .gw-node.tok.long .gw-orb-cap {
+            font-size: 0.58rem;
+            letter-spacing: -0.03em;
+        }
+        .gw-node.tok.longer .gw-orb-cap {
+            font-size: 0.48rem;
+            letter-spacing: -0.04em;
+            overflow-wrap: anywhere;
         }
         .gw-node.name .gw-orb-cap {
             font-size: 0.76rem;
@@ -2190,7 +2208,7 @@ def apply_theme() -> None:
             position: absolute;
             top: 50%;
             transform: translateY(-50%);
-            width: 216px;
+            width: 232px;
         }
         .gw-node.now .gw-readout {
             border-color: #b9cadd;
@@ -2239,8 +2257,16 @@ def apply_theme() -> None:
             font-variant-numeric: tabular-nums;
             text-align: right;
         }
+        .gw-fact-why {
+            font-family: var(--gw-mono);
+            font-size: 0.58rem;
+            font-weight: 500;
+            line-height: 1.3;
+            margin-top: 2px;
+            opacity: 0.78;
+        }
         .gw-fact {
-            align-items: center;
+            align-items: flex-start;
             border-radius: 8px;
             color: var(--gw-ink);
             display: flex;
@@ -2257,6 +2283,7 @@ def apply_theme() -> None:
             content: "";
             flex: 0 0 auto;
             height: 7px;
+            margin-top: 4px;
             width: 7px;
         }
         .gw-fact.given { background: var(--gw-given-soft); color: #075985; }
@@ -2271,6 +2298,95 @@ def apply_theme() -> None:
         .gw-fact.particle::before { background: var(--gw-particle); }
         .gw-fact.steel { background: var(--gw-steel-soft); color: var(--gw-mute); }
         .gw-fact.steel::before { background: #b6c3d6; }
+
+        /* ── score ledger: what the score was, and the one reason it moved ──── */
+        .gw-ledger {
+            background: #ffffff;
+            border: 1px solid var(--gw-line);
+            border-radius: 14px;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.10);
+            opacity: 0;
+            padding: 11px 13px 10px;
+            position: absolute;
+            transition: opacity 340ms ease;
+            width: 228px;
+            z-index: 4;
+        }
+        .gw-ledger.on { opacity: 1; }
+        .gw-ledger-title {
+            border-bottom: 1px solid #eef3f8;
+            color: var(--gw-mute);
+            display: block;
+            font-family: var(--gw-mono);
+            font-size: 0.6rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            padding-bottom: 8px;
+            text-transform: uppercase;
+        }
+        .gw-step {
+            display: grid;
+            gap: 9px;
+            grid-template-columns: 38px minmax(0, 1fr);
+            padding-top: 10px;
+        }
+        .gw-step-score {
+            color: var(--gw-mute);
+            font-family: var(--gw-mono);
+            font-size: 0.78rem;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -0.02em;
+        }
+        .gw-step.up .gw-step-score { color: var(--gw-yes); }
+        .gw-step-why {
+            color: var(--gw-ink);
+            font-size: 0.72rem;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+        .gw-step-out {
+            color: var(--gw-faint);
+            font-family: var(--gw-mono);
+            font-size: 0.58rem;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+            margin-top: 2px;
+        }
+        .gw-step.up .gw-step-out { color: var(--gw-yes); }
+        .gw-ledger-foot {
+            align-items: baseline;
+            border-top: 1px solid #eef3f8;
+            display: flex;
+            justify-content: space-between;
+            margin-top: 11px;
+            padding-top: 8px;
+        }
+        .gw-ledger-foot-key {
+            color: var(--gw-faint);
+            font-family: var(--gw-mono);
+            font-size: 0.55rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+        .gw-ledger-foot-val {
+            color: var(--gw-ink);
+            font-family: var(--gw-mono);
+            font-size: 0.78rem;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+        }
+        .gw-ledger.aware .gw-ledger-foot-val { color: var(--gw-yes); }
+        /* footnote under a readout's meters */
+        .gw-readout-note {
+            color: var(--gw-faint);
+            font-family: var(--gw-mono);
+            font-size: 0.55rem;
+            font-weight: 600;
+            margin-top: 6px;
+        }
+
 
         .gw-delta {
             background: var(--gw-yes-soft);
@@ -3530,8 +3646,14 @@ def apply_theme() -> None:
         }
         @media (max-width: 680px) {
             .gw-canvas {
-                height: 560px;
+                height: 760px;
             }
+            .gw-ledger {
+                padding: 8px 9px;
+                width: 156px;
+            }
+            .gw-step { grid-template-columns: 32px minmax(0, 1fr); gap: 6px; }
+            .gw-step-why { font-size: 0.64rem; }
             .gw-orb {
                 font-size: 0.68rem;
                 height: 66px;
@@ -3640,11 +3762,28 @@ def apply_theme() -> None:
                 text-align: left;
             }
             .gw-canvas {
-                height: 620px;
+                height: 790px;
             }
             .gw-readout {
-                width: 138px;
+                width: 180px;
             }
+            .gw-fact {
+                font-size: 0.62rem;
+                margin-top: 5px;
+                padding: 4px 7px;
+            }
+            .gw-fact-why { font-size: 0.54rem; }
+            .gw-ledger {
+                padding: 9px 10px 8px;
+                width: 172px;
+            }
+            .gw-step {
+                gap: 6px;
+                grid-template-columns: 32px minmax(0, 1fr);
+                padding-top: 8px;
+            }
+            .gw-step-why { font-size: 0.64rem; }
+            .gw-step-out { font-size: 0.53rem; }
             .model-outcome {
                 text-align: left;
             }
@@ -4197,7 +4336,7 @@ def render_impact_visuals(impact_rows: list[dict[str, object]], family_rows: lis
         <div class="impact-shell">
             <div class="impact-kpis">
                 <div class="impact-kpi">
-                    <div class="impact-kpi-label">Rows evaluated</div>
+                    <div class="impact-kpi-label">Name pairs evaluated</div>
                     <div class="impact-kpi-value">{rows:,}</div>
                     <div class="impact-kpi-note">full benchmark</div>
                 </div>
@@ -4391,6 +4530,14 @@ def advance_case_step(key: str, total: int) -> None:
     st.session_state[key] = (int(st.session_state.get(key, 0)) + 1) % total
 
 
+_VOWELS = set("aeiou")
+
+
+def _consonants(token: str) -> str:
+    """The consonant skeleton, which survives most transliteration choices."""
+    return "".join(letter for letter in token if letter not in _VOWELS)
+
+
 def flatten_html(markup: str) -> str:
     """Collapse multi-line markup to one line so Streamlit does not read it as a code block.
 
@@ -4409,9 +4556,8 @@ def render_case_study_tab() -> None:
             "name_b": "Umar b. Khattab",
             "tokens_a": [("Omar", "given"), ("ibn", "marker"), ("al", "particle"), ("Khattab", "family")],
             "tokens_b": [("Umar", "given"), ("b.", "marker"), ("Khattab", "family")],
-            "fold_title": "marker folding",
-            "fold_facts": [("marker", "ibn == b."), ("particle", "al -> particle, dropped")],
-            "align_facts": [("given", "Omar <-> Umar"), ("marker", "marker <-> marker"), ("family", "Khattab <-> Khattab")],
+            "fold_title": "rules this pattern fires",
+            "fold_facts": [("marker", "ibn = b. (same marker)"), ("particle", "al -> particle, dropped")],
             "bonds": [(1, 1, "marker"), (0, 0, "given"), (3, 2, "family")],
             "steps": [
                 ("Read the pair", [("both", "Both matchers receive the same two spellings. Nothing has been interpreted yet.")]),
@@ -4450,9 +4596,8 @@ def render_case_study_tab() -> None:
             "name_b": "Chandrasekhara Venkata Raman",
             "tokens_a": [("C.", "initial"), ("V.", "initial"), ("Raman", "family")],
             "tokens_b": [("Chandrasekhara", "given"), ("Venkata", "given"), ("Raman", "family")],
-            "fold_title": "initial expansion",
+            "fold_title": "rules this pattern fires",
             "fold_facts": [("initial", "C. -> Chandrasekhara"), ("initial", "V. -> Venkata")],
-            "align_facts": [("initial", "C. <-> Chandrasekhara"), ("initial", "V. <-> Venkata"), ("family", "Raman <-> Raman")],
             "bonds": [(0, 0, "initial"), (1, 1, "initial"), (2, 2, "family")],
             "steps": [
                 ("Read the pair", [("both", "Both matchers receive one abbreviated record and one full record.")]),
@@ -4509,8 +4654,91 @@ def render_case_study_tab() -> None:
     threshold = format_score(baseline.threshold)
     lift = smart.score - baseline.score
 
+    # Every number and rule name below comes from the matcher itself, so the walkthrough
+    # cannot drift away from what the app actually scores.
+    # One plain-English line per rule, naming the word it actually acted on.
+    reason_leads = {
+        "particle_folding": ("drops the particle", "drop"),
+        "patronymic_marker_alias": ("", "swap"),
+        "patronymic_marker_folding": ("drops the marker", "drop"),
+        "optional_patronymic_middle": ("drops the middle patronymic", "drop"),
+        "initial_expansion": ("expands the initial", "link"),
+        "nickname_normalization": ("", "swap"),
+        "romanization_variant": ("", "swap"),
+        "family_name_order": ("reads the second name in the other order", None),
+        "compound_surname_overlap": ("allows one record to carry more of the surname", None),
+        "transliteration_alias": ("matches the two spellings across scripts", None),
+    }
+
+    def spell(token: str) -> str:
+        """Normalization lowercases and strips the period; put an initial back the way it reads."""
+        return f"{token.upper()}." if len(token) == 1 else token
+
+    def stage_reason(stage) -> str:
+        lead, mark = reason_leads.get(stage.key, (stage.label, None))
+        if mark is None:
+            return lead
+        # Both names can contribute the same word once they are canonicalized, so dedupe.
+        hits = list(
+            dict.fromkeys(text for text, kind in stage.tokens_a + stage.tokens_b if kind == mark)
+        )
+        if not hits:
+            return stage.label
+        if mark == "swap":
+            old, _, new = hits[0].partition(" -> ")
+            return f'reads "{spell(old)}" as "{spell(new)}"'
+        quoted = ", ".join(f'"{spell(hit)}"' for hit in hits[:3])
+        return f"{lead}{'s' if len(hits) > 1 else ''} {quoted}"
+
+    stages = [stage for stage in explain_score_stages(name_a, name_b) if stage.status != "skipped"]
+    applied_stages = [stage for stage in stages if stage.status != "start"]
+    winning_stage = next(
+        (stage for stage in reversed(applied_stages) if stage.status in {"adopted", "confirmed"}),
+        None,
+    )
+
+    # Name only the rules that moved the score; the rest are a short tail so the caption
+    # stays one readable sentence however many rules the pattern happens to fire.
+    def stage_phrase(stage) -> str:
+        return f"{stage_reason(stage)} (<b>{format_score(stage.candidate)}</b>)"
+
+    movers = [stage for stage in applied_stages if stage.status in {"adopted", "confirmed"}]
+    passed_over = len(applied_stages) - len(movers)
+    if not movers:
+        evidence_line = "No structural rule clears the cutoff for this pattern."
+    else:
+        evidence_line = ", then ".join(stage_phrase(stage) for stage in movers)
+        evidence_line = evidence_line[0].upper() + evidence_line[1:] + "."
+        if passed_over:
+            count = "One" if passed_over == 1 else str(passed_over)
+            evidence_line += f" {count} other rule{'' if passed_over == 1 else 's'} scored lower."
+    if winning_stage is None:
+        weigh_line = f"No rule cleared the cutoff, so the score stays at <b>{base_score}</b>."
+    else:
+        weigh_line = (
+            f"The strongest rule that cleared the cutoff wins: <b>{winning_stage.label}</b> "
+            f"at <b>{format_score(winning_stage.candidate)}</b>, a <b>+{lift:.2f}</b> lift on the same baseline."
+        )
+
     # One click advances both lanes, so every step is a direct baseline-vs-origin-aware comparison.
     steps = list(case["steps"])
+    steps[2] = (
+        steps[2][0],
+        [
+            (
+                "base",
+                f"Measures spelling, sound, overlap, order and prefix, then keeps the strongest: <b>{base_score}</b>.",
+            ),
+            ("aware", evidence_line),
+        ],
+    )
+    steps[3] = (
+        steps[3][0],
+        [
+            ("base", "There is no structure step, so the raw string score stands."),
+            ("aware", weigh_line),
+        ],
+    )
     steps[-1] = (
         "Decide",
         [
@@ -4523,20 +4751,32 @@ def render_case_study_tab() -> None:
     current_step = max(0, min(len(steps) - 1, int(st.session_state[step_key])))
 
     # Both lanes share this row grid, so the difference between them is what occupies each row.
-    row_name, row_word, row_hub, row_join, row_score = 10, 29, 50, 70, 89
-    x_name_a, x_name_b = 26, 74
+    row_name, row_word, row_hub, row_join, row_score = 9, 24, 42, 65, 87
     tokens_a = list(case["tokens_a"])
     tokens_b = list(case["tokens_b"])
 
-    def spread(start: float, end: float, count: int) -> list[float]:
-        if count <= 1:
-            return [(start + end) / 2]
-        step = (end - start) / (count - 1)
-        return [start + step * index for index in range(count)]
+    def token_columns(count_a: int, count_b: int, start: float = 8.0, end: float = 90.0) -> tuple[list[float], list[float]]:
+        """Lay every word circle on one pitch, with a single empty slot separating the two names.
 
-    x_words_a = spread(8, 44, len(tokens_a))
-    x_words_b = spread(58, 82, len(tokens_b))
-    x_hub, x_old, x_new = 40, 26, 68
+        Spacing a group at a time makes the gaps differ whenever the names have different word
+        counts, so both lanes share this grid instead and the circles line up column by column.
+        """
+        slots = count_a + count_b + 1
+        pitch = (end - start) / (slots - 1)
+        columns = [start + pitch * index for index in range(slots)]
+        return columns[:count_a], columns[count_a + 1 :]
+
+    x_words_a, x_words_b = token_columns(len(tokens_a), len(tokens_b))
+    x_name_a = sum(x_words_a) / len(x_words_a)
+    x_name_b = sum(x_words_b) / len(x_words_b)
+    # The hub column is the canvas centre line, so the ledger on its left and the evidence
+    # card on its right balance around the same axis in both lanes.
+    x_hub, x_old, x_new = 50, 29, 71
+    # The ledger fills the band between the word row and the score row on the left flank,
+    # so it never runs into the score circles below it.
+    # Anchored from the lane's left edge rather than centred, so a narrower lane cannot
+    # push the card off the canvas.
+    x_ledger, y_ledger = 2, 38
 
     def state(reveal: int) -> str:
         if current_step < reveal:
@@ -4584,7 +4824,10 @@ def render_case_study_tab() -> None:
             parts.append(readout)
         if note:
             parts.append(f'<div class="gw-note">{escape(note)}</div>')
-        classes = " ".join(part for part in ("gw-node", kind, tone, state(reveal)) if part)
+        fit = ""
+        if kind == "tok":
+            fit = "longer" if len(cap) > 11 else "long" if len(cap) > 7 else ""
+        classes = " ".join(part for part in ("gw-node", kind, tone, fit, state(reveal)) if part)
         return f'<div class="{classes}" style="left: {x}%; top: {y}%;">{"".join(parts)}</div>'
 
     def meter(key: str, value: float) -> str:
@@ -4599,8 +4842,72 @@ def render_case_study_tab() -> None:
     def fact(tone: str, text: str) -> str:
         return f'<div class="gw-fact {tone}">{escape(text)}</div>'
 
+    def fact_pair(tone: str, pairing: str, reason: str) -> str:
+        return (
+            f'<div class="gw-fact {escape(tone)}"><div>'
+            f"<div>{escape(pairing)}</div>"
+            f'<div class="gw-fact-why">{escape(reason)}</div>'
+            "</div></div>"
+        )
+
+    ROLE_WORDS = {
+        "given": "given name",
+        "family": "family name",
+        "marker": "marker",
+        "particle": "particle",
+        "initial": "given name",
+    }
+
+    def alignment_reason(token_a: str, token_b: str, role: str) -> str:
+        """Say what makes these two words the same thing, from the spellings themselves."""
+        left, right = normalize_name(token_a), normalize_name(token_b)
+        noun = ROLE_WORDS.get(role, "name part")
+        if left == right:
+            return f"identical {noun}"
+        if role == "marker":
+            # b. is short for bin, which is the same son-of marker as ibn.
+            return "same marker, written short"
+        if len(left) == 1 or len(right) == 1:
+            short, long = (left, right) if len(left) == 1 else (right, left)
+            if long.startswith(short):
+                return f"initial for the {noun}"
+            return f"abbreviated {noun}"
+        if jellyfish.metaphone(left) == jellyfish.metaphone(right):
+            return "same sound, different spelling"
+        if _consonants(left) == _consonants(right):
+            return "same consonants, vowels differ"
+        similarity = jellyfish.jaro_winkler_similarity(left, right)
+        return f"close spelling ({similarity:.2f})"
+
     def readout(title: str, body: str) -> str:
         return f'<div class="gw-readout"><div class="gw-readout-title">{escape(title)}</div>{body}</div>'
+
+    # ── score ledger ─────────────────────────────────────────────────────
+    # Scores in this problem all sit in a narrow band, so the bars are zoomed to it.
+    def step_row(score: str, why: str, outcome: str, tone: str = "") -> str:
+        return (
+            f'<div class="gw-step {escape(tone)}">'
+            f'<span class="gw-step-score">{escape(score)}</span>'
+            "<div>"
+            f'<div class="gw-step-why">{escape(why)}</div>'
+            f'<div class="gw-step-out">{escape(outcome)}</div>'
+            "</div>"
+            "</div>"
+        )
+
+    def ledger(reveal: int, variant: str, rows: str, foot_key: str, foot_value: str) -> str:
+        status = "on" if current_step >= reveal else ""
+        return (
+            f'<div class="gw-ledger {escape(variant)} {status}" '
+            f'style="left: {x_ledger}%; top: {y_ledger}%;">'
+            '<span class="gw-ledger-title">score ledger</span>'
+            f"{rows}"
+            '<div class="gw-ledger-foot">'
+            f'<span class="gw-ledger-foot-key">{escape(foot_key)}</span>'
+            f'<span class="gw-ledger-foot-val">{escape(foot_value)}</span>'
+            "</div>"
+            "</div>"
+        )
 
     def verdict(reveal: int, score: str, call: str, tone: str) -> str:
         if current_step < reveal:
@@ -4633,13 +4940,46 @@ def render_case_study_tab() -> None:
             wires.append(wire(reveal, f"M{x_a} {row_word} C{x_a} {height} {x_b} {height} {x_b} {row_word}", f"bond {tone}", persist=True))
         return "".join(wires)
 
+    def stage_outcome(stage) -> str:
+        delta = stage.running - stage.before
+        if stage.status == "adopted":
+            return f"+{delta:.2f} on the score"
+        if stage.status == "confirmed":
+            return "same score, but confirms the match"
+        return "lower than the score already held"
+
+    baseline_ledger_rows = step_row(
+        base_score, "plain string similarity", f"starting score, {threshold} cutoff"
+    ) + step_row("--", "no structural rule to apply", "nothing else runs here")
+
+    # Only the rules that actually moved the score, so the column reads straight down as
+    # the score climbing. Rules that scored lower are counted in the step caption instead.
+    aware_rows = [step_row(base_score, "plain string similarity", "identical starting score")]
+    for stage in movers:
+        aware_rows.append(
+            step_row(
+                format_score(stage.candidate),
+                stage_reason(stage),
+                stage_outcome(stage),
+                "up" if stage.running > stage.before else "",
+            )
+        )
+    if not movers:
+        aware_rows.append(
+            step_row("--", "no rule clears the cutoff", "the baseline score stands")
+        )
+
     # ── baseline lane ────────────────────────────────────────────────────
+    # All five measures, because the baseline score is the strongest of them and the
+    # readout has to be able to show where that number came from.
     baseline_words = readout(
         "generic similarity",
         meter("spelling", baseline.ratio_score)
         + meter("sound", baseline.metaphone_score)
         + meter("overlap", baseline.token_set_score)
-        + meter("order", baseline.token_sort_score),
+        + meter("order", baseline.token_sort_score)
+        + meter("prefix", baseline.jaro_winkler_score)
+        + f'<div class="gw-readout-note">strongest of the five &rarr; {base_score}</div>',
     )
     baseline_lane = f"""
         <div class="gw-lane base">
@@ -4663,12 +5003,13 @@ def render_case_study_tab() -> None:
                     {branch_wires(1, x_name_b, x_words_b)}
                     {funnel_wires(2)}
                     {wire(4, f"M{x_hub} {row_hub} C{x_hub - 7} {row_hub + 8} {x_old} {row_join - 6} {x_old} {row_score}")}
-                    {wire(4, f"M{x_old + 8.5} {row_score} L{x_new - 9} {row_score}", "lift", arrow="gw-arrow-base")}
+                    {wire(4, f"M{x_old + 7.5} {row_score} L{x_new - 7.5} {row_score}", "lift", arrow="gw-arrow-base")}
                 </svg>
-                {tag(1, ":TOKENIZES", x_name_a, 21)}
-                {tag(1, ":TOKENIZES", x_name_b, 21)}
-                {tag(2, ":COMPARED_AS_TEXT", x_hub, 40)}
-                {tag(4, "no change", 47, 84.5)}
+                {tag(1, ":TOKENIZES", x_name_a, row_name + 8)}
+                {tag(1, ":TOKENIZES", x_name_b, row_name + 8)}
+                {tag(2, ":COMPARED_AS_TEXT", x_hub, row_hub - 9)}
+                {tag(4, "no change", x_hub, row_score - 4.5)}
+                {ledger(2, "base", baseline_ledger_rows, "final", base_score)}
 
                 {node(0, x_name_a, row_name, name_a, kind="name", tone="steel", sub="name 1",
                       note="The baseline normalizes the text and stops there.")}
@@ -4706,9 +5047,18 @@ def render_case_study_tab() -> None:
         str(case["fold_title"]),
         fact_list(case["fold_facts"]),
     )
+    # Each aligned pair carries the reason it counts as the same thing, read left to right
+    # in the order the words appear in name 1.
     align_readout = readout(
         "role alignment",
-        fact_list(case["align_facts"]),
+        "".join(
+            fact_pair(
+                tone,
+                f"{tokens_a[index_a][0]} ⟷ {tokens_b[index_b][0]}",
+                alignment_reason(tokens_a[index_a][0], tokens_b[index_b][0], tone),
+            )
+            for index_a, index_b, tone in sorted(case["bonds"])
+        ),
     )
     role_notes = {
         "given": "Given name. Compared only against the other name's given name.",
@@ -4748,12 +5098,13 @@ def render_case_study_tab() -> None:
                     {wire(3, f"M{x_hub} {row_hub} L{x_hub} {row_join}")}
                     {bond_wires(3)}
                     {wire(4, f"M{x_hub} {row_join} C{x_hub - 7} {row_join + 6} {x_old} {row_join + 12} {x_old} {row_score}")}
-                    {wire(4, f"M{x_old + 8.5} {row_score} L{x_new - 9} {row_score}", "lift", arrow="gw-arrow-aware")}
+                    {wire(4, f"M{x_old + 7.5} {row_score} L{x_new - 7.5} {row_score}", "lift", arrow="gw-arrow-aware")}
                 </svg>
-                {tag(1, ":HAS_ROLE", x_name_a, 21)}
-                {tag(1, ":HAS_ROLE", x_name_b, 21)}
-                {tag(2, ":FOLDS_INTO", x_hub, 40)}
-                {tag(4, f"+{lift:.2f}", 47, 84.5)}
+                {tag(1, ":HAS_ROLE", x_name_a, row_name + 8)}
+                {tag(1, ":HAS_ROLE", x_name_b, row_name + 8)}
+                {tag(2, ":FOLDS_INTO", x_hub, row_hub - 9)}
+                {tag(4, f"+{lift:.2f}", x_hub, row_score - 4.5)}
+                {ledger(2, "aware", "".join(aware_rows), "final", f"{smart_score}  (+{lift:.2f})")}
 
                 {node(0, x_name_a, row_name, name_a, kind="name", sub="name 1",
                       note="The origin-aware matcher reads structure before it compares anything.")}
@@ -5573,7 +5924,7 @@ def evaluation_kpi_strip_html(impact_rows: list[dict[str, object]]) -> str:
     return (
         '<div class="ev-kpis">'
         '<div class="ev-kpi">'
-        '<div class="ev-kpi-label">Rows evaluated</div>'
+        '<div class="ev-kpi-label">Name pairs evaluated</div>'
         f'<div class="ev-kpi-value">{int(primary["Rows"]):,}</div>'
         '<div class="ev-kpi-note">full benchmark</div>'
         "</div>"

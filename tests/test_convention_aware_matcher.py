@@ -3,7 +3,10 @@ from pathlib import Path
 
 from src.name_origin.evaluate_baseline import read_name_pairs
 from src.name_origin.evaluate_convention_aware import evaluate_rows
-from src.name_origin.convention_aware_matcher import score_pair_convention_aware
+from src.name_origin.convention_aware_matcher import (
+    explain_score_stages,
+    score_pair_convention_aware,
+)
 
 
 class ConventionAwareMatcherTest(unittest.TestCase):
@@ -70,9 +73,31 @@ class ConventionAwareMatcherTest(unittest.TestCase):
         self.assertGreater(result.score, result.baseline_score)
 
     def test_patronymic_variant_does_not_become_new_false_negative(self):
+        # Both records spell out a marker, so the operative fact is that ibn and bin mean
+        # the same thing, not that either one should be deleted.
         result = score_pair_convention_aware("Hassan ibn Ali", "Hasan bin Ali")
         self.assertTrue(result.decision)
-        self.assertEqual(result.rule, "patronymic_marker_folding")
+        self.assertEqual(result.rule, "patronymic_marker_alias")
+
+    def test_abbreviated_patronymic_marker_reads_as_the_full_marker(self):
+        result = score_pair_convention_aware("Omar ibn al Khattab", "Umar b. Khattab")
+        self.assertTrue(result.decision)
+        stages = {
+            stage.key: stage
+            for stage in explain_score_stages("Omar ibn al Khattab", "Umar b. Khattab")
+        }
+        alias = stages["patronymic_marker_alias"]
+        # "b." is rewritten to the marker rather than either token being dropped.
+        self.assertIn(("b -> ibn", "swap"), alias.tokens_b)
+        self.assertNotIn("drop", [mark for _token, mark in alias.tokens_a])
+        self.assertGreater(alias.candidate, result.baseline_score)
+
+    def test_plain_middle_initial_is_not_read_as_a_patronymic_marker(self):
+        # Without a spelled-out marker on the other side, "B." is an ordinary middle initial.
+        stages = {
+            stage.key: stage for stage in explain_score_stages("John B. Smith", "John Smith")
+        }
+        self.assertIsNone(stages["patronymic_marker_alias"].candidate)
 
     def test_romanization_variant_does_not_become_new_false_negative(self):
         result = score_pair_convention_aware("Chou Yun Fat", "Chow Yun Fat")

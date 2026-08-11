@@ -7,6 +7,7 @@ infer nationality, race, ethnicity, birthplace, identity, or culture.
 from __future__ import annotations
 
 from dataclasses import dataclass
+import re
 import sys
 
 from rapidfuzz import fuzz
@@ -21,6 +22,10 @@ from src.name_origin.transliteration_aliases import transliteration_score
 NICKNAMES = load_nickname_aliases()
 PARTICLES = {"al", "da", "de", "del", "della", "der", "di", "du", "la", "le", "van", "von"}
 PATRONYMIC_MARKERS = {"bin", "ibn", "bint", "bt"}
+PATRONYMIC_MARKER_CANONICAL = "ibn"
+# "b." is the abbreviated form of ibn/bin. normalize_name strips the period, so the raw
+# name has to be checked to tell it apart from a plain middle initial.
+B_PATRONYMIC_ABBREVIATION_RE = re.compile(r"\bb\.", re.IGNORECASE)
 SLAVIC_PATRONYMIC_SUFFIXES = ("ovich", "evich", "ovna", "evna", "ich")
 ROMANIZATION_ALIASES = {
     "chang": "zhang",
@@ -53,6 +58,41 @@ class ConventionAwareMatchResult:
     families_b: list[str]
 
 
+@dataclass(frozen=True)
+class ScoreStage:
+    """One structural rule the matcher tried, with the tokens it rewrote and what that scored.
+
+    ``tokens_a``/``tokens_b`` hold the token list as the rule leaves it, each token paired with
+    what the rule did to it: ``keep``, ``drop``, ``swap`` (rewritten), ``link`` (stands in for a
+    fuller token), or ``move`` (reordered).
+    """
+
+    key: str
+    label: str
+    detail: str
+    tokens_a: tuple[tuple[str, str], ...]
+    tokens_b: tuple[tuple[str, str], ...]
+    candidate: float | None
+    before: float
+    running: float
+    status: str
+
+
+@dataclass(frozen=True)
+class _Candidate:
+    """A rule's proposed score, evaluated in the order the matcher applies them."""
+
+    key: str
+    label: str
+    detail: str
+    score: float | None
+    tokens_a: tuple[tuple[str, str], ...]
+    tokens_b: tuple[tuple[str, str], ...]
+    raised: str
+    confirmed: str
+    exclusive: bool = False
+
+
 def _tokens(name: str) -> list[str]:
     return normalize_name(name).split()
 
@@ -67,6 +107,30 @@ def _has_particle(tokens: list[str]) -> bool:
 
 def _without_patronymic_markers(tokens: list[str]) -> list[str]:
     return [token for token in tokens if token not in PATRONYMIC_MARKERS]
+
+
+def _canonical_patronymic_markers(
+    name_a: str, name_b: str, tokens_a: list[str], tokens_b: list[str]
+) -> tuple[list[str], list[str]]:
+    """Fold marker spellings onto one form so ibn, bin and the abbreviated b. compare as equal.
+
+    A bare "b." is only read as a marker when the other name carries a spelled-out marker.
+    On its own "b." is an ordinary middle initial, and rewriting it there would make names
+    like "John B. Smith" look patronymic.
+    """
+
+    def rewrite(name: str, tokens: list[str], other_has_marker: bool) -> list[str]:
+        abbreviated = other_has_marker and bool(B_PATRONYMIC_ABBREVIATION_RE.search(name))
+        return [
+            PATRONYMIC_MARKER_CANONICAL
+            if token in PATRONYMIC_MARKERS or (abbreviated and token == "b")
+            else token
+            for token in tokens
+        ]
+
+    spelled_a = any(token in PATRONYMIC_MARKERS for token in tokens_a)
+    spelled_b = any(token in PATRONYMIC_MARKERS for token in tokens_b)
+    return rewrite(name_a, tokens_a, spelled_b), rewrite(name_b, tokens_b, spelled_a)
 
 
 def _canonical_nickname(token: str) -> str:
@@ -208,6 +272,303 @@ def _apply_origin_signal(
     return score, rule, explanation
 
 
+def _mark_kept(tokens: list[str]) -> tuple[tuple[str, str], ...]:
+    return tuple((token, "keep") for token in tokens)
+
+
+def _mark_removed(original: list[str], remaining: list[str]) -> tuple[tuple[str, str], ...]:
+    """Mark the tokens a filtering rule took out, keeping the original reading order."""
+    left = list(remaining)
+    marked: list[tuple[str, str]] = []
+    for token in original:
+        if left and left[0] == token:
+            left.pop(0)
+            marked.append((token, "keep"))
+        else:
+            marked.append((token, "drop"))
+    return tuple(marked)
+
+
+def _mark_rewritten(original: list[str], rewritten: list[str]) -> tuple[tuple[str, str], ...]:
+    return tuple(
+        (old, "keep") if old == new else (f"{old} -> {new}", "swap")
+        for old, new in zip(original, rewritten)
+    )
+
+
+def _mark_initials(tokens: list[str]) -> tuple[tuple[str, str], ...]:
+    return tuple((token, "link" if len(token) == 1 else "keep") for token in tokens)
+
+
+def _mark_moved(tokens: list[str]) -> tuple[tuple[str, str], ...]:
+    return tuple((token, "move") for token in tokens)
+
+
+def _origin_candidates(
+    name_a: str,
+    name_b: str,
+    detection_a,
+    detection_b,
+    tokens_a: list[str],
+    tokens_b: list[str],
+) -> list[_Candidate]:
+    """Build every structural rule the matcher tries, in the order it tries them.
+
+    A rule whose precondition does not hold still appears here with ``score=None`` so the
+    order stays fixed and the walkthrough can show what was and was not applicable.
+    """
+    candidates: list[_Candidate] = []
+
+    has_initial_token = any(len(token) == 1 for token in tokens_a + tokens_b)
+    candidates.append(
+        _Candidate(
+            key="initial_expansion",
+            label="initial expansion",
+            detail="Let a one-letter token stand in for the fuller name part it abbreviates.",
+            score=_initial_expansion_score(tokens_a, tokens_b) if has_initial_token else None,
+            tokens_a=_mark_initials(tokens_a),
+            tokens_b=_mark_initials(tokens_b),
+            raised="Raised score because initials align with expanded tokens.",
+            confirmed="Confirmed match evidence because initials align with expanded tokens.",
+        )
+    )
+
+    transliterated = None
+    if detection_a.needs_transliteration or detection_b.needs_transliteration:
+        transliterated = transliteration_score(name_a, name_b)
+    candidates.append(
+        _Candidate(
+            key="transliteration_alias",
+            label="cross-script alias",
+            detail="Compare the two spellings through a known transliteration alias.",
+            score=transliterated.score if transliterated else None,
+            tokens_a=_mark_kept(tokens_a),
+            tokens_b=_mark_kept(tokens_b),
+            raised=transliterated.explanation if transliterated else "",
+            confirmed=transliterated.explanation if transliterated else "",
+            exclusive=True,
+        )
+    )
+
+    canonical_a = _canonical_tokens(tokens_a)
+    canonical_b = _canonical_tokens(tokens_b)
+    nickname_changed = canonical_a != tokens_a or canonical_b != tokens_b
+    candidates.append(
+        _Candidate(
+            key="nickname_normalization",
+            label="nickname normalization",
+            detail="Fold a public nickname onto the formal given name it stands for.",
+            score=_token_set_score(canonical_a, canonical_b) if nickname_changed else None,
+            tokens_a=_mark_rewritten(tokens_a, canonical_a),
+            tokens_b=_mark_rewritten(tokens_b, canonical_b),
+            raised="Raised score after normalizing common nickname variants.",
+            confirmed="Confirmed match evidence after normalizing common nickname variants.",
+        )
+    )
+
+    romanized_a = _canonical_romanized_tokens(tokens_a)
+    romanized_b = _canonical_romanized_tokens(tokens_b)
+    romanization_changed = romanized_a != tokens_a or romanized_b != tokens_b
+    candidates.append(
+        _Candidate(
+            key="romanization_variant",
+            label="romanization variant",
+            detail="Fold two accepted spellings of the same sound onto one form.",
+            score=_token_set_score(romanized_a, romanized_b) if romanization_changed else None,
+            tokens_a=_mark_rewritten(tokens_a, romanized_a),
+            tokens_b=_mark_rewritten(tokens_b, romanized_b),
+            raised="Raised score after normalizing known romanization variants.",
+            confirmed="Confirmed match evidence after normalizing known romanization variants.",
+        )
+    )
+
+    candidates.append(
+        _Candidate(
+            key="family_name_order",
+            label="family/given order",
+            detail="Re-read the second name with family and given name in the other order.",
+            score=_family_name_first_score(tokens_a, tokens_b),
+            tokens_a=_mark_kept(tokens_a),
+            tokens_b=_mark_moved(list(reversed(tokens_b))),
+            raised="Raised score because tokens match after family/given order reversal.",
+            confirmed="Confirmed match evidence because the same tokens fit family/given order reversal.",
+        )
+    )
+
+    has_patronymic_signal = detection_a.has_patronymic_marker or detection_b.has_patronymic_marker
+    marker_a, marker_b = _canonical_patronymic_markers(
+        name_a, name_b, romanized_a, romanized_b
+    )
+    # Two different facts about markers, so two candidates: both records carry a marker and
+    # the spellings mean the same thing (keep it), or one record omits it (drop it).
+    # Aliasing needs a marker on both sides -- there is nothing to alias to otherwise.
+    markers_renamed = marker_a != romanized_a or marker_b != romanized_b
+    both_marked = (
+        PATRONYMIC_MARKER_CANONICAL in marker_a and PATRONYMIC_MARKER_CANONICAL in marker_b
+    )
+    candidates.append(
+        _Candidate(
+            key="patronymic_marker_alias",
+            label="patronymic marker alias",
+            detail="Reads ibn, bin and the abbreviated b. as the same son-of marker.",
+            score=_token_set_score(marker_a, marker_b) if markers_renamed and both_marked else None,
+            tokens_a=_mark_rewritten(romanized_a, marker_a),
+            tokens_b=_mark_rewritten(romanized_b, marker_b),
+            raised="Raised score after reading the patronymic markers as the same marker.",
+            confirmed="Confirmed match evidence after reading the patronymic markers as the same marker.",
+        )
+    )
+
+    patronymic_a = _without_patronymic_markers(marker_a)
+    patronymic_b = _without_patronymic_markers(marker_b)
+    candidates.append(
+        _Candidate(
+            key="patronymic_marker_folding",
+            label="patronymic marker folding",
+            detail="Drop son-of markers such as ibn or bin, which name a relationship, not a person.",
+            score=_token_set_score(patronymic_a, patronymic_b) if has_patronymic_signal else None,
+            tokens_a=_mark_removed(marker_a, patronymic_a),
+            tokens_b=_mark_removed(marker_b, patronymic_b),
+            raised="Raised score after folding patronymic markers.",
+            confirmed="Confirmed match evidence after folding patronymic markers.",
+        )
+    )
+
+    particle_a = _without_particles(tokens_a)
+    particle_b = _without_particles(tokens_b)
+    has_particle_signal = detection_a.has_particle or detection_b.has_particle
+    candidates.append(
+        _Candidate(
+            key="particle_folding",
+            label="particle folding",
+            detail="Drop surname particles such as al, van, or de, which carry no identity alone.",
+            score=_token_set_score(particle_a, particle_b) if has_particle_signal else None,
+            tokens_a=_mark_removed(tokens_a, particle_a),
+            tokens_b=_mark_removed(tokens_b, particle_b),
+            raised="Raised score after folding name particles.",
+            confirmed="Confirmed match evidence after folding name particles.",
+        )
+    )
+
+    candidates.append(
+        _Candidate(
+            key="optional_patronymic_middle",
+            label="optional patronymic middle",
+            detail="Allow a Slavic patronymic middle name to be present in one record and absent in the other.",
+            score=_optional_middle_patronymic_score(tokens_a, tokens_b),
+            tokens_a=tuple(
+                (token, "drop" if _is_slavic_patronymic(token) else "keep") for token in tokens_a
+            ),
+            tokens_b=tuple(
+                (token, "drop" if _is_slavic_patronymic(token) else "keep") for token in tokens_b
+            ),
+            raised="Raised score because the middle patronymic can be optional while given and surname tokens align.",
+            confirmed="Confirmed match evidence because the middle patronymic can be optional while given and surname tokens align.",
+        )
+    )
+
+    candidates.append(
+        _Candidate(
+            key="compound_surname_overlap",
+            label="compound surname overlap",
+            detail="Allow one record to carry more of a compound surname than the other.",
+            score=_compound_surname_score(tokens_a, tokens_b),
+            tokens_a=_mark_kept(tokens_a),
+            tokens_b=_mark_kept(tokens_b),
+            raised="Raised score because given name and compound surname tokens overlap.",
+            confirmed="Confirmed match evidence because given name and compound surname tokens overlap.",
+        )
+    )
+
+    return candidates
+
+
+def _reduce_candidates(
+    baseline_score: float, candidates: list[_Candidate]
+) -> tuple[float, str, str, list[ScoreStage]]:
+    """Fold the candidate rules into a running score and record what each one did to it."""
+    score = baseline_score
+    rule = "baseline"
+    explanation = "Used origin-blind baseline score."
+    stages: list[ScoreStage] = []
+
+    for candidate in candidates:
+        before = score
+        before_rule = rule
+        if candidate.exclusive:
+            # Cross-script aliases replace the score outright rather than competing on rule name.
+            if (
+                candidate.score is not None
+                and candidate.score > score
+                and candidate.score >= SMART_MATCH_THRESHOLD
+            ):
+                score, rule, explanation = candidate.score, candidate.key, candidate.raised
+        else:
+            score, rule, explanation = _apply_origin_signal(
+                score,
+                rule,
+                explanation,
+                candidate.score,
+                candidate.key,
+                candidate.raised,
+                candidate.confirmed,
+            )
+
+        if candidate.score is None:
+            status = "skipped"
+        elif candidate.score < SMART_MATCH_THRESHOLD:
+            status = "below"
+        elif score > before:
+            status = "adopted"
+        elif rule == candidate.key and before_rule == "baseline":
+            status = "confirmed"
+        else:
+            status = "weaker"
+
+        stages.append(
+            ScoreStage(
+                key=candidate.key,
+                label=candidate.label,
+                detail=candidate.detail,
+                tokens_a=candidate.tokens_a,
+                tokens_b=candidate.tokens_b,
+                candidate=candidate.score,
+                before=before,
+                running=score,
+                status=status,
+            )
+        )
+
+    return score, rule, explanation, stages
+
+
+def explain_score_stages(name_a: str, name_b: str) -> list[ScoreStage]:
+    """Trace every rule the origin-aware matcher tried on this pair, in application order.
+
+    The first stage is always the origin-blind baseline the rules start from. Stages whose
+    precondition did not hold come back with ``status='skipped'`` and ``candidate=None``.
+    """
+    baseline = score_pair(name_a, name_b)
+    tokens_a = _tokens(name_a)
+    tokens_b = _tokens(name_b)
+    candidates = _origin_candidates(
+        name_a, name_b, detect_convention(name_a), detect_convention(name_b), tokens_a, tokens_b
+    )
+    _score, _rule, _explanation, stages = _reduce_candidates(baseline.score, candidates)
+    start = ScoreStage(
+        key="baseline",
+        label="baseline",
+        detail="Origin-blind string similarity over the raw tokens.",
+        tokens_a=_mark_kept(tokens_a),
+        tokens_b=_mark_kept(tokens_b),
+        candidate=baseline.score,
+        before=baseline.score,
+        running=baseline.score,
+        status="start",
+    )
+    return [start] + stages
+
+
 def _negative_token_overlap_guard(
     tokens_a: list[str], tokens_b: list[str], baseline_score: float
 ) -> str | None:
@@ -264,114 +625,10 @@ def score_pair_convention_aware(name_a: str, name_b: str) -> ConventionAwareMatc
     tokens_a = _tokens(name_a)
     tokens_b = _tokens(name_b)
 
-    score = baseline.score
-    rule = "baseline"
-    explanation = "Used origin-blind baseline score."
     decision_override: bool | None = None
-
-    has_initial_token = any(len(token) == 1 for token in tokens_a + tokens_b)
-    if has_initial_token:
-        score, rule, explanation = _apply_origin_signal(
-            score,
-            rule,
-            explanation,
-            _initial_expansion_score(tokens_a, tokens_b),
-            "initial_expansion",
-            "Raised score because initials align with expanded tokens.",
-            "Confirmed match evidence because initials align with expanded tokens.",
-        )
-
-    transliterated = None
-    if detection_a.needs_transliteration or detection_b.needs_transliteration:
-        transliterated = transliteration_score(name_a, name_b)
-    if transliterated and transliterated.score > score and transliterated.score >= SMART_MATCH_THRESHOLD:
-        score = transliterated.score
-        rule = "transliteration_alias"
-        explanation = transliterated.explanation
-
-    nickname_score = _token_set_score(_canonical_tokens(tokens_a), _canonical_tokens(tokens_b))
-    nickname_changed = _canonical_tokens(tokens_a) != tokens_a or _canonical_tokens(tokens_b) != tokens_b
-    if nickname_changed:
-        score, rule, explanation = _apply_origin_signal(
-            score,
-            rule,
-            explanation,
-            nickname_score,
-            "nickname_normalization",
-            "Raised score after normalizing common nickname variants.",
-            "Confirmed match evidence after normalizing common nickname variants.",
-        )
-
-    romanized_tokens_a = _canonical_romanized_tokens(tokens_a)
-    romanized_tokens_b = _canonical_romanized_tokens(tokens_b)
-    romanized_score = _token_set_score(romanized_tokens_a, romanized_tokens_b)
-    romanization_changed = romanized_tokens_a != tokens_a or romanized_tokens_b != tokens_b
-    if romanization_changed:
-        score, rule, explanation = _apply_origin_signal(
-            score,
-            rule,
-            explanation,
-            romanized_score,
-            "romanization_variant",
-            "Raised score after normalizing known romanization variants.",
-            "Confirmed match evidence after normalizing known romanization variants.",
-        )
-
-    score, rule, explanation = _apply_origin_signal(
-        score,
-        rule,
-        explanation,
-        _family_name_first_score(tokens_a, tokens_b),
-        "family_name_order",
-        "Raised score because tokens match after family/given order reversal.",
-        "Confirmed match evidence because the same tokens fit family/given order reversal.",
-    )
-
-    patronymic_tokens_a = _without_patronymic_markers(romanized_tokens_a)
-    patronymic_tokens_b = _without_patronymic_markers(romanized_tokens_b)
-    patronymic_score = _token_set_score(patronymic_tokens_a, patronymic_tokens_b)
-    has_patronymic_signal = detection_a.has_patronymic_marker or detection_b.has_patronymic_marker
-    if has_patronymic_signal:
-        score, rule, explanation = _apply_origin_signal(
-            score,
-            rule,
-            explanation,
-            patronymic_score,
-            "patronymic_marker_folding",
-            "Raised score after folding patronymic markers.",
-            "Confirmed match evidence after folding patronymic markers.",
-        )
-
-    particle_score = _token_set_score(_without_particles(tokens_a), _without_particles(tokens_b))
-    if detection_a.has_particle or detection_b.has_particle:
-        score, rule, explanation = _apply_origin_signal(
-            score,
-            rule,
-            explanation,
-            particle_score,
-            "particle_folding",
-            "Raised score after folding name particles.",
-            "Confirmed match evidence after folding name particles.",
-        )
-
-    score, rule, explanation = _apply_origin_signal(
-        score,
-        rule,
-        explanation,
-        _optional_middle_patronymic_score(tokens_a, tokens_b),
-        "optional_patronymic_middle",
-        "Raised score because the middle patronymic can be optional while given and surname tokens align.",
-        "Confirmed match evidence because the middle patronymic can be optional while given and surname tokens align.",
-    )
-
-    score, rule, explanation = _apply_origin_signal(
-        score,
-        rule,
-        explanation,
-        _compound_surname_score(tokens_a, tokens_b),
-        "compound_surname_overlap",
-        "Raised score because given name and compound surname tokens overlap.",
-        "Confirmed match evidence because given name and compound surname tokens overlap.",
+    score, rule, explanation, _stages = _reduce_candidates(
+        baseline.score,
+        _origin_candidates(name_a, name_b, detection_a, detection_b, tokens_a, tokens_b),
     )
 
     guard = None

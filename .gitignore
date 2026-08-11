@@ -9,3 +9,7 @@ __pycache__/
 logs/
 .Rhistory
 deck_build/node_modules/
+deck_build/
+*.inspect.ndjson
+Name_Origin_Intelligence_Presentation/
+Name_Origin_Intelligence_Overview.pptx

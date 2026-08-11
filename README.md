@@ -87,9 +87,9 @@ Week 7+: interactive demo polish, scaled evaluation, holdout testing, and gray-z
 ## Public Data Source Plan
 
 - Added `docs/public_data_source_plan.md` to map public sources to the name-convention signals they can support.
-- Planned public-source expansion around Wikidata labels/aliases, Unicode CLDR person-name rules, US Census surname frequency, SSA given-name frequency, and W3C naming references.
+- Planned public-source expansion around Wikidata labels/aliases, Unicode CLDR person-name rules, public surname frequency priors, public given-name frequency priors, and W3C naming references.
 - Added `data/public_nicknames.csv`, a focused Apache-2.0 nickname/diminutive subset from `carltonnorthern/nicknames`, loaded by `src/name_origin/nickname_aliases.py`.
-- Added `data/public_name_frequencies.csv`, a focused public frequency-prior seed from US Census surnames and SSA given-name rankings, loaded by `src/name_origin/name_frequency_priors.py`.
+- Added `data/public_name_frequencies.csv`, a focused public frequency-prior seed for common surname and given-name tokens, loaded by `src/name_origin/name_frequency_priors.py`.
 - Kept the data policy explicit: public data should support name-structure matching, not demographic or identity inference.
 
 ## Current Demo Features

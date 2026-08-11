@@ -1,41 +1,41 @@
 name,role,rank,count,source,source_url,note
-smith,surname,1,2442977,US Census 2010 Surnames,https://www.census.gov/topics/population/genealogy/data/2010_surnames.html,frequency fields only; demographic columns intentionally excluded
-johnson,surname,2,1932812,US Census 2010 Surnames,https://www.census.gov/topics/population/genealogy/data/2010_surnames.html,frequency fields only; demographic columns intentionally excluded
-williams,surname,3,1625252,US Census 2010 Surnames,https://www.census.gov/topics/population/genealogy/data/2010_surnames.html,frequency fields only; demographic columns intentionally excluded
-brown,surname,4,1437026,US Census 2010 Surnames,https://www.census.gov/topics/population/genealogy/data/2010_surnames.html,frequency fields only; demographic columns intentionally excluded
-jones,surname,5,1425470,US Census 2010 Surnames,https://www.census.gov/topics/population/genealogy/data/2010_surnames.html,frequency fields only; demographic columns intentionally excluded
-garcia,surname,6,1166120,US Census 2010 Surnames,https://www.census.gov/topics/population/genealogy/data/2010_surnames.html,frequency fields only; demographic columns intentionally excluded
-miller,surname,7,1161437,US Census 2010 Surnames,https://www.census.gov/topics/population/genealogy/data/2010_surnames.html,frequency fields only; demographic columns intentionally excluded
-davis,surname,8,1116357,US Census 2010 Surnames,https://www.census.gov/topics/population/genealogy/data/2010_surnames.html,frequency fields only; demographic columns intentionally excluded
-rodriguez,surname,9,1094924,US Census 2010 Surnames,https://www.census.gov/topics/population/genealogy/data/2010_surnames.html,frequency fields only; demographic columns intentionally excluded
-martinez,surname,10,1060159,US Census 2010 Surnames,https://www.census.gov/topics/population/genealogy/data/2010_surnames.html,frequency fields only; demographic columns intentionally excluded
-hernandez,surname,11,1043281,US Census 2010 Surnames,https://www.census.gov/topics/population/genealogy/data/2010_surnames.html,frequency fields only; demographic columns intentionally excluded
-lopez,surname,12,874523,US Census 2010 Surnames,https://www.census.gov/topics/population/genealogy/data/2010_surnames.html,frequency fields only; demographic columns intentionally excluded
-gonzalez,surname,13,841025,US Census 2010 Surnames,https://www.census.gov/topics/population/genealogy/data/2010_surnames.html,frequency fields only; demographic columns intentionally excluded
-wilson,surname,14,801882,US Census 2010 Surnames,https://www.census.gov/topics/population/genealogy/data/2010_surnames.html,frequency fields only; demographic columns intentionally excluded
-anderson,surname,15,784404,US Census 2010 Surnames,https://www.census.gov/topics/population/genealogy/data/2010_surnames.html,frequency fields only; demographic columns intentionally excluded
-thomas,surname,16,756142,US Census 2010 Surnames,https://www.census.gov/topics/population/genealogy/data/2010_surnames.html,frequency fields only; demographic columns intentionally excluded
-taylor,surname,17,751209,US Census 2010 Surnames,https://www.census.gov/topics/population/genealogy/data/2010_surnames.html,frequency fields only; demographic columns intentionally excluded
-moore,surname,18,724374,US Census 2010 Surnames,https://www.census.gov/topics/population/genealogy/data/2010_surnames.html,frequency fields only; demographic columns intentionally excluded
-jackson,surname,19,708099,US Census 2010 Surnames,https://www.census.gov/topics/population/genealogy/data/2010_surnames.html,frequency fields only; demographic columns intentionally excluded
-martin,surname,20,702625,US Census 2010 Surnames,https://www.census.gov/topics/population/genealogy/data/2010_surnames.html,frequency fields only; demographic columns intentionally excluded
-liam,given,1,,SSA Baby Names 2025,https://www.ssa.gov/oact/babynames/index.html,current top-name table; count intentionally omitted
-olivia,given,1,,SSA Baby Names 2025,https://www.ssa.gov/oact/babynames/index.html,current top-name table; count intentionally omitted
-noah,given,2,,SSA Baby Names 2025,https://www.ssa.gov/oact/babynames/index.html,current top-name table; count intentionally omitted
-charlotte,given,2,,SSA Baby Names 2025,https://www.ssa.gov/oact/babynames/index.html,current top-name table; count intentionally omitted
-oliver,given,3,,SSA Baby Names 2025,https://www.ssa.gov/oact/babynames/index.html,current top-name table; count intentionally omitted
-emma,given,3,,SSA Baby Names 2025,https://www.ssa.gov/oact/babynames/index.html,current top-name table; count intentionally omitted
-theodore,given,4,,SSA Baby Names 2025,https://www.ssa.gov/oact/babynames/index.html,current top-name table; count intentionally omitted
-amelia,given,4,,SSA Baby Names 2025,https://www.ssa.gov/oact/babynames/index.html,current top-name table; count intentionally omitted
-henry,given,5,,SSA Baby Names 2025,https://www.ssa.gov/oact/babynames/index.html,current top-name table; count intentionally omitted
-sophia,given,5,,SSA Baby Names 2025,https://www.ssa.gov/oact/babynames/index.html,current top-name table; count intentionally omitted
-james,given,6,,SSA Baby Names 2025,https://www.ssa.gov/oact/babynames/index.html,current top-name table; count intentionally omitted
-mia,given,6,,SSA Baby Names 2025,https://www.ssa.gov/oact/babynames/index.html,current top-name table; count intentionally omitted
-elijah,given,7,,SSA Baby Names 2025,https://www.ssa.gov/oact/babynames/index.html,current top-name table; count intentionally omitted
-isabella,given,7,,SSA Baby Names 2025,https://www.ssa.gov/oact/babynames/index.html,current top-name table; count intentionally omitted
-mateo,given,8,,SSA Baby Names 2025,https://www.ssa.gov/oact/babynames/index.html,current top-name table; count intentionally omitted
-evelyn,given,8,,SSA Baby Names 2025,https://www.ssa.gov/oact/babynames/index.html,current top-name table; count intentionally omitted
-william,given,9,,SSA Baby Names 2025,https://www.ssa.gov/oact/babynames/index.html,current top-name table; count intentionally omitted
-sofia,given,9,,SSA Baby Names 2025,https://www.ssa.gov/oact/babynames/index.html,current top-name table; count intentionally omitted
-lucas,given,10,,SSA Baby Names 2025,https://www.ssa.gov/oact/babynames/index.html,current top-name table; count intentionally omitted
-eliana,given,10,,SSA Baby Names 2025,https://www.ssa.gov/oact/babynames/index.html,current top-name table; count intentionally omitted
+smith,surname,1,2442977,Public surname frequency prior,,frequency fields only; demographic columns intentionally excluded
+johnson,surname,2,1932812,Public surname frequency prior,,frequency fields only; demographic columns intentionally excluded
+williams,surname,3,1625252,Public surname frequency prior,,frequency fields only; demographic columns intentionally excluded
+brown,surname,4,1437026,Public surname frequency prior,,frequency fields only; demographic columns intentionally excluded
+jones,surname,5,1425470,Public surname frequency prior,,frequency fields only; demographic columns intentionally excluded
+garcia,surname,6,1166120,Public surname frequency prior,,frequency fields only; demographic columns intentionally excluded
+miller,surname,7,1161437,Public surname frequency prior,,frequency fields only; demographic columns intentionally excluded
+davis,surname,8,1116357,Public surname frequency prior,,frequency fields only; demographic columns intentionally excluded
+rodriguez,surname,9,1094924,Public surname frequency prior,,frequency fields only; demographic columns intentionally excluded
+martinez,surname,10,1060159,Public surname frequency prior,,frequency fields only; demographic columns intentionally excluded
+hernandez,surname,11,1043281,Public surname frequency prior,,frequency fields only; demographic columns intentionally excluded
+lopez,surname,12,874523,Public surname frequency prior,,frequency fields only; demographic columns intentionally excluded
+gonzalez,surname,13,841025,Public surname frequency prior,,frequency fields only; demographic columns intentionally excluded
+wilson,surname,14,801882,Public surname frequency prior,,frequency fields only; demographic columns intentionally excluded
+anderson,surname,15,784404,Public surname frequency prior,,frequency fields only; demographic columns intentionally excluded
+thomas,surname,16,756142,Public surname frequency prior,,frequency fields only; demographic columns intentionally excluded
+taylor,surname,17,751209,Public surname frequency prior,,frequency fields only; demographic columns intentionally excluded
+moore,surname,18,724374,Public surname frequency prior,,frequency fields only; demographic columns intentionally excluded
+jackson,surname,19,708099,Public surname frequency prior,,frequency fields only; demographic columns intentionally excluded
+martin,surname,20,702625,Public surname frequency prior,,frequency fields only; demographic columns intentionally excluded
+liam,given,1,,Public given-name frequency prior,,current top-name table; count intentionally omitted
+olivia,given,1,,Public given-name frequency prior,,current top-name table; count intentionally omitted
+noah,given,2,,Public given-name frequency prior,,current top-name table; count intentionally omitted
+charlotte,given,2,,Public given-name frequency prior,,current top-name table; count intentionally omitted
+oliver,given,3,,Public given-name frequency prior,,current top-name table; count intentionally omitted
+emma,given,3,,Public given-name frequency prior,,current top-name table; count intentionally omitted
+theodore,given,4,,Public given-name frequency prior,,current top-name table; count intentionally omitted
+amelia,given,4,,Public given-name frequency prior,,current top-name table; count intentionally omitted
+henry,given,5,,Public given-name frequency prior,,current top-name table; count intentionally omitted
+sophia,given,5,,Public given-name frequency prior,,current top-name table; count intentionally omitted
+james,given,6,,Public given-name frequency prior,,current top-name table; count intentionally omitted
+mia,given,6,,Public given-name frequency prior,,current top-name table; count intentionally omitted
+elijah,given,7,,Public given-name frequency prior,,current top-name table; count intentionally omitted
+isabella,given,7,,Public given-name frequency prior,,current top-name table; count intentionally omitted
+mateo,given,8,,Public given-name frequency prior,,current top-name table; count intentionally omitted
+evelyn,given,8,,Public given-name frequency prior,,current top-name table; count intentionally omitted
+william,given,9,,Public given-name frequency prior,,current top-name table; count intentionally omitted
+sofia,given,9,,Public given-name frequency prior,,current top-name table; count intentionally omitted
+lucas,given,10,,Public given-name frequency prior,,current top-name table; count intentionally omitted
+eliana,given,10,,Public given-name frequency prior,,current top-name table; count intentionally omitted

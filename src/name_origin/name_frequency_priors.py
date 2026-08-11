@@ -81,7 +81,7 @@ def describe_prior(name: str, role: str) -> str | None:
 
     label = name.strip().title()
     if prior.role == "surname" and prior.rank and prior.count:
-        return f"{label} is Census surname rank #{prior.rank} ({prior.count:,} occurrences)"
+        return f"{label} is public surname-frequency rank #{prior.rank} ({prior.count:,} occurrences)"
     if prior.role == "given" and prior.rank:
-        return f"{label} appears in the SSA top given-name table at rank #{prior.rank}"
+        return f"{label} appears in the public given-name frequency table at rank #{prior.rank}"
     return f"{label} appears in the public {prior.role}-name prior table"

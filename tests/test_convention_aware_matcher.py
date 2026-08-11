@@ -45,14 +45,14 @@ class ConventionAwareMatcherTest(unittest.TestCase):
         self.assertFalse(result.decision)
         self.assertEqual(result.rule, "token_role_guard")
         self.assertEqual(result.score, result.baseline_score)
-        self.assertIn("Census surname rank #1", result.explanation)
+        self.assertIn("public surname-frequency rank #1", result.explanation)
 
     def test_shared_given_name_false_positive_guard(self):
         result = score_pair_convention_aware("Olivia Smith", "Olivia Johnson")
         self.assertFalse(result.decision)
         self.assertEqual(result.rule, "token_role_guard")
         self.assertEqual(result.score, result.baseline_score)
-        self.assertIn("SSA top given-name table", result.explanation)
+        self.assertIn("public given-name frequency table", result.explanation)
 
     def test_particle_false_positive_guard(self):
         result = score_pair_convention_aware("Carlos de la Cruz", "Carlos de Leon")
